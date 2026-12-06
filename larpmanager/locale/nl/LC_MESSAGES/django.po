@@ -4297,6 +4297,9 @@ msgstr "Standaard weergavemodus"
 msgid "Department groups"
 msgstr "Afdelingsgroepen"
 
+msgid "Department member"
+msgstr "Medewerker van de afdeling"
+
 msgid "Disable Auto save"
 msgstr "Automatisch opslaan uitschakelen"
 
@@ -4570,6 +4573,9 @@ msgstr "Antwoorden: %(count)s"
 
 msgid "Approved character"
 msgstr "Goedgekeurd karakter"
+
+msgid "Association member"
+msgstr "Lid van de vereniging"
 
 msgid "Available versions"
 msgstr "Beschikbare versies"
@@ -17191,6 +17197,24 @@ msgstr ""
 "Alle inschrijvingen worden geannuleerd: toewijzingen van personages, traits,"
 " kortingen en bonussen worden verwijderd en elke deelnemer krijgt een "
 "melding per e-mail"
+
+msgid ""
+"Association member and department member discounts are applied automatically"
+" to the members of the EasyVerein groups set in the organization "
+"configuration"
+msgstr ""
+"Kortingen voor verenigingsleden en afdelingsleden worden automatisch "
+"toegepast op de leden van de EasyVerein-groepen die in de "
+"organisatieconfiguratie zijn ingesteld"
+
+msgid ""
+"Below you will find all the features available; you can write a search "
+"keyword to filter them. Then click on 'Video', and you will see the video "
+"directly."
+msgstr ""
+"Hieronder vind je alle beschikbare functies; je kunt een zoekwoord ingeven "
+"om ze te filteren. Klik vervolgens op 'Video' en je krijgt de video direct "
+"te zien."
 
 msgid ""
 "If selected, visible upcoming events with description and coordinates are "
