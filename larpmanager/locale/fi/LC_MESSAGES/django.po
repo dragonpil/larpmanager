@@ -5169,9 +5169,6 @@ msgstr "Laskun numeron etuliite"
 msgid "Item area assignments"
 msgstr "Tuotteiden alueille osoittamiset"
 
-msgid "Login with EasyVerein"
-msgstr "Kirjaudu sisään EasyVerein-palvelun kautta"
-
 msgid "Make the request now!"
 msgstr "Tee pyyntö nyt!"
 
@@ -5616,6 +5613,9 @@ msgstr "Valitse mieltymyksesi"
 
 msgid "Show available factions"
 msgstr "Näytä käytettävissä olevat ryhmittymät"
+
+msgid "Sign in with easyVerein"
+msgstr "Kirjaudu sisään easyVerein-palvelun kautta"
 
 msgid "The ability type's name"
 msgstr "Kykytyypin nimi"

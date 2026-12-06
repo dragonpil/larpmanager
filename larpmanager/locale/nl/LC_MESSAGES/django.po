@@ -5169,9 +5169,6 @@ msgstr "Voorvoegsel voor factuurnummers"
 msgid "Item area assignments"
 msgstr "Toewijzingen van items aan gebieden"
 
-msgid "Login with EasyVerein"
-msgstr "Log in met EasyVerein"
-
 msgid "Make the request now!"
 msgstr "Maak nu het verzoek!"
 
@@ -5616,6 +5613,9 @@ msgstr "Kies je voorkeuren"
 
 msgid "Show available factions"
 msgstr "Beschikbare facties tonen"
+
+msgid "Sign in with easyVerein"
+msgstr "Log in met easyVerein"
 
 msgid "The ability type's name"
 msgstr "De naam van het ability type"
