@@ -65,6 +65,8 @@ CONFIG_DEFAULTS: dict[str, Any] = {
     "easyverein_billing_account": "",
     "easyverein_board_field": "",
     "easyverein_box_field": "",
+    "easyverein_calendar_id": "",
+    "easyverein_calendar_public": False,
     "easyverein_inventory": False,
     "easyverein_row_field": "",
     "easyverein_shelf_field": "",
