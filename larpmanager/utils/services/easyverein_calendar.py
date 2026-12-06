@@ -30,6 +30,7 @@ from __future__ import annotations
 import logging
 from functools import partial
 
+from django.core.cache import cache
 from django.db import transaction
 from django.urls import reverse
 
@@ -44,6 +45,7 @@ from larpmanager.utils.services.easyverein import EasyvereinClient, EasyvereinEr
 logger = logging.getLogger(__name__)
 
 LINK_RUN = "run"
+CALENDAR_CACHE_SECONDS = 24 * 60 * 60
 PUBLISHED_STATUSES = (DevelopStatus.SHOW, DevelopStatus.DONE, DevelopStatus.CANC)
 
 
@@ -54,7 +56,25 @@ def is_easyverein_calendar(association_id: int) -> bool:
     )
 
 
-def _calendar_payload(run: Run, association_id: int) -> dict:
+def get_calendar_id(client: EasyvereinClient, calendar: str) -> int:
+    """Return the id of an EasyVerein calendar given its id, name or short name (cached for a day)."""
+    calendar = str(calendar).strip()
+    if calendar.isdigit():
+        return int(calendar)
+    cache_key = f"easyverein_calendar_{client.association_id}_{calendar.lower()}"
+    calendar_id = cache.get(cache_key)
+    if calendar_id:
+        return calendar_id
+    for data in client.get_all("calendar", {"query": "{id,name,short}"}):
+        if calendar.lower() in (str(data.get("name") or "").lower(), str(data.get("short") or "").lower()):
+            calendar_id = int(data["id"])
+            cache.set(cache_key, calendar_id, CALENDAR_CACHE_SECONDS)
+            return calendar_id
+    msg = f"EasyVerein calendar {calendar} not found"
+    raise EasyvereinError(msg)
+
+
+def _calendar_payload(run: Run, association_id: int, calendar_id: int) -> dict:
     """Build the EasyVerein calendar event of a session."""
     event_url = get_association_url(reverse("event", kwargs={"event_slug": run.get_slug()}).lstrip("/"), association_id)
     end = run.end or run.start
@@ -64,7 +84,7 @@ def _calendar_payload(run: Run, association_id: int) -> dict:
         "start": f"{run.start.isoformat()}T00:00:00",
         "end": f"{end.isoformat()}T23:59:59",
         "allDay": True,
-        "calendar": int(get_association_config(association_id, "easyverein_calendar_id")),
+        "calendar": calendar_id,
         "isPublic": bool(get_association_config(association_id, "easyverein_calendar_public")),
         "canceled": run.development == DevelopStatus.CANC,
     }
@@ -90,7 +110,8 @@ def sync_run_calendar(run_id: int) -> None:
                 client.delete(f"event/{link.easyverein_id}")
                 link.delete()
             return
-        payload = _calendar_payload(run, association_id)
+        calendar_id = get_calendar_id(client, get_association_config(association_id, "easyverein_calendar_id"))
+        payload = _calendar_payload(run, association_id, calendar_id)
         if link:
             client.patch(f"event/{link.easyverein_id}", payload)
         else:
