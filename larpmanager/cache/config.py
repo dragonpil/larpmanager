@@ -59,6 +59,8 @@ CONFIG_DEFAULTS: dict[str, Any] = {
     "app_integration_button_text": "",
     "app_integration_redirect_url": "",
     "app_integration_secret": "",
+    "easyverein_api_token": "",
+    "easyverein_api_url": "https://easyverein.com/api/v2.0",
     "bring_friend_discount_from": 0,
     "bring_friend_discount_to": 0,
     "casting_add": 0,
