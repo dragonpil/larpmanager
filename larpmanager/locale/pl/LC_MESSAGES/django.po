@@ -782,6 +782,9 @@ msgstr "Prosta"
 msgid "Source"
 msgstr "Źródło"
 
+msgid "Sphere"
+msgstr "Kula"
+
 msgid "Status"
 msgstr "Status"
 
@@ -973,6 +976,9 @@ msgstr "Odwrotny"
 
 msgid "Invited"
 msgstr "Zaproszony"
+
+msgid "Invoice"
+msgstr "Faktura"
 
 msgid "Lottery"
 msgstr "Loteria"
@@ -1311,6 +1317,9 @@ msgstr "Nieaktywny"
 msgid "Included"
 msgstr "W zestawie"
 
+msgid "Invoices"
+msgstr "Faktury"
+
 msgid "Language"
 msgstr "Język"
 
@@ -1490,6 +1499,9 @@ msgstr "Standard"
 
 msgid "Supplied"
 msgstr "Dostarczone"
+
+msgid "Tax rate"
+msgstr "Stawka podatkowa"
 
 msgid "Template"
 msgstr "Szablon"
@@ -2544,6 +2556,9 @@ msgstr "Dostępność"
 msgid "Average rank"
 msgstr "Średnia pozycja"
 
+msgid "Bank account"
+msgstr "Konto bankowe"
+
 msgid "Bank address"
 msgstr "Adres banku"
 
@@ -2838,6 +2853,9 @@ msgstr "Tryb zaawansowany"
 
 msgid "Age selection"
 msgstr "Wybór wieku"
+
+msgid "Amount to pay"
+msgstr "Kwota do zapłaty"
 
 msgid "Apply Upgrade"
 msgstr "Zastosuj aktualizację"
@@ -3434,6 +3452,9 @@ msgstr "Ścieżka załącznika"
 
 msgid "Backup ZIP file"
 msgstr "Plik ZIP z kopią zapasową"
+
+msgid "Billing account"
+msgstr "Konto rozliczeniowe"
 
 msgid "Bring a friend!"
 msgstr "Przyprowadź przyjaciela!"
@@ -4922,6 +4943,9 @@ msgstr "Potwierdzenie płatności"
 msgid "Payment installments"
 msgstr "Raty płatności"
 
+msgid "Payment instructions"
+msgstr "Instrukcje dotyczące płatności"
+
 msgid "Payments in approval"
 msgstr "Płatności w zatwierdzeniu"
 
@@ -5111,6 +5135,9 @@ msgstr "Handouty i szablony"
 
 msgid "Invalid choice format"
 msgstr "Nieprawidłowy format wyboru"
+
+msgid "Invoice number prefix"
+msgstr "Prefiks numeru faktury"
 
 msgid "Item area assignments"
 msgstr "Przypisania pozycji do obszarów"
@@ -5846,6 +5873,10 @@ msgstr "Czytaj elementy pisarskie"
 
 msgid "Registration form options"
 msgstr "Opcje formularza rejestracyjnego"
+
+#, python-format
+msgid "Registration to %(event)s"
+msgstr "Rejestracja na %(event)s"
 
 msgid "Request sent for approval"
 msgstr "Wniosek wysłany do zatwierdzenia"
@@ -8430,6 +8461,10 @@ msgid "Registration request for %(event)s by %(user)s"
 msgstr "Prośba o rejestrację na %(event)s złożona przez %(user)s"
 
 #, python-format
+msgid "Registration to %(event)s changed or cancelled"
+msgstr "Rejestracja na %(event)s została zmieniona lub anulowana"
+
+#, python-format
 msgid "Registration updated for %(event)s by %(user)s"
 msgstr "Rejestracja na %(event)s została zaktualizowana przez %(user)s"
 
@@ -9618,6 +9653,9 @@ msgid "No contributors with competences found in the organization."
 msgstr ""
 "W organizacji nie znaleziono żadnych współpracowników z kompetencjami."
 
+msgid "Prefix of the invoice numbers, unique for each organization"
+msgstr "Prefiks numerów faktur, unikalny dla każdej organizacji"
+
 msgid "Probability of showing the special page (out of thousands)."
 msgstr "Prawdopodobieństwo wyświetlenia strony specjalnej (na tysiąc)."
 
@@ -10017,6 +10055,9 @@ msgstr ""
 "Tutaj możesz sprawdzić szczegóły wydarzenia i zajrzeć na jego stronę "
 "publiczną"
 
+msgid "Identifier of the EasyVerein bank account shown on the invoices"
+msgstr "Numer identyfikacyjny konta bankowego EasyVerein podany na fakturach"
+
 msgid "Manage credit assignments issued to participants for this event"
 msgstr "Zarządzaj kredytami przypisanymi uczestnikom tego wydarzenia"
 
@@ -10229,6 +10270,9 @@ msgstr "Podaj, jakimi postaciami chciałbyś grać"
 #, python-format
 msgid "Hello! Your registration for <b>%(event)s</b> has been confirmed."
 msgstr "Cześć! Twoja rejestracja na <b>%(event)s</b> została potwierdzona."
+
+msgid "Identifier of the EasyVerein billing account of the invoice items"
+msgstr "Identyfikator konta rozliczeniowego EasyVerein dla pozycji faktury"
 
 msgid "If you think this is an error, get in touch with us to resolve it"
 msgstr ""
@@ -10854,6 +10898,12 @@ msgid ""
 msgstr "Dozwolone są tylko małe litery i cyfry, bez spacji i symboli"
 
 msgid ""
+"Payments are reconciled by the association and shown here within a day."
+msgstr ""
+"Stowarzyszenie dokonuje uzgodnienia płatności, a wyniki pojawiają się tutaj "
+"w ciągu jednego dnia."
+
+msgid ""
 "Refunds are unavailable because neither tokens nor credits are enabled."
 msgstr ""
 "Zwroty nie są możliwe, bo nie masz włączonych ani tokenów, ani kredytów."
@@ -11051,6 +11101,11 @@ msgid ""
 msgstr ""
 "Przesyłaj i zarządzaj zabezpieczonymi treściami wideo/audio za pomocą "
 "jednorazowych tokenów dostępu"
+
+msgid ""
+"VAT rate in percent applied to the invoice items, included in the prices"
+msgstr ""
+"Stawka VAT w procentach stosowana do pozycji na fakturze, wliczona w ceny"
 
 msgid ""
 "We have successfully received your membership fee payment for this year."
@@ -14207,6 +14262,14 @@ msgstr ""
 "Podaj szczegóły pozwalające cię zidentyfikować (np. ubranie, bagaż, dokładne"
 " miejsce spotkania), żebyśmy mogli cię znaleźć."
 
+#, python-brace-format
+msgid ""
+"Instructions shown to participants to pay their invoice; {number} is "
+"replaced by the invoice number"
+msgstr ""
+"Instrukcje dla uczestników dotyczące opłacenia faktury; {number} zastępuje "
+"się numerem faktury"
+
 msgid ""
 "Lets you define sections in the registration form, grouping questions to "
 "make lengthy forms clearer"
@@ -14220,6 +14283,13 @@ msgid ""
 msgstr ""
 "Pamiętaj, że istniejące grupy wykluczające o tej samej nazwie zostaną "
 "nadpisane przesłanymi danymi."
+
+msgid ""
+"Tax sphere of the invoice items (1 non-profit, 2 asset management, 3 purpose"
+" operation, 4 business)"
+msgstr ""
+"Kategoria podatkowa pozycji na fakturze (1 – organizacja non-profit, 2 – "
+"zarządzanie aktywami, 3 – działalność celowa, 4 – działalność gospodarcza)"
 
 msgid ""
 "The member must have already confirmed their consent to share personal data "
@@ -16730,6 +16800,15 @@ msgid ""
 msgstr ""
 "Raty dotyczą wyłącznie ceny biletu: darowizna i cena wybranych opcji są "
 "doliczane do pierwszej raty albo do kolejnej, jeśli dodasz je później."
+
+msgid ""
+"If checked, each registration gets an invoice in EasyVerein, and the "
+"payments reconciled there are booked on the registration. Do not activate "
+"payment methods in LarpManager"
+msgstr ""
+"Jeśli to pole jest zaznaczone, każda rejestracja otrzymuje fakturę w "
+"EasyVerein, a rozliczone tam płatności są księgowane przy tej rejestracji. "
+"Nie aktywuj metod płatności w LarpManagerze"
 
 msgid ""
 "By accepting this invitation, your profile data (name, email, and other "

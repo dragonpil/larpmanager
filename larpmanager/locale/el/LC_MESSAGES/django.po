@@ -782,6 +782,9 @@ msgstr "Απλό"
 msgid "Source"
 msgstr "Πηγή"
 
+msgid "Sphere"
+msgstr "Σφαίρα"
+
 msgid "Status"
 msgstr "Κατάσταση"
 
@@ -973,6 +976,9 @@ msgstr "Αντίστροφο"
 
 msgid "Invited"
 msgstr "Προσκλήθηκε"
+
+msgid "Invoice"
+msgstr "Τιμολόγιο"
 
 msgid "Lottery"
 msgstr "Κλήρωση"
@@ -1311,6 +1317,9 @@ msgstr "Ανενεργό"
 msgid "Included"
 msgstr "Περιλαμβάνεται"
 
+msgid "Invoices"
+msgstr "Τιμολόγια"
+
 msgid "Language"
 msgstr "Γλώσσα"
 
@@ -1490,6 +1499,9 @@ msgstr "Τυπική"
 
 msgid "Supplied"
 msgstr "Παρεχόμενο"
+
+msgid "Tax rate"
+msgstr "Φορολογικός συντελεστής"
 
 msgid "Template"
 msgstr "Πρότυπο"
@@ -2544,6 +2556,9 @@ msgstr "Διαθεσιμότητα"
 msgid "Average rank"
 msgstr "Μέση κατάταξη"
 
+msgid "Bank account"
+msgstr "Τραπεζικός λογαριασμός"
+
 msgid "Bank address"
 msgstr "Διεύθυνση τράπεζας"
 
@@ -2838,6 +2853,9 @@ msgstr "Προηγμένη λειτουργία"
 
 msgid "Age selection"
 msgstr "Επιλογή ηλικίας"
+
+msgid "Amount to pay"
+msgstr "Ποσό προς πληρωμή"
 
 msgid "Apply Upgrade"
 msgstr "Εφαρμογή αναβάθμισης"
@@ -3434,6 +3452,9 @@ msgstr "Διαδρομή συνημμένου"
 
 msgid "Backup ZIP file"
 msgstr "Εφεδρικό αρχείο ZIP"
+
+msgid "Billing account"
+msgstr "Λογαριασμός χρέωσης"
 
 msgid "Bring a friend!"
 msgstr "Φέρε έναν φίλο!"
@@ -4922,6 +4943,9 @@ msgstr "Επιβεβαίωση πληρωμής"
 msgid "Payment installments"
 msgstr "Δόσεις πληρωμής"
 
+msgid "Payment instructions"
+msgstr "Οδηγίες πληρωμής"
+
 msgid "Payments in approval"
 msgstr "Πληρωμές υπό έγκριση"
 
@@ -5111,6 +5135,9 @@ msgstr "Handout και πρότυπα"
 
 msgid "Invalid choice format"
 msgstr "Μη έγκυρη μορφή επιλογής"
+
+msgid "Invoice number prefix"
+msgstr "Πρόθεμα αριθμού τιμολογίου"
 
 msgid "Item area assignments"
 msgstr "Αναθέσεις ειδών σε χώρους"
@@ -5846,6 +5873,10 @@ msgstr "Ανάγνωση των στοιχείων συγγραφής"
 
 msgid "Registration form options"
 msgstr "Επιλογές φόρμας εγγραφής"
+
+#, python-format
+msgid "Registration to %(event)s"
+msgstr "Εγγραφή στις %(εκδηλώσεις)"
 
 msgid "Request sent for approval"
 msgstr "Το αίτημα στάλθηκε για έγκριση"
@@ -8435,6 +8466,10 @@ msgid "Registration request for %(event)s by %(user)s"
 msgstr "Αίτημα εγγραφής για %(event)s από %(user)s"
 
 #, python-format
+msgid "Registration to %(event)s changed or cancelled"
+msgstr "Η εγγραφή στις εκδηλώσεις %(event)s έχει τροποποιηθεί ή ακυρωθεί"
+
+#, python-format
 msgid "Registration updated for %(event)s by %(user)s"
 msgstr "Ενημερωμένη εγγραφή για %(event)s από %(user)s"
 
@@ -9683,6 +9718,9 @@ msgstr "Όνομα: %(name)s, slug: %(slug)s, δημιουργός: %(user)s %(e
 msgid "No contributors with competences found in the organization."
 msgstr "Δεν βρέθηκαν συνεισφέροντες με ικανότητες στην οργάνωση."
 
+msgid "Prefix of the invoice numbers, unique for each organization"
+msgstr "Πρόθεμα των αριθμών τιμολογίων, μοναδικά για κάθε οργανισμό"
+
 msgid "Probability of showing the special page (out of thousands)."
 msgstr "Πιθανότητα εμφάνισης της ειδικής σελίδας (στις χίλιες)."
 
@@ -10124,6 +10162,11 @@ msgstr ""
 "Εδώ μπορείς να ελέγξεις τις λεπτομέρειες της εκδήλωσης και να επισκεφθείς τη"
 " δημόσια σελίδα της"
 
+msgid "Identifier of the EasyVerein bank account shown on the invoices"
+msgstr ""
+"Ο κωδικός αναγνώρισης του τραπεζικού λογαριασμού της EasyVerein που "
+"αναγράφεται στα τιμολόγια"
+
 msgid "Manage credit assignments issued to participants for this event"
 msgstr ""
 "Διαχειρίσου τις αναθέσεις credit που εκδόθηκαν στους συμμετέχοντες για αυτή "
@@ -10367,6 +10410,11 @@ msgstr ""
 #, python-format
 msgid "Hello! Your registration for <b>%(event)s</b> has been confirmed."
 msgstr "Γεια! Η εγγραφή σου για το <b>%(event)s</b> επιβεβαιώθηκε."
+
+msgid "Identifier of the EasyVerein billing account of the invoice items"
+msgstr ""
+"Αναγνωριστικό του λογαριασμού χρέωσης EasyVerein για τα στοιχεία του "
+"τιμολογίου"
 
 msgid "If you think this is an error, get in touch with us to resolve it"
 msgstr ""
@@ -11049,6 +11097,12 @@ msgid ""
 msgstr "Επιτρέπονται μόνο πεζοί χαρακτήρες και αριθμοί, χωρίς κενά ή σύμβολα"
 
 msgid ""
+"Payments are reconciled by the association and shown here within a day."
+msgstr ""
+"Οι πληρωμές ελέγχονται από τον σύλλογο και εμφανίζονται εδώ εντός μιας "
+"ημέρας."
+
+msgid ""
 "Refunds are unavailable because neither tokens nor credits are enabled."
 msgstr ""
 "Οι επιστροφές δεν είναι διαθέσιμες επειδή δεν είναι ενεργοποιημένα ούτε τα "
@@ -11275,6 +11329,12 @@ msgid ""
 msgstr ""
 "Ανέβασε και διαχειρίσου ασφαλές περιεχόμενο βίντεο/ήχου με tokens πρόσβασης "
 "μίας χρήσης"
+
+msgid ""
+"VAT rate in percent applied to the invoice items, included in the prices"
+msgstr ""
+"Συντελεστής ΦΠΑ σε ποσοστό που εφαρμόζεται στα στοιχεία του τιμολογίου και "
+"περιλαμβάνεται στις τιμές"
 
 msgid ""
 "We have successfully received your membership fee payment for this year."
@@ -14503,6 +14563,14 @@ msgstr ""
 "Συμπερίλαβε στοιχεία αναγνώρισης (π.χ. ρούχα, αποσκευές, ακριβές σημείο "
 "συνάντησης) για να μπορέσουμε να σε εντοπίσουμε."
 
+#, python-brace-format
+msgid ""
+"Instructions shown to participants to pay their invoice; {number} is "
+"replaced by the invoice number"
+msgstr ""
+"Οδηγίες που εμφανίζονται στους συμμετέχοντες για την εξόφληση του τιμολογίου"
+" τους· ο αριθμός {number} αντικαθίσταται από τον αριθμό του τιμολογίου"
+
 msgid ""
 "Lets you define sections in the registration form, grouping questions to "
 "make lengthy forms clearer"
@@ -14516,6 +14584,14 @@ msgid ""
 msgstr ""
 "Σημείωσε ότι οι υπάρχουσες αποκλειστικές ομάδες με το ίδιο όνομα θα "
 "αντικατασταθούν από τα δεδομένα που ανεβάζεις."
+
+msgid ""
+"Tax sphere of the invoice items (1 non-profit, 2 asset management, 3 purpose"
+" operation, 4 business)"
+msgstr ""
+"Φορολογική κατηγορία των στοιχείων του τιμολογίου (1 μη κερδοσκοπική, 2 "
+"διαχείριση περιουσιακών στοιχείων, 3 λειτουργία για συγκεκριμένο σκοπό, 4 "
+"επιχειρηματική)"
 
 msgid ""
 "The member must have already confirmed their consent to share personal data "
@@ -17067,6 +17143,15 @@ msgstr ""
 "Οι δόσεις αφορούν μόνο την τιμή του εισιτηρίου: η δωρεά και η τιμή των "
 "επιλεγμένων επιλογών προστίθενται στην πρώτη δόση ή στην επόμενη, αν τις "
 "προσθέσετε αργότερα."
+
+msgid ""
+"If checked, each registration gets an invoice in EasyVerein, and the "
+"payments reconciled there are booked on the registration. Do not activate "
+"payment methods in LarpManager"
+msgstr ""
+"Εάν είναι επιλεγμένο, κάθε εγγραφή λαμβάνει ένα τιμολόγιο στο EasyVerein, "
+"και οι πληρωμές που συμφωνούνται εκεί καταχωρούνται στην εγγραφή. Μην "
+"ενεργοποιείτε τρόπους πληρωμής στο LarpManager"
 
 msgid ""
 "By accepting this invitation, your profile data (name, email, and other "

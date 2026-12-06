@@ -891,6 +891,57 @@ msgid ""
 "Names of the EasyVerein member groups of this department, separated by commas"
 msgstr ""
 
+msgid "Invoices"
+msgstr ""
+
+msgid ""
+"If checked, each registration gets an invoice in EasyVerein, and the "
+"payments reconciled there are booked on the registration. Do not activate "
+"payment methods in LarpManager"
+msgstr ""
+
+msgid "Invoice number prefix"
+msgstr ""
+
+msgid "Prefix of the invoice numbers, unique for each organization"
+msgstr ""
+
+msgid "Tax rate"
+msgstr ""
+
+msgid ""
+"VAT rate in percent applied to the invoice items, included in the prices"
+msgstr ""
+
+msgid "Billing account"
+msgstr ""
+
+msgid "Identifier of the EasyVerein billing account of the invoice items"
+msgstr ""
+
+msgid "Sphere"
+msgstr ""
+
+msgid ""
+"Tax sphere of the invoice items (1 non-profit, 2 asset management, 3 purpose "
+"operation, 4 business)"
+msgstr ""
+
+msgid "Bank account"
+msgstr ""
+
+msgid "Identifier of the EasyVerein bank account shown on the invoices"
+msgstr ""
+
+msgid "Payment instructions"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"Instructions shown to participants to pay their invoice; {number} is "
+"replaced by the invoice number"
+msgstr ""
+
 msgid "Receipts"
 msgstr ""
 
@@ -9317,6 +9368,15 @@ msgstr ""
 msgid "Would you like to pay a different amount?"
 msgstr ""
 
+msgid "Invoice"
+msgstr ""
+
+msgid "Amount to pay"
+msgstr ""
+
+msgid "Payments are reconciled by the association and shown here within a day."
+msgstr ""
+
 msgid "Go to the tokens history:"
 msgstr ""
 
@@ -13948,6 +14008,14 @@ msgstr ""
 
 #, python-format
 msgid "Remove from '%(name)s'"
+msgstr ""
+
+#, python-format
+msgid "Registration to %(event)s"
+msgstr ""
+
+#, python-format
+msgid "Registration to %(event)s changed or cancelled"
 msgstr ""
 
 msgid "Your registration ticket"
