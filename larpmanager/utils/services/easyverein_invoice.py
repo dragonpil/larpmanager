@@ -37,6 +37,7 @@ import logging
 from decimal import Decimal, InvalidOperation
 from typing import Any
 
+from django.core.cache import cache
 from django.db import transaction
 from django.utils import timezone
 from django.utils.translation import gettext as _
@@ -55,6 +56,7 @@ logger = logging.getLogger(__name__)
 
 INVOICE_CONFIG_PREFIX = "easyverein_invoice_"
 INVOICE_QUERY = "{id,invNumber,totalPrice,paymentDifference}"
+BILLING_ACCOUNT_CACHE_SECONDS = 24 * 60 * 60
 
 
 def is_easyverein_invoicing(association_id: int) -> bool:
@@ -106,12 +108,12 @@ def get_current_invoice(registration: Registration) -> dict | None:
 
 
 def build_invoice_items(registration: Registration, association_id: int) -> list[dict]:
-    """Build the invoice items of a registration; their total matches the registration fee."""
+    """Build the invoice items of a registration; their total matches the registration fee.
+
+    The billing account is added when sending, as it needs an API lookup.
+    """
     tax_rate = float(_decimal(get_association_config(association_id, "easyverein_tax_rate")))
     defaults: dict[str, Any] = {"taxRate": tax_rate, "gross": True}
-    billing_account = get_association_config(association_id, "easyverein_billing_account")
-    if billing_account:
-        defaults["billingAccount"] = int(billing_account)
     sphere = get_association_config(association_id, "easyverein_sphere")
     if sphere:
         defaults["sphere"] = int(sphere)
@@ -160,6 +162,26 @@ def build_invoice_items(registration: Registration, association_id: int) -> list
         items.append({"title": _("Surcharge"), "quantity": 1, "unitPrice": float(registration.surcharge)})
 
     return [{**defaults, **item} for item in items]
+
+
+def get_billing_account_id(client: EasyvereinClient, account_number: str) -> int | None:
+    """Return the EasyVerein id of a billing account given its number (cached for a day)."""
+    if not account_number:
+        return None
+    cache_key = f"easyverein_billing_account_{client.association_id}_{account_number}"
+    account_id = cache.get(cache_key)
+    if account_id:
+        return account_id
+    results = client.get_all(
+        "billing-account",
+        {"number__gte": account_number, "number__lte": account_number, "query": "{id,number}"},
+    )
+    account_id = next((data["id"] for data in results if str(data.get("number")) == account_number), None)
+    if not account_id:
+        msg = f"EasyVerein billing account {account_number} not found"
+        raise EasyvereinError(msg)
+    cache.set(cache_key, account_id, BILLING_ACCOUNT_CACHE_SECONDS)
+    return account_id
 
 
 def _items_total(items: list[dict]) -> Decimal:
@@ -293,7 +315,8 @@ def sync_registration_invoice(registration_id: int) -> None:
     current = _current_invoice(state)
     active = not registration.deleted and not registration.cancellation_date
     items = build_invoice_items(registration, association_id) if active else []
-    items_hash = _items_hash(items)
+    account_number = str(get_association_config(association_id, "easyverein_billing_account") or "").strip()
+    items_hash = _items_hash([*items, {"billingAccount": account_number}]) if items else _items_hash([])
     if current and current.get("hash") == items_hash:
         return
     if not current and (not items or _items_total(items) <= 0):
@@ -306,6 +329,9 @@ def sync_registration_invoice(registration_id: int) -> None:
         if current:
             _cancel_invoice(client, current, contact_id, registration)
         if items and _items_total(items) > 0:
+            account_id = get_billing_account_id(client, account_number)
+            if account_id:
+                items = [{**item, "billingAccount": account_id} for item in items]
             prefix = get_association_config(association_id, "easyverein_invoice_prefix")
             number = f"{prefix}{registration.id}-{len(state['invoices']) + 1}"
             created = client.post(
