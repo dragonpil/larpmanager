@@ -71,7 +71,9 @@ class FakeEasyverein:
         return {"results": []}
 
     def get_all(self, _client: Any, path: str, params: dict | None = None) -> list[dict]:
-        """Return the requested invoices."""
+        """Return the billing account 43010, or the requested invoices."""
+        if path == "billing-account":
+            return [{"id": 58291, "number": 43010}]
         ids = params["id__in"].split(",")
         return [invoice for invoice_id, invoice in self.invoices.items() if str(invoice_id) in ids]
 
@@ -95,7 +97,8 @@ class TestEasyvereinInvoice(BaseTestCase):
         save_single_config(self.association, "easyverein_invoices", "True")
         save_single_config(self.association, "easyverein_invoice_prefix", "IDM-")
         save_single_config(self.association, "easyverein_tax_rate", "7")
-        save_single_config(self.association, "easyverein_billing_account", "58291")
+        save_single_config(self.association, "easyverein_billing_account", "43010")
+        save_single_config(self.association, "easyverein_sphere", "3")
 
         self.run = self.get_run()
         self.ticket = RegistrationTicket.objects.create(
@@ -131,7 +134,7 @@ class TestEasyvereinInvoice(BaseTestCase):
         total = sum(Decimal(str(item["unitPrice"])) * item["quantity"] for item in items)
         assert total == get_registration_iscr(registration) == Decimal("195.00")
         assert items[0]["quantity"] == 2
-        assert all(item["taxRate"] == 7.0 and item["billingAccount"] == 58291 for item in items)
+        assert all(item["taxRate"] == 7.0 and item["sphere"] == 3 for item in items)
 
     def test_issue_invoice_once(self) -> None:
         """A guest gets a contact and one invoice; an unchanged registration is not invoiced again."""
@@ -143,6 +146,7 @@ class TestEasyvereinInvoice(BaseTestCase):
         assert payload["invNumber"] == f"IDM-{self.registration.id}-1"
         assert payload["relatedAddress"] == 501
         assert payload["totalPrice"] == 210.0
+        assert all(item["billingAccount"] == 58291 and item["sphere"] == 3 for item in payload["invoiceItems"])
         assert get_member_config(self.registration.member_id, "easyverein_contact_id") == "501"
         assert get_current_invoice(self._refresh())["number"] == f"IDM-{self.registration.id}-1"
 

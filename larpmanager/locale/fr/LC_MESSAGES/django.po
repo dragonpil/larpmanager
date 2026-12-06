@@ -3492,6 +3492,9 @@ msgstr "Clique pour attribuer"
 msgid "Collected votes"
 msgstr "Votes reçus"
 
+msgid "Collective item"
+msgstr "Poste collectif"
+
 msgid "Configure form:"
 msgstr "Configurer le formulaire:"
 
@@ -3608,6 +3611,9 @@ msgstr "Choix multiple"
 
 msgid "No users found."
 msgstr "Aucun utilisateur trouvé."
+
+msgid "Non-profit area"
+msgstr "Secteur associatif"
 
 msgid "Non-residential"
 msgstr "Non résidentiel"
@@ -3779,6 +3785,9 @@ msgstr "Répartition des montants"
 
 msgid "Approval process"
 msgstr "Processus de validation"
+
+msgid "Asset management"
+msgstr "Gestion d'actifs"
 
 msgid "Back to manifest"
 msgstr "Retour au manifeste"
@@ -4280,6 +4289,9 @@ msgstr "Profil complété"
 
 msgid "Promotional image"
 msgstr "Image promotionnelle"
+
+msgid "Purpose operation"
+msgstr "Fonctionnement prévu"
 
 msgid "Quests and Traits"
 msgstr "Quests et Traits"
@@ -6369,6 +6381,9 @@ msgstr "Tu as utilisé un code ami."
 msgid "Approval %(user)s as %(role)s"
 msgstr "Approbation de %(user)s en tant que %(role)s"
 
+msgid "Commercial business operation"
+msgstr "Exploitation d'une entreprise commerciale"
+
 msgid "Commit all remaining quantity"
 msgstr "Engage toute la quantité restante"
 
@@ -7447,6 +7462,9 @@ msgstr "Un symbole de plus ou de moins que prévu"
 
 msgid "Reserved word, please choose another!"
 msgstr "Mot réservé, choisis-en un autre !"
+
+msgid "SKR42 tax sphere of the invoice items"
+msgstr "SKR42 : périmètre fiscal des lignes de facture"
 
 msgid "Searching the guides and tutorials..."
 msgstr "Recherche dans les guides et tutoriels..."
@@ -10436,11 +10454,6 @@ msgstr "Exprime tes préférences sur les personnages que tu aimerais incarner"
 msgid "Hello! Your registration for <b>%(event)s</b> has been confirmed."
 msgstr "Salut ! Ton inscription à <b>%(event)s</b> a été confirmée."
 
-msgid "Identifier of the EasyVerein billing account of the invoice items"
-msgstr ""
-"Identifiant du compte de facturation EasyVerein correspondant aux lignes de "
-"facture"
-
 msgid "If you think this is an error, get in touch with us to resolve it"
 msgstr ""
 "Si tu penses qu'il s'agit d'une erreur, contacte-nous pour la résoudre"
@@ -11592,18 +11605,18 @@ msgstr ""
 "Pas encore sur LARP Radar, vérifie la description et les coordonnées : "
 "<b>%(list)s</b>."
 
+msgid ""
+"Number of the EasyVerein billing account of the invoice items (e.g. 43010)"
+msgstr ""
+"Numéro du compte de facturation EasyVerein correspondant aux lignes de "
+"facture (par ex. 43010)"
+
 #, python-format
 msgid ""
 "Staff member %(user)s submitted a new reimbursement request for %(event)s."
 msgstr ""
 "Le collaborateur %(user)s a envoyé une nouvelle demande de remboursement "
 "pour %(event)s."
-
-msgid ""
-"Tax sphere of the invoice items, with the numeric value used in EasyVerein"
-msgstr ""
-"Champ fiscal des lignes de facture, avec la valeur numérique utilisée dans "
-"EasyVerein"
 
 msgid ""
 "Text visible only by the assigned participant, when 'show text' is checked"

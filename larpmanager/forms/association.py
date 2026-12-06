@@ -1046,14 +1046,22 @@ class ExeConfigForm(ConfigForm):
             "easyverein_billing_account",
             ConfigType.CHAR,
             _("Billing account"),
-            _("Identifier of the EasyVerein billing account of the invoice items"),
+            _("Number of the EasyVerein billing account of the invoice items (e.g. 43010)"),
         )
 
+        sphere_choices = [
+            ("", _("Collective item")),
+            ("1", _("Non-profit area")),
+            ("2", _("Asset management")),
+            ("3", _("Purpose operation")),
+            ("4", _("Commercial business operation")),
+        ]
         self.add_configs(
             "easyverein_sphere",
-            ConfigType.CHAR,
+            ConfigType.CHOICE,
             _("Sphere"),
-            _("Tax sphere of the invoice items, with the numeric value used in EasyVerein"),
+            _("SKR42 tax sphere of the invoice items"),
+            sphere_choices,
         )
 
         self.add_configs(

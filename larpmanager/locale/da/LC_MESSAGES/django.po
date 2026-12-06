@@ -3492,6 +3492,9 @@ msgstr "Klik for at tildele"
 msgid "Collected votes"
 msgstr "Indsamlede stemmer"
 
+msgid "Collective item"
+msgstr "Samlet post"
+
 msgid "Configure form:"
 msgstr "Konfigurer formular:"
 
@@ -3608,6 +3611,9 @@ msgstr "Flere valg"
 
 msgid "No users found."
 msgstr "Ingen brugere fundet."
+
+msgid "Non-profit area"
+msgstr "Non-profit-området"
 
 msgid "Non-residential"
 msgstr "Uden overnatning"
@@ -3779,6 +3785,9 @@ msgstr "Beløbsfordeling"
 
 msgid "Approval process"
 msgstr "Godkendelsesproces"
+
+msgid "Asset management"
+msgstr "Formueforvaltning"
 
 msgid "Back to manifest"
 msgstr "Tilbage til manifest"
@@ -4280,6 +4289,9 @@ msgstr "Profil fuldført"
 
 msgid "Promotional image"
 msgstr "Promoveringsbillede"
+
+msgid "Purpose operation"
+msgstr "Formål og drift"
 
 msgid "Quests and Traits"
 msgstr "Quests og Traits"
@@ -6369,6 +6381,9 @@ msgstr "Du har brugt en vennekode."
 msgid "Approval %(user)s as %(role)s"
 msgstr "Godkendelse af %(user)s som %(role)s"
 
+msgid "Commercial business operation"
+msgstr "Erhvervsmæssig drift"
+
 msgid "Commit all remaining quantity"
 msgstr "Bekræft alt resterende antal"
 
@@ -7447,6 +7462,9 @@ msgstr "Ét symbol mere eller mindre end forventet"
 
 msgid "Reserved word, please choose another!"
 msgstr "Reserveret ord, vælg et andet!"
+
+msgid "SKR42 tax sphere of the invoice items"
+msgstr "SKR42-skatteområde for fakturaposterne"
 
 msgid "Searching the guides and tutorials..."
 msgstr "Søger i guides og tutorials..."
@@ -10231,10 +10249,6 @@ msgstr "Angiv dine præferencer for de karakterer, du gerne vil spille"
 msgid "Hello! Your registration for <b>%(event)s</b> has been confirmed."
 msgstr "Hej! Din tilmelding til <b>%(event)s</b> er blevet bekræftet."
 
-msgid "Identifier of the EasyVerein billing account of the invoice items"
-msgstr ""
-"Identifikationsnummer for EasyVerein-faktureringskontoen for fakturaposterne"
-
 msgid "If you think this is an error, get in touch with us to resolve it"
 msgstr "Hvis du mener, at dette er en fejl, så kontakt os for at løse den"
 
@@ -11223,18 +11237,18 @@ msgid ""
 msgstr ""
 "Endnu ikke på LARP Radar, tjek beskrivelse og koordinater: <b>%(list)s</b>."
 
+msgid ""
+"Number of the EasyVerein billing account of the invoice items (e.g. 43010)"
+msgstr ""
+"Nummeret på EasyVerein-faktureringskontoen for fakturaposterne (f.eks. "
+"43010)"
+
 #, python-format
 msgid ""
 "Staff member %(user)s submitted a new reimbursement request for %(event)s."
 msgstr ""
 "Medarbejderen %(user)s har indsendt en ny anmodning om refusion til "
 "%(event)s."
-
-msgid ""
-"Tax sphere of the invoice items, with the numeric value used in EasyVerein"
-msgstr ""
-"Fakturapostens afgiftsområde med den numeriske værdi, der anvendes i "
-"EasyVerein"
 
 msgid ""
 "Text visible only by the assigned participant, when 'show text' is checked"

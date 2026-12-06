@@ -916,14 +916,29 @@ msgstr ""
 msgid "Billing account"
 msgstr ""
 
-msgid "Identifier of the EasyVerein billing account of the invoice items"
+msgid ""
+"Number of the EasyVerein billing account of the invoice items (e.g. 43010)"
+msgstr ""
+
+msgid "Collective item"
+msgstr ""
+
+msgid "Non-profit area"
+msgstr ""
+
+msgid "Asset management"
+msgstr ""
+
+msgid "Purpose operation"
+msgstr ""
+
+msgid "Commercial business operation"
 msgstr ""
 
 msgid "Sphere"
 msgstr ""
 
-msgid ""
-"Tax sphere of the invoice items, with the numeric value used in EasyVerein"
+msgid "SKR42 tax sphere of the invoice items"
 msgstr ""
 
 msgid "Bank account"

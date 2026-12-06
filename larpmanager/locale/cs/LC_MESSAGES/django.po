@@ -3492,6 +3492,9 @@ msgstr "Klikni pro přiřazení"
 msgid "Collected votes"
 msgstr "Obdržené hlasy"
 
+msgid "Collective item"
+msgstr "Souhrnná položka"
+
 msgid "Configure form:"
 msgstr "Nakonfiguruj formulář:"
 
@@ -3608,6 +3611,9 @@ msgstr "Vícenásobná volba"
 
 msgid "No users found."
 msgstr "Nenalezeni žádní uživatelé."
+
+msgid "Non-profit area"
+msgstr "Nezisková sféra"
 
 msgid "Non-residential"
 msgstr "Bez ubytování"
@@ -3779,6 +3785,9 @@ msgstr "Rozpis částek"
 
 msgid "Approval process"
 msgstr "Schvalovací proces"
+
+msgid "Asset management"
+msgstr "Správa aktiv"
 
 msgid "Back to manifest"
 msgstr "Zpět na manifest"
@@ -4280,6 +4289,9 @@ msgstr "Profil dokončen"
 
 msgid "Promotional image"
 msgstr "Propagační obrázek"
+
+msgid "Purpose operation"
+msgstr "Účel provozu"
 
 msgid "Quests and Traits"
 msgstr "Quests and Traits"
@@ -6369,6 +6381,9 @@ msgstr "Použil(a) jsi kód přítele."
 msgid "Approval %(user)s as %(role)s"
 msgstr "Schválení %(user)s jako %(role)s"
 
+msgid "Commercial business operation"
+msgstr "Obchodní činnost"
+
 msgid "Commit all remaining quantity"
 msgstr "Zapsat celé zbývající množství"
 
@@ -7447,6 +7462,9 @@ msgstr "O jeden symbol více nebo méně, než se očekávalo"
 
 msgid "Reserved word, please choose another!"
 msgstr "Rezervované slovo, vyber prosím jiné!"
+
+msgid "SKR42 tax sphere of the invoice items"
+msgstr "Daňová sféra položek faktury SKR42"
 
 msgid "Searching the guides and tutorials..."
 msgstr "Prohledávám návody a tutoriály..."
@@ -10223,10 +10241,6 @@ msgstr "Uveď, za které postavy by sis přál/a hrát"
 msgid "Hello! Your registration for <b>%(event)s</b> has been confirmed."
 msgstr "Ahoj! Tvoje registrace na <b>%(event)s</b> byla potvrzena."
 
-msgid "Identifier of the EasyVerein billing account of the invoice items"
-msgstr ""
-"Identifikátor fakturačního účtu EasyVerein u jednotlivých položek faktury"
-
 msgid "If you think this is an error, get in touch with us to resolve it"
 msgstr ""
 "Pokud si myslíš, že se jedná o chybu, kontaktuj nás, abychom ji vyřešili."
@@ -11162,16 +11176,17 @@ msgstr ""
 "Zatím nezveřejněno na LARP Radar, zkontroluj popis a souřadnice: "
 "<b>%(list)s</b>."
 
+msgid ""
+"Number of the EasyVerein billing account of the invoice items (e.g. 43010)"
+msgstr ""
+"Číslo fakturačního účtu EasyVerein u jednotlivých položek faktury (např. "
+"43010)"
+
 #, python-format
 msgid ""
 "Staff member %(user)s submitted a new reimbursement request for %(event)s."
 msgstr ""
 "Zaměstnanec %(user)s podal novou žádost o proplacení výdajů za %(event)s."
-
-msgid ""
-"Tax sphere of the invoice items, with the numeric value used in EasyVerein"
-msgstr ""
-"Daňová sféra položek faktury s číselnou hodnotou používanou v EasyVerein"
 
 msgid ""
 "Text visible only by the assigned participant, when 'show text' is checked"
