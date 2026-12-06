@@ -23,15 +23,20 @@
 from typing import Any
 from unittest.mock import MagicMock, patch
 
-from larpmanager.cache.config import get_association_config, reset_association_configs
+from django.core.cache import cache
+from django.test import override_settings
+
+from larpmanager.cache.config import get_association_config, get_config, reset_association_configs
 from larpmanager.cache.feature import reset_association_features
 from larpmanager.models.base import Feature
 from larpmanager.tests.unit.base import BaseTestCase
 from larpmanager.utils.services.easyverein import (
     EASYVEREIN_TOKEN_CONFIG,
+    INSTANCE_TOKEN_CONFIG,
     EasyvereinClient,
     EasyvereinError,
     get_easyverein_token,
+    get_instance_token,
     is_easyverein_active,
     save_easyverein_token,
 )
@@ -134,3 +139,48 @@ class TestEasyvereinClient(BaseTestCase):
         self.assertFalse(is_easyverein_active(self.association.id))
         with self.assertRaises(EasyvereinError):
             EasyvereinClient(self.association.id)
+
+
+class TestEasyvereinInstanceToken(BaseTestCase):
+    """Test the instance-wide token shared by the organizations without their own one."""
+
+    def setUp(self) -> None:
+        """Enable the feature without an organization token."""
+        super().setUp()
+        cache.clear()
+        self.association = self.get_association()
+        feature, _created = Feature.objects.get_or_create(slug="easyverein", defaults={"overall": True})
+        self.association.features.add(feature)
+        reset_association_features(self.association.id)
+
+    def test_seeded_from_settings_and_encrypted(self) -> None:
+        """The setting seeds the instance token, stored encrypted, and activates the organizations."""
+        with override_settings(EASYVEREIN_API_TOKEN="seed-token"):
+            assert get_instance_token() == "seed-token"
+            assert "seed-token" not in get_config(INSTANCE_TOKEN_CONFIG)
+            assert is_easyverein_active(self.association.id)
+            assert EasyvereinClient(self.association.id).token == "seed-token"
+
+    def test_refresh_kept_over_same_seed(self) -> None:
+        """A refreshed instance token survives restarts with the same seed, a new seed replaces it."""
+        with override_settings(EASYVEREIN_API_TOKEN="seed-token"):
+            client = EasyvereinClient(self.association.id)
+            responses = [
+                _response(body={"id": 1}, headers={"tokenRefreshNeeded": "True"}),
+                _response(body={"Bearer": "refreshed-token"}),
+            ]
+            with patch.object(client.session, "request", side_effect=responses):
+                client.get("member/1")
+            assert get_instance_token() == "refreshed-token"
+            assert get_association_config(self.association.id, EASYVEREIN_TOKEN_CONFIG) == ""
+
+        with override_settings(EASYVEREIN_API_TOKEN="new-seed"):
+            assert get_instance_token() == "new-seed"
+
+    def test_association_token_has_precedence(self) -> None:
+        """An organization token is used instead of the instance one."""
+        save_easyverein_token(self.association.id, "own-token")
+        with override_settings(EASYVEREIN_API_TOKEN="seed-token"):
+            client = EasyvereinClient(self.association.id)
+        assert client.token == "own-token"
+        assert not client.instance_token
