@@ -1229,6 +1229,8 @@ msgstr "muligheder"
 
 msgid "1 - OPEN"
 msgstr "1 – ÅBEN"
+msgid "removed"
+msgstr "fjernet"
 
 msgid "Accepted"
 msgstr "Accepteret"
@@ -1626,6 +1628,9 @@ msgstr "Deltager"
 msgid "Available"
 msgstr "Tilgængelig"
 
+msgid "Box field"
+msgstr "Feltet »Box«"
+
 msgid "Campaign:"
 msgstr "Kampagne:"
 
@@ -1826,6 +1831,9 @@ msgstr "Bopæl"
 
 msgid "Return as"
 msgstr "Refundér som"
+
+msgid "Row field"
+msgstr "Rækkefelt"
 
 msgid "Set quest"
 msgstr "Angiv quest"
@@ -2576,6 +2584,9 @@ msgstr "Send e-mail"
 
 msgid "Send emails"
 msgstr "Send e-mails"
+
+msgid "Shelf field"
+msgstr "Hyldefelt"
 
 msgid "Shorten URL"
 msgstr "Forkort URL"
@@ -4505,6 +4516,9 @@ msgstr "Valgte muligheder:"
 msgid "Set progress step"
 msgstr "Angiv fremskridtstrin"
 
+msgid "Shelf board field"
+msgstr "Område med hyldebrædder"
+
 msgid "Show availability"
 msgstr "Vis tilgængelighed"
 
@@ -5509,6 +5523,9 @@ msgstr "Gå til Casting for:"
 msgid "How can we contact you"
 msgstr "Hvordan kan vi kontakte dig"
 
+msgid "Import from EasyVerein"
+msgstr "Import fra EasyVerein"
+
 #, python-format
 msgid "Invalid CSS: %(error)s"
 msgstr "Ugyldig CSS: %(error)s"
@@ -6227,6 +6244,9 @@ msgstr "Tilmeldingen er ikke åben endnu"
 msgid "Regular participant ticket"
 msgstr "Almindelig deltagerbillet"
 
+msgid "Return loans in EasyVerein"
+msgstr "Aflever lån i EasyVerein"
+
 msgid "Select one or more options"
 msgstr "Vælg en eller flere muligheder"
 
@@ -6395,6 +6415,9 @@ msgstr "Opret en ny organisation"
 msgid "Registration form questions"
 msgstr "Spørgsmål i registreringsformularen"
 
+msgid "Request loans in EasyVerein"
+msgstr "Ansøg om lån i EasyVerein"
+
 msgid "Set up dynamic installments"
 msgstr "Opsæt dynamiske rater"
 
@@ -6498,6 +6521,8 @@ msgstr "Invitation sendt til %(email)s"
 
 msgid "Invoice Approval (Executive)"
 msgstr "Godkendelse af fakturaer (ledelse)"
+msgid "Loans returned in EasyVerein"
+msgstr "Lån, der er afleveret i EasyVerein"
 
 msgid "Manage modules for workshops"
 msgstr "Administrer moduler til workshops"
@@ -6598,6 +6623,9 @@ msgstr "Funktion %(name)s deaktiveret!"
 
 msgid "I Understand - Access Content"
 msgstr "Jeg forstår – få adgang til indhold"
+
+msgid "Loans requested in EasyVerein"
+msgstr "Lån, der er ansøgt om i EasyVerein"
 
 msgid "Membership Application Status"
 msgstr "Status for medlemsansøgning"
@@ -6738,6 +6766,9 @@ msgstr "Hvis valgt, kan medlemmer stemme."
 
 msgid "Invalid code, please try again"
 msgstr "Ugyldig kode, prøv igen"
+
+msgid "Items imported from EasyVerein"
+msgstr "Varer importeret fra EasyVerein"
 
 msgid "Manage all guilds of the event"
 msgstr "Administrer alle Guilds for eventet"
@@ -9276,11 +9307,17 @@ msgstr "Gennemse eventets karakterer og deltagere"
 msgid "Complete the setup to unlock full platform features"
 msgstr "Fuldfør opsætningen for at låse op for alle platformens funktioner"
 
+msgid "EasyVerein is not reachable, please try again later"
+msgstr "EasyVerein kan ikke nås. Prøv venligst igen senere."
+
 msgid "Enter a song you want to dedicate to your character"
 msgstr "Indtast en sang, du vil dedikere til din karakter"
 
 msgid "Enter the 6-digit code from your authenticator app."
 msgstr "Indtast den 6-cifrede kode fra din autentificeringsapp."
+
+msgid "Identifier of the EasyVerein inventory custom field"
+msgstr "Identifikator for det brugerdefinerede felt i EasyVerein-lageret"
 
 msgid "If enabled, automatically show shortcuts on mobile."
 msgstr "Hvis aktiveret, vises genveje automatisk på mobil."
@@ -16495,6 +16532,14 @@ msgstr ""
 "Genererer en unik QR-kode pr. tilmelding og lader personalet scanne den på "
 "stedet for at markere deltagere som til stede, fungerer offline med "
 "automatisk synkronisering"
+
+msgid ""
+"If checked, the warehouse items are imported daily from the EasyVerein "
+"inventory, and the items assigned to events can be requested as loans"
+msgstr ""
+"Hvis denne boks er markeret, importeres lagerartiklerne dagligt fra "
+"EasyVerein-lageret, og de artikler, der er tildelt til arrangementer, kan "
+"lånes"
 
 msgid ""
 "If the first name shown on your documents is different from the one you "
