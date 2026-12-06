@@ -998,7 +998,8 @@ class ExeConfigForm(ConfigForm):
             ConfigType.CHAR,
             _("API token"),
             _(
-                "Token generated in the EasyVerein API settings. It is stored encrypted, leave empty to keep the current one"
+                "Token generated in the EasyVerein API settings. It is stored encrypted, leave empty to keep the "
+                "current one. Without a token, the one of the installation is used, if configured"
             ),
         )
 
