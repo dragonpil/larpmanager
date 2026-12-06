@@ -75,3 +75,17 @@ class TestNestedSkinDomain(BaseTestCase):
         assert response is None
         assert request.association["slug"] == self.association.slug
         assert request.association["main_domain"] == "events.example.org"
+
+    def test_after_login_redirect_keeps_nested_domain(self) -> None:
+        """The post-login redirect builds the organization URL on the nested skin domain."""
+        from larpmanager.views.base import get_base_domain
+
+        request = RequestFactory().get("/", HTTP_HOST="events.example.org")
+        with override_settings(ALLOWED_HOSTS=["*"]):
+            assert get_base_domain(request) == "events.example.org"
+            request = RequestFactory().get("/", HTTP_HOST="events.example.org:8443")
+            assert get_base_domain(request) == "events.example.org:8443"
+            request = RequestFactory().get("/", HTTP_HOST="www.other.org")
+            assert get_base_domain(request) == "other.org"
+            request = RequestFactory().get("/", HTTP_HOST="localhost:8000")
+            assert get_base_domain(request) == "localhost:8000"
