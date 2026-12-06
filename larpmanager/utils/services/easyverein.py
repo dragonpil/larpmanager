@@ -25,6 +25,7 @@ from __future__ import annotations
 import base64
 import hashlib
 import logging
+import re
 import time
 from http import HTTPStatus
 from typing import Any
@@ -144,7 +145,9 @@ class EasyvereinClient:
     def __init__(self, association_id: int) -> None:
         """Load base URL and token of the organization."""
         self.association_id = association_id
-        self.base_url = get_association_config(association_id, "easyverein_api_url").rstrip("/")
+        # The config form collapses "//", turning https://host into https:/host: restore it
+        base_url = get_association_config(association_id, "easyverein_api_url").strip().rstrip("/")
+        self.base_url = re.sub(r"^(https?):/+", r"\1://", base_url)
         self.token = get_association_token(association_id)
         self.instance_token = not self.token
         if self.instance_token:
