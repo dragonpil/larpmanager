@@ -5175,9 +5175,6 @@ msgstr "Préfixe du numéro de facture"
 msgid "Item area assignments"
 msgstr "Affectations des articles aux zones"
 
-msgid "Login with EasyVerein"
-msgstr "Se connecter avec EasyVerein"
-
 msgid "Make the request now!"
 msgstr "Soumets ta demande maintenant!"
 
@@ -5619,6 +5616,9 @@ msgstr "Choisis tes préférences"
 
 msgid "Show available factions"
 msgstr "Affiche les factions disponibles"
+
+msgid "Sign in with easyVerein"
+msgstr "Se connecter avec easyVerein"
 
 msgid "The ability type's name"
 msgstr "Le nom du type de capacité"

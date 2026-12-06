@@ -5175,9 +5175,6 @@ msgstr "Předpona čísla faktury"
 msgid "Item area assignments"
 msgstr "Přiřazení položek k oblastem"
 
-msgid "Login with EasyVerein"
-msgstr "Přihlásit se přes EasyVerein"
-
 msgid "Make the request now!"
 msgstr "Vytvoř požadavek nyní!"
 
@@ -5619,6 +5616,9 @@ msgstr "Vyber si své preference"
 
 msgid "Show available factions"
 msgstr "Zobrazit dostupné frakce"
+
+msgid "Sign in with easyVerein"
+msgstr "Přihlaste se přes easyVerein"
 
 msgid "The ability type's name"
 msgstr "Název typu schopnosti"

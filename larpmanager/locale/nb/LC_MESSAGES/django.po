@@ -5175,9 +5175,6 @@ msgstr "Fakturanummerprefiks"
 msgid "Item area assignments"
 msgstr "Tildeling av varer til områder"
 
-msgid "Login with EasyVerein"
-msgstr "Logg inn med EasyVerein"
-
 msgid "Make the request now!"
 msgstr "Send forespørselen nå!"
 
@@ -5619,6 +5616,9 @@ msgstr "Velg preferansene dine"
 
 msgid "Show available factions"
 msgstr "Vis tilgjengelige fraksjoner"
+
+msgid "Sign in with easyVerein"
+msgstr "Logg inn med easyVerein"
 
 msgid "The ability type's name"
 msgstr "Navnet på ferdighetstypen"

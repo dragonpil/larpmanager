@@ -5175,9 +5175,6 @@ msgstr "Prefixo do número da fatura"
 msgid "Item area assignments"
 msgstr "Atribuições de itens a áreas"
 
-msgid "Login with EasyVerein"
-msgstr "Inicia sessão com o EasyVerein"
-
 msgid "Make the request now!"
 msgstr "Faz o pedido agora!"
 
@@ -5619,6 +5616,9 @@ msgstr "Seleciona as tuas preferências"
 
 msgid "Show available factions"
 msgstr "Mostrar fações disponíveis"
+
+msgid "Sign in with easyVerein"
+msgstr "Inicia sessão com o easyVerein"
 
 msgid "The ability type's name"
 msgstr "O nome do tipo de habilidade"

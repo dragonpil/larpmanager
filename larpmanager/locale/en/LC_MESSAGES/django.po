@@ -11609,7 +11609,7 @@ msgstr ""
 msgid "Forgotten your password or username?"
 msgstr ""
 
-msgid "Login with EasyVerein"
+msgid "Sign in with easyVerein"
 msgstr ""
 
 msgid "Two-Factor Authentication"

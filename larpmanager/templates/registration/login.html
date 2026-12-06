@@ -33,8 +33,13 @@
         {% oidc_provider_enabled "easyverein" as easyverein_login %}
         {% if easyverein_login %}
             <div class="allauth_signin easyverein_signin">
-                <a href="{% get_social_login_url 'easyverein' %}" id="easyverein_login">
-                    <i class="fa-solid fa-right-to-bracket"></i> {% trans "Login with EasyVerein" %}
+                <a href="{% get_social_login_url 'easyverein' %}"
+                   id="easyverein_login"
+                   class="sign-in-eV-btn">
+                    <img src="https://easyverein.com/static/favicon/android-chrome-192x192.png"
+                         alt="easyVerein"
+                         class="logo" />
+                    <span class="eV-bn-text">{% trans "Sign in with easyVerein" %}</span>
                 </a>
             </div>
         {% endif %}

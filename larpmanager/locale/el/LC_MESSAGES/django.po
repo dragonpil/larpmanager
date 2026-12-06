@@ -5175,9 +5175,6 @@ msgstr "Πρόθεμα αριθμού τιμολογίου"
 msgid "Item area assignments"
 msgstr "Αναθέσεις ειδών σε χώρους"
 
-msgid "Login with EasyVerein"
-msgstr "Σύνδεση μέσω του EasyVerein"
-
 msgid "Make the request now!"
 msgstr "Κάνε το αίτημα τώρα!"
 
@@ -5619,6 +5616,9 @@ msgstr "Επίλεξε τις προτιμήσεις σου"
 
 msgid "Show available factions"
 msgstr "Εμφάνιση διαθέσιμων παρατάξεων"
+
+msgid "Sign in with easyVerein"
+msgstr "Σύνδεση μέσω του easyVerein"
 
 msgid "The ability type's name"
 msgstr "Το όνομα του τύπου ικανότητας"
