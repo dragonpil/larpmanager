@@ -5341,9 +5341,6 @@ msgstr "Ugyldigt valgsformat"
 msgid "Item area assignments"
 msgstr "Tildeling af artikler til områder"
 
-msgid "Login with EasyVerein"
-msgstr "Log ind med EasyVerein"
-
 msgid "Make the request now!"
 msgstr "Indsend ansøgningen nu!"
 
@@ -5794,6 +5791,8 @@ msgstr "Vis tilgængelige faktioner"
 
 msgid "Sign up to a LARP event"
 msgstr "Tilmeld dig et LARP-arrangement"
+msgid "Sign in with easyVerein"
+msgstr "Log ind med easyVerein"
 
 msgid "The ability type's name"
 msgstr "Evnetypens navn"
