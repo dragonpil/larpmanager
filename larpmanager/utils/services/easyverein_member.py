@@ -32,6 +32,7 @@ from pathlib import PurePosixPath
 from typing import Any
 from urllib.parse import urlparse
 
+import phonenumbers
 import pycountry
 import requests
 from django.core.files.base import ContentFile
@@ -49,13 +50,14 @@ EASYVEREIN_PICTURE_HOST = "easyverein.com"
 EASYVEREIN_PICTURE_MAX_SIZE = 5 * 1024 * 1024
 EASYVEREIN_PICTURE_TIMEOUT = 10
 EASYVEREIN_SYNC_CHUNK = 100
+EASYVEREIN_PHONE_REGION = "DE"
 
 # Member fields managed by EasyVerein, locked in the profile when synchronized
-EASYVEREIN_LOCKED_FIELDS = ("name", "surname", "nickname", "birth_date", "residence_address")
+EASYVEREIN_LOCKED_FIELDS = ("name", "surname", "nickname", "birth_date", "residence_address", "phone_contact")
 
 EASYVEREIN_MEMBER_QUERY = (
-    "{id,resignationDate,memberGroups{memberGroup{name}},"
-    "contactDetails{firstName,familyName,dateOfBirth,street,zip,city,state,country}}"
+    "{id,resignationDate,_profilePicture,memberGroups{memberGroup{name}},"
+    "contactDetails{firstName,familyName,dateOfBirth,street,zip,city,state,country,mobilePhone,privatePhone}}"
 )
 
 
@@ -196,6 +198,20 @@ def _parse_date(value: Any) -> date | None:
         return None
 
 
+def _phone_number(*candidates: Any) -> str:
+    """Return the first valid phone number among the candidates, in E.164 format, or an empty string."""
+    for candidate in candidates:
+        if not candidate:
+            continue
+        try:
+            number = phonenumbers.parse(str(candidate), EASYVEREIN_PHONE_REGION)
+        except phonenumbers.NumberParseException:
+            continue
+        if phonenumbers.is_valid_number(number):
+            return phonenumbers.format_number(number, phonenumbers.PhoneNumberFormat.E164)
+    return ""
+
+
 def profile_from_claims(claims: dict) -> dict:
     """Normalize the EasyVerein OpenID Connect claims into profile data."""
     myself = claims.get("myself") or {}
@@ -204,9 +220,10 @@ def profile_from_claims(claims: dict) -> dict:
         "member_id": str(myself.get("id") or ""),
         "name": myself.get("first_name") or claims.get("given_name") or "",
         "surname": myself.get("family_name") or claims.get("family_name") or "",
-        "nickname": (custom.get("spitzname") or "") if isinstance(custom, dict) else "",
+        "nickname": (custom.get("nickname") or custom.get("spitzname") or "") if isinstance(custom, dict) else "",
         "birth_date": _parse_date(myself.get("date_of_birth")),
         "residence_address": build_residence_address(myself),
+        "phone_contact": _phone_number(myself.get("mobile_phone"), myself.get("private_phone")),
         "groups": _group_names(myself.get("member_groups") or claims.get("groups")),
         "resigned": _is_resigned(myself.get("resignation_date")),
         "picture": myself.get("profile_picture") or "",
@@ -224,8 +241,10 @@ def profile_from_api(data: dict) -> dict:
         "surname": contact.get("familyName") or "",
         "birth_date": _parse_date(contact.get("dateOfBirth")),
         "residence_address": build_residence_address(contact),
+        "phone_contact": _phone_number(contact.get("mobilePhone"), contact.get("privatePhone")),
         "groups": _group_names(data.get("memberGroups")),
         "resigned": _is_resigned(data.get("resignationDate")),
+        "picture": data.get("_profilePicture") or "",
     }
 
 
@@ -240,7 +259,9 @@ def apply_easyverein_profile(member: Member, profile: dict) -> None:
     changed = False
     for field in EASYVEREIN_LOCKED_FIELDS:
         value = profile.get(field)
-        if value and getattr(member, field) != value:
+        if field == "phone_contact" and value and _phone_taken(member, value):
+            continue
+        if value and str(getattr(member, field) or "") != str(value):
             setattr(member, field, value)
             changed = True
     if changed:
@@ -250,6 +271,11 @@ def apply_easyverein_profile(member: Member, profile: dict) -> None:
         save_single_config(member, "easyverein_member_id", profile["member_id"])
     save_single_config(member, "easyverein_groups", json.dumps(profile.get("groups", [])))
     save_single_config(member, "easyverein_resigned", str(bool(profile.get("resigned"))))
+
+
+def _phone_taken(member: Member, phone: str) -> bool:
+    """Return whether another member already has the phone number (it must be unique)."""
+    return Member.objects.filter(phone_contact=phone).exclude(pk=member.pk).exists()
 
 
 def is_easyverein_linked(member_id: int) -> bool:
@@ -294,12 +320,15 @@ def is_easyverein_department_member(member_id: int, association_id: int) -> bool
     return bool(required & {name.lower() for name in get_easyverein_groups(member_id)})
 
 
-def download_easyverein_picture(member: Member, url: str, access_token: str = "") -> None:
+def download_easyverein_picture(member: Member, url: str, client: EasyvereinClient | None) -> None:
     """Store the EasyVerein profile picture as portrait, unless the member uploaded one of their own.
 
-    The picture is replaced only when the member has no portrait, or the current
-    one came from EasyVerein and its URL changed.
+    EasyVerein serves pictures only with an API token (not with the login token of the
+    member). The picture is replaced only when the member has no portrait, or the
+    current one came from EasyVerein and its URL changed.
     """
+    if client is None:
+        return
     previous_url = get_member_config(member.id, "easyverein_picture")
     if not url or url == previous_url or (member.profile and not previous_url):
         return
@@ -310,9 +339,9 @@ def download_easyverein_picture(member: Member, url: str, access_token: str = ""
         logger.warning("Ignoring EasyVerein picture on unexpected host: %s", parsed.netloc)
         return
 
-    headers = {"Authorization": f"Bearer {access_token}"} if access_token else {}
+    headers = {"Authorization": f"Bearer {client.token}"}
     try:
-        response = requests.get(url, headers=headers, timeout=EASYVEREIN_PICTURE_TIMEOUT, stream=True)
+        response = client.session.get(url, headers=headers, timeout=EASYVEREIN_PICTURE_TIMEOUT, stream=True)
         response.raise_for_status()
         if not response.headers.get("Content-Type", "").startswith("image/"):
             return
@@ -328,7 +357,7 @@ def download_easyverein_picture(member: Member, url: str, access_token: str = ""
     save_single_config(member, "easyverein_picture", url)
 
 
-def sync_member_from_login(member: Member, extra_data: dict, access_token: str = "") -> None:
+def sync_member_from_login(member: Member, extra_data: dict) -> None:
     """Synchronize a member with the claims received at an EasyVerein login."""
     claims = get_easyverein_claims(extra_data)
     profile = profile_from_claims(claims)
@@ -336,7 +365,7 @@ def sync_member_from_login(member: Member, extra_data: dict, access_token: str =
         logger.warning("EasyVerein login of member %s without member id claim", member.id)
         return
     apply_easyverein_profile(member, profile)
-    download_easyverein_picture(member, profile.get("picture", ""), access_token)
+    download_easyverein_picture(member, profile.get("picture", ""), _get_sync_client())
 
 
 def _get_sync_client() -> EasyvereinClient | None:
@@ -386,7 +415,9 @@ def sync_easyverein_members() -> int:
             if not member_id:
                 continue
             found.add(profile["member_id"])
-            apply_easyverein_profile(Member.objects.get(pk=member_id), profile)
+            member = Member.objects.get(pk=member_id)
+            apply_easyverein_profile(member, profile)
+            download_easyverein_picture(member, profile.get("picture", ""), client)
             updated += 1
 
         for missing in set(chunk) - found:
