@@ -1019,6 +1019,58 @@ class ExeConfigForm(ConfigForm):
             _("Names of the EasyVerein member groups of this department, separated by commas"),
         )
 
+        self.add_configs(
+            "easyverein_invoices",
+            ConfigType.BOOL,
+            _("Invoices"),
+            _(
+                "If checked, each registration gets an invoice in EasyVerein, and the payments reconciled there "
+                "are booked on the registration. Do not activate payment methods in LarpManager"
+            ),
+        )
+
+        self.add_configs(
+            "easyverein_invoice_prefix",
+            ConfigType.CHAR,
+            _("Invoice number prefix"),
+            _("Prefix of the invoice numbers, unique for each organization") + " (LM-)",
+        )
+
+        self.add_configs(
+            "easyverein_tax_rate",
+            ConfigType.CHAR,
+            _("Tax rate"),
+            _("VAT rate in percent applied to the invoice items, included in the prices"),
+        )
+
+        self.add_configs(
+            "easyverein_billing_account",
+            ConfigType.CHAR,
+            _("Billing account"),
+            _("Identifier of the EasyVerein billing account of the invoice items"),
+        )
+
+        self.add_configs(
+            "easyverein_sphere",
+            ConfigType.CHAR,
+            _("Sphere"),
+            _("Tax sphere of the invoice items (1 non-profit, 2 asset management, 3 purpose operation, 4 business)"),
+        )
+
+        self.add_configs(
+            "easyverein_bank_account",
+            ConfigType.CHAR,
+            _("Bank account"),
+            _("Identifier of the EasyVerein bank account shown on the invoices"),
+        )
+
+        self.add_configs(
+            "easyverein_payment_info",
+            ConfigType.TEXTAREA,
+            _("Payment instructions"),
+            _("Instructions shown to participants to pay their invoice; {number} is replaced by the invoice number"),
+        )
+
     def set_config_receipts(self) -> None:
         """Configure APS non-fiscal receipt header fields."""
         if "receipts" not in self.params["features"]:

@@ -782,6 +782,9 @@ msgstr "Yksinkertainen"
 msgid "Source"
 msgstr "Lähde"
 
+msgid "Sphere"
+msgstr "Pallo"
+
 msgid "Status"
 msgstr "Tila"
 
@@ -973,6 +976,9 @@ msgstr "Käänteinen"
 
 msgid "Invited"
 msgstr "Kutsuttu"
+
+msgid "Invoice"
+msgstr "Lasku"
 
 msgid "Lottery"
 msgstr "Arvonta"
@@ -1311,6 +1317,9 @@ msgstr "Inaktiivinen"
 msgid "Included"
 msgstr "Mukana"
 
+msgid "Invoices"
+msgstr "Laskut"
+
 msgid "Language"
 msgstr "Kieli"
 
@@ -1490,6 +1499,9 @@ msgstr "Standardi"
 
 msgid "Supplied"
 msgstr "Toimitettu"
+
+msgid "Tax rate"
+msgstr "Verokanta"
 
 msgid "Template"
 msgstr "Malli"
@@ -2547,6 +2559,9 @@ msgstr "Saatavuus"
 msgid "Average rank"
 msgstr "Keskimääräinen sijoitus"
 
+msgid "Bank account"
+msgstr "Pankkitili"
+
 msgid "Bank address"
 msgstr "Pankin osoite"
 
@@ -2844,6 +2859,9 @@ msgstr "Edistynyt tila"
 
 msgid "Age selection"
 msgstr "Iän valinta"
+
+msgid "Amount to pay"
+msgstr "Maksettava summa"
 
 msgid "Apply Upgrade"
 msgstr "Käytä päivitystä"
@@ -3440,6 +3458,9 @@ msgstr "Liitteen polku"
 
 msgid "Backup ZIP file"
 msgstr "Varmuuskopio ZIP-tiedosto"
+
+msgid "Billing account"
+msgstr "Laskutusosoite"
 
 msgid "Bring a friend!"
 msgstr "Ota ystävä mukaan!"
@@ -4925,6 +4946,9 @@ msgstr "Maksun vahvistus"
 msgid "Payment installments"
 msgstr "Maksuerät"
 
+msgid "Payment instructions"
+msgstr "Maksuohjeet"
+
 msgid "Payments in approval"
 msgstr "Hyväksyttävät maksut"
 
@@ -5114,6 +5138,9 @@ msgstr "Handoutit ja mallit"
 
 msgid "Invalid choice format"
 msgstr "Virheellinen valintaformaatti"
+
+msgid "Invoice number prefix"
+msgstr "Laskun numeron etuliite"
 
 msgid "Item area assignments"
 msgstr "Tuotteiden alueille osoittamiset"
@@ -5846,6 +5873,10 @@ msgstr "Lue kirjoituselementit"
 
 msgid "Registration form options"
 msgstr "Rekisteröintilomakkeen vaihtoehdot"
+
+#, python-format
+msgid "Registration to %(event)s"
+msgstr "Ilmoittautuminen %(tapahtuma)an"
 
 msgid "Request sent for approval"
 msgstr "Pyyntö lähetetty hyväksyttäväksi"
@@ -8440,6 +8471,12 @@ msgid "Registration request for %(event)s by %(user)s"
 msgstr "%(user)s rekisteröintipyyntö %(event)s -tapahtumaan"
 
 #, python-format
+msgid "Registration to %(event)s changed or cancelled"
+msgstr ""
+"%(tapahtuma)n ilmoittautumistiedot ovat muuttuneet tai tapahtuma on "
+"peruutettu"
+
+#, python-format
 msgid "Registration updated for %(event)s by %(user)s"
 msgstr "%(user)s on päivittänyt %(event)s -tapahtuman ilmoittautumistiedot"
 
@@ -9612,6 +9649,10 @@ msgid "No contributors with competences found in the organization."
 msgstr ""
 "Organisaatiosta ei löytynyt yhteistyökumppaneita, joilla on osaamista."
 
+msgid "Prefix of the invoice numbers, unique for each organization"
+msgstr ""
+"Laskunumeroiden etuliite, joka on yksilöllinen jokaiselle organisaatiolle"
+
 msgid "Probability of showing the special page (out of thousands)."
 msgstr "Erikoissivun näyttämisen todennäköisyys (tuhannesta)."
 
@@ -10014,6 +10055,9 @@ msgstr ""
 "Täällä voit tarkastella tapahtuman tietoja ja vierailla sen julkisella "
 "sivulla"
 
+msgid "Identifier of the EasyVerein bank account shown on the invoices"
+msgstr "Laskuissa näkyvä EasyVerein-pankkitilin tunniste"
+
 msgid "Manage credit assignments issued to participants for this event"
 msgstr ""
 "Hallinnoi osallistujille tätä tapahtumaa varten myönnettyjä krediittejä"
@@ -10218,6 +10262,9 @@ msgstr "Kerro, millaisia hahmoja haluaisit pelata"
 #, python-format
 msgid "Hello! Your registration for <b>%(event)s</b> has been confirmed."
 msgstr "Hei! Ilmoittautumisesi tapahtumaan <b>%(event)s</b> on vahvistettu."
+
+msgid "Identifier of the EasyVerein billing account of the invoice items"
+msgstr "Laskutusrivejen EasyVerein-laskutustilin tunniste"
 
 msgid "If you think this is an error, get in touch with us to resolve it"
 msgstr ""
@@ -10833,6 +10880,10 @@ msgstr ""
 "symboleja"
 
 msgid ""
+"Payments are reconciled by the association and shown here within a day."
+msgstr "Yhdistys tarkistaa maksut, ja ne näkyvät tässä päivän kuluessa."
+
+msgid ""
 "Refunds are unavailable because neither tokens nor credits are enabled."
 msgstr ""
 "Palautuksia ei ole saatavilla, koska tokenit ja krediitit eivät ole "
@@ -11034,6 +11085,12 @@ msgid ""
 msgstr ""
 "Lataa ja hallitse suojattua video-/äänisisältöä kertakäyttöisillä "
 "käyttöoikeustunnuksilla"
+
+msgid ""
+"VAT rate in percent applied to the invoice items, included in the prices"
+msgstr ""
+"Laskun eriin sovellettava arvonlisäverokanta prosentteina, sisältyy "
+"hintoihin"
 
 msgid ""
 "We have successfully received your membership fee payment for this year."
@@ -14163,12 +14220,27 @@ msgstr ""
 "Ilmoita tunnistetiedot (esim. vaatteet, matkatavarat, tarkka "
 "kohtaamispaikka), jotta voimme löytää sinut."
 
+#, python-brace-format
+msgid ""
+"Instructions shown to participants to pay their invoice; {number} is "
+"replaced by the invoice number"
+msgstr ""
+"Osallistujille annetut ohjeet laskun maksamiseksi; {numero} korvataan laskun"
+" numerolla"
+
 msgid ""
 "Note that existing exclusive groups with the same name, will be overwritten "
 "with the uploaded data."
 msgstr ""
 "Huomaa, että samannimiset olemassa olevat eksklusiiviset ryhmät korvataan "
 "ladatuilla tiedoilla."
+
+msgid ""
+"Tax sphere of the invoice items (1 non-profit, 2 asset management, 3 purpose"
+" operation, 4 business)"
+msgstr ""
+"Laskuerien veroluokka (1 voittoa tavoittelematon, 2 varainhoito, 3 "
+"erityistarkoituksellinen toiminta, 4 liiketoiminta)"
 
 msgid ""
 "The member must have already confirmed their consent to share personal data "
@@ -16689,6 +16761,15 @@ msgstr ""
 "Maksuerät koskevat ainoastaan lipun hintaa: lahjoitus ja valittujen "
 "vaihtoehtojen hinta lisätään ensimmäiseen maksuerään tai seuraavaan, jos "
 "lisäät ne myöhemmin."
+
+msgid ""
+"If checked, each registration gets an invoice in EasyVerein, and the "
+"payments reconciled there are booked on the registration. Do not activate "
+"payment methods in LarpManager"
+msgstr ""
+"Jos tämä ruutu on valittuna, jokaisesta ilmoittautumisesta luodaan lasku "
+"EasyVerein-järjestelmässä, ja siellä täsmäytetyt maksut kirjataan kyseiseen "
+"ilmoittautumiseen. Älä ota maksutapoja käyttöön LarpManagerissa"
 
 msgid ""
 "By accepting this invitation, your profile data (name, email, and other "

@@ -61,8 +61,16 @@ CONFIG_DEFAULTS: dict[str, Any] = {
     "app_integration_secret": "",
     "easyverein_api_token": "",
     "easyverein_api_url": "https://easyverein.com/api/v2.0",
+    "easyverein_bank_account": "",
+    "easyverein_billing_account": "",
+    "easyverein_contact_id": "",
     "easyverein_department_groups": "",
     "easyverein_groups": "",
+    "easyverein_invoice_prefix": "LM-",
+    "easyverein_invoices": False,
+    "easyverein_payment_info": "",
+    "easyverein_sphere": "",
+    "easyverein_tax_rate": "0",
     "easyverein_member_groups": "",
     "easyverein_member_id": "",
     "easyverein_picture": "",
@@ -184,6 +192,7 @@ CONFIG_DEFAULT_PREFIXES: list[tuple[str, Any]] = [
     ("show_", "[]"),
     ("open_", "[]"),
     ("added_", "{}"),
+    ("easyverein_invoice_", ""),
 ]
 CONFIG_DEFAULT_SUFFIXES: list[tuple[str, Any]] = []
 

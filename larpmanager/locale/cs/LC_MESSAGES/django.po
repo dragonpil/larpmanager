@@ -782,6 +782,9 @@ msgstr "Jednoduché"
 msgid "Source"
 msgstr "Zdroj"
 
+msgid "Sphere"
+msgstr "Koule"
+
 msgid "Status"
 msgstr "Stav"
 
@@ -973,6 +976,9 @@ msgstr "Inverzní"
 
 msgid "Invited"
 msgstr "Pozvaný"
+
+msgid "Invoice"
+msgstr "Faktura"
 
 msgid "Lottery"
 msgstr "Loterie"
@@ -1311,6 +1317,9 @@ msgstr "Neaktivní"
 msgid "Included"
 msgstr "Zahrnuto"
 
+msgid "Invoices"
+msgstr "Faktury"
+
 msgid "Language"
 msgstr "Jazyk"
 
@@ -1490,6 +1499,9 @@ msgstr "Standardní"
 
 msgid "Supplied"
 msgstr "Dodáno"
+
+msgid "Tax rate"
+msgstr "Daňová sazba"
 
 msgid "Template"
 msgstr "Šablona"
@@ -2547,6 +2559,9 @@ msgstr "Dostupnost"
 msgid "Average rank"
 msgstr "Průměrné pořadí"
 
+msgid "Bank account"
+msgstr "Bankovní účet"
+
 msgid "Bank address"
 msgstr "Adresa banky"
 
@@ -2844,6 +2859,9 @@ msgstr "Pokročilý režim"
 
 msgid "Age selection"
 msgstr "Výběr věku"
+
+msgid "Amount to pay"
+msgstr "Částka k zaplacení"
 
 msgid "Apply Upgrade"
 msgstr "Použít upgrade"
@@ -3440,6 +3458,9 @@ msgstr "Cesta k příloze"
 
 msgid "Backup ZIP file"
 msgstr "Záložní soubor ZIP"
+
+msgid "Billing account"
+msgstr "Účet pro fakturaci"
 
 msgid "Bring a friend!"
 msgstr "Přiveď kamaráda!"
@@ -4925,6 +4946,9 @@ msgstr "Potvrzení platby"
 msgid "Payment installments"
 msgstr "Splátky"
 
+msgid "Payment instructions"
+msgstr "Platební pokyny"
+
 msgid "Payments in approval"
 msgstr "Platby v rámci schvalování"
 
@@ -5114,6 +5138,9 @@ msgstr "Handouty a šablony"
 
 msgid "Invalid choice format"
 msgstr "Nesprávný formát výběru"
+
+msgid "Invoice number prefix"
+msgstr "Předpona čísla faktury"
 
 msgid "Item area assignments"
 msgstr "Přiřazení položek k oblastem"
@@ -5846,6 +5873,10 @@ msgstr "Číst prvky psaní"
 
 msgid "Registration form options"
 msgstr "Možnosti registračního formuláře"
+
+#, python-format
+msgid "Registration to %(event)s"
+msgstr "Registrace na %(event)s"
 
 msgid "Request sent for approval"
 msgstr "Žádost zaslaná ke schválení"
@@ -8441,6 +8472,10 @@ msgid "Registration request for %(event)s by %(user)s"
 msgstr "Žádost o registraci na %(event)s podaná %(user)s"
 
 #, python-format
+msgid "Registration to %(event)s changed or cancelled"
+msgstr "Změna nebo zrušení registrace na %(event)s"
+
+#, python-format
 msgid "Registration updated for %(event)s by %(user)s"
 msgstr "%(user)s aktualizoval/a registraci pro %(event)s"
 
@@ -9591,6 +9626,9 @@ msgstr ""
 "V organizaci nebyli nalezeni žádní spolupracovníci s příslušnými "
 "kompetencemi."
 
+msgid "Prefix of the invoice numbers, unique for each organization"
+msgstr "Předpona čísel faktur, jedinečná pro každou organizaci"
+
 msgid "Probability of showing the special page (out of thousands)."
 msgstr "Pravděpodobnost zobrazení speciální stránky (z tisíce)."
 
@@ -9961,6 +9999,9 @@ msgstr ""
 "Tady si můžeš prohlédnout podrobnosti o akci a navštívit její veřejnou "
 "stránku"
 
+msgid "Identifier of the EasyVerein bank account shown on the invoices"
+msgstr "Identifikátor bankovního účtu EasyVerein uvedený na fakturách"
+
 msgid "Manage credit assignments issued to participants for this event"
 msgstr "Správa přidělení kreditů účastníkům této akce"
 
@@ -10151,6 +10192,10 @@ msgstr "Uveď, za které postavy by sis přál/a hrát"
 #, python-format
 msgid "Hello! Your registration for <b>%(event)s</b> has been confirmed."
 msgstr "Ahoj! Tvoje registrace na <b>%(event)s</b> byla potvrzena."
+
+msgid "Identifier of the EasyVerein billing account of the invoice items"
+msgstr ""
+"Identifikátor fakturačního účtu EasyVerein u jednotlivých položek faktury"
 
 msgid "If you think this is an error, get in touch with us to resolve it"
 msgstr ""
@@ -10701,6 +10746,10 @@ msgid ""
 msgstr "Povolena jsou pouze malá písmena a čísla, žádné mezery ani symboly"
 
 msgid ""
+"Payments are reconciled by the association and shown here within a day."
+msgstr "Platby jsou sdružením zúčtovány a zde se zobrazí do jednoho dne."
+
+msgid ""
 "Refunds are unavailable because neither tokens nor credits are enabled."
 msgstr ""
 "Vrácení peněz není možné, protože nejsou povoleny ani tokeny, ani kredity."
@@ -10884,6 +10933,12 @@ msgid ""
 msgstr ""
 "Nahrávat a spravovat zabezpečený video/audio obsah s jednorázovými "
 "přístupovými tokeny"
+
+msgid ""
+"VAT rate in percent applied to the invoice items, included in the prices"
+msgstr ""
+"Sazba DPH v procentech uplatňovaná na jednotlivé položky faktury, zahrnutá v"
+" cenách"
 
 msgid ""
 "We have successfully received your membership fee payment for this year."
@@ -13965,12 +14020,26 @@ msgstr ""
 "Uveď identifikační údaje (např. oblečení, zavazadla, přesné místo setkání), "
 "které nám pomohou tě najít."
 
+#, python-brace-format
+msgid ""
+"Instructions shown to participants to pay their invoice; {number} is "
+"replaced by the invoice number"
+msgstr ""
+"Pokyny pro účastníky k úhradě faktury; {číslo} se nahrazuje číslem faktury"
+
 msgid ""
 "Note that existing exclusive groups with the same name, will be overwritten "
 "with the uploaded data."
 msgstr ""
 "Pozor: existující exkluzivní skupiny se stejným názvem budou přepsány "
 "nahranými daty."
+
+msgid ""
+"Tax sphere of the invoice items (1 non-profit, 2 asset management, 3 purpose"
+" operation, 4 business)"
+msgstr ""
+"Daňová kategorie položek faktury (1 nezisková činnost, 2 správa majetku, 3 "
+"činnost v rámci účelu, 4 podnikatelská činnost)"
 
 msgid ""
 "The member must have already confirmed their consent to share personal data "
@@ -16451,6 +16520,15 @@ msgstr ""
 "Splátky se vztahují pouze na cenu vstupenky: dar a cena zvolených možností "
 "se přičítají k první splátce, případně k té následující, pokud je přidáte "
 "později."
+
+msgid ""
+"If checked, each registration gets an invoice in EasyVerein, and the "
+"payments reconciled there are booked on the registration. Do not activate "
+"payment methods in LarpManager"
+msgstr ""
+"Je-li tato možnost zaškrtnuta, každá registrace obdrží fakturu v systému "
+"EasyVerein a platby, které jsou tam zaúčtovány, se přiřadí k dané "
+"registraci. Neaktivujte platební metody v LarpManageru"
 
 msgid ""
 "By accepting this invitation, your profile data (name, email, and other "

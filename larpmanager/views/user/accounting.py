@@ -114,6 +114,7 @@ from larpmanager.utils.core.common import (
 from larpmanager.utils.core.exceptions import RedirectError, check_association_feature
 from larpmanager.utils.larpmanager.tasks import notify_admins
 from larpmanager.utils.registrations.status import _status_payment, registration_status
+from larpmanager.utils.services.easyverein_invoice import get_invoice_display
 from larpmanager.utils.users.fiscal_code import calculate_fiscal_code
 
 logger = logging.getLogger(__name__)
@@ -456,6 +457,11 @@ def event_payments_registration(
     precondition_redirect = _check_registration_payment_preconditions(request, context, registration)
     if precondition_redirect:
         return precondition_redirect
+
+    # Registrations invoiced in EasyVerein are paid there
+    context["easyverein_invoice"] = get_invoice_display(registration)
+    if context["easyverein_invoice"]:
+        return render(request, "larpmanager/member/accounting_registration_easyverein.html", context)
 
     # Calculate payment quota - use installment quota if set, otherwise full balance
     if registration.quota:
