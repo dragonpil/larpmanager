@@ -5394,6 +5394,9 @@ msgstr "E-postmeddelande med betalningspåminnelse"
 msgid "Personal data updated!"
 msgstr "Personuppgifter uppdaterade!"
 
+msgid "Public calendar events"
+msgstr "Evenemang i den offentliga kalendern"
+
 msgid "Register of volunteers"
 msgstr "Register över volontärer"
 
@@ -8505,7 +8508,7 @@ msgstr "Registreringsförfrågan till %(event)s av %(user)s"
 
 #, python-format
 msgid "Registration to %(event)s changed or cancelled"
-msgstr "Anmälan till %(event) har ändrats eller avbokats"
+msgstr "Anmälan till %(event)s har ändrats eller avbokats"
 
 #, python-format
 msgid "Registration updated for %(event)s by %(user)s"
@@ -11669,6 +11672,13 @@ msgstr ""
 "till dina uppgifter."
 
 msgid ""
+"If checked, the calendar events are visible to people outside the "
+"association"
+msgstr ""
+"Om denna ruta är markerad kan personer utanför föreningen se "
+"kalenderhändelserna"
+
+msgid ""
 "If enabled, auto-relationships from character references will not be "
 "created."
 msgstr ""
@@ -14259,7 +14269,7 @@ msgid ""
 "replaced by the invoice number"
 msgstr ""
 "Anvisningar som visas för deltagarna om hur de ska betala sin faktura; "
-"{nummer} ersätts med fakturanumret"
+"{number} ersätts med fakturanumret"
 
 msgid ""
 "Note that existing exclusive groups with the same name, will be overwritten "
@@ -16363,6 +16373,14 @@ msgstr ""
 "Ställ in ditt personliga tema, läget för sammanfattning av aviseringar och "
 "gränssnittsversionen; dessa inställningar åsidosätter organisationens "
 "standardinställningar enbart för ditt konto"
+
+msgid ""
+"Identifier of the EasyVerein calendar of the department. If set, the visible"
+" sessions are published there, and updated or removed when they change"
+msgstr ""
+"Identifierare för avdelningens EasyVerein-kalender. Om detta är inställt "
+"publiceras de synliga tillfällena där och uppdateras eller tas bort när de "
+"ändras"
 
 msgid ""
 "If enabled, participants can sign up for the reserve list at any time. If "

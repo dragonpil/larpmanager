@@ -5394,6 +5394,9 @@ msgstr "Maksumuistutusviesti"
 msgid "Personal data updated!"
 msgstr "Henkilötiedot päivitetty!"
 
+msgid "Public calendar events"
+msgstr "Julkisen kalenterin tapahtumat"
+
 msgid "Register of volunteers"
 msgstr "Vapaaehtoisten rekisteri"
 
@@ -5894,7 +5897,7 @@ msgstr "Rekisteröintilomakkeen vaihtoehdot"
 
 #, python-format
 msgid "Registration to %(event)s"
-msgstr "Ilmoittautuminen %(tapahtuma)an"
+msgstr "Ilmoittautuminen %(event)san"
 
 msgid "Request sent for approval"
 msgstr "Pyyntö lähetetty hyväksyttäväksi"
@@ -8506,8 +8509,7 @@ msgstr "%(user)s rekisteröintipyyntö %(event)s -tapahtumaan"
 #, python-format
 msgid "Registration to %(event)s changed or cancelled"
 msgstr ""
-"%(tapahtuma)n ilmoittautumistiedot ovat muuttuneet tai tapahtuma on "
-"peruutettu"
+"%(event)sn ilmoittautumistiedot ovat muuttuneet tai tapahtuma on peruutettu"
 
 #, python-format
 msgid "Registration updated for %(event)s by %(user)s"
@@ -11709,6 +11711,13 @@ msgstr ""
 "tietoihisi."
 
 msgid ""
+"If checked, the calendar events are visible to people outside the "
+"association"
+msgstr ""
+"Jos tämä ruutu on valittuna, kalenteritapahtumat näkyvät yhdistyksen "
+"ulkopuolisille henkilöille"
+
+msgid ""
 "If enabled, auto-relationships from character references will not be "
 "created."
 msgstr "Jos käytössä, hahmoviittauksista ei luoda automaattisia suhteita."
@@ -14266,7 +14275,7 @@ msgid ""
 "Instructions shown to participants to pay their invoice; {number} is "
 "replaced by the invoice number"
 msgstr ""
-"Osallistujille annetut ohjeet laskun maksamiseksi; {numero} korvataan laskun"
+"Osallistujille annetut ohjeet laskun maksamiseksi; {number} korvataan laskun"
 " numerolla"
 
 msgid ""
@@ -16384,6 +16393,14 @@ msgid ""
 msgstr ""
 "Määritä oma teemasi, ilmoitusten koontitila ja käyttöliittymän versio; nämä "
 "asetukset ohittavat organisaation oletusasetukset vain omalla tililläsi"
+
+msgid ""
+"Identifier of the EasyVerein calendar of the department. If set, the visible"
+" sessions are published there, and updated or removed when they change"
+msgstr ""
+"Osaston EasyVerein-kalenterin tunniste. Jos tämä asetus on valittuna, "
+"näkyvät tapahtumat julkaistaan kyseisessä kalenterissa ja päivitetään tai "
+"poistetaan, kun niissä tapahtuu muutoksia"
 
 msgid ""
 "If enabled, participants can sign up for the reserve list at any time. If "

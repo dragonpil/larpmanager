@@ -5394,6 +5394,9 @@ msgstr "E-mail de rappel de paiement"
 msgid "Personal data updated!"
 msgstr "Données personnelles mises à jour!"
 
+msgid "Public calendar events"
+msgstr "Événements du calendrier public"
+
 msgid "Register of volunteers"
 msgstr "Registre des volontaires"
 
@@ -5894,7 +5897,7 @@ msgstr "Options du formulaire d'inscription"
 
 #, python-format
 msgid "Registration to %(event)s"
-msgstr "Inscription aux %(événements)"
+msgstr "Inscription aux %(event)s"
 
 msgid "Request sent for approval"
 msgstr "Demande envoyée pour approbation"
@@ -8517,7 +8520,7 @@ msgstr "Demande d'inscription à %(event)s par %(user)s"
 
 #, python-format
 msgid "Registration to %(event)s changed or cancelled"
-msgstr "Les inscriptions à %(event) ont été modifiées ou annulées"
+msgstr "Les inscriptions à %(event)s ont été modifiées ou annulées"
 
 #, python-format
 msgid "Registration updated for %(event)s by %(user)s"
@@ -12005,6 +12008,13 @@ msgstr ""
 "Voici la liste complète des organisations qui ont accès à tes données."
 
 msgid ""
+"If checked, the calendar events are visible to people outside the "
+"association"
+msgstr ""
+"Si cette case est cochée, les événements du calendrier sont visibles par les"
+" personnes extérieures à l'association"
+
+msgid ""
 "If enabled, auto-relationships from character references will not be "
 "created."
 msgstr ""
@@ -14642,7 +14652,7 @@ msgid ""
 "Instructions shown to participants to pay their invoice; {number} is "
 "replaced by the invoice number"
 msgstr ""
-"Instructions données aux participants pour régler leur facture ; {nombre} "
+"Instructions données aux participants pour régler leur facture ; {number} "
 "est remplacé par le numéro de facture"
 
 msgid ""
@@ -16807,6 +16817,14 @@ msgstr ""
 "Définis ton thème personnel, le mode de regroupement des notifications et la"
 " version de l'interface ; ces paramètres remplacent les paramètres par "
 "défaut de l'organisation, mais uniquement pour ton compte"
+
+msgid ""
+"Identifier of the EasyVerein calendar of the department. If set, the visible"
+" sessions are published there, and updated or removed when they change"
+msgstr ""
+"Identifiant du calendrier EasyVerein du département. S'il est défini, les "
+"séances visibles y sont publiées, puis mises à jour ou supprimées en cas de "
+"modification."
 
 msgid ""
 "If enabled, participants can sign up for the reserve list at any time. If "

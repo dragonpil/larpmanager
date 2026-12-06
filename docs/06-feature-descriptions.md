@@ -43,7 +43,7 @@ Enables participant customization of assigned character attributes including nam
 
 ### Character Feature
 
-Manages player characters with comprehensive workflow support. Organizers create/edit characters with name, title, presentation (teaser), and private text. Supports player assignment, status tracking (creation→proposed→review→approved), mirror characters for secret identities, cover images, and faction/plot assignments. Includes customizable writing questions/forms for character creation, external access via secret URLs, and character approval workflows. Characters integrate with plots, factions, relationships, and registration systems. Provides list/edit/view interfaces with version history tracking.
+Manages player characters with comprehensive workflow support. Organizers create/edit characters with name, title, presentation (teaser), and private text. Supports player assignment, status tracking (creation->proposed->review->approved), mirror characters for secret identities, cover images, and faction/plot assignments. Includes customizable writing questions/forms for character creation, external access via secret URLs, and character approval workflows. Characters integrate with plots, factions, relationships, and registration systems. Provides list/edit/view interfaces with version history tracking.
 
 ### Chat Feature
 
@@ -80,6 +80,10 @@ Organization-wide donation tracking system for monetary contributions outside ev
 ### Dynamic Rates Feature
 
 Implements a dynamic installment system where the total registration fee is automatically split into multiple payments. The number of quotas and surcharges are calculated based on days remaining until the event, with availability thresholds determining when each rate tier becomes active.
+
+### EasyVerein Feature
+
+Organization-wide integration with the EasyVerein association management system, configured in the organization configuration (API URL and token, stored encrypted with the organization key). Members logging in through the EasyVerein OpenID Connect provider get name, nickname, birth date, address and portrait synchronized at every login, and a daily job in `automate` refreshes their member groups and resignation status (stored as member configs); those profile fields are read-only for linked members. Organizations set which member groups define association and department members, used by the "Association member" and "Department member" discount types, applied automatically on registration and never redeemable by code. Optional options issue an EasyVerein invoice for each registration (cancelled and reissued when the fee changes) and book as payments the amounts reconciled there; import the EasyVerein inventory into the warehouse (box custom field as container) and request and return loans of the items assigned to an event; and publish the visible sessions in the department calendar. All the API calls live in `larpmanager/utils/services/easyverein*.py`, and the `EasyvereinLink` model maps warehouse objects, loans and sessions to their EasyVerein counterparts.
 
 ### Event Feature
 
@@ -239,7 +243,7 @@ Financial snapshot system creating periodic accounting records via RecordAccount
 
 ### Refund Feature
 
-Refund request management for participants seeking reimbursement. Members submit RefundRequest with payment details (IBAN, PayPal, etc.), requested amount, and status (Request/Delivered). Organization executives review via exe_refunds and mark as delivered when processed. Displays remaining credits alongside refund amount. Does not automatically process payments—requires manual external transaction. Tracks refund history and integrates with member balance calculations for complete financial oversight.
+Refund request management for participants seeking reimbursement. Members submit RefundRequest with payment details (IBAN, PayPal, etc.), requested amount, and status (Request/Delivered). Organization executives review via exe_refunds and mark as delivered when processed. Displays remaining credits alongside refund amount. Does not automatically process payments - requires manual external transaction. Tracks refund history and integrates with member balance calculations for complete financial oversight.
 
 ### Relationships Feature
 
