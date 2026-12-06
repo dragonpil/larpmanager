@@ -980,7 +980,7 @@ class ExeConfigForm(ConfigForm):
         self.add_configs("app_integration_algorithm", ConfigType.CHAR, field_label, field_help_text)
 
     def set_config_easyverein(self) -> None:
-        """Configure the connection to the EasyVerein API."""
+        """Configure the connection to the EasyVerein API and the member groups."""
         if "easyverein" not in self.params["features"]:
             return
 
@@ -1000,6 +1000,23 @@ class ExeConfigForm(ConfigForm):
             _(
                 "Token generated in the EasyVerein API settings. It is stored encrypted, leave empty to keep the current one"
             ),
+        )
+
+        self.add_configs(
+            "easyverein_member_groups",
+            ConfigType.CHAR,
+            _("Association member groups"),
+            _(
+                "Names of the EasyVerein member groups of association members, separated by commas. If empty, "
+                "every linked member who has not resigned is an association member"
+            ),
+        )
+
+        self.add_configs(
+            "easyverein_department_groups",
+            ConfigType.CHAR,
+            _("Department groups"),
+            _("Names of the EasyVerein member groups of this department, separated by commas"),
         )
 
     def set_config_receipts(self) -> None:

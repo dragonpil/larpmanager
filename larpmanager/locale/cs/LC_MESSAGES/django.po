@@ -4101,6 +4101,9 @@ msgstr "Vlastní písmo názvu"
 msgid "Default view mode"
 msgstr "Výchozí režim zobrazení"
 
+msgid "Department groups"
+msgstr "Skupiny oddělení"
+
 msgid "Disable Auto save"
 msgstr "Zakázat automatické ukládání"
 
@@ -5115,6 +5118,9 @@ msgstr "Vytvoř požadavek nyní!"
 msgid "Manage warehouse tags"
 msgstr "Spravovat skladové štítky"
 
+msgid "Managed in EasyVerein"
+msgstr "Spravováno v EasyVerein"
+
 msgid "No organization found"
 msgstr "Nebyla nalezena žádná organizace"
 
@@ -5740,6 +5746,9 @@ msgstr "%(used)s / %(total)s použito"
 
 msgid "After saving, add another"
 msgstr "Po uložení přidat další"
+
+msgid "Association member groups"
+msgstr "Členské skupiny sdružení"
 
 msgid "Buy the selected ability?"
 msgstr "Koupit vybranou schopnost?"
@@ -11470,6 +11479,11 @@ msgstr ""
 "hodnotu 0)"
 
 msgid ""
+"Names of the EasyVerein member groups of this department, separated by "
+"commas"
+msgstr "Názvy členských skupin EasyVerein tohoto oddělení, oddělené čárkami"
+
+msgid ""
 "No texts have been created yet. Use the button above to add a new event "
 "text."
 msgstr ""
@@ -16284,6 +16298,15 @@ msgid ""
 msgstr ""
 "Pokud se nám neozveš, budeme předpokládat, že již nemáš zájem o účast. Tvoje"
 " registrace bude zrušena, abychom uvolnili místo pro další účastníky."
+
+msgid ""
+"Names of the EasyVerein member groups of association members, separated by "
+"commas. If empty, every linked member who has not resigned is an association"
+" member"
+msgstr ""
+"Názvy členských skupin EasyVerein, které jsou členy sdružení, oddělené "
+"čárkami. Je-li pole prázdné, je členem sdružení každý propojený člen, který "
+"nevystoupil."
 
 msgid ""
 "Indicate the minimum number of options a form field must have to hide the "

@@ -873,6 +873,22 @@ msgid ""
 "leave empty to keep the current one"
 msgstr ""
 
+msgid "Association member groups"
+msgstr ""
+
+msgid ""
+"Names of the EasyVerein member groups of association members, separated by "
+"commas. If empty, every linked member who has not resigned is an association "
+"member"
+msgstr ""
+
+msgid "Department groups"
+msgstr ""
+
+msgid ""
+"Names of the EasyVerein member groups of this department, separated by commas"
+msgstr ""
+
 msgid "Receipts"
 msgstr ""
 
@@ -2650,6 +2666,9 @@ msgid "Value not allowed:"
 msgstr ""
 
 msgid "Residence address"
+msgstr ""
+
+msgid "Managed in EasyVerein"
 msgstr ""
 
 msgid ""

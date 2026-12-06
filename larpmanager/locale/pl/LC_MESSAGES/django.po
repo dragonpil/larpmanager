@@ -4101,6 +4101,9 @@ msgstr "Niestandardowa czcionka tytułu"
 msgid "Default view mode"
 msgstr "Domyślny tryb widoku"
 
+msgid "Department groups"
+msgstr "Grupy wydziałowe"
+
 msgid "Disable Auto save"
 msgstr "Wyłącz automatyczne zapisywanie"
 
@@ -5115,6 +5118,9 @@ msgstr "Złóż wniosek teraz!"
 msgid "Manage warehouse tags"
 msgstr "Zarządzaj tagami magazynowymi"
 
+msgid "Managed in EasyVerein"
+msgstr "Zarządzane w EasyVerein"
+
 msgid "No organization found"
 msgstr "Nie znaleziono organizacji"
 
@@ -5740,6 +5746,9 @@ msgstr "%(used)s / %(total)s zużyto"
 
 msgid "After saving, add another"
 msgstr "Po zapisaniu dodaj kolejny"
+
+msgid "Association member groups"
+msgstr "Grupy członkowskie stowarzyszenia"
 
 msgid "Buy the selected ability?"
 msgstr "Kupić wybraną umiejętność?"
@@ -11686,6 +11695,12 @@ msgstr ""
 "nieograniczonej liczby)"
 
 msgid ""
+"Names of the EasyVerein member groups of this department, separated by "
+"commas"
+msgstr ""
+"Nazwy grup członkowskich EasyVerein z tego działu, oddzielone przecinkami"
+
+msgid ""
 "No texts have been created yet. Use the button above to add a new event "
 "text."
 msgstr ""
@@ -16611,6 +16626,15 @@ msgstr ""
 "Jeśli nie odezwiesz się do nas, uznamy, że nie jesteś już zainteresowany "
 "udziałem. Twoja rejestracja zostanie anulowana, żeby zrobić miejsce dla "
 "innych uczestników."
+
+msgid ""
+"Names of the EasyVerein member groups of association members, separated by "
+"commas. If empty, every linked member who has not resigned is an association"
+" member"
+msgstr ""
+"Nazwy grup członkowskich EasyVerein należących do stowarzyszenia, oddzielone"
+" przecinkami. Jeśli pole jest puste, każdy powiązany członek, który nie "
+"zrezygnował, jest członkiem stowarzyszenia"
 
 msgid ""
 "Indicate the minimum number of options a form field must have to hide the "

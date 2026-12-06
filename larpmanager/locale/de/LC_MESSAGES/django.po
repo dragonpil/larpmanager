@@ -4101,6 +4101,9 @@ msgstr "Benutzerdefinierte Titelschriftart"
 msgid "Default view mode"
 msgstr "Standard-Ansichtsmodus"
 
+msgid "Department groups"
+msgstr "Abteilungsgruppen"
+
 msgid "Disable Auto save"
 msgstr "Automatisches Speichern deaktivieren"
 
@@ -5115,6 +5118,9 @@ msgstr "Jetzt anfragen!"
 msgid "Manage warehouse tags"
 msgstr "Verwalte Lager-Tags"
 
+msgid "Managed in EasyVerein"
+msgstr "Verwaltet in EasyVerein"
+
 msgid "No organization found"
 msgstr "Keine Organisation gefunden"
 
@@ -5740,6 +5746,9 @@ msgstr "%(used)s / %(total)s verwendet"
 
 msgid "After saving, add another"
 msgstr "Nach dem Speichern ein weiteres hinzufügen"
+
+msgid "Association member groups"
+msgstr "Mitgliedsgruppen des Vereins"
 
 msgid "Buy the selected ability?"
 msgstr "Die ausgewählte Fähigkeit kaufen?"
@@ -11970,6 +11979,13 @@ msgstr ""
 "Maximal zulässige Anzahl von Personen auf der Warteliste (0 für unbegrenzt)"
 
 msgid ""
+"Names of the EasyVerein member groups of this department, separated by "
+"commas"
+msgstr ""
+"Die Namen der EasyVerein-Mitgliedsgruppen dieser Abteilung, durch Kommas "
+"getrennt"
+
+msgid ""
 "No texts have been created yet. Use the button above to add a new event "
 "text."
 msgstr ""
@@ -16980,6 +16996,15 @@ msgstr ""
 "Sollten wir nichts von dir hören, gehen wir davon aus, dass du kein "
 "Interesse mehr an der Teilnahme hast. Deine Anmeldung wird dann storniert, "
 "um Platz für andere Teilnehmer zu schaffen."
+
+msgid ""
+"Names of the EasyVerein member groups of association members, separated by "
+"commas. If empty, every linked member who has not resigned is an association"
+" member"
+msgstr ""
+"Die Namen der EasyVerein-Mitgliedsgruppen der Vereinsmitglieder, durch "
+"Kommas getrennt. Ist das Feld leer, gilt jedes verknüpfte Mitglied, das "
+"nicht ausgetreten ist, als Vereinsmitglied."
 
 msgid ""
 "Indicate the minimum number of options a form field must have to hide the "

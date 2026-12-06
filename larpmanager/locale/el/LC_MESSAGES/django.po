@@ -4101,6 +4101,9 @@ msgstr "Προσαρμοσμένη γραμματοσειρά τίτλων"
 msgid "Default view mode"
 msgstr "Προεπιλεγμένη λειτουργία προβολής"
 
+msgid "Department groups"
+msgstr "Ομάδες τμημάτων"
+
 msgid "Disable Auto save"
 msgstr "Απενεργοποίηση αυτόματης αποθήκευσης"
 
@@ -5115,6 +5118,9 @@ msgstr "Κάνε το αίτημα τώρα!"
 msgid "Manage warehouse tags"
 msgstr "Διαχείριση ετικετών αποθήκης"
 
+msgid "Managed in EasyVerein"
+msgstr "Διαχείριση μέσω του EasyVerein"
+
 msgid "No organization found"
 msgstr "Δεν βρέθηκε οργανισμός"
 
@@ -5740,6 +5746,9 @@ msgstr "%(used)s / %(total)s χρησιμοποιήθηκαν"
 
 msgid "After saving, add another"
 msgstr "Μετά την αποθήκευση, πρόσθεσε άλλο"
+
+msgid "Association member groups"
+msgstr "Ομάδες-μέλη του Συλλόγου"
 
 msgid "Buy the selected ability?"
 msgstr "Θέλεις να αγοράσεις την επιλεγμένη ικανότητα;"
@@ -11950,6 +11959,13 @@ msgstr ""
 "απεριόριστα)"
 
 msgid ""
+"Names of the EasyVerein member groups of this department, separated by "
+"commas"
+msgstr ""
+"Ονόματα των ομάδων-μελών του EasyVerein αυτού του τμήματος, διαχωρισμένα με "
+"κόμματα"
+
+msgid ""
 "No texts have been created yet. Use the button above to add a new event "
 "text."
 msgstr ""
@@ -16942,6 +16958,15 @@ msgstr ""
 "Αν δεν λάβουμε νέα σου, θα θεωρήσουμε ότι δεν ενδιαφέρεσαι πλέον να "
 "συμμετάσχεις. Η εγγραφή σου θα ακυρωθεί για να δημιουργηθεί χώρος για άλλους"
 " συμμετέχοντες."
+
+msgid ""
+"Names of the EasyVerein member groups of association members, separated by "
+"commas. If empty, every linked member who has not resigned is an association"
+" member"
+msgstr ""
+"Ονόματα των ομάδων μελών του EasyVerein που ανήκουν στον σύλλογο, "
+"διαχωρισμένα με κόμματα. Εάν το πεδίο είναι κενό, κάθε συνδεδεμένο μέλος που"
+" δεν έχει παραιτηθεί θεωρείται μέλος του συλλόγου"
 
 msgid ""
 "Indicate the minimum number of options a form field must have to hide the "
