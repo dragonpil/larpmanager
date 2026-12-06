@@ -102,3 +102,21 @@ class TestEasyvereinCalendar(BaseTestCase):
         save_single_config(self.association, "easyverein_calendar_id", "")
         sync_run_calendar(self.run.id)
         self.mocks["post"].assert_not_called()
+
+    def test_calendar_by_name_or_short(self) -> None:
+        """The calendar can be configured by name or short name, resolved to its id."""
+        calendars = [{"id": 3000173, "name": "Inseln der Macht", "short": "I"}, {"id": 632119131, "name": "IDM-LM", "short": "idm2"}]
+        for value in ("IDM-LM", "idm2"):
+            cache.clear()
+            save_single_config(self.association, "easyverein_calendar_id", value)
+            EasyvereinLink.objects.filter(kind=LINK_RUN).delete()
+            with patch.object(EasyvereinClient, "get_all", autospec=True, return_value=calendars):
+                sync_run_calendar(self.run.id)
+            assert self.mocks["post"].call_args.args[2]["calendar"] == 632119131
+
+    def test_unknown_calendar(self) -> None:
+        """An unknown calendar sends nothing (logged)."""
+        save_single_config(self.association, "easyverein_calendar_id", "Nicht da")
+        with patch.object(EasyvereinClient, "get_all", autospec=True, return_value=[]):
+            sync_run_calendar(self.run.id)
+        self.mocks["post"].assert_not_called()
