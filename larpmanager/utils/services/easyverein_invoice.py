@@ -49,6 +49,7 @@ from larpmanager.models.member import Member, MemberConfig
 from larpmanager.models.registration import Registration
 from larpmanager.utils.larpmanager.tasks import background_auto
 from larpmanager.utils.services.easyverein import EasyvereinClient, EasyvereinError, is_easyverein_active
+from larpmanager.utils.services.easyverein_member import country_name
 
 logger = logging.getLogger(__name__)
 
@@ -233,13 +234,13 @@ def _contact_payload(member: Member) -> dict:
         "familyName": member.surname or "-",
         "primaryEmail": member.email,
         "privateEmail": member.email,
-        "isCompany": False,
+        "_isCompany": False,
     }
     parts = (member.residence_address or "").split("|")
     if len(parts) == 6:  # noqa: PLR2004  # country|province|city|zip|street|number
         payload.update(
             {
-                "country": parts[0],
+                "country": country_name(parts[0]),
                 "city": parts[2],
                 "zip": parts[3],
                 "street": f"{parts[4]} {parts[5]}".strip(),
@@ -249,10 +250,13 @@ def _contact_payload(member: Member) -> dict:
 
 
 def _cancel_invoice(client: EasyvereinClient, invoice: dict, contact_id: int, registration: Registration) -> None:
-    """Issue a cancellation invoice of an EasyVerein invoice, freezing its reconciled amount."""
+    """Issue a cancellation invoice of an EasyVerein invoice, freezing its reconciled amount.
+
+    As in EasyVerein, the cancellation has kind "cancel" and repeats the items of
+    the cancelled invoice with their positive amounts.
+    """
     _refresh_paid(client, [invoice])
     today = timezone.localdate().isoformat()
-    items = [{**item, "unitPrice": -item["unitPrice"]} for item in invoice.get("items", [])]
     client.post(
         "invoice/create-invoice",
         {
@@ -261,13 +265,13 @@ def _cancel_invoice(client: EasyvereinClient, invoice: dict, contact_id: int, re
             "canceledInvoice": invoice["id"],
             "cancellationDescription": _("Registration to %(event)s changed or cancelled")
             % {"event": registration.run},
-            "totalPrice": -invoice["total"],
+            "totalPrice": invoice["total"],
             "gross": True,
-            "kind": "revenue",
+            "kind": "cancel",
             "isDraft": False,
             "date": today,
             "dateItHappend": today,
-            "invoiceItems": items,
+            "invoiceItems": invoice.get("items", []),
         },
     )
     invoice["cancelled"] = True

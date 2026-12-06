@@ -284,7 +284,7 @@ def request_easyverein_loans(event: Event, member: Member) -> int:
                 "borrowingDate": start,
                 "returnDate": end,
                 "quantity": assignment.quantity or 1,
-                "state": "Inquiry",
+                "state": "inquiry",
             },
         )
         EasyvereinLink.objects.create(
@@ -312,7 +312,7 @@ def return_easyverein_loans(event: Event) -> int:
     )
     returned = 0
     for link in links:
-        client.patch(f"lending/{link.easyverein_id}", {"state": "Returned"})
+        client.patch(f"lending/{link.easyverein_id}", {"state": "returned"})
         link.delete()
         returned += 1
     return returned
