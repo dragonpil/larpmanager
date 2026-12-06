@@ -83,7 +83,7 @@ from larpmanager.utils.larpmanager.csp import send_csp_digest
 from larpmanager.utils.larpmanager.tasks import my_send_mail, notify_admins
 from larpmanager.utils.publication.base import publish_event_all
 from larpmanager.utils.services.easyverein_inventory import sync_easyverein_inventories
-from larpmanager.utils.services.easyverein_invoice import sync_easyverein_payments
+from larpmanager.utils.services.easyverein_invoice import sync_easyverein_payments, sync_missing_invoices
 from larpmanager.utils.services.easyverein_member import sync_easyverein_members
 from larpmanager.utils.services.miscellanea import _newsletter_set_non_active
 from larpmanager.views.larpmanager import get_run_lm_payment
@@ -182,6 +182,9 @@ class Command(BaseCommand):
 
         # Book the payments reconciled in EasyVerein on the registration invoices
         sync_easyverein_payments()
+
+        # Issue the EasyVerein invoices that failed before (e.g. while the API was unreachable)
+        sync_missing_invoices()
 
         # Import the EasyVerein inventory into the warehouses
         sync_easyverein_inventories()

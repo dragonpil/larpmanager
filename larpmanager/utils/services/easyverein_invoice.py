@@ -438,6 +438,32 @@ def sync_easyverein_payments() -> int:
     return updated
 
 
+def sync_missing_invoices() -> int:
+    """Issue the EasyVerein invoices missing on active paid registrations (e.g. after an API failure).
+
+    Returns:
+        Number of registrations scheduled.
+
+    """
+    scheduled = 0
+    association_ids = (
+        Registration.objects.filter(cancellation_date__isnull=True, tot_iscr__gt=0)
+        .values_list("run__event__association_id", flat=True)
+        .distinct()
+    )
+    for association_id in association_ids:
+        if not is_easyverein_invoicing(association_id):
+            continue
+        registrations = Registration.objects.filter(
+            run__event__association_id=association_id, cancellation_date__isnull=True, tot_iscr__gt=0
+        )
+        for registration in registrations:
+            if get_current_invoice(registration) is None:
+                sync_registration_invoice(registration.id)
+                scheduled += 1
+    return scheduled
+
+
 def get_invoice_display(registration: Registration) -> dict | None:
     """Return the data shown to the participant about the current EasyVerein invoice."""
     association_id = get_run_basic_cache(registration.run_id)["association_id"]

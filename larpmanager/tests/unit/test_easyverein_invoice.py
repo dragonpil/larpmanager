@@ -34,13 +34,14 @@ from larpmanager.models.base import Feature
 from larpmanager.models.member import Member
 from larpmanager.models.registration import Registration, RegistrationTicket
 from larpmanager.tests.unit.base import BaseTestCase
-from larpmanager.utils.services.easyverein import EasyvereinClient, save_easyverein_token
+from larpmanager.utils.services.easyverein import EasyvereinClient, EasyvereinError, save_easyverein_token
 from larpmanager.utils.services.easyverein_invoice import (
     build_invoice_items,
     get_current_invoice,
     get_invoice_display,
     get_invoice_state,
     sync_easyverein_payments,
+    sync_missing_invoices,
     sync_registration_invoice,
 )
 
@@ -222,3 +223,17 @@ class TestEasyvereinInvoice(BaseTestCase):
         sync_registration_invoice(self.registration.id)
         assert self.fake.posts == []
         assert get_invoice_display(self._refresh()) is None
+
+    def test_missing_invoices_caught_up(self) -> None:
+        """Registrations whose invoice failed are invoiced by the catch-up, invoiced ones are left alone."""
+        Registration.objects.filter(pk=self.registration.pk).update(tot_iscr=210)
+        with patch.object(EasyvereinClient, "post", side_effect=EasyvereinError("down")):
+            sync_registration_invoice(self.registration.id)
+        assert get_current_invoice(self._refresh()) is None
+
+        assert sync_missing_invoices() == 1
+        assert get_current_invoice(self._refresh())["number"] == f"IDM-{self.registration.id}-1"
+        assert sync_missing_invoices() == 0
+
+        Registration.objects.filter(pk=self.registration.pk).update(cancellation_date="2026-01-01")
+        assert sync_missing_invoices() == 0
