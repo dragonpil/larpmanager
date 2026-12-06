@@ -59,9 +59,11 @@ def _claims(**myself: object) -> dict:
         "member_groups": ["Hauptverein", "Abteilung A", "Orga - Abteilung A"],
         "resignation_date": None,
         "profile_picture": "https://easyverein.com/app/image/1.png",
+        "mobile_phone": "+41 79 123 45 67",
+        "private_phone": "+49 30 1234567",
     }
     data.update(myself)
-    return {"sub": "77", "email": "erika@example.com", "custom": {"spitzname": "Eri"}, "myself": data}
+    return {"sub": "77", "email": "erika@example.com", "custom": {"nickname": "Eri"}, "myself": data}
 
 
 class TestEasyvereinMember(BaseTestCase):
@@ -102,7 +104,7 @@ class TestEasyvereinMember(BaseTestCase):
         assert not profile["resigned"]
         assert profile_from_claims(_claims(resignation_date="2000-01-01"))["resigned"]
 
-    @patch("larpmanager.utils.services.easyverein_member.requests.get")
+    @patch("requests.sessions.Session.get")
     def test_sync_from_login(self, mock_get: MagicMock) -> None:
         """A login updates profile fields, link, groups and portrait."""
         mock_get.return_value.headers = {"Content-Type": "image/png"}
@@ -110,28 +112,43 @@ class TestEasyvereinMember(BaseTestCase):
         Member.objects.filter(pk=self.member.pk).update(profile="")
         self.member.refresh_from_db()
 
-        sync_member_from_login(self.member, {"userinfo": _claims()}, "access")
+        sync_member_from_login(self.member, {"userinfo": _claims()})
 
         self.member.refresh_from_db()
         assert (self.member.name, self.member.surname, self.member.nickname) == ("Erika", "Muster", "Eri")
+        assert str(self.member.phone_contact) == "+41791234567"
         assert self.member.residence_address == "CH|CH-BE|Bern|3000|Musterweg|12a"
         assert is_easyverein_linked(self.member.id)
         assert "Hauptverein" in get_easyverein_groups(self.member.id)
         assert self.member.profile
-        assert mock_get.call_args.kwargs["headers"] == {"Authorization": "Bearer access"}
+        # Pictures are served only with the API token, not with the login token of the member
+        assert mock_get.call_args.kwargs["headers"] == {"Authorization": "Bearer token"}
 
-    @patch("larpmanager.utils.services.easyverein_member.requests.get")
+    @patch("requests.sessions.Session.get")
     def test_picture_rules(self, mock_get: MagicMock) -> None:
         """Pictures on other hosts are ignored, and own portraits are never replaced."""
-        sync_member_from_login(
-            self.member, {"userinfo": _claims(profile_picture="https://evil.example.com/a.png")}, "access"
-        )
+        sync_member_from_login(self.member, {"userinfo": _claims(profile_picture="https://evil.example.com/a.png")})
         mock_get.assert_not_called()
 
         Member.objects.filter(pk=self.member.pk).update(profile="member/own.png")
         self.member.refresh_from_db()
-        sync_member_from_login(self.member, {"userinfo": _claims()}, "access")
+        sync_member_from_login(self.member, {"userinfo": _claims()})
         mock_get.assert_not_called()
+
+    def test_phone_and_nickname(self) -> None:
+        """Mobile phone first, then landline; invalid or already used numbers are skipped; legacy nickname claim."""
+        assert profile_from_claims(_claims())["phone_contact"] == "+41791234567"
+        assert profile_from_claims(_claims(mobile_phone=""))["phone_contact"] == "+49301234567"
+        assert profile_from_claims(_claims(mobile_phone="123", private_phone=""))["phone_contact"] == ""
+        claims = _claims()
+        claims["custom"] = {"spitzname": "Old"}
+        assert profile_from_claims(claims)["nickname"] == "Old"
+
+        other = self.create_member(user=self.create_user(username="other", email="other@example.com"))
+        Member.objects.filter(pk=other.pk).update(phone_contact="+41791234567")
+        sync_member_from_login(self.member, {"userinfo": _claims(profile_picture="")})
+        self.member.refresh_from_db()
+        assert str(self.member.phone_contact or "") != "+41791234567"
 
     def test_membership_status(self) -> None:
         """Association and department membership follow the configured groups."""
@@ -183,16 +200,32 @@ class TestEasyvereinMember(BaseTestCase):
             "id": 1001,
             "resignationDate": None,
             "memberGroups": [{"memberGroup": {"name": "Hauptverein"}}],
-            "contactDetails": {"firstName": "Erika", "familyName": "Neu", "dateOfBirth": "1990-05-17"},
+            "_profilePicture": "https://easyverein.com/app/image/2.png",
+            "contactDetails": {
+                "firstName": "Erika",
+                "familyName": "Neu",
+                "dateOfBirth": "1990-05-17",
+                "mobilePhone": "",
+                "privatePhone": "+49 30 7654321",
+            },
         }
-        with patch(
-            "larpmanager.utils.services.easyverein_member.EasyvereinClient.get_all", return_value=[api_member]
-        ) as mock_get_all:
+        Member.objects.filter(pk=self.member.pk).update(profile="")
+        with (
+            patch(
+                "larpmanager.utils.services.easyverein_member.EasyvereinClient.get_all", return_value=[api_member]
+            ) as mock_get_all,
+            patch("requests.sessions.Session.get") as mock_picture,
+        ):
+            mock_picture.return_value.headers = {"Content-Type": "image/png"}
+            mock_picture.return_value.raw.read.return_value = b"\x89PNG"
             assert sync_easyverein_members() == 1
 
         assert mock_get_all.call_args.args[1]["id__in"] == "1001,2002"
         self.member.refresh_from_db()
         assert self.member.surname == "Neu"
+        assert str(self.member.phone_contact) == "+49307654321"
+        assert self.member.profile
+        assert mock_picture.call_args.args[0] == "https://easyverein.com/app/image/2.png"
         assert get_easyverein_groups(self.member.id) == ["Hauptverein"]
         assert get_member_config(other.id, "easyverein_resigned")
         assert not get_member_config(self.member.id, "easyverein_resigned")

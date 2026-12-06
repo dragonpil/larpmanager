@@ -133,9 +133,8 @@ class MySocialAccountAdapter(DefaultSocialAccountAdapter):
         """Synchronize the member with EasyVerein data on every EasyVerein login; never blocks the login."""
         if sociallogin.account.provider != EASYVEREIN_PROVIDER:
             return
-        access_token = sociallogin.token.token if sociallogin.token else ""
         try:
-            sync_member_from_login(user.member, sociallogin.account.extra_data, access_token)
+            sync_member_from_login(user.member, sociallogin.account.extra_data)
         except Exception:
             logger.exception("EasyVerein sync failed for user %s", user.id)
 
