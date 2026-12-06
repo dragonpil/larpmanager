@@ -5169,6 +5169,9 @@ msgstr "Prefiks numeru faktury"
 msgid "Item area assignments"
 msgstr "Przypisania pozycji do obszarów"
 
+msgid "Login with EasyVerein"
+msgstr "Zaloguj się przez EasyVerein"
+
 msgid "Make the request now!"
 msgstr "Złóż wniosek teraz!"
 

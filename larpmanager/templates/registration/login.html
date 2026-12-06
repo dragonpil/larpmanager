@@ -30,6 +30,14 @@
                 </a>
             </div>
         {% endif %}
+        {% oidc_provider_enabled "easyverein" as easyverein_login %}
+        {% if easyverein_login %}
+            <div class="allauth_signin easyverein_signin">
+                <a href="{% get_social_login_url 'easyverein' %}" id="easyverein_login">
+                    <i class="fa-solid fa-right-to-bracket"></i> {% trans "Login with EasyVerein" %}
+                </a>
+            </div>
+        {% endif %}
         <!--
 <i>The login using the Google account has been temporarily disable due to technical problems, we hope to get it working in few days.</i><br /><br />
 <i>In the meantime, you can login with this procedure: (1) perform a password reset, using your google email; (2) login with the new password</i>
