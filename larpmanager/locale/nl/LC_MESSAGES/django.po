@@ -353,6 +353,9 @@ msgstr "Evenement"
 msgid "Field"
 msgstr "Veld"
 
+msgid "Flags"
+msgstr "Vlaggen"
+
 msgctxt "event"
 msgid "Genre"
 msgstr "Genre"
@@ -832,6 +835,9 @@ msgstr "Stemmen"
 
 msgid "member"
 msgstr "lid"
+
+msgid "API URL"
+msgstr "API-URL"
 
 msgid "Ability"
 msgstr "Vaardigheid"
@@ -1530,6 +1536,9 @@ msgstr "betalingen"
 msgid "--- Empty"
 msgstr "--- Leeg"
 
+msgid "API token"
+msgstr "API-token"
+
 msgid "Abilities"
 msgstr "Capaciteiten"
 
@@ -1925,6 +1934,9 @@ msgstr "Leveringen"
 
 msgid "Easter egg"
 msgstr "Paasei"
+
+msgid "EasyVerein"
+msgstr "EasyVerein"
 
 msgid "Edit dates"
 msgstr "Datums bewerken"
@@ -2505,6 +2517,9 @@ msgstr "Je evenementen"
 msgid "collections"
 msgstr "inzamelingen"
 
+msgid "unsubscribe"
+msgstr "afmelden"
+
 msgid "A4 landscape"
 msgstr "A4 liggend"
 
@@ -2591,6 +2606,9 @@ msgstr "Formulier sectie"
 
 msgid "Full payment"
 msgstr "Volledige betaling"
+
+msgid "Guild invite"
+msgstr "Uitnodiging voor de gilde"
 
 #, python-format
 msgid "Hi %(name)s,"
@@ -4300,6 +4318,9 @@ msgstr "De naam van het ticket"
 msgid "Total collection:"
 msgstr "Totaal ingecasseerd:"
 
+msgid "Unknown character"
+msgstr "Onbekend teken"
+
 msgid "Your character is"
 msgstr "Je personage is"
 
@@ -4489,6 +4510,9 @@ msgstr "Registratie-e-mail"
 
 msgid "Registrations open"
 msgstr "Registraties geopend"
+
+msgid "Removed from guild"
+msgstr "Uit het gilde gezet"
 
 msgid "Request submitted:"
 msgstr "Ingediend verzoek:"
@@ -6379,6 +6403,9 @@ msgstr "Nieuwe platformfuncties activeren"
 
 msgid "Already existing relationship!"
 msgstr "Reeds bestaande relatie!"
+
+msgid "Base URL of the EasyVerein API"
+msgstr "Basis-URL van de EasyVerein-API"
 
 msgid "Character Inventory Pool Types"
 msgstr "Typen inventaris-Pools voor personages"
@@ -8811,6 +8838,9 @@ msgstr "Minimumleeftijd van leden (laat leeg voor geen limiet)."
 
 msgid "No members have self-assessed this competence yet."
 msgstr "Er zijn nog geen leden die deze competentie zelf hebben beoordeeld."
+
+msgid "Now you can configure the connection to EasyVerein"
+msgstr "Nu kun je de verbinding met EasyVerein instellen"
 
 #, python-format
 msgid "Pay %(amount)s%(currency)s within %(counter)s days"
@@ -12740,6 +12770,13 @@ msgstr ""
 "grootte weergegeven in plaats van de miniatuurversie."
 
 msgid ""
+"Integration with EasyVerein for members, discounts, invoices, inventory and "
+"calendar"
+msgstr ""
+"Integratie met EasyVerein voor leden, kortingen, facturen, voorraad en "
+"agenda"
+
+msgid ""
 "Lets participants submit character preferences, then finds the optimal "
 "overall match"
 msgstr ""
@@ -15048,6 +15085,13 @@ msgid ""
 msgstr ""
 "Bedankt voor het indienen van je lidmaatschapsaanvraag. Je inschrijvingen "
 "voor evenementen zijn voorlopig bevestigd."
+
+msgid ""
+"Token generated in the EasyVerein API settings. It is stored encrypted, "
+"leave empty to keep the current one"
+msgstr ""
+"Token dat is gegenereerd in de instellingen van de EasyVerein API. Het wordt"
+" versleuteld opgeslagen; laat dit veld leeg om het huidige token te behouden"
 
 msgid ""
 "Upload a custom font file for page titles to match your organization's "

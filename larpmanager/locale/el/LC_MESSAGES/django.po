@@ -353,6 +353,9 @@ msgstr "Εκδήλωση"
 msgid "Field"
 msgstr "Πεδίο"
 
+msgid "Flags"
+msgstr "Σημαίες"
+
 msgctxt "event"
 msgid "Genre"
 msgstr "Είδος"
@@ -832,6 +835,9 @@ msgstr "Ψηφοφορία"
 
 msgid "member"
 msgstr "μέλος"
+
+msgid "API URL"
+msgstr "Διεύθυνση URL API"
 
 msgid "Ability"
 msgstr "Ικανότητα"
@@ -1530,6 +1536,9 @@ msgstr "πληρωμές"
 msgid "--- Empty"
 msgstr "--- Κενό"
 
+msgid "API token"
+msgstr "Διακριτικό API"
+
 msgid "Abilities"
 msgstr "Ικανότητες"
 
@@ -1925,6 +1934,9 @@ msgstr "Παραδόσεις"
 
 msgid "Easter egg"
 msgstr "Easter egg"
+
+msgid "EasyVerein"
+msgstr "EasyVerein"
 
 msgid "Edit dates"
 msgstr "Επεξεργασία ημερομηνιών"
@@ -2505,6 +2517,9 @@ msgstr "Τα Events σου"
 msgid "collections"
 msgstr "έρανοι"
 
+msgid "unsubscribe"
+msgstr "κατάργηση εγγραφής"
+
 msgid "A4 landscape"
 msgstr "A4 οριζόντιο"
 
@@ -2591,6 +2606,9 @@ msgstr "Ενότητα φόρμας"
 
 msgid "Full payment"
 msgstr "Πλήρης πληρωμή"
+
+msgid "Guild invite"
+msgstr "Πρόσκληση σε συντεχνία"
 
 #, python-format
 msgid "Hi %(name)s,"
@@ -4300,6 +4318,9 @@ msgstr "Το όνομα του εισιτηρίου"
 msgid "Total collection:"
 msgstr "Συνολική συλλογή:"
 
+msgid "Unknown character"
+msgstr "Άγνωστος χαρακτήρας"
+
 msgid "Your character is"
 msgstr "Ο χαρακτήρας σου είναι"
 
@@ -4489,6 +4510,9 @@ msgstr "Email εγγραφής"
 
 msgid "Registrations open"
 msgstr "Οι εγγραφές είναι ανοιχτές"
+
+msgid "Removed from guild"
+msgstr "Αποβλήθηκε από τη συντεχνία"
 
 msgid "Request submitted:"
 msgstr "Υποβλήθηκε αίτημα:"
@@ -6379,6 +6403,9 @@ msgstr "Ενεργοποίησε νέες λειτουργίες της πλατ
 
 msgid "Already existing relationship!"
 msgstr "Υπάρχει ήδη σχέση!"
+
+msgid "Base URL of the EasyVerein API"
+msgstr "Βασική διεύθυνση URL του API του EasyVerein"
 
 msgid "Character Inventory Pool Types"
 msgstr "Τύποι Pools αποθέματος χαρακτήρων"
@@ -8821,6 +8848,9 @@ msgstr "Ελάχιστη ηλικία μελών (άφησέ το κενό γι�
 
 msgid "No members have self-assessed this competence yet."
 msgstr "Κανένα μέλος δεν έχει αυτοαξιολογήσει ακόμη αυτή την ικανότητα."
+
+msgid "Now you can configure the connection to EasyVerein"
+msgstr "Τώρα μπορείτε να ρυθμίσετε τη σύνδεση με το EasyVerein"
 
 #, python-format
 msgid "Pay %(amount)s%(currency)s within %(counter)s days"
@@ -12854,6 +12884,13 @@ msgstr ""
 "έκδοση μικρογραφίας."
 
 msgid ""
+"Integration with EasyVerein for members, discounts, invoices, inventory and "
+"calendar"
+msgstr ""
+"Ενσωμάτωση με το EasyVerein για μέλη, εκπτώσεις, τιμολόγια, αποθέματα και "
+"ημερολόγιο"
+
+msgid ""
 "Lets participants submit character preferences, then finds the optimal "
 "overall match"
 msgstr ""
@@ -15158,6 +15195,13 @@ msgid ""
 msgstr ""
 "Σε ευχαριστούμε που υπέβαλες την αίτησή σου για συνδρομή μέλους. Οι εγγραφές"
 " σου σε εκδηλώσεις επιβεβαιώνονται προσωρινά."
+
+msgid ""
+"Token generated in the EasyVerein API settings. It is stored encrypted, "
+"leave empty to keep the current one"
+msgstr ""
+"Διακριτικό που δημιουργήθηκε στις ρυθμίσεις του API του EasyVerein. "
+"Αποθηκεύεται κρυπτογραφημένο· αφήστε το κενό για να διατηρήσετε το τρέχον"
 
 msgid ""
 "Upload a custom font file for page titles to match your organization's "

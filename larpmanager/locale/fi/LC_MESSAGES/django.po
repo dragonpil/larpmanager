@@ -353,6 +353,9 @@ msgstr "Tapahtuma"
 msgid "Field"
 msgstr "Kenttä"
 
+msgid "Flags"
+msgstr "Liput"
+
 msgctxt "event"
 msgid "Genre"
 msgstr "Genre"
@@ -832,6 +835,9 @@ msgstr "Äänestys"
 
 msgid "member"
 msgstr "jäsen"
+
+msgid "API URL"
+msgstr "API-URL"
 
 msgid "Ability"
 msgstr "Taito"
@@ -1530,6 +1536,9 @@ msgstr "maksut"
 msgid "--- Empty"
 msgstr "--- Tyhjä"
 
+msgid "API token"
+msgstr "API-tunnus"
+
 msgid "Abilities"
 msgstr "Taidot"
 
@@ -1925,6 +1934,9 @@ msgstr "Toimitukset"
 
 msgid "Easter egg"
 msgstr "Pääsiäismuna"
+
+msgid "EasyVerein"
+msgstr "EasyVerein"
 
 msgid "Edit dates"
 msgstr "Muokkaa päivämääriä"
@@ -2505,6 +2517,9 @@ msgstr "Tapahtumasi"
 msgid "collections"
 msgstr "keräykset"
 
+msgid "unsubscribe"
+msgstr "peruuta tilaus"
+
 msgid "A4 landscape"
 msgstr "A4 vaaka"
 
@@ -2591,6 +2606,9 @@ msgstr "Lomake-osio"
 
 msgid "Full payment"
 msgstr "Koko maksu"
+
+msgid "Guild invite"
+msgstr "Killan kutsu"
 
 #, python-format
 msgid "Hi %(name)s,"
@@ -4300,6 +4318,9 @@ msgstr "Lipun nimi"
 msgid "Total collection:"
 msgstr "Kokonaiskeräys:"
 
+msgid "Unknown character"
+msgstr "Tuntematon merkki"
+
 msgid "Your character is"
 msgstr "Hahmosi on"
 
@@ -4489,6 +4510,9 @@ msgstr "Ilmoittautumissähköposti"
 
 msgid "Registrations open"
 msgstr "Ilmoittautuminen avoinna"
+
+msgid "Removed from guild"
+msgstr "Poistettu kilta"
 
 msgid "Request submitted:"
 msgstr "Jätetty pyyntö:"
@@ -6379,6 +6403,9 @@ msgstr "Aktivoi uudet alustan ominaisuudet"
 
 msgid "Already existing relationship!"
 msgstr "Jo olemassa oleva suhde!"
+
+msgid "Base URL of the EasyVerein API"
+msgstr "EasyVerein-sovellusliittymän perus-URL"
 
 msgid "Character Inventory Pool Types"
 msgstr "Hahmojen inventaariopoolien tyypit"
@@ -8801,6 +8828,9 @@ msgstr "Jäsenten vähimmäisikä (jätä tyhjäksi, jos rajaa ei ole)."
 
 msgid "No members have self-assessed this competence yet."
 msgstr "Kukaan jäsenistä ei ole vielä arvioinut tätä osaamisaluetta itse."
+
+msgid "Now you can configure the connection to EasyVerein"
+msgstr "Nyt voit määrittää yhteyden EasyVerein-palveluun"
 
 #, python-format
 msgid "Pay %(amount)s%(currency)s within %(counter)s days"
@@ -12499,6 +12529,13 @@ msgstr ""
 "Jos käytössä, näytetään alkuperäinen täysikokoinen kuva pienoiskuvan sijaan."
 
 msgid ""
+"Integration with EasyVerein for members, discounts, invoices, inventory and "
+"calendar"
+msgstr ""
+"Integrointi EasyVerein-palveluun jäsenten, alennusten, laskujen, varaston ja"
+" kalenterin hallintaa varten"
+
+msgid ""
 "Lets participants submit character preferences, then finds the optimal "
 "overall match"
 msgstr ""
@@ -14784,6 +14821,13 @@ msgid ""
 msgstr ""
 "Kiitos jäsenhakemuksen lähettämisestä. Tapahtumiin tekemäsi ilmoittautumiset"
 " on vahvistettu alustavasti."
+
+msgid ""
+"Token generated in the EasyVerein API settings. It is stored encrypted, "
+"leave empty to keep the current one"
+msgstr ""
+"EasyVerein-sovellusliittymän asetuksissa luotu tunnus. Se tallennetaan "
+"salattuna; jätä kenttä tyhjäksi, jos haluat säilyttää nykyisen tunnuksen"
 
 msgid ""
 "Upload a custom font file for page titles to match your organization's "
