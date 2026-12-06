@@ -217,7 +217,9 @@ def profile_from_claims(claims: dict) -> dict:
     myself = claims.get("myself") or {}
     custom = claims.get("custom") or {}
     return {
-        "member_id": str(myself.get("id") or ""),
+        # sub is the EasyVerein member id, myself.id the id of its contact details
+        "member_id": str(claims.get("sub") or ""),
+        "contact_id": str(myself.get("id") or ""),
         "name": myself.get("first_name") or claims.get("given_name") or "",
         "surname": myself.get("family_name") or claims.get("family_name") or "",
         "nickname": (custom.get("nickname") or custom.get("spitzname") or "") if isinstance(custom, dict) else "",
@@ -269,6 +271,8 @@ def apply_easyverein_profile(member: Member, profile: dict) -> None:
 
     if profile.get("member_id"):
         save_single_config(member, "easyverein_member_id", profile["member_id"])
+    if profile.get("contact_id"):
+        save_single_config(member, "easyverein_contact_id", profile["contact_id"])
     save_single_config(member, "easyverein_groups", json.dumps(profile.get("groups", [])))
     save_single_config(member, "easyverein_resigned", str(bool(profile.get("resigned"))))
 
@@ -366,6 +370,11 @@ def sync_member_from_login(member: Member, extra_data: dict) -> None:
         return
     apply_easyverein_profile(member, profile)
     download_easyverein_picture(member, profile.get("picture", ""), _get_sync_client())
+
+    # Invoices that could not be issued before (e.g. EasyVerein unreachable) are retried at login
+    from larpmanager.utils.services.easyverein_invoice import sync_member_missing_invoices  # noqa: PLC0415  # circular
+
+    sync_member_missing_invoices(member.id)
 
 
 def _get_sync_client() -> EasyvereinClient | None:
