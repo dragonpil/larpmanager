@@ -3498,6 +3498,9 @@ msgstr "Napsauta määrittääksesi"
 msgid "Collected votes"
 msgstr "Kerätyt äänet"
 
+msgid "Collective item"
+msgstr "Yhteenlaskettu erä"
+
 msgid "Configure form:"
 msgstr "Määritä lomake:"
 
@@ -3611,6 +3614,12 @@ msgstr "Monirivinen teksti"
 
 msgid "Multiple choice"
 msgstr "Monivalinta"
+
+msgid "No users found."
+msgstr "Käyttäjiä ei löytynyt."
+
+msgid "Non-profit area"
+msgstr "Voittoa tavoittelematon ala"
 
 msgid "Non-residential"
 msgstr "Ei-majoituksellinen"
@@ -3782,6 +3791,9 @@ msgstr "Summien erittely"
 
 msgid "Approval process"
 msgstr "Hyväksymisprosessi"
+
+msgid "Asset management"
+msgstr "Varainhoito"
 
 msgid "Back to manifest"
 msgstr "Takaisin manifestiin"
@@ -4283,6 +4295,9 @@ msgstr "Profiili valmis"
 
 msgid "Promotional image"
 msgstr "Myynninedistämiskuva"
+
+msgid "Purpose operation"
+msgstr "Käyttötarkoitus"
 
 msgid "Quests and Traits"
 msgstr "Quests ja Traits"
@@ -6369,6 +6384,9 @@ msgstr "Olet käyttänyt kaverikoodia."
 msgid "Approval %(user)s as %(role)s"
 msgstr "Hyväksyntä %(user)s rooliin %(role)s"
 
+msgid "Commercial business operation"
+msgstr "Kaupallinen liiketoiminta"
+
 msgid "Commit all remaining quantity"
 msgstr "Kirjaa kaikki jäljellä oleva määrä"
 
@@ -7453,6 +7471,9 @@ msgstr "Yksi symboli enemmän tai vähemmän kuin odotettiin"
 
 msgid "Reserved word, please choose another!"
 msgstr "Varattu sana, valitse toinen!"
+
+msgid "SKR42 tax sphere of the invoice items"
+msgstr "Laskuerien verotusalue SKR42"
 
 msgid "Searching the guides and tutorials..."
 msgstr "Haetaan oppaista ja ohjeista..."
@@ -10306,9 +10327,6 @@ msgstr "Kerro, millaisia hahmoja haluaisit pelata"
 msgid "Hello! Your registration for <b>%(event)s</b> has been confirmed."
 msgstr "Hei! Ilmoittautumisesi tapahtumaan <b>%(event)s</b> on vahvistettu."
 
-msgid "Identifier of the EasyVerein billing account of the invoice items"
-msgstr "Laskutusrivejen EasyVerein-laskutustilin tunniste"
-
 msgid "If you think this is an error, get in touch with us to resolve it"
 msgstr ""
 "Jos luulet, että kyseessä on virhe, ota yhteyttä meihin sen ratkaisemiseksi"
@@ -11332,17 +11350,16 @@ msgid ""
 msgstr ""
 "Ei vielä LARP Radarissa, tarkista kuvaus ja koordinaatit: <b>%(list)s</b>."
 
+msgid ""
+"Number of the EasyVerein billing account of the invoice items (e.g. 43010)"
+msgstr ""
+"Laskutusriveissä mainittu EasyVerein-laskutustilin numero (esim. 43010)"
+
 #, python-format
 msgid ""
 "Staff member %(user)s submitted a new reimbursement request for %(event)s."
 msgstr ""
 "Työntekijä %(user)s on jättänyt uuden korvaushakemuksen %(event)s:lle."
-
-msgid ""
-"Tax sphere of the invoice items, with the numeric value used in EasyVerein"
-msgstr ""
-"Laskuerien verokenttä, jossa on EasyVerein-ohjelmistossa käytetty numeerinen"
-" arvo"
 
 msgid ""
 "Text visible only by the assigned participant, when 'show text' is checked"

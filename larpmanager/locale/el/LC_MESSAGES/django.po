@@ -3498,6 +3498,9 @@ msgstr "Κάνε κλικ για ανάθεση"
 msgid "Collected votes"
 msgstr "Συλλεγμένες ψήφοι"
 
+msgid "Collective item"
+msgstr "Συλλογικό στοιχείο"
+
 msgid "Configure form:"
 msgstr "Ρύθμιση φόρμας:"
 
@@ -3611,6 +3614,12 @@ msgstr "Κείμενο πολλών γραμμών"
 
 msgid "Multiple choice"
 msgstr "Πολλαπλές επιλογές"
+
+msgid "No users found."
+msgstr "Δεν βρέθηκαν χρήστες."
+
+msgid "Non-profit area"
+msgstr "Τομέας μη κερδοσκοπικών οργανισμών"
 
 msgid "Non-residential"
 msgstr "Χωρίς διαμονή"
@@ -3782,6 +3791,9 @@ msgstr "Ανάλυση ποσού"
 
 msgid "Approval process"
 msgstr "Διαδικασία έγκρισης"
+
+msgid "Asset management"
+msgstr "Διαχείριση περιουσιακών στοιχείων"
 
 msgid "Back to manifest"
 msgstr "Επιστροφή στο manifest"
@@ -4283,6 +4295,9 @@ msgstr "Το προφίλ ολοκληρώθηκε"
 
 msgid "Promotional image"
 msgstr "Προωθητική εικόνα"
+
+msgid "Purpose operation"
+msgstr "Σκοπός λειτουργίας"
 
 msgid "Quests and Traits"
 msgstr "Quest e Trait"
@@ -6369,6 +6384,9 @@ msgstr "Χρησιμοποίησες έναν κωδικό φίλου."
 msgid "Approval %(user)s as %(role)s"
 msgstr "Έγκριση του %(user)s ως %(role)s"
 
+msgid "Commercial business operation"
+msgstr "Εμπορική δραστηριότητα"
+
 msgid "Commit all remaining quantity"
 msgstr "Οριστικοποίηση όλης της υπόλοιπης ποσότητας"
 
@@ -7454,6 +7472,9 @@ msgstr "Ένα σύμβολο περισσότερο ή λιγότερο από 
 
 msgid "Reserved word, please choose another!"
 msgstr "Δεσμευμένη λέξη, διάλεξε κάποια άλλη!"
+
+msgid "SKR42 tax sphere of the invoice items"
+msgstr "SKR42: φορολογική σφαίρα των στοιχείων του τιμολογίου"
 
 msgid "Searching the guides and tutorials..."
 msgstr "Αναζήτηση στους οδηγούς και τα tutorials..."
@@ -10468,11 +10489,6 @@ msgstr ""
 msgid "Hello! Your registration for <b>%(event)s</b> has been confirmed."
 msgstr "Γεια! Η εγγραφή σου για το <b>%(event)s</b> επιβεβαιώθηκε."
 
-msgid "Identifier of the EasyVerein billing account of the invoice items"
-msgstr ""
-"Αναγνωριστικό του λογαριασμού χρέωσης EasyVerein για τα στοιχεία του "
-"τιμολογίου"
-
 msgid "If you think this is an error, get in touch with us to resolve it"
 msgstr ""
 "Αν πιστεύεις ότι πρόκειται για σφάλμα, επικοινώνησε μαζί μας για να το "
@@ -11606,18 +11622,18 @@ msgstr ""
 "Δεν είναι ακόμα στο LARP Radar, έλεγξε την περιγραφή και τις συντεταγμένες: "
 "<b>%(list)s</b>."
 
+msgid ""
+"Number of the EasyVerein billing account of the invoice items (e.g. 43010)"
+msgstr ""
+"Αριθμός του λογαριασμού χρέωσης EasyVerein των στοιχείων του τιμολογίου "
+"(π.χ. 43010)"
+
 #, python-format
 msgid ""
 "Staff member %(user)s submitted a new reimbursement request for %(event)s."
 msgstr ""
 "Το μέλος του προσωπικού %(user)s υπέβαλε νέο αίτημα επιστροφής χρημάτων για "
 "το %(event)s."
-
-msgid ""
-"Tax sphere of the invoice items, with the numeric value used in EasyVerein"
-msgstr ""
-"Φορολογική κατηγορία των στοιχείων του τιμολογίου, με την αριθμητική τιμή "
-"που χρησιμοποιείται στο EasyVerein"
 
 msgid ""
 "Text visible only by the assigned participant, when 'show text' is checked"

@@ -3498,6 +3498,9 @@ msgstr "Klicka för att tilldela"
 msgid "Collected votes"
 msgstr "Erhållna röster"
 
+msgid "Collective item"
+msgstr "Sammanlagd post"
+
 msgid "Configure form:"
 msgstr "Konfigurera formulär:"
 
@@ -3611,6 +3614,12 @@ msgstr "Text på flera rader"
 
 msgid "Multiple choice"
 msgstr "Flera valmöjligheter"
+
+msgid "No users found."
+msgstr "Inga användare hittades."
+
+msgid "Non-profit area"
+msgstr "Ideell sektor"
 
 msgid "Non-residential"
 msgstr "Icke-residentiell"
@@ -3782,6 +3791,9 @@ msgstr "Fördelning av belopp"
 
 msgid "Approval process"
 msgstr "Godkännandeprocess"
+
+msgid "Asset management"
+msgstr "Kapitalförvaltning"
 
 msgid "Back to manifest"
 msgstr "Tillbaka till manifest"
@@ -4283,6 +4295,9 @@ msgstr "Profilen är klar"
 
 msgid "Promotional image"
 msgstr "Kampanjbild"
+
+msgid "Purpose operation"
+msgstr "Syfte och funktion"
 
 msgid "Quests and Traits"
 msgstr "Quest och Trait"
@@ -6369,6 +6384,9 @@ msgstr "Du har använt en vänkod."
 msgid "Approval %(user)s as %(role)s"
 msgstr "Godkännande av %(user)s som %(role)s"
 
+msgid "Commercial business operation"
+msgstr "Kommersiell affärsverksamhet"
+
 msgid "Commit all remaining quantity"
 msgstr "Boka hela återstående kvantiteten"
 
@@ -7453,6 +7471,9 @@ msgstr "En symbol mer eller mindre än förväntat"
 
 msgid "Reserved word, please choose another!"
 msgstr "Reserverat ord, välj ett annat!"
+
+msgid "SKR42 tax sphere of the invoice items"
+msgstr "SKR42 – skatteområde för fakturaposterna"
 
 msgid "Searching the guides and tutorials..."
 msgstr "Söker i guiderna och handledningarna..."
@@ -10274,9 +10295,6 @@ msgstr "Ange vilka karaktärer du helst vill spela"
 msgid "Hello! Your registration for <b>%(event)s</b> has been confirmed."
 msgstr "Hej! Din anmälan till <b>%(event)s</b> har bekräftats."
 
-msgid "Identifier of the EasyVerein billing account of the invoice items"
-msgstr "Identifierare för EasyVereins faktureringskonto för fakturaposterna"
-
 msgid "If you think this is an error, get in touch with us to resolve it"
 msgstr "Om du tror att det här är ett fel, kontakta oss för att lösa det"
 
@@ -11281,18 +11299,17 @@ msgstr ""
 "Inte på LARP Radar än, kontrollera beskrivning och koordinater: "
 "<b>%(list)s</b>."
 
+msgid ""
+"Number of the EasyVerein billing account of the invoice items (e.g. 43010)"
+msgstr ""
+"Nummer på EasyVerein-faktureringskontot för fakturaposterna (t.ex. 43010)"
+
 #, python-format
 msgid ""
 "Staff member %(user)s submitted a new reimbursement request for %(event)s."
 msgstr ""
 "Medarbetaren %(user)s har lämnat in en ny ansökan om ersättning för "
 "%(event)s."
-
-msgid ""
-"Tax sphere of the invoice items, with the numeric value used in EasyVerein"
-msgstr ""
-"Fakturaposterna skatteområde, med det numeriska värdet som används i "
-"EasyVerein"
 
 msgid ""
 "Text visible only by the assigned participant, when 'show text' is checked"
