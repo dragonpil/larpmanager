@@ -4104,6 +4104,9 @@ msgstr "Modo de vista por defecto"
 msgid "Department groups"
 msgstr "Grupos del departamento"
 
+msgid "Department member"
+msgstr "Miembro del departamento"
+
 msgid "Disable Auto save"
 msgstr "Desactivar guardado automático"
 
@@ -4377,6 +4380,9 @@ msgstr "Respuestas: %(count)s"
 
 msgid "Approved character"
 msgstr "Personaje aprobado"
+
+msgid "Association member"
+msgstr "Miembro de la asociación"
 
 msgid "Available versions"
 msgstr "Versiones disponibles"
@@ -16720,6 +16726,15 @@ msgstr ""
 "Se cancelarán todas las inscripciones: se eliminarán las asignaciones de "
 "personajes, los traits, los descuentos y las bonificaciones, y se notificará"
 " a cada participante por email"
+
+msgid ""
+"Association member and department member discounts are applied automatically"
+" to the members of the EasyVerein groups set in the organization "
+"configuration"
+msgstr ""
+"Los descuentos para socios de la asociación y miembros del departamento se "
+"aplican automáticamente a los miembros de los grupos de EasyVerein "
+"configurados en los ajustes de la organización"
 
 msgid ""
 "Below you will find all the features available; you can write a search "

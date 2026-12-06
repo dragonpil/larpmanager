@@ -225,6 +225,11 @@ msgstr ""
 msgid "The sessions for which the discount is available"
 msgstr ""
 
+msgid ""
+"Association member and department member discounts are applied automatically "
+"to the members of the EasyVerein groups set in the organization configuration"
+msgstr ""
+
 msgid "Upload a PDF file or image (JPG, PNG, etc.)"
 msgstr ""
 
@@ -4202,6 +4207,12 @@ msgid "Friend"
 msgstr ""
 
 msgid "Influencer"
+msgstr ""
+
+msgid "Association member"
+msgstr ""
+
+msgid "Department member"
 msgstr ""
 
 msgid "Name of the discount - internal use"
