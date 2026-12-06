@@ -97,7 +97,7 @@ class TestEasyvereinMember(BaseTestCase):
     def test_profile_from_claims(self) -> None:
         """The claims are normalized into profile data."""
         profile = profile_from_claims(_claims())
-        assert profile["member_id"] == "1001"
+        assert (profile["member_id"], profile["contact_id"]) == ("77", "1001")
         assert profile["nickname"] == "Eri"
         assert profile["birth_date"] == date(1990, 5, 17)
         assert profile["groups"] == ["Abteilung A", "Hauptverein", "Orga - Abteilung A"]
@@ -119,6 +119,8 @@ class TestEasyvereinMember(BaseTestCase):
         assert str(self.member.phone_contact) == "+41791234567"
         assert self.member.residence_address == "CH|CH-BE|Bern|3000|Musterweg|12a"
         assert is_easyverein_linked(self.member.id)
+        assert get_member_config(self.member.id, "easyverein_member_id") == "77"
+        assert get_member_config(self.member.id, "easyverein_contact_id") == "1001"
         assert "Hauptverein" in get_easyverein_groups(self.member.id)
         assert self.member.profile
         # Pictures are served only with the API token, not with the login token of the member
@@ -197,7 +199,7 @@ class TestEasyvereinMember(BaseTestCase):
         save_single_config(other, "easyverein_member_id", "2002")
 
         api_member = {
-            "id": 1001,
+            "id": 77,
             "resignationDate": None,
             "memberGroups": [{"memberGroup": {"name": "Hauptverein"}}],
             "_profilePicture": "https://easyverein.com/app/image/2.png",
@@ -220,7 +222,7 @@ class TestEasyvereinMember(BaseTestCase):
             mock_picture.return_value.raw.read.return_value = b"\x89PNG"
             assert sync_easyverein_members() == 1
 
-        assert mock_get_all.call_args.args[1]["id__in"] == "1001,2002"
+        assert mock_get_all.call_args.args[1]["id__in"] == "2002,77"
         self.member.refresh_from_db()
         assert self.member.surname == "Neu"
         assert str(self.member.phone_contact) == "+49307654321"
