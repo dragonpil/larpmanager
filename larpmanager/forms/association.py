@@ -1053,7 +1053,7 @@ class ExeConfigForm(ConfigForm):
             "easyverein_sphere",
             ConfigType.CHAR,
             _("Sphere"),
-            _("Tax sphere of the invoice items (1 non-profit, 2 asset management, 3 purpose operation, 4 business)"),
+            _("Tax sphere of the invoice items, with the numeric value used in EasyVerein"),
         )
 
         self.add_configs(
