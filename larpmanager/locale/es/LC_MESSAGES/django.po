@@ -5402,9 +5402,6 @@ msgstr "Formato de elección no válido"
 msgid "Item area assignments"
 msgstr "Asignaciones de artículos a áreas"
 
-msgid "Login with EasyVerein"
-msgstr "Inicia sesión con EasyVerein"
-
 msgid "Make the request now!"
 msgstr "Haz la solicitud ahora!"
 
@@ -5858,6 +5855,8 @@ msgstr "Mostrar facciones disponibles"
 
 msgid "Sign up to a LARP event"
 msgstr "Apúntate a un evento de LARP"
+msgid "Sign in with easyVerein"
+msgstr "Inicia sesión con easyVerein"
 
 msgid "The ability type's name"
 msgstr "El nombre del tipo de habilidad"

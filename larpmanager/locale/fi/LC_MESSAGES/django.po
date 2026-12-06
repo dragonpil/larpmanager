@@ -5402,9 +5402,6 @@ msgstr "Virheellinen valintaformaatti"
 msgid "Item area assignments"
 msgstr "Tuotteiden alueille osoittamiset"
 
-msgid "Login with EasyVerein"
-msgstr "Kirjaudu sisään EasyVerein-palvelun kautta"
-
 msgid "Make the request now!"
 msgstr "Tee pyyntö nyt!"
 
@@ -5858,6 +5855,8 @@ msgstr "Näytä käytettävissä olevat ryhmittymät"
 
 msgid "Sign up to a LARP event"
 msgstr "Ilmoittaudu LARP-tapahtumaan"
+msgid "Sign in with easyVerein"
+msgstr "Kirjaudu sisään easyVerein-palvelun kautta"
 
 msgid "The ability type's name"
 msgstr "Kykytyypin nimi"
