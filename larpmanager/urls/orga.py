@@ -1976,6 +1976,11 @@ urlpatterns = [
         name="orga_warehouse_items_commit_remaining",
     ),
     path(
+        "<slug:event_slug>/manage/warehouse/items/easyverein/<slug:action>/",
+        views_oms.orga_warehouse_easyverein_loans,
+        name="orga_warehouse_easyverein_loans",
+    ),
+    path(
         "<slug:event_slug>/manage/warehouse/checks/",
         views_oms.orga_warehouse_checks,
         name="orga_warehouse_checks",

@@ -942,6 +942,29 @@ msgid ""
 "replaced by the invoice number"
 msgstr ""
 
+msgid "Inventory"
+msgstr ""
+
+msgid ""
+"If checked, the warehouse items are imported daily from the EasyVerein "
+"inventory, and the items assigned to events can be requested as loans"
+msgstr ""
+
+msgid "Box field"
+msgstr ""
+
+msgid "Row field"
+msgstr ""
+
+msgid "Shelf field"
+msgstr ""
+
+msgid "Shelf board field"
+msgstr ""
+
+msgid "Identifier of the EasyVerein inventory custom field"
+msgstr ""
+
 msgid "Receipts"
 msgstr ""
 
@@ -8508,6 +8531,9 @@ msgid ""
 "inventory."
 msgstr ""
 
+msgid "Import from EasyVerein"
+msgstr ""
+
 msgid "Notes"
 msgstr ""
 
@@ -10175,9 +10201,6 @@ msgstr ""
 msgid "Character Inventories"
 msgstr ""
 
-msgid "Inventory"
-msgstr ""
-
 msgid ""
 "No character inventories created yet. Add an inventory to track items "
 "assigned to characters."
@@ -11100,6 +11123,12 @@ msgid "Commit all remaining quantity"
 msgstr ""
 
 msgid "Assign to areas"
+msgstr ""
+
+msgid "Request loans in EasyVerein"
+msgstr ""
+
+msgid "Return loans in EasyVerein"
 msgstr ""
 
 msgid "Cargo manifest"
@@ -14260,6 +14289,15 @@ msgstr ""
 msgid "Close question of %(member)s"
 msgstr ""
 
+msgid "Items imported from EasyVerein"
+msgstr ""
+
+msgid "removed"
+msgstr ""
+
+msgid "EasyVerein is not reachable, please try again later"
+msgstr ""
+
 msgid "Element"
 msgstr ""
 
@@ -14428,6 +14466,12 @@ msgid "View balances and transfer history for this character inventory"
 msgstr ""
 
 msgid "Photos and videos successfully uploaded!"
+msgstr ""
+
+msgid "Loans requested in EasyVerein"
+msgstr ""
+
+msgid "Loans returned in EasyVerein"
 msgstr ""
 
 msgid "Warehouse quantities already committed for this event"

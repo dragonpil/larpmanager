@@ -1070,6 +1070,29 @@ class ExeConfigForm(ConfigForm):
             _("Instructions shown to participants to pay their invoice; {number} is replaced by the invoice number"),
         )
 
+        if "warehouse" not in self.params["features"]:
+            return
+
+        self.add_configs(
+            "easyverein_inventory",
+            ConfigType.BOOL,
+            _("Inventory"),
+            _(
+                "If checked, the warehouse items are imported daily from the EasyVerein inventory, and the items "
+                "assigned to events can be requested as loans"
+            ),
+        )
+
+        for config_name, label in (
+            ("easyverein_box_field", _("Box field")),
+            ("easyverein_row_field", _("Row field")),
+            ("easyverein_shelf_field", _("Shelf field")),
+            ("easyverein_board_field", _("Shelf board field")),
+        ):
+            self.add_configs(
+                config_name, ConfigType.CHAR, label, _("Identifier of the EasyVerein inventory custom field")
+            )
+
     def set_config_receipts(self) -> None:
         """Configure APS non-fiscal receipt header fields."""
         if "receipts" not in self.params["features"]:
