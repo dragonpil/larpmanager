@@ -106,6 +106,7 @@ from larpmanager.utils.registrations.shared_requests import (
 )
 from larpmanager.utils.registrations.signals import get_reduced_available_count
 from larpmanager.utils.registrations.status import _set_membership_context
+from larpmanager.utils.services.easyverein_discount import EASYVEREIN_DISCOUNT_TYPES
 
 logger = logging.getLogger(__name__)
 
@@ -782,7 +783,13 @@ def discount(request: HttpRequest, event_slug: str) -> JsonResponse:
     # Extract and validate discount code from request
     cod = request.POST.get("cod")
     try:
-        disc = Discount.objects.filter(runs__in=[context["run"]], cod=cod).distinct().get()
+        # EasyVerein member discounts are applied automatically, never by code
+        disc = (
+            Discount.objects.filter(runs__in=[context["run"]], cod=cod)
+            .exclude(typ__in=EASYVEREIN_DISCOUNT_TYPES)
+            .distinct()
+            .get()
+        )
     except ObjectDoesNotExist:
         # Strip CR/LF from the user-supplied code before logging
         safe_cod = str(cod).replace("\r", "").replace("\n", "") if cod else cod

@@ -4101,6 +4101,9 @@ msgstr "Standaard weergavemodus"
 msgid "Department groups"
 msgstr "Afdelingsgroepen"
 
+msgid "Department member"
+msgstr "Medewerker van de afdeling"
+
 msgid "Disable Auto save"
 msgstr "Automatisch opslaan uitschakelen"
 
@@ -4371,6 +4374,9 @@ msgstr "Antwoorden: %(count)s"
 
 msgid "Approved character"
 msgstr "Goedgekeurd karakter"
+
+msgid "Association member"
+msgstr "Lid van de vereniging"
 
 msgid "Available versions"
 msgstr "Beschikbare versies"
@@ -16696,6 +16702,15 @@ msgstr ""
 "Alle inschrijvingen worden geannuleerd: toewijzingen van personages, traits,"
 " kortingen en bonussen worden verwijderd en elke deelnemer krijgt een "
 "melding per e-mail"
+
+msgid ""
+"Association member and department member discounts are applied automatically"
+" to the members of the EasyVerein groups set in the organization "
+"configuration"
+msgstr ""
+"Kortingen voor verenigingsleden en afdelingsleden worden automatisch "
+"toegepast op de leden van de EasyVerein-groepen die in de "
+"organisatieconfiguratie zijn ingesteld"
 
 msgid ""
 "Below you will find all the features available; you can write a search "

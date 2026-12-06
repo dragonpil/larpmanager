@@ -4101,6 +4101,9 @@ msgstr "Oletusnäkymätila"
 msgid "Department groups"
 msgstr "Osastoryhmät"
 
+msgid "Department member"
+msgstr "Laitoksen jäsen"
+
 msgid "Disable Auto save"
 msgstr "Poista automaattinen tallennus käytöstä"
 
@@ -4371,6 +4374,9 @@ msgstr "Vastaukset: %(count)s"
 
 msgid "Approved character"
 msgstr "Hyväksytty hahmo"
+
+msgid "Association member"
+msgstr "Yhdistyksen jäsen"
 
 msgid "Available versions"
 msgstr "Saatavilla olevat versiot"
@@ -16398,6 +16404,15 @@ msgid ""
 msgstr ""
 "Kaikki ilmoittautumiset perutaan: hahmojaot, Traitit, alennukset ja bonukset"
 " poistetaan, ja jokaiselle osallistujalle ilmoitetaan sähköpostitse"
+
+msgid ""
+"Association member and department member discounts are applied automatically"
+" to the members of the EasyVerein groups set in the organization "
+"configuration"
+msgstr ""
+"Yhdistyksen jäsenten ja osastojen jäsenten alennukset sovelletaan "
+"automaattisesti niihin EasyVerein-ryhmien jäseniin, jotka on määritetty "
+"organisaation asetuksissa"
 
 msgid ""
 "Below you will find all the features available; you can write a search "

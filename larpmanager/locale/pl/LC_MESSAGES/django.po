@@ -4101,6 +4101,9 @@ msgstr "Domyślny tryb widoku"
 msgid "Department groups"
 msgstr "Grupy wydziałowe"
 
+msgid "Department member"
+msgstr "Członek wydziału"
+
 msgid "Disable Auto save"
 msgstr "Wyłącz automatyczne zapisywanie"
 
@@ -4371,6 +4374,9 @@ msgstr "Odpowiedzi: %(count)s"
 
 msgid "Approved character"
 msgstr "Zatwierdzona postać"
+
+msgid "Association member"
+msgstr "Członek stowarzyszenia"
 
 msgid "Available versions"
 msgstr "Dostępne wersje"
@@ -16491,6 +16497,15 @@ msgid ""
 msgstr ""
 "Wszystkie rejestracje zostaną anulowane: przypisania postaci, traity, zniżki"
 " i bonusy zostaną usunięte, a każdy uczestnik otrzyma powiadomienie e-mailem"
+
+msgid ""
+"Association member and department member discounts are applied automatically"
+" to the members of the EasyVerein groups set in the organization "
+"configuration"
+msgstr ""
+"Zniżki dla członków stowarzyszenia i pracowników działów są naliczane "
+"automatycznie członkom grup EasyVerein określonych w konfiguracji "
+"organizacji"
 
 msgid ""
 "Below you will find all the features available; you can write a search "

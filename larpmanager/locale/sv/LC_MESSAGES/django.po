@@ -4101,6 +4101,9 @@ msgstr "Standardläge för visning"
 msgid "Department groups"
 msgstr "Avdelningsgrupper"
 
+msgid "Department member"
+msgstr "Medlem av avdelningen"
+
 msgid "Disable Auto save"
 msgstr "Avaktivera automatisk sparning"
 
@@ -4371,6 +4374,9 @@ msgstr "Svar: %(count)s"
 
 msgid "Approved character"
 msgstr "Godkänd karaktär"
+
+msgid "Association member"
+msgstr "Föreningsmedlem"
 
 msgid "Available versions"
 msgstr "Tillgängliga versioner"
@@ -16384,6 +16390,15 @@ msgid ""
 msgstr ""
 "Alla anmälningar kommer att avbrytas: rolltilldelningar, traits, rabatter "
 "och bonusar tas bort, och alla deltagare meddelas via e-post"
+
+msgid ""
+"Association member and department member discounts are applied automatically"
+" to the members of the EasyVerein groups set in the organization "
+"configuration"
+msgstr ""
+"Rabatter för föreningsmedlemmar och avdelningsmedlemmar tillämpas "
+"automatiskt på medlemmarna i de EasyVerein-grupper som angetts i "
+"organisationens inställningar"
 
 msgid ""
 "Below you will find all the features available; you can write a search "
