@@ -5175,6 +5175,9 @@ msgstr "Rechnungsnummernpräfix"
 msgid "Item area assignments"
 msgstr "Zuordnungen von Artikeln zu Bereichen"
 
+msgid "Login with EasyVerein"
+msgstr "Mit EasyVerein anmelden"
+
 msgid "Make the request now!"
 msgstr "Jetzt anfragen!"
 

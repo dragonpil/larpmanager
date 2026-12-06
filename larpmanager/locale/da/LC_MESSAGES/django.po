@@ -5175,6 +5175,9 @@ msgstr "Præfiks til fakturanummer"
 msgid "Item area assignments"
 msgstr "Tildeling af artikler til områder"
 
+msgid "Login with EasyVerein"
+msgstr "Log ind med EasyVerein"
+
 msgid "Make the request now!"
 msgstr "Indsend ansøgningen nu!"
 

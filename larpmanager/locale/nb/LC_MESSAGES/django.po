@@ -5175,6 +5175,9 @@ msgstr "Fakturanummerprefiks"
 msgid "Item area assignments"
 msgstr "Tildeling av varer til områder"
 
+msgid "Login with EasyVerein"
+msgstr "Logg inn med EasyVerein"
+
 msgid "Make the request now!"
 msgstr "Send forespørselen nå!"
 

@@ -5175,6 +5175,9 @@ msgstr "Πρόθεμα αριθμού τιμολογίου"
 msgid "Item area assignments"
 msgstr "Αναθέσεις ειδών σε χώρους"
 
+msgid "Login with EasyVerein"
+msgstr "Σύνδεση μέσω του EasyVerein"
+
 msgid "Make the request now!"
 msgstr "Κάνε το αίτημα τώρα!"
 

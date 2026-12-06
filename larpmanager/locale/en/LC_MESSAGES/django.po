@@ -11609,6 +11609,9 @@ msgstr ""
 msgid "Forgotten your password or username?"
 msgstr ""
 
+msgid "Login with EasyVerein"
+msgstr ""
+
 msgid "Two-Factor Authentication"
 msgstr ""
 

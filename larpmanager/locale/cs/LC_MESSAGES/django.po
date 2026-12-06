@@ -5175,6 +5175,9 @@ msgstr "Předpona čísla faktury"
 msgid "Item area assignments"
 msgstr "Přiřazení položek k oblastem"
 
+msgid "Login with EasyVerein"
+msgstr "Přihlásit se přes EasyVerein"
+
 msgid "Make the request now!"
 msgstr "Vytvoř požadavek nyní!"
 
