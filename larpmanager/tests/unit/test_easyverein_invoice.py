@@ -41,6 +41,7 @@ from larpmanager.utils.services.easyverein_invoice import (
     get_invoice_display,
     get_invoice_state,
     sync_easyverein_payments,
+    sync_member_missing_invoices,
     sync_missing_invoices,
     sync_registration_invoice,
 )
@@ -237,3 +238,10 @@ class TestEasyvereinInvoice(BaseTestCase):
 
         Registration.objects.filter(pk=self.registration.pk).update(cancellation_date="2026-01-01")
         assert sync_missing_invoices() == 0
+
+    def test_missing_invoice_retried_for_member(self) -> None:
+        """The missing invoices of one member are issued, e.g. at login."""
+        Registration.objects.filter(pk=self.registration.pk).update(tot_iscr=210)
+        assert sync_member_missing_invoices(self.registration.member_id) == 1
+        assert get_current_invoice(self._refresh()) is not None
+        assert sync_member_missing_invoices(self.registration.member_id) == 0
