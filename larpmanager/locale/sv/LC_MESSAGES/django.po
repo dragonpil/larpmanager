@@ -5341,6 +5341,9 @@ msgstr "Ogiltigt valformat"
 msgid "Item area assignments"
 msgstr "Tilldelningar av artiklar till områden"
 
+msgid "Login with EasyVerein"
+msgstr "Logga in med EasyVerein"
+
 msgid "Make the request now!"
 msgstr "Gör begäran nu!"
 

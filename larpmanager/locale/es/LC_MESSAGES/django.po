@@ -5341,6 +5341,9 @@ msgstr "Formato de elección no válido"
 msgid "Item area assignments"
 msgstr "Asignaciones de artículos a áreas"
 
+msgid "Login with EasyVerein"
+msgstr "Inicia sesión con EasyVerein"
+
 msgid "Make the request now!"
 msgstr "Haz la solicitud ahora!"
 

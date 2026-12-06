@@ -5341,6 +5341,9 @@ msgstr "Virheellinen valintaformaatti"
 msgid "Item area assignments"
 msgstr "Tuotteiden alueille osoittamiset"
 
+msgid "Login with EasyVerein"
+msgstr "Kirjaudu sisään EasyVerein-palvelun kautta"
+
 msgid "Make the request now!"
 msgstr "Tee pyyntö nyt!"
 
