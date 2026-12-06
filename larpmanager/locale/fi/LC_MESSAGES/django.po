@@ -4098,6 +4098,9 @@ msgstr "Mukautettu otsikon fontti"
 msgid "Default view mode"
 msgstr "Oletusnäkymätila"
 
+msgid "Department groups"
+msgstr "Osastoryhmät"
+
 msgid "Disable Auto save"
 msgstr "Poista automaattinen tallennus käytöstä"
 
@@ -5112,6 +5115,9 @@ msgstr "Tee pyyntö nyt!"
 msgid "Manage warehouse tags"
 msgstr "Hallitse varaston tunnisteita"
 
+msgid "Managed in EasyVerein"
+msgstr "Hallinnoidaan EasyVerein-ohjelmistossa"
+
 msgid "No organization found"
 msgstr "Organisaatiota ei löytynyt"
 
@@ -5740,6 +5746,9 @@ msgstr "%(used)s / %(total)s käytetty"
 
 msgid "After saving, add another"
 msgstr "Tallenna ja lisää toinen"
+
+msgid "Association member groups"
+msgstr "Yhdistyksen jäsenryhmät"
 
 msgid "Buy the selected ability?"
 msgstr "Haluatko ostaa valitun kyvyn?"
@@ -11634,6 +11643,11 @@ msgstr ""
 "Odotuslistalla olevien henkilöiden enimmäismäärä (aseta 0:ksi rajattomaksi)"
 
 msgid ""
+"Names of the EasyVerein member groups of this department, separated by "
+"commas"
+msgstr "Tämän osaston EasyVerein-jäsenryhmien nimet, pilkuilla erotettuina"
+
+msgid ""
 "No texts have been created yet. Use the button above to add a new event "
 "text."
 msgstr ""
@@ -16467,6 +16481,14 @@ msgstr ""
 "Jos emme saa sinulta yhteydenottoa, oletamme, että et ole enää kiinnostunut "
 "osallistumaan. Ilmoittautumisesi peruutetaan, jotta voimme tarjota paikan "
 "muille osallistujille."
+
+msgid ""
+"Names of the EasyVerein member groups of association members, separated by "
+"commas. If empty, every linked member who has not resigned is an association"
+" member"
+msgstr ""
+"EasyVerein-jäsenryhmien nimet, erotettuina pilkuilla. Jos kenttä on tyhjä, "
+"jokainen linkitetty jäsen, joka ei ole eronnut, on yhdistyksen jäsen"
 
 msgid ""
 "Indicate the minimum number of options a form field must have to hide the "

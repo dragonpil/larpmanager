@@ -4098,6 +4098,9 @@ msgstr "Police de titre personnalisée"
 msgid "Default view mode"
 msgstr "Mode d'affichage par défaut"
 
+msgid "Department groups"
+msgstr "Groupes de départements"
+
 msgid "Disable Auto save"
 msgstr "Désactiver l'enregistrement automatique"
 
@@ -5112,6 +5115,9 @@ msgstr "Soumets ta demande maintenant!"
 msgid "Manage warehouse tags"
 msgstr "Gère les étiquettes de l’entrepôt"
 
+msgid "Managed in EasyVerein"
+msgstr "Géré dans EasyVerein"
+
 msgid "No organization found"
 msgstr "Aucune organisation trouvée"
 
@@ -5740,6 +5746,9 @@ msgstr "%(used)s / %(total)s utilisés"
 
 msgid "After saving, add another"
 msgstr "Après l'enregistrement, ajoute-en un autre"
+
+msgid "Association member groups"
+msgstr "Groupes membres de l'association"
 
 msgid "Buy the selected ability?"
 msgstr "Acheter la compétence sélectionnée ?"
@@ -11939,6 +11948,13 @@ msgstr ""
 "0 pour un nombre illimité)"
 
 msgid ""
+"Names of the EasyVerein member groups of this department, separated by "
+"commas"
+msgstr ""
+"Les noms des groupes membres d'EasyVerein de ce département, séparés par des"
+" virgules"
+
+msgid ""
 "No texts have been created yet. Use the button above to add a new event "
 "text."
 msgstr ""
@@ -16899,6 +16915,15 @@ msgstr ""
 "Si on n'a pas de tes nouvelles, on supposera que tu n'es plus intéressé(e) à"
 " participer. Ton inscription sera annulée pour laisser la place à d'autres "
 "participants."
+
+msgid ""
+"Names of the EasyVerein member groups of association members, separated by "
+"commas. If empty, every linked member who has not resigned is an association"
+" member"
+msgstr ""
+"Noms des groupes membres d'EasyVerein, séparés par des virgules. Si ce champ"
+" est vide, tous les membres associés qui n'ont pas démissionné sont "
+"considérés comme membres de l'association."
 
 msgid ""
 "Indicate the minimum number of options a form field must have to hide the "

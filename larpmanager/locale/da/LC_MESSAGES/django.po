@@ -4098,6 +4098,9 @@ msgstr "Brugerdefineret titel-skrifttype"
 msgid "Default view mode"
 msgstr "Standardvisningstilstand"
 
+msgid "Department groups"
+msgstr "Afdelingsgrupper"
+
 msgid "Disable Auto save"
 msgstr "Deaktivér automatisk lagring"
 
@@ -5112,6 +5115,9 @@ msgstr "Indsend ansøgningen nu!"
 msgid "Manage warehouse tags"
 msgstr "Administrer lager-tags"
 
+msgid "Managed in EasyVerein"
+msgstr "Administreres i EasyVerein"
+
 msgid "No organization found"
 msgstr "Ingen organisation fundet"
 
@@ -5740,6 +5746,9 @@ msgstr "%(used)s / %(total)s brugt"
 
 msgid "After saving, add another"
 msgstr "Tilføj en mere efter gemning"
+
+msgid "Association member groups"
+msgstr "Foreningens medlemsgrupper"
 
 msgid "Buy the selected ability?"
 msgstr "Køb den valgte evne?"
@@ -11548,6 +11557,12 @@ msgid ""
 msgstr "Maksimalt antal personer på ventelisten (sæt til 0 for ubegrænset)"
 
 msgid ""
+"Names of the EasyVerein member groups of this department, separated by "
+"commas"
+msgstr ""
+"Navnene på EasyVerein-medlemsgrupperne i denne afdeling, adskilt med kommaer"
+
+msgid ""
 "No texts have been created yet. Use the button above to add a new event "
 "text."
 msgstr ""
@@ -16380,6 +16395,15 @@ msgstr ""
 "Hvis vi ikke hører fra dig, går vi ud fra, at du ikke længere er "
 "interesseret i at deltage. Din tilmelding vil blive annulleret for at give "
 "plads til andre deltagere."
+
+msgid ""
+"Names of the EasyVerein member groups of association members, separated by "
+"commas. If empty, every linked member who has not resigned is an association"
+" member"
+msgstr ""
+"Navnene på foreningens EasyVerein-medlemsgrupper, adskilt med kommaer. Hvis "
+"feltet er tomt, er alle tilknyttede medlemmer, der ikke har meldt sig ud, "
+"medlemmer af foreningen"
 
 msgid ""
 "Indicate the minimum number of options a form field must have to hide the "

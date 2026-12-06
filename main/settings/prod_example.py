@@ -92,6 +92,8 @@ if _easyverein_client_id and _easyverein_secret:
                 'secret': _easyverein_secret,
                 'settings': {
                     'server_url': 'https://easyverein.com/oauth2/.well-known/openid-configuration',
+                    # myself and custom carry member id, groups and profile data used by the easyverein feature
+                    'scope': ['openid', 'profile', 'myself', 'custom'],
                 },
             },
         ],
