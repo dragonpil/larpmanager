@@ -353,6 +353,9 @@ msgstr "Arrangement"
 msgid "Field"
 msgstr "Felt"
 
+msgid "Flags"
+msgstr "Flagg"
+
 msgctxt "event"
 msgid "Genre"
 msgstr "Sjanger"
@@ -832,6 +835,9 @@ msgstr "Stemmegivning"
 
 msgid "member"
 msgstr "medlem"
+
+msgid "API URL"
+msgstr "API-URL"
 
 msgid "Ability"
 msgstr "Evne"
@@ -1530,6 +1536,9 @@ msgstr "betalinger"
 msgid "--- Empty"
 msgstr "--- Tom"
 
+msgid "API token"
+msgstr "API-token"
+
 msgid "Abilities"
 msgstr "Evner"
 
@@ -1925,6 +1934,9 @@ msgstr "Leveranser"
 
 msgid "Easter egg"
 msgstr "Påskeegg"
+
+msgid "EasyVerein"
+msgstr "EasyVerein"
 
 msgid "Edit dates"
 msgstr "Rediger datoer"
@@ -2508,6 +2520,9 @@ msgstr "Dine arrangementer"
 msgid "collections"
 msgstr "innsamlinger"
 
+msgid "unsubscribe"
+msgstr "avmeld"
+
 msgid "A4 landscape"
 msgstr "A4 liggende"
 
@@ -2594,6 +2609,9 @@ msgstr "Skjemadelen"
 
 msgid "Full payment"
 msgstr "Full betaling"
+
+msgid "Guild invite"
+msgstr "Invitasjon til klan"
 
 #, python-format
 msgid "Hi %(name)s,"
@@ -4306,6 +4324,9 @@ msgstr "Billettens navn"
 msgid "Total collection:"
 msgstr "Total innsamling:"
 
+msgid "Unknown character"
+msgstr "Ukjent tegn"
+
 msgid "Your character is"
 msgstr "Karakteren din er"
 
@@ -4495,6 +4516,9 @@ msgstr "Registrerings-e-post"
 
 msgid "Registrations open"
 msgstr "Registreringene er åpne"
+
+msgid "Removed from guild"
+msgstr "Fjernet fra klanen"
 
 msgid "Request submitted:"
 msgstr "Innsendt forespørsel:"
@@ -6379,6 +6403,9 @@ msgstr "Aktiver nye plattformfunksjoner"
 
 msgid "Already existing relationship!"
 msgstr "Allerede eksisterende forhold!"
+
+msgid "Base URL of the EasyVerein API"
+msgstr "Grunn-URL for EasyVerein-API-et"
 
 msgid "Character Inventory Pool Types"
 msgstr "Typer av karakterinventar-pool"
@@ -8813,6 +8840,9 @@ msgstr "Minimumsalder for medlemmer (la stå tomt for ingen grense)."
 
 msgid "No members have self-assessed this competence yet."
 msgstr "Ingen medlemmer har foreløpig vurdert denne kompetansen selv."
+
+msgid "Now you can configure the connection to EasyVerein"
+msgstr "Nå kan du konfigurere tilkoblingen til EasyVerein"
 
 #, python-format
 msgid "Pay %(amount)s%(currency)s within %(counter)s days"
@@ -12496,6 +12526,13 @@ msgstr ""
 "miniatyrversjonen."
 
 msgid ""
+"Integration with EasyVerein for members, discounts, invoices, inventory and "
+"calendar"
+msgstr ""
+"Integrasjon med EasyVerein for medlemmer, rabatter, fakturaer, "
+"lagerbeholdning og kalender"
+
+msgid ""
 "Lets participants submit character preferences, then finds the optimal "
 "overall match"
 msgstr ""
@@ -14834,6 +14871,13 @@ msgid ""
 msgstr ""
 "Takk for at du har sendt inn medlemssøknaden din. Dine påmeldinger til "
 "arrangementene er foreløpig bekreftet."
+
+msgid ""
+"Token generated in the EasyVerein API settings. It is stored encrypted, "
+"leave empty to keep the current one"
+msgstr ""
+"Token generert i innstillingene for EasyVerein API. Det lagres kryptert; la "
+"feltet stå tomt for å beholde det nåværende tokenet"
 
 msgid ""
 "Upload a custom font file for page titles to match your organization's "

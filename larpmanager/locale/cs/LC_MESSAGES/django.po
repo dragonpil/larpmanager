@@ -353,6 +353,9 @@ msgstr "Událost"
 msgid "Field"
 msgstr "Pole"
 
+msgid "Flags"
+msgstr "Vlajky"
+
 msgctxt "event"
 msgid "Genre"
 msgstr "Žánr"
@@ -832,6 +835,9 @@ msgstr "Hlasování"
 
 msgid "member"
 msgstr "člen"
+
+msgid "API URL"
+msgstr "URL rozhraní API"
 
 msgid "Ability"
 msgstr "Dovednost"
@@ -1530,6 +1536,9 @@ msgstr "platby"
 msgid "--- Empty"
 msgstr "--- Prázdný"
 
+msgid "API token"
+msgstr "Token API"
+
 msgid "Abilities"
 msgstr "Schopnosti"
 
@@ -1925,6 +1934,9 @@ msgstr "Dodávky"
 
 msgid "Easter egg"
 msgstr "Easter egg"
+
+msgid "EasyVerein"
+msgstr "EasyVerein"
 
 msgid "Edit dates"
 msgstr "Upravit data"
@@ -2508,6 +2520,9 @@ msgstr "Tvé události"
 msgid "collections"
 msgstr "sbírky"
 
+msgid "unsubscribe"
+msgstr "odhlásit se"
+
 msgid "A4 landscape"
 msgstr "A4 na šířku"
 
@@ -2594,6 +2609,9 @@ msgstr "Sekce formuláře"
 
 msgid "Full payment"
 msgstr "Úplná platba"
+
+msgid "Guild invite"
+msgstr "Pozvánka do cechu"
 
 #, python-format
 msgid "Hi %(name)s,"
@@ -4306,6 +4324,9 @@ msgstr "Název vstupenky"
 msgid "Total collection:"
 msgstr "Celková sbírka:"
 
+msgid "Unknown character"
+msgstr "Neznámý znak"
+
 msgid "Your character is"
 msgstr "Tvoje postava je"
 
@@ -4495,6 +4516,9 @@ msgstr "Registrační e-mail"
 
 msgid "Registrations open"
 msgstr "Registrace jsou otevřeny"
+
+msgid "Removed from guild"
+msgstr "Vyloučen z cechu"
 
 msgid "Request submitted:"
 msgstr "Odeslana žádost:"
@@ -6379,6 +6403,9 @@ msgstr "Aktivuj nové funkce platformy"
 
 msgid "Already existing relationship!"
 msgstr "Již existující vztah!"
+
+msgid "Base URL of the EasyVerein API"
+msgstr "Základní URL rozhraní API EasyVerein"
 
 msgid "Character Inventory Pool Types"
 msgstr "Typy Poolů inventáře postav"
@@ -8812,6 +8839,9 @@ msgstr "Minimální věk členů (pro žádný limit nech prázdné)."
 
 msgid "No members have self-assessed this competence yet."
 msgstr "Žádný člen zatím tuto kompetenci sám nehodnotil."
+
+msgid "Now you can configure the connection to EasyVerein"
+msgstr "Nyní můžete nastavit připojení k EasyVerein"
 
 #, python-format
 msgid "Pay %(amount)s%(currency)s within %(counter)s days"
@@ -12312,6 +12342,13 @@ msgstr ""
 "náhledu."
 
 msgid ""
+"Integration with EasyVerein for members, discounts, invoices, inventory and "
+"calendar"
+msgstr ""
+"Propojení s aplikací EasyVerein pro správu členů, slev, faktur, skladových "
+"zásob a kalendáře"
+
+msgid ""
 "Lets participants submit character preferences, then finds the optimal "
 "overall match"
 msgstr ""
@@ -14627,6 +14664,14 @@ msgid ""
 msgstr ""
 "Děkujeme za podání tvé žádosti o členství. Tvoje registrace na akce jsou "
 "prozatímně potvrzeny."
+
+msgid ""
+"Token generated in the EasyVerein API settings. It is stored encrypted, "
+"leave empty to keep the current one"
+msgstr ""
+"Token vygenerovaný v nastavení API služby EasyVerein. Je uložen v "
+"zašifrované podobě; pokud chcete zachovat aktuální token, ponechte toto pole"
+" prázdné."
 
 msgid ""
 "Upload a custom font file for page titles to match your organization's "

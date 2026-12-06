@@ -97,6 +97,9 @@ msgstr ""
 msgid "Free donation"
 msgstr ""
 
+msgid "Available"
+msgstr ""
+
 msgid "Registrations on external link"
 msgstr ""
 
@@ -853,6 +856,23 @@ msgstr ""
 msgid "Signing algorithm for the JWT token (default: HS256)."
 msgstr ""
 
+msgid "EasyVerein"
+msgstr ""
+
+msgid "API URL"
+msgstr ""
+
+msgid "Base URL of the EasyVerein API"
+msgstr ""
+
+msgid "API token"
+msgstr ""
+
+msgid ""
+"Token generated in the EasyVerein API settings. It is stored encrypted, "
+"leave empty to keep the current one"
+msgstr ""
+
 msgid "Receipts"
 msgstr ""
 
@@ -991,9 +1011,6 @@ msgid "You have exceeded the maximum number of selectable options"
 msgstr ""
 
 msgid "You have exceeded the maximum text length"
-msgstr ""
-
-msgid "Available"
 msgstr ""
 
 msgid "Option no longer available"
@@ -1343,9 +1360,9 @@ msgid "Patron / Reduced"
 msgstr ""
 
 msgid ""
-"The ratio between reduced and patron tickets, multiplied by 10. Example: 10 -"
-"> 1 reduced ticket for 1 patron ticket. 20 -> 2 reduced tickets for 1 patron "
-"ticket. 5 -> 1 reduced ticket for 2 patron tickets"
+"The ratio between reduced and patron tickets, multiplied by 10. Example: 10 "
+"-> 1 reduced ticket for 1 patron ticket. 20 -> 2 reduced tickets for 1 "
+"patron ticket. 5 -> 1 reduced ticket for 2 patron tickets"
 msgstr ""
 
 msgid "Count unpaid tickets"
@@ -12219,6 +12236,14 @@ msgstr ""
 msgid "Players can now create guilds for the event"
 msgstr ""
 
+msgid ""
+"Integration with EasyVerein for members, discounts, invoices, inventory and "
+"calendar"
+msgstr ""
+
+msgid "Now you can configure the connection to EasyVerein"
+msgstr ""
+
 msgid "Manage the main settings of the organization"
 msgstr ""
 
@@ -12722,6 +12747,9 @@ msgid "Fields"
 msgstr ""
 
 msgid "No elements are currently available"
+msgstr ""
+
+msgid "Unknown character"
 msgstr ""
 
 msgid "Hidden character"
@@ -13390,6 +13418,9 @@ msgstr ""
 msgid "Plot Roles"
 msgstr ""
 
+msgid "unsubscribe"
+msgstr ""
+
 #, python-format
 msgid ""
 "If you are not interested in further communications from us, please %(link)s."
@@ -14016,6 +14047,9 @@ msgid "Symbols for date of birth do not match (check exact date)"
 msgstr ""
 
 msgid "Place of birth not included in the ISTAT list"
+msgstr ""
+
+msgid "Flags"
 msgstr ""
 
 msgid "Registration completed successfully!"
@@ -14663,6 +14697,9 @@ msgstr ""
 msgid "This character is already a member or has a pending invite"
 msgstr ""
 
+msgid "Guild invite"
+msgstr ""
+
 #, python-format
 msgid ""
 "You have been invited to join the guild %(guild)s with your character "
@@ -14703,6 +14740,9 @@ msgid "Invite declined"
 msgstr ""
 
 msgid "Cannot kick the last admin of the guild"
+msgstr ""
+
+msgid "Removed from guild"
 msgstr ""
 
 #, python-format

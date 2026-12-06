@@ -353,6 +353,9 @@ msgstr "Evento"
 msgid "Field"
 msgstr "Campo"
 
+msgid "Flags"
+msgstr "Bandeiras"
+
 msgctxt "event"
 msgid "Genre"
 msgstr "Género"
@@ -832,6 +835,9 @@ msgstr "Votação"
 
 msgid "member"
 msgstr "membro"
+
+msgid "API URL"
+msgstr "URL da API"
 
 msgid "Ability"
 msgstr "Habilidade"
@@ -1530,6 +1536,9 @@ msgstr "pagamentos"
 msgid "--- Empty"
 msgstr "--- Vazio"
 
+msgid "API token"
+msgstr "Token da API"
+
 msgid "Abilities"
 msgstr "Habilidades"
 
@@ -1925,6 +1934,9 @@ msgstr "Entregas"
 
 msgid "Easter egg"
 msgstr "Easter egg"
+
+msgid "EasyVerein"
+msgstr "EasyVerein"
 
 msgid "Edit dates"
 msgstr "Editar datas"
@@ -2508,6 +2520,9 @@ msgstr "Os teus eventos"
 msgid "collections"
 msgstr "coletas"
 
+msgid "unsubscribe"
+msgstr "cancelar subscrição"
+
 msgid "A4 landscape"
 msgstr "A4 horizontal"
 
@@ -2594,6 +2609,9 @@ msgstr "Secção do formulário"
 
 msgid "Full payment"
 msgstr "Pagamento integral"
+
+msgid "Guild invite"
+msgstr "Convite para a guilda"
 
 #, python-format
 msgid "Hi %(name)s,"
@@ -4306,6 +4324,9 @@ msgstr "Nome do bilhete"
 msgid "Total collection:"
 msgstr "Total da coleta:"
 
+msgid "Unknown character"
+msgstr "Caractere desconhecido"
+
 msgid "Your character is"
 msgstr "A tua personagem é"
 
@@ -4495,6 +4516,9 @@ msgstr "E-mail de inscrição"
 
 msgid "Registrations open"
 msgstr "Inscrições abertas"
+
+msgid "Removed from guild"
+msgstr "Fui expulso da guilda"
 
 msgid "Request submitted:"
 msgstr "Pedido enviado:"
@@ -6379,6 +6403,9 @@ msgstr "Ativa novas funcionalidades da plataforma"
 
 msgid "Already existing relationship!"
 msgstr "A relação já existe!"
+
+msgid "Base URL of the EasyVerein API"
+msgstr "URL base da API do EasyVerein"
 
 msgid "Character Inventory Pool Types"
 msgstr "Tipos de Pools de inventário de personagens"
@@ -8815,6 +8842,9 @@ msgstr "Idade mínima dos membros (deixa em branco para não definir limite)."
 
 msgid "No members have self-assessed this competence yet."
 msgstr "Ainda nenhum membro autoavaliou esta competência."
+
+msgid "Now you can configure the connection to EasyVerein"
+msgstr "Agora já podes configurar a ligação ao EasyVerein"
 
 #, python-format
 msgid "Pay %(amount)s%(currency)s within %(counter)s days"
@@ -12607,6 +12637,13 @@ msgstr ""
 " em miniatura."
 
 msgid ""
+"Integration with EasyVerein for members, discounts, invoices, inventory and "
+"calendar"
+msgstr ""
+"Integração com o EasyVerein para gestores, descontos, faturas, inventário e "
+"calendário"
+
+msgid ""
 "Lets participants submit character preferences, then finds the optimal "
 "overall match"
 msgstr ""
@@ -14946,6 +14983,13 @@ msgid ""
 msgstr ""
 "Obrigado por submeteres o teu pedido de adesão. As tuas inscrições em "
 "eventos estão provisoriamente confirmadas."
+
+msgid ""
+"Token generated in the EasyVerein API settings. It is stored encrypted, "
+"leave empty to keep the current one"
+msgstr ""
+"Token gerado nas definições da API do EasyVerein. É guardado encriptado; "
+"deixa em branco para manter o atual"
 
 msgid ""
 "Upload a custom font file for page titles to match your organization's "
