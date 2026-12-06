@@ -1185,6 +1185,9 @@ msgstr "Lavorazione"
 msgid "Writing"
 msgstr "Scrittura"
 
+msgid "removed"
+msgstr "rimosso"
+
 msgid "Accepted"
 msgstr "Accettato"
 
@@ -1575,6 +1578,9 @@ msgstr "Partecipante"
 msgid "Available"
 msgstr "Disponibili"
 
+msgid "Box field"
+msgstr "Campo \"Box\""
+
 msgid "Campaign:"
 msgstr "Campagna:"
 
@@ -1766,6 +1772,9 @@ msgstr "Residenza"
 
 msgid "Return as"
 msgstr "Restituisci in"
+
+msgid "Row field"
+msgstr "Campo riga"
 
 msgid "Set quest"
 msgstr "Imposta Quest"
@@ -2474,6 +2483,9 @@ msgstr "Invia e-mail"
 
 msgid "Send emails"
 msgstr "Invia email"
+
+msgid "Shelf field"
+msgstr "Campo \"Shelf\""
 
 msgid "Shorten URL"
 msgstr "Accorcia URL"
@@ -4330,6 +4342,9 @@ msgstr "Opzioni selezionate:"
 msgid "Set progress step"
 msgstr "Imposta la fase di avanzamento"
 
+msgid "Shelf board field"
+msgstr "Campo del ripiano"
+
 msgid "Show availability"
 msgstr "Mostra disponibilità"
 
@@ -5318,6 +5333,9 @@ msgstr "Vai al casting per:"
 msgid "How can we contact you"
 msgstr "Come possiamo contattarti"
 
+msgid "Import from EasyVerein"
+msgstr "Importa da EasyVerein"
+
 #, python-format
 msgid "Invalid CSS: %(error)s"
 msgstr "CSS non valido: %(error)s"
@@ -6013,6 +6031,9 @@ msgstr "Iscrizioni non ancora aperte"
 msgid "Regular participant ticket"
 msgstr "Biglietto normale da partecipante"
 
+msgid "Return loans in EasyVerein"
+msgstr "Restituisci i prestiti su EasyVerein"
+
 msgid "Select one or more options"
 msgstr "Seleziona una o più opzioni"
 
@@ -6172,6 +6193,9 @@ msgstr "Rimborso per %(registration)s"
 msgid "Registration form questions"
 msgstr "Domande sul modulo di registrazione"
 
+msgid "Request loans in EasyVerein"
+msgstr "Richiedi prestiti su EasyVerein"
+
 msgid "Set up dynamic installments"
 msgstr "Imposta le rate dinamiche"
 
@@ -6266,6 +6290,9 @@ msgstr "Vai al cruscotto dell'organizzazione"
 #, python-format
 msgid "Invitation sent to %(email)s"
 msgstr "Invito inviato a %(email)s"
+
+msgid "Loans returned in EasyVerein"
+msgstr "Prestiti restituiti su EasyVerein"
 
 msgid "Manage modules for workshops"
 msgstr "Gestisci i moduli per i workshop"
@@ -6363,6 +6390,9 @@ msgstr "Funzionalità %(name)s disattivata!"
 
 msgid "I Understand - Access Content"
 msgstr "Capisco - Accedi al contenuto"
+
+msgid "Loans requested in EasyVerein"
+msgstr "Prestiti richiesti su EasyVerein"
 
 msgid "Membership Application Status"
 msgstr "Stato della richiesta di iscrizione"
@@ -6496,6 +6526,9 @@ msgstr "Se selezionato, i soci possono votare."
 
 msgid "Invalid code, please try again"
 msgstr "Codice non valido, riprova"
+
+msgid "Items imported from EasyVerein"
+msgstr "Elementi importati da EasyVerein"
 
 msgid "Manage all guilds of the event"
 msgstr "Gestisci tutte le gilde dell'evento"
@@ -8974,11 +9007,17 @@ msgid "Complete the setup to unlock full platform features"
 msgstr ""
 "Completa la configurazione per sbloccare tutte le funzioni della piattaforma"
 
+msgid "EasyVerein is not reachable, please try again later"
+msgstr "EasyVerein non è raggiungibile, riprova più tardi"
+
 msgid "Enter a song you want to dedicate to your character"
 msgstr "Inserisci una canzone che vuoi dedicare al tuo personaggio"
 
 msgid "Enter the 6-digit code from your authenticator app."
 msgstr "Inserisci il codice a 6 cifre dalla tua app Autenticatore."
+
+msgid "Identifier of the EasyVerein inventory custom field"
+msgstr "Identificatore del campo personalizzato dell'inventario di EasyVerein"
 
 msgid "If enabled, automatically show shortcuts on mobile."
 msgstr "Se abilitato, mostra automaticamente le scorciatoie su mobile."
@@ -16483,6 +16522,14 @@ msgstr ""
 "Genera un codice QR univoco per ogni registrazione e permette allo staff di "
 "scansionarlo sul posto per segnare i partecipanti come presenti, funzionando"
 " offline con sincronizzazione automatica"
+
+msgid ""
+"If checked, the warehouse items are imported daily from the EasyVerein "
+"inventory, and the items assigned to events can be requested as loans"
+msgstr ""
+"Se questa opzione è selezionata, gli articoli del magazzino vengono "
+"importati ogni giorno dall’inventario di EasyVerein e gli articoli assegnati"
+" agli eventi possono essere richiesti in prestito"
 
 msgid ""
 "If the first name shown on your documents is different from the one you "
