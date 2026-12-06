@@ -26,7 +26,7 @@ from unittest.mock import MagicMock, patch
 from django.core.cache import cache
 from django.test import override_settings
 
-from larpmanager.cache.config import get_association_config, get_config, reset_association_configs
+from larpmanager.cache.config import get_association_config, get_config, reset_association_configs, save_single_config
 from larpmanager.cache.feature import reset_association_features
 from larpmanager.models.base import Feature
 from larpmanager.tests.unit.base import BaseTestCase
@@ -184,3 +184,14 @@ class TestEasyvereinInstanceToken(BaseTestCase):
             client = EasyvereinClient(self.association.id)
         assert client.token == "own-token"
         assert not client.instance_token
+
+
+class TestEasyvereinBaseUrl(BaseTestCase):
+    """Test the API URL saved through the config form."""
+
+    def test_collapsed_scheme_slashes_restored(self) -> None:
+        """The config form turns https://host into https:/host; the client restores it."""
+        association = self.get_association()
+        save_easyverein_token(association.id, "token")
+        save_single_config(association, "easyverein_api_url", "https:/easyverein.com/api/v2.0/")
+        assert EasyvereinClient(association.id).base_url == "https://easyverein.com/api/v2.0"
