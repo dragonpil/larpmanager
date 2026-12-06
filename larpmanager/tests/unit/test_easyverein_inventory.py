@@ -164,10 +164,10 @@ class TestEasyvereinInventory(BaseTestCase):
         assert payload["parentInventoryObject"] == 2
         assert payload["borrowAddress"] == 77
         assert payload["quantity"] == 3
-        assert payload["state"] == "Inquiry"
+        assert payload["state"] == "inquiry"
         assert (payload["borrowingDate"], payload["returnDate"]) == ("2027-05-01", "2027-05-03")
 
         assert return_easyverein_loans(event) == 1
-        assert self.patches == [("lending/901", {"state": "Returned"})]
+        assert self.patches == [("lending/901", {"state": "returned"})]
         assert not EasyvereinLink.objects.filter(kind=LINK_LENDING).exists()
         assert EasyvereinLink.objects.filter(kind=LINK_ITEM).count() == 3

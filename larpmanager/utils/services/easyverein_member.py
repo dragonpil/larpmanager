@@ -113,6 +113,15 @@ def _country_code(name: str | None) -> str:
     return _country_codes().get(name.strip().lower(), "")
 
 
+def country_name(code: str | None) -> str:
+    """Return the German name of a country ISO alpha-2 code, as EasyVerein stores countries."""
+    country = pycountry.countries.get(alpha_2=(code or "").upper()) if code else None
+    if not country:
+        return code or ""
+    german = gettext.translation("iso3166-1", pycountry.LOCALES_DIR, languages=["de"], fallback=True)
+    return german.gettext(country.name)
+
+
 @cache
 def _subdivision_names(country_code: str) -> list[tuple[str, set[str]]]:
     """Return the subdivisions of a country with their lowercase names in English, German, French and Italian."""
