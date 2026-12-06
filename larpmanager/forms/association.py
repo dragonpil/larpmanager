@@ -1084,8 +1084,8 @@ class ExeConfigForm(ConfigForm):
             ConfigType.CHAR,
             _("Calendar"),
             _(
-                "Identifier of the EasyVerein calendar of the department. If set, the visible sessions are "
-                "published there, and updated or removed when they change"
+                "Name, short name or identifier of the EasyVerein calendar of the department. If set, the "
+                "visible sessions are published there, and updated or removed when they change"
             ),
         )
 
