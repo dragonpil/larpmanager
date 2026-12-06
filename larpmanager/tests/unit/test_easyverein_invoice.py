@@ -31,6 +31,7 @@ from larpmanager.cache.config import get_member_config, save_single_config
 from larpmanager.cache.feature import reset_association_features
 from larpmanager.models.accounting import AccountingItemDiscount, AccountingItemPayment, Discount, DiscountType
 from larpmanager.models.base import Feature
+from larpmanager.models.member import Member
 from larpmanager.models.registration import Registration, RegistrationTicket
 from larpmanager.tests.unit.base import BaseTestCase
 from larpmanager.utils.services.easyverein import EasyvereinClient, save_easyverein_token
@@ -154,7 +155,8 @@ class TestEasyvereinInvoice(BaseTestCase):
         assert self.fake.paths() == ["contact-details", "invoice/create-invoice"] + ["invoice/create-invoice"] * 2
         cancellation = self.fake.posts[2][1]
         assert cancellation["canceledInvoice"] == 502
-        assert cancellation["totalPrice"] == -210.0
+        assert (cancellation["kind"], cancellation["totalPrice"]) == ("cancel", 210.0)
+        assert all(item["unitPrice"] > 0 for item in cancellation["invoiceItems"])
         assert self.fake.posts[3][1]["totalPrice"] == 200.0
         state = get_invoice_state(self._refresh())
         assert [invoice.get("cancelled", False) for invoice in state["invoices"]] == [True, False]
@@ -192,6 +194,23 @@ class TestEasyvereinInvoice(BaseTestCase):
         assert display["number"] == f"IDM-{self.registration.id}-1"
         assert display["open"] == Decimal(200)
         assert display["payment_info"] == f"IBAN DE00, reference IDM-{self.registration.id}-1"
+
+    def test_guest_contact(self) -> None:
+        """A guest contact is created from the profile, with the country name as EasyVerein stores it."""
+        Member.objects.filter(pk=self.registration.member_id).update(
+            name="Erika", surname="Muster", residence_address="DE|DE-BY|Penzberg|82377|Musterweg|12"
+        )
+        sync_registration_invoice(self.registration.id)
+
+        path, payload = self.fake.posts[0]
+        assert path == "contact-details"
+        assert payload["_isCompany"] is False
+        assert (payload["country"], payload["city"], payload["zip"], payload["street"]) == (
+            "Deutschland",
+            "Penzberg",
+            "82377",
+            "Musterweg 12",
+        )
 
     def test_disabled(self) -> None:
         """Nothing is sent without the invoices option."""
