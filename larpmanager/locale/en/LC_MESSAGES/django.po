@@ -942,6 +942,21 @@ msgid ""
 "replaced by the invoice number"
 msgstr ""
 
+msgid "Calendar"
+msgstr ""
+
+msgid ""
+"Identifier of the EasyVerein calendar of the department. If set, the visible "
+"sessions are published there, and updated or removed when they change"
+msgstr ""
+
+msgid "Public calendar events"
+msgstr ""
+
+msgid ""
+"If checked, the calendar events are visible to people outside the association"
+msgstr ""
+
 msgid "Inventory"
 msgstr ""
 
@@ -4445,9 +4460,6 @@ msgid "Support staff"
 msgstr ""
 
 msgid "Staff members who will receive and manage support tickets"
-msgstr ""
-
-msgid "Calendar"
 msgstr ""
 
 msgid "Registration email"

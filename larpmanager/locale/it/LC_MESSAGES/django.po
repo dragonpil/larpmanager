@@ -5394,6 +5394,9 @@ msgstr "Email di sollecito di pagamento"
 msgid "Personal data updated!"
 msgstr "Dati personali aggiornati!"
 
+msgid "Public calendar events"
+msgstr "Eventi del calendario pubblico"
+
 msgid "Register of volunteers"
 msgstr "Registro dei volontari"
 
@@ -8498,7 +8501,7 @@ msgstr "Richiesta di registrazione a %(event)s da parte di %(user)s"
 
 #, python-format
 msgid "Registration to %(event)s changed or cancelled"
-msgstr "Le iscrizioni a %(event) sono state modificate o cancellate"
+msgstr "Le iscrizioni a %(event)s sono state modificate o cancellate"
 
 #, python-format
 msgid "Registration updated for %(event)s by %(user)s"
@@ -11896,6 +11899,13 @@ msgstr ""
 "dati."
 
 msgid ""
+"If checked, the calendar events are visible to people outside the "
+"association"
+msgstr ""
+"Se questa opzione è selezionata, gli eventi del calendario sono visibili "
+"anche a chi non fa parte dell'associazione"
+
+msgid ""
 "If enabled, auto-relationships from character references will not be "
 "created."
 msgstr ""
@@ -14500,7 +14510,7 @@ msgid ""
 "Instructions shown to participants to pay their invoice; {number} is "
 "replaced by the invoice number"
 msgstr ""
-"Istruzioni fornite ai partecipanti per il pagamento della fattura; {numero} "
+"Istruzioni fornite ai partecipanti per il pagamento della fattura; {number} "
 "va sostituito con il numero della fattura"
 
 msgid ""
@@ -16619,6 +16629,14 @@ msgstr ""
 "Imposta il tema personale, la modalità di riepilogo delle notifiche e la "
 "versione dell'interfaccia; queste impostazioni sostituiscono quelle "
 "predefinite dell'organizzazione solo per il tuo account"
+
+msgid ""
+"Identifier of the EasyVerein calendar of the department. If set, the visible"
+" sessions are published there, and updated or removed when they change"
+msgstr ""
+"Identificatore del calendario EasyVerein del dipartimento. Se impostato, le "
+"sessioni visibili vengono pubblicate lì e aggiornate o rimosse quando "
+"cambiano"
 
 msgid ""
 "If enabled, participants can sign up for the reserve list at any time. If "

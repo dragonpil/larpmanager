@@ -5394,6 +5394,9 @@ msgstr "Email υπενθύμισης πληρωμής"
 msgid "Personal data updated!"
 msgstr "Τα προσωπικά δεδομένα ενημερώθηκαν!"
 
+msgid "Public calendar events"
+msgstr "Δημόσιες εκδηλώσεις ημερολογίου"
+
 msgid "Register of volunteers"
 msgstr "Μητρώο εθελοντών"
 
@@ -5894,7 +5897,7 @@ msgstr "Επιλογές φόρμας εγγραφής"
 
 #, python-format
 msgid "Registration to %(event)s"
-msgstr "Εγγραφή στις %(εκδηλώσεις)"
+msgstr "Εγγραφή στις %(event)s"
 
 msgid "Request sent for approval"
 msgstr "Το αίτημα στάλθηκε για έγκριση"
@@ -12000,6 +12003,13 @@ msgstr ""
 " σου."
 
 msgid ""
+"If checked, the calendar events are visible to people outside the "
+"association"
+msgstr ""
+"Εάν είναι επιλεγμένο, τα συμβάντα του ημερολογίου είναι ορατά σε άτομα εκτός"
+" του συλλόγου"
+
+msgid ""
 "If enabled, auto-relationships from character references will not be "
 "created."
 msgstr ""
@@ -16752,6 +16762,14 @@ msgstr ""
 "Ρύθμισε το προσωπικό σου θέμα, τη λειτουργία σύνοψης ειδοποιήσεων και την "
 "έκδοση διεπαφής· αυτές οι ρυθμίσεις υπερισχύουν των προεπιλογών του "
 "οργανισμού μόνο για τον λογαριασμό σου"
+
+msgid ""
+"Identifier of the EasyVerein calendar of the department. If set, the visible"
+" sessions are published there, and updated or removed when they change"
+msgstr ""
+"Αναγνωριστικό του ημερολογίου EasyVerein του τμήματος. Εάν έχει οριστεί, οι "
+"ορατές συνεδρίες δημοσιεύονται εκεί και ενημερώνονται ή διαγράφονται όταν "
+"αλλάζουν"
 
 msgid ""
 "If enabled, participants can sign up for the reserve list at any time. If "

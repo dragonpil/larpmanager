@@ -1070,6 +1070,23 @@ class ExeConfigForm(ConfigForm):
             _("Instructions shown to participants to pay their invoice; {number} is replaced by the invoice number"),
         )
 
+        self.add_configs(
+            "easyverein_calendar_id",
+            ConfigType.CHAR,
+            _("Calendar"),
+            _(
+                "Identifier of the EasyVerein calendar of the department. If set, the visible sessions are "
+                "published there, and updated or removed when they change"
+            ),
+        )
+
+        self.add_configs(
+            "easyverein_calendar_public",
+            ConfigType.BOOL,
+            _("Public calendar events"),
+            _("If checked, the calendar events are visible to people outside the association"),
+        )
+
         if "warehouse" not in self.params["features"]:
             return
 

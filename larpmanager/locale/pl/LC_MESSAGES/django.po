@@ -5394,6 +5394,9 @@ msgstr "E-mail z przypomnieniem o płatności"
 msgid "Personal data updated!"
 msgstr "Dane osobowe zaktualizowane!"
 
+msgid "Public calendar events"
+msgstr "Wydarzenia z kalendarza publicznego"
+
 msgid "Register of volunteers"
 msgstr "Rejestr wolontariuszy"
 
@@ -11732,6 +11735,13 @@ msgstr ""
 "Oto pełna lista wszystkich organizacji, które mają dostęp do twoich danych."
 
 msgid ""
+"If checked, the calendar events are visible to people outside the "
+"association"
+msgstr ""
+"Jeśli to pole jest zaznaczone, wydarzenia z kalendarza są widoczne dla osób "
+"spoza stowarzyszenia"
+
+msgid ""
 "If enabled, auto-relationships from character references will not be "
 "created."
 msgstr ""
@@ -16419,6 +16429,14 @@ msgstr ""
 "Ustaw swój własny motyw, tryb podsumowania powiadomień i wersję interfejsu; "
 "te ustawienia zastępują domyślne ustawienia organizacji wyłącznie dla "
 "twojego konta"
+
+msgid ""
+"Identifier of the EasyVerein calendar of the department. If set, the visible"
+" sessions are published there, and updated or removed when they change"
+msgstr ""
+"Identyfikator kalendarza EasyVerein danego działu. Jeśli jest ustawiony, "
+"widoczne sesje są tam publikowane, a w razie zmian – aktualizowane lub "
+"usuwane"
 
 msgid ""
 "If enabled, participants can sign up for the reserve list at any time. If "
