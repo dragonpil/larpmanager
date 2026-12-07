@@ -56,6 +56,7 @@ class TestEasyvereinCalendar(BaseTestCase):
             name: patch.object(EasyvereinClient, name, autospec=True, return_value={"id": 700})
             for name in ("post", "patch", "delete")
         }
+        patchers["get"] = patch.object(EasyvereinClient, "get", autospec=True, return_value={"id": 700})
         self.mocks = {name: patcher.start() for name, patcher in patchers.items()}
         for patcher in patchers.values():
             self.addCleanup(patcher.stop)
@@ -82,6 +83,20 @@ class TestEasyvereinCalendar(BaseTestCase):
         path, payload = self.mocks["patch"].call_args.args[1:]
         assert path == "event/700"
         assert payload["canceled"]
+
+    def test_cancelled_event_is_final(self) -> None:
+        """A cancelled EasyVerein event is not changed again; a session active again gets a new event."""
+        sync_run_calendar(self.run.id)
+        self.mocks["get"].return_value = {"id": 700, "canceled": True}
+        self._set(development=DevelopStatus.CANC)
+        sync_run_calendar(self.run.id)
+        self.mocks["patch"].assert_not_called()
+
+        self.mocks["post"].return_value = {"id": 701}
+        self._set(development=DevelopStatus.SHOW)
+        sync_run_calendar(self.run.id)
+        assert self.mocks["post"].call_count == 2
+        assert EasyvereinLink.objects.get(kind=LINK_RUN, object_id=self.run.id).easyverein_id == "701"
 
     def test_hidden_removed(self) -> None:
         """A session hidden again is removed from the calendar; never published ones are skipped."""
