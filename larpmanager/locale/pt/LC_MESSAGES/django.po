@@ -17436,6 +17436,16 @@ msgstr ""
 "bilhete; a doação voluntária e o preço das opções escolhidas no formulário "
 "de inscrição são adicionados à primeira prestação."
 
+#, python-brace-format
+msgid ""
+"Instructions shown to participants to pay their invoice: {number} is "
+"replaced by the invoice number, {amount} by the amount to pay and {epc_qr} "
+"by the QR code (GiroCode) for banking apps"
+msgstr ""
+"Instruções apresentadas aos participantes para pagarem a sua fatura: "
+"{number} é substituído pelo número da fatura, {amount} pelo montante a pagar"
+" e {epc_qr} pelo código QR (GiroCode) para aplicações bancárias"
+
 msgid ""
 "The following items will have their quantities reduced based on the "
 "assignments for this event. Items marked in red will be deleted because "

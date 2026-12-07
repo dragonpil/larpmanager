@@ -17225,6 +17225,16 @@ msgstr ""
 "det frivillige bidrag og prisen på de valgmuligheder, der er angivet i "
 "tilmeldingsformularen, lægges oven i det første afdrag."
 
+#, python-brace-format
+msgid ""
+"Instructions shown to participants to pay their invoice: {number} is "
+"replaced by the invoice number, {amount} by the amount to pay and {epc_qr} "
+"by the QR code (GiroCode) for banking apps"
+msgstr ""
+"Vejledning til deltagerne om betaling af deres faktura: {number} erstattes "
+"med fakturanummeret, {amount} med det beløb, der skal betales, og {epc_qr} "
+"med QR-koden (GiroCode) til bankapps"
+
 msgid ""
 "The following items will have their quantities reduced based on the "
 "assignments for this event. Items marked in red will be deleted because "

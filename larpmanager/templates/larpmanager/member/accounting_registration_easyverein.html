@@ -50,7 +50,7 @@
         </p>
         {% if easyverein_invoice.payment_info %}
             <hr />
-            <div>{{ easyverein_invoice.payment_info|linebreaks }}</div>
+            <div id="easyverein_payment_info">{{ easyverein_invoice.payment_info }}</div>
         {% endif %}
         <p class="helptext">{% trans "Payments are reconciled by the association and shown here within a day." %}</p>
     </div>
