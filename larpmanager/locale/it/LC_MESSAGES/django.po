@@ -14549,14 +14549,6 @@ msgstr ""
 "Includi dettagli che ti identifichino (ad esempio, abbigliamento, bagagli, "
 "punto di incontro preciso) per aiutarci a trovarti."
 
-#, python-brace-format
-msgid ""
-"Instructions shown to participants to pay their invoice; {number} is "
-"replaced by the invoice number"
-msgstr ""
-"Istruzioni fornite ai partecipanti per il pagamento della fattura; {number} "
-"va sostituito con il numero della fattura"
-
 msgid ""
 "Lets you define sections in the registration form, grouping questions to "
 "make lengthy forms clearer"
@@ -17189,6 +17181,16 @@ msgstr ""
 "Se questa opzione è attivata, le rate fisse si applicano solo al prezzo del "
 "biglietto; la donazione volontaria e il prezzo delle opzioni scelte nel "
 "modulo di registrazione vengono aggiunti alla prima rata."
+
+#, python-brace-format
+msgid ""
+"Instructions shown to participants to pay their invoice: {number} is "
+"replaced by the invoice number, {amount} by the amount to pay and {epc_qr} "
+"by the QR code (GiroCode) for banking apps"
+msgstr ""
+"Istruzioni fornite ai partecipanti per il pagamento della fattura: {number} "
+"va sostituito con il numero della fattura, {amount} con l'importo da pagare "
+"e {epc_qr} con il codice QR (GiroCode) per le app bancarie"
 
 msgid ""
 "The following items will have their quantities reduced based on the "

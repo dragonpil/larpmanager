@@ -14544,14 +14544,6 @@ msgstr ""
 "Vermeld herkenbare kenmerken (bijv. kleding, bagage, exacte "
 "ontmoetingsplaats) zodat we je makkelijker kunnen vinden."
 
-#, python-brace-format
-msgid ""
-"Instructions shown to participants to pay their invoice; {number} is "
-"replaced by the invoice number"
-msgstr ""
-"Instructies voor deelnemers om hun factuur te betalen; {number} wordt "
-"vervangen door het factuurnummer"
-
 msgid ""
 "Lets you define sections in the registration form, grouping questions to "
 "make lengthy forms clearer"
@@ -17194,6 +17186,16 @@ msgstr ""
 "Als deze optie is ingeschakeld, gelden de vaste termijnen alleen voor de "
 "ticketprijs; de vrijwillige donatie en de prijs van de opties die je in het "
 "registratieformulier hebt gekozen, worden bij de eerste termijn opgeteld."
+
+#, python-brace-format
+msgid ""
+"Instructions shown to participants to pay their invoice: {number} is "
+"replaced by the invoice number, {amount} by the amount to pay and {epc_qr} "
+"by the QR code (GiroCode) for banking apps"
+msgstr ""
+"Instructies voor deelnemers om hun factuur te betalen: {number} wordt "
+"vervangen door het factuurnummer, {amount} door het te betalen bedrag en "
+"{epc_qr} door de QR-code (GiroCode) voor bankapps"
 
 msgid ""
 "The following items will have their quantities reduced based on the "

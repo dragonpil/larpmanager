@@ -14284,14 +14284,6 @@ msgstr ""
 "Oppgi kjennetegn (f.eks. klær, bagasje, nøyaktig møtested) for å hjelpe oss "
 "med å finne deg."
 
-#, python-brace-format
-msgid ""
-"Instructions shown to participants to pay their invoice; {number} is "
-"replaced by the invoice number"
-msgstr ""
-"Instruksjoner som deltakerne får for å betale fakturaen; {number} erstattes "
-"med fakturanummeret"
-
 msgid ""
 "Lets you define sections in the registration form, grouping questions to "
 "make lengthy forms clearer"
@@ -16887,6 +16879,16 @@ msgstr ""
 "Hvis denne funksjonen er aktivert, gjelder de faste avdragene kun "
 "billettprisen; det frivillige bidraget og prisen på de valgene som er angitt"
 " i påmeldingsskjemaet, legges til det første avdraget."
+
+#, python-brace-format
+msgid ""
+"Instructions shown to participants to pay their invoice: {number} is "
+"replaced by the invoice number, {amount} by the amount to pay and {epc_qr} "
+"by the QR code (GiroCode) for banking apps"
+msgstr ""
+"Instruksjoner som vises til deltakerne for betaling av fakturaen: {number} "
+"erstattes med fakturanummeret, {amount} med beløpet som skal betales og "
+"{epc_qr} med QR-koden (GiroCode) for bankapper"
 
 msgid ""
 "The following items will have their quantities reduced based on the "

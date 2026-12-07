@@ -14278,14 +14278,6 @@ msgstr ""
 "Ilmoita tunnistetiedot (esim. vaatteet, matkatavarat, tarkka "
 "kohtaamispaikka), jotta voimme löytää sinut."
 
-#, python-brace-format
-msgid ""
-"Instructions shown to participants to pay their invoice; {number} is "
-"replaced by the invoice number"
-msgstr ""
-"Osallistujille annetut ohjeet laskun maksamiseksi; {number} korvataan laskun"
-" numerolla"
-
 msgid ""
 "Lets you define sections in the registration form, grouping questions to "
 "make lengthy forms clearer"
@@ -16890,6 +16882,16 @@ msgstr ""
 "Jos tämä toiminto on käytössä, kiinteät erät koskevat vain lipun hintaa; "
 "vapaaehtoinen lahjoitus ja ilmoittautumislomakkeessa valittujen "
 "vaihtoehtojen hinta lisätään ensimmäiseen erään."
+
+#, python-brace-format
+msgid ""
+"Instructions shown to participants to pay their invoice: {number} is "
+"replaced by the invoice number, {amount} by the amount to pay and {epc_qr} "
+"by the QR code (GiroCode) for banking apps"
+msgstr ""
+"Osallistujille annetut ohjeet laskun maksamiseksi: {number} korvataan laskun"
+" numerolla, {amount} maksettavalla summalla ja {epc_qr} pankkisovelluksiin "
+"tarkoitetulla QR-koodilla (GiroCode)"
 
 msgid ""
 "The following items will have their quantities reduced based on the "
