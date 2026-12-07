@@ -43,6 +43,7 @@ from larpmanager.utils.services.easyverein_invoice import (
     sync_easyverein_payments,
     sync_member_missing_invoices,
     sync_missing_invoices,
+    update_guest_contact,
     sync_registration_invoice,
 )
 
@@ -54,6 +55,8 @@ class FakeEasyverein:
         """Start with no invoices and no contacts."""
         self.invoices: dict[int, dict] = {}
         self.posts: list[tuple[str, dict]] = []
+        self.patches: list[tuple[str, dict]] = []
+        self.contacts: list[dict] = []
 
     def post(self, _client: Any, path: str, payload: dict | None = None) -> dict:
         """Record created contacts and invoices."""
@@ -68,9 +71,14 @@ class FakeEasyverein:
             }
         return {"id": new_id, "invNumber": payload.get("invNumber")}
 
+    def patch(self, _client: Any, path: str, payload: dict | None = None) -> dict:
+        """Record updated contacts."""
+        self.patches.append((path, payload))
+        return {}
+
     def get(self, _client: Any, path: str, params: dict | None = None) -> dict:
-        """Find no existing contact."""
-        return {"results": []}
+        """Find the configured existing contacts."""
+        return {"results": self.contacts}
 
     def get_all(self, _client: Any, path: str, params: dict | None = None) -> list[dict]:
         """Return the billing account 43010, or the requested invoices."""
@@ -112,6 +120,7 @@ class TestEasyvereinInvoice(BaseTestCase):
             patch.object(EasyvereinClient, "post", autospec=True, side_effect=self.fake.post),
             patch.object(EasyvereinClient, "get", autospec=True, side_effect=self.fake.get),
             patch.object(EasyvereinClient, "get_all", autospec=True, side_effect=self.fake.get_all),
+            patch.object(EasyvereinClient, "patch", autospec=True, side_effect=self.fake.patch),
         ]
         for patcher in self.patches:
             patcher.start()
@@ -245,3 +254,34 @@ class TestEasyvereinInvoice(BaseTestCase):
         assert sync_member_missing_invoices(self.registration.member_id) == 1
         assert get_current_invoice(self._refresh()) is not None
         assert sync_member_missing_invoices(self.registration.member_id) == 0
+
+    def test_guest_contact_kept_updated(self) -> None:
+        """A contact created for a guest carries phone and birth date, and follows profile changes once."""
+        Member.objects.filter(pk=self.registration.member_id).update(
+            name="Erika", surname="Muster", phone_contact="+491701234567", birth_date="1990-05-17"
+        )
+        sync_registration_invoice(self.registration.id)
+        payload = self.fake.posts[0][1]
+        assert (payload["mobilePhone"], payload["dateOfBirth"]) == ("+491701234567", "1990-05-17")
+        member = Member.objects.get(pk=self.registration.member_id)
+        assert get_member_config(member.id, "easyverein_contact_owned")
+
+        client = EasyvereinClient(self.association.id)
+        assert not update_guest_contact(client, member)
+        Member.objects.filter(pk=member.pk).update(surname="Neu")
+        member.refresh_from_db()
+        assert update_guest_contact(client, member)
+        assert self.fake.patches == [("contact-details/501", self.fake.patches[0][1])]
+        assert self.fake.patches[0][1]["familyName"] == "Neu"
+        assert not update_guest_contact(client, member)
+
+    def test_foreign_contacts_never_updated(self) -> None:
+        """Contacts found by email, or of EasyVerein members, are used but never modified."""
+        self.fake.contacts = [{"id": 77}]
+        sync_registration_invoice(self.registration.id)
+        member = Member.objects.get(pk=self.registration.member_id)
+        assert get_member_config(member.id, "easyverein_contact_id") == "77"
+        Member.objects.filter(pk=member.pk).update(surname="Anders")
+        member.refresh_from_db()
+        assert not update_guest_contact(EasyvereinClient(self.association.id), member)
+        assert self.fake.patches == []
