@@ -13,32 +13,51 @@
                 {% trans "The total registration fee is:" %} <b>{{ easyverein_invoice.total|format_decimal }}{{ currency_symbol }}</b>
             </p>
         {% else %}
-            <h3 id="easyverein_invoice_number">{% trans "Invoice" %} {{ easyverein_invoice.number }}</h3>
-            <table class="mob no_csv" id="easyverein_invoice_items">
-                <tr>
-                    <th>{% trans "Item" %}</th>
-                    <th>{% trans "Quantity" %}</th>
-                    <th>{% trans "Price" %}</th>
-                    <th>{% trans "Total" %}</th>
-                </tr>
-                {% for item in easyverein_invoice.items %}
+            {% for document in easyverein_invoice.documents %}
+                <h3 class="easyverein_document" id="easyverein_invoice_{{ document.id }}">
+                    {% if document.refund %}
+                        {% trans "Credit note" %}
+                    {% else %}
+                        {% trans "Invoice" %}
+                    {% endif %}
+                    {{ document.number }}
+                </h3>
+                <table class="mob no_csv easyverein_invoice_items">
                     <tr>
-                        <td>{{ item.title }}</td>
-                        <td>{{ item.quantity }}</td>
-                        <td>{{ item.price|format_decimal }}{{ currency_symbol }}</td>
-                        <td>{{ item.total|format_decimal }}{{ currency_symbol }}</td>
+                        <th>{% trans "Item" %}</th>
+                        <th>{% trans "Quantity" %}</th>
+                        <th>{% trans "Price" %}</th>
+                        <th>{% trans "Total" %}</th>
                     </tr>
-                {% endfor %}
-                <tr>
-                    <th colspan="3">{% trans "Invoice total" %}</th>
-                    <th>{{ easyverein_invoice.total|format_decimal }}{{ currency_symbol }}</th>
-                </tr>
-            </table>
-            <p>
-                <a href="{% url 'event_payments_registration_invoice' event_slug=registration.run.get_slug registration_uuid=registration.uuid %}"
-                   id="easyverein_invoice_pdf"
-                   class="button">{% trans "Download invoice (PDF)" %}</a>
-            </p>
+                    {% for item in document.items %}
+                        <tr>
+                            <td>{{ item.title }}</td>
+                            <td>{{ item.quantity }}</td>
+                            <td>{{ item.price|format_decimal }}{{ currency_symbol }}</td>
+                            <td>{{ item.total|format_decimal }}{{ currency_symbol }}</td>
+                        </tr>
+                    {% endfor %}
+                    <tr>
+                        <th colspan="3">
+                            {% if document.refund %}
+                                {% trans "Credit note total" %}
+                            {% else %}
+                                {% trans "Invoice total" %}
+                            {% endif %}
+                        </th>
+                        <th>{{ document.total|format_decimal }}{{ currency_symbol }}</th>
+                    </tr>
+                </table>
+                <p>
+                    <a href="{% url 'event_payments_registration_invoice' event_slug=registration.run.get_slug registration_uuid=registration.uuid %}?doc={{ document.id }}"
+                       class="button easyverein_invoice_pdf">{% trans "Download PDF" %}</a>
+                </p>
+            {% endfor %}
+            {% if easyverein_invoice.documents|length > 1 %}
+                <p id="easyverein_invoice_total">
+                    {% trans "Registration fee" %}: <b>{{ easyverein_invoice.total|format_decimal }}{{ currency_symbol }}</b>
+                </p>
+            {% endif %}
         {% endif %}
         {% if registration.tot_payed %}
             <p>

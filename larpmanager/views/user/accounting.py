@@ -426,7 +426,8 @@ def event_payments_registration_invoice(request: HttpRequest, event_slug: str, r
     registration = get_accounting_registration(request, context, registration_uuid)
     if registration.run.get_slug() != event_slug:
         raise Http404
-    pdf = get_invoice_pdf(registration)
+    document_id = request.GET.get("doc")
+    pdf = get_invoice_pdf(registration, int(document_id) if document_id and document_id.isdigit() else None)
     if not pdf:
         messages.error(request, _("The invoice is not available yet, please try again later"))
         return _redirect_registration_payment(event_slug, registration_uuid, None)
