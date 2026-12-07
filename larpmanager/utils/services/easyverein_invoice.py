@@ -403,6 +403,15 @@ def _cancel_invoice(client: EasyvereinClient, invoice: dict, contact_id: int, re
     invoice["cancelled"] = True
 
 
+def _expected_items(registration: Registration, association_id: int) -> tuple[list[dict], str]:
+    """Return the items the invoice of a registration should have, and their fingerprint."""
+    active = not registration.deleted and not registration.cancellation_date
+    items = build_invoice_items(registration, association_id) if active else []
+    account_number = str(get_association_config(association_id, "easyverein_billing_account") or "").strip()
+    items_hash = _items_hash([*items, {"billingAccount": account_number}]) if items else _items_hash([])
+    return items, items_hash
+
+
 @background_auto(queue="easyverein", skip_duplicates=True)
 def sync_registration_invoice(registration_id: int) -> None:
     """Bring the EasyVerein invoice of a registration in line with its current fee."""
@@ -417,10 +426,8 @@ def sync_registration_invoice(registration_id: int) -> None:
 
     state = get_invoice_state(registration)
     current = _current_invoice(state)
-    active = not registration.deleted and not registration.cancellation_date
-    items = build_invoice_items(registration, association_id) if active else []
+    items, items_hash = _expected_items(registration, association_id)
     account_number = str(get_association_config(association_id, "easyverein_billing_account") or "").strip()
-    items_hash = _items_hash([*items, {"billingAccount": account_number}]) if items else _items_hash([])
     if current and current.get("hash") == items_hash:
         return
     if not current and (not items or _items_total(items) <= 0):
@@ -588,17 +595,27 @@ def sync_missing_invoices() -> int:
 
 
 def get_invoice_display(registration: Registration) -> dict | None:
-    """Return the data shown to the participant about the current EasyVerein invoice."""
+    """Return the data shown to the participant about the current EasyVerein invoice.
+
+    Right after a registration is saved its invoice is still being issued in the
+    background: until then the invoice is shown as pending, not the previous one.
+    """
     association_id = get_run_basic_cache(registration.run_id)["association_id"]
     if not is_easyverein_invoicing(association_id):
         return None
     current = get_current_invoice(registration)
-    if not current:
+    items, items_hash = _expected_items(registration, association_id)
+    pending = not current or current.get("hash") != items_hash
+    if pending and (not items or _items_total(items) <= 0):
         return None
+    open_amount = max(Decimal(0), _decimal(registration.tot_iscr) - _decimal(registration.tot_payed))
+    if pending:
+        return {"pending": True, "number": "", "total": _items_total(items), "open": open_amount, "payment_info": ""}
     payment_info = get_association_config(association_id, "easyverein_payment_info") or ""
     return {
+        "pending": False,
         "number": current["number"],
         "total": _decimal(current["total"]),
-        "open": max(Decimal(0), _decimal(registration.tot_iscr) - _decimal(registration.tot_payed)),
+        "open": open_amount,
         "payment_info": payment_info.replace("{number}", current["number"]),
     }
