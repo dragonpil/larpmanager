@@ -43,4 +43,14 @@ class Migration(migrations.Migration):
             name='language',
             field=models.CharField(choices=[('en', 'English'), ('it', 'Italiano'), ('es', 'Español'), ('de', 'Deutsch'), ('fr', 'Français'), ('cs', 'Čeština'), ('pl', 'Polski'), ('nl', 'Nederlands'), ('nb', 'Norsk'), ('sv', 'Svenska'), ('fi', 'suomi'), ('pt', 'Português'), ('el', 'Ελληνικά'), ('da', 'Dansk')], default=larpmanager.models.member.default_member_language, help_text='Preferred navigation language', max_length=3, null=True, verbose_name='Navigation language'),
         ),
+        migrations.AlterField(
+            model_name='registrationquestion',
+            name='status',
+            field=models.CharField(choices=[('o', 'Optional'), ('m', 'Mandatory'), ('d', 'Read only'), ('l', 'Read only once saved'), ('h', 'Hidden')], default='o', max_length=1, verbose_name='Status'),
+        ),
+        migrations.AlterField(
+            model_name='writingquestion',
+            name='status',
+            field=models.CharField(choices=[('o', 'Optional'), ('m', 'Mandatory'), ('d', 'Read only'), ('l', 'Read only once saved'), ('h', 'Hidden')], default='o', max_length=1, verbose_name='Status'),
+        ),
     ]
