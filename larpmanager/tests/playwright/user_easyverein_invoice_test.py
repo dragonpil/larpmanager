@@ -61,7 +61,15 @@ def test_user_easyverein_invoice(pw_page: Any) -> None:
         page.locator("#id_easyverein_api_token").fill("token")
         page.locator("#id_easyverein_invoices").check()
         page.locator("#id_easyverein_invoice_prefix").fill("IDM-")
-        page.locator("#id_easyverein_payment_info").fill("Pay to IBAN DE00 with reference {number}")
+        # Rich text field: set the editor content (or the plain textarea when the editor is not loaded)
+        page.locator("#id_easyverein_payment_info").evaluate(
+            """(el, html) => {
+                el.value = html;
+                const editor = window.tinymce && window.tinymce.get(el.id);
+                if (editor) { editor.setContent(html); }
+            }""",
+            "<p>Pay to IBAN DE00 with reference {number}</p>",
+        )
         submit_confirm(page)
 
         go_to(page, live_server, "/test/register")

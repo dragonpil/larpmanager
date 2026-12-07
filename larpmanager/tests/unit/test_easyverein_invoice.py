@@ -319,13 +319,30 @@ class TestEasyvereinInvoice(BaseTestCase):
             "BCD\n002\n1\nSCT\nCOBADEFFXXX\nTest Verein\nDE89370400440532013000\nEUR200.00\n\n\nIDM-1"
         )
         save_single_config(self.association, "easyverein_bank_account", "7001")
-        save_single_config(self.association, "easyverein_payment_info", "<b>Pay</b> {amount} EUR:\n{epc_qr}")
+        save_single_config(self.association, "easyverein_payment_info", "Pay {amount} EUR:\n{epc_qr}")
         sync_registration_invoice(self.registration.id)
         Registration.objects.filter(pk=self.registration.pk).update(tot_iscr=210, tot_payed=10)
 
         info = get_invoice_display(self._refresh())["payment_info"]
-        assert info.startswith("<p>&lt;b&gt;Pay&lt;/b&gt; 200.00 EUR:<br>")
+        assert info.startswith("<p>Pay 200.00 EUR:<br>")
         assert '<img class="epc-qr" src="data:image/png;base64,' in info
+
+    def test_formatted_payment_info(self) -> None:
+        """Formatted instructions keep their markup, lose scripts and show the bank account."""
+        save_single_config(self.association, "easyverein_bank_account", "7001")
+        save_single_config(
+            self.association,
+            "easyverein_payment_info",
+            '<p><b>{account_holder}</b><br>IBAN {iban}, BIC {bic}</p><script>alert(1)</script>'
+            '<p onclick="x()">Ref {number}</p>',
+        )
+        sync_registration_invoice(self.registration.id)
+
+        info = get_invoice_display(self._refresh())["payment_info"]
+        assert info == (
+            "<p><b>Test Verein</b><br>IBAN DE89 3704 0044 0532 0130 00, BIC COBADEFFXXX</p>alert(1)"
+            f"<p>Ref {self.number(1)}</p>"
+        )
 
     def test_display_items_and_pdf(self) -> None:
         """The participant sees the invoice items, and gets its PDF downloaded with the API token."""
