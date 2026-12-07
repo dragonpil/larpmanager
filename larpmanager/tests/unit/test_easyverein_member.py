@@ -63,7 +63,7 @@ def _claims(**myself: object) -> dict:
         "private_phone": "+49 30 1234567",
     }
     data.update(myself)
-    return {"sub": "77", "email": "erika@example.com", "custom": {"nickname": "Eri"}, "myself": data}
+    return {"sub": "77", "email": "erika@example.com", "custom": {"nickname": "Eri", "Nationalit\u00e4t": "Deutsch"}, "myself": data}
 
 
 class TestEasyvereinMember(BaseTestCase):
@@ -116,6 +116,7 @@ class TestEasyvereinMember(BaseTestCase):
 
         self.member.refresh_from_db()
         assert (self.member.name, self.member.surname, self.member.nickname) == ("Erika", "Muster", "Eri")
+        assert self.member.nationality == "DE"
         assert str(self.member.phone_contact) == "+41791234567"
         assert self.member.residence_address == "CH|CH-BE|Bern|3000|Musterweg|12a"
         assert is_easyverein_linked(self.member.id)
@@ -151,6 +152,25 @@ class TestEasyvereinMember(BaseTestCase):
         sync_member_from_login(self.member, {"userinfo": _claims(profile_picture="")})
         self.member.refresh_from_db()
         assert str(self.member.phone_contact or "") != "+41791234567"
+
+    def test_nationality(self) -> None:
+        """The nationality custom field accepts country codes, names and nationality adjectives."""
+        for value, code in [
+            ("DE", "DE"),
+            ("Deutschland", "DE"),
+            ("deutsche", "DE"),
+            ("Schweizer", "CH"),
+            ("schweizerisch", "CH"),
+            ("\u00d6sterreich", "AT"),
+            ("\u00f6sterreichische", "AT"),
+            ("Italy", "IT"),
+            ("Swiss", "CH"),
+            ("Mars", ""),
+            ("", ""),
+        ]:
+            claims = _claims()
+            claims["custom"] = {"Staatsangeh\u00f6rigkeit": value}
+            assert profile_from_claims(claims)["nationality"] == code, value
 
     def test_membership_status(self) -> None:
         """Association and department membership follow the configured groups."""
