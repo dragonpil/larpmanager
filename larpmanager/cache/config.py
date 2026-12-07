@@ -71,6 +71,8 @@ CONFIG_DEFAULTS: dict[str, Any] = {
     "easyverein_row_field": "",
     "easyverein_shelf_field": "",
     "easyverein_contact_id": "",
+    "easyverein_contact_hash": "",
+    "easyverein_contact_owned": False,
     "easyverein_department_groups": "",
     "easyverein_groups": "",
     "easyverein_invoice_prefix": "LM-",

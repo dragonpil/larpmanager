@@ -243,10 +243,43 @@ def get_easyverein_contact_id(client: EasyvereinClient, member: Member) -> int:
             contact_id = results[0]["id"]
 
     if not contact_id:
-        contact_id = client.post("contact-details", _contact_payload(member))["id"]
+        payload = _contact_payload(member)
+        contact_id = client.post("contact-details", payload)["id"]
+        # Contacts created here belong to guests: they are kept updated from the profile
+        save_single_config(member, "easyverein_contact_owned", "True")
+        save_single_config(member, "easyverein_contact_hash", _payload_hash(payload))
 
     save_single_config(member, "easyverein_contact_id", str(contact_id))
     return int(contact_id)
+
+
+def _payload_hash(payload: dict) -> str:
+    """Return a stable fingerprint of a contact payload."""
+    return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
+
+
+def update_guest_contact(client: EasyvereinClient, member: Member) -> bool:
+    """Push the profile of a guest to the EasyVerein contact created for them, when it changed (before invoicing).
+
+    Only contacts created by LarpManager are updated: contacts of EasyVerein members,
+    or found by email, are never modified.
+
+    Returns:
+        Whether the contact was updated.
+
+    """
+    contact_id = get_member_config(member.id, "easyverein_contact_id")
+    if not contact_id or not get_member_config(member.id, "easyverein_contact_owned"):
+        return False
+    if get_member_config(member.id, "easyverein_member_id"):
+        return False
+    payload = _contact_payload(member)
+    payload_hash = _payload_hash(payload)
+    if get_member_config(member.id, "easyverein_contact_hash") == payload_hash:
+        return False
+    client.patch(f"contact-details/{contact_id}", payload)
+    save_single_config(member, "easyverein_contact_hash", payload_hash)
+    return True
 
 
 def _contact_payload(member: Member) -> dict:
@@ -258,6 +291,10 @@ def _contact_payload(member: Member) -> dict:
         "privateEmail": member.email,
         "_isCompany": False,
     }
+    if member.phone_contact:
+        payload["mobilePhone"] = str(member.phone_contact)
+    if member.birth_date:
+        payload["dateOfBirth"] = member.birth_date.isoformat()
     parts = (member.residence_address or "").split("|")
     if len(parts) == 6:  # noqa: PLR2004  # country|province|city|zip|street|number
         payload.update(
@@ -326,6 +363,7 @@ def sync_registration_invoice(registration_id: int) -> None:
         client = EasyvereinClient(association_id)
         member = Member.objects.get(pk=registration.member_id)
         contact_id = get_easyverein_contact_id(client, member)
+        update_guest_contact(client, member)
         if current:
             _cancel_invoice(client, current, contact_id, registration)
         if items and _items_total(items) > 0:
