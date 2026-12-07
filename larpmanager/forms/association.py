@@ -29,7 +29,7 @@ from django.db.models import QuerySet
 from django.forms import Textarea
 from django.utils.translation import gettext_lazy as _, pgettext
 
-from larpmanager.cache.config import reset_association_configs, save_all_element_configs
+from larpmanager.cache.config import get_config_default, reset_association_configs, save_all_element_configs
 from larpmanager.cache.feature import get_association_features, reset_association_features
 from larpmanager.cache.links import reset_event_links
 from larpmanager.forms.base import THEME_HELP_TEXT, AppearanceTheme, BaseModelCssForm, BaseModelForm
@@ -432,6 +432,10 @@ class ExeConfigForm(ConfigForm):
         if EASYVEREIN_TOKEN_CONFIG in self.fields:
             self.fields[EASYVEREIN_TOKEN_CONFIG].widget = forms.PasswordInput(render_value=False)
             self.initial.pop(EASYVEREIN_TOKEN_CONFIG, None)
+
+        # Show the tax rate actually applied to the invoices, also before it is configured
+        if "easyverein_tax_rate" in self.fields and not self.initial.get("easyverein_tax_rate"):
+            self.initial["easyverein_tax_rate"] = get_config_default("easyverein_tax_rate")
 
     def _get_custom_field(self, field_definition: dict, result_dict: dict) -> None:
         """Extract config values, encrypting the EasyVerein token and keeping it when left empty."""
