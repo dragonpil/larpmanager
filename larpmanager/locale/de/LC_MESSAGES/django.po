@@ -3076,6 +3076,9 @@ msgstr "Hilfetipp anzeigen"
 msgid "Show inactive"
 msgstr "Inaktive anzeigen"
 
+msgid "Show invoices"
+msgstr "Rechnungen anzeigen"
+
 msgid "Signup update"
 msgstr "Aktualisierung der Registrierung"
 

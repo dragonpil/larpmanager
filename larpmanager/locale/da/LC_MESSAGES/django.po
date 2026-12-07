@@ -3076,6 +3076,9 @@ msgstr "Vis hjælpetip"
 msgid "Show inactive"
 msgstr "Vis inaktive"
 
+msgid "Show invoices"
+msgstr "Vis fakturaer"
+
 msgid "Signup update"
 msgstr "Opdatering af tilmelding"
 

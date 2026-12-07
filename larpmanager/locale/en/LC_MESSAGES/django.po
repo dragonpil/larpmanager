@@ -9508,6 +9508,9 @@ msgstr ""
 msgid "Total paid"
 msgstr ""
 
+msgid "Show invoices"
+msgstr ""
+
 #, python-format
 msgid ""
 "Your %(year)s membership fee is outstanding and will be added to your next "

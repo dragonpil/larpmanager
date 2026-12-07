@@ -112,6 +112,7 @@ from larpmanager.utils.core.exceptions import RedirectError, check_association_f
 from larpmanager.utils.larpmanager.tasks import notify_admins
 from larpmanager.utils.registrations.status import _status_payment, registration_status
 from larpmanager.utils.services.easyverein_invoice import (
+    get_current_invoice,
     get_invoice_display,
     get_invoice_pdf,
     refresh_registration_payments,
@@ -484,15 +485,15 @@ def event_payments_registration(
     # Load membership status for permission checks
     registration.membership = get_user_membership(registration.member, context["association_id"])
 
+    # Registrations invoiced in EasyVerein are paid there: their documents are shown even when all is paid
+    easyverein_response = _easyverein_payment_page(request, context, registration)
+    if easyverein_response:
+        return easyverein_response
+
     # Check payment preconditions (already paid, pending verification, membership approval)
     precondition_redirect = _check_registration_payment_preconditions(request, context, registration)
     if precondition_redirect:
         return precondition_redirect
-
-    # Registrations invoiced in EasyVerein are paid there
-    easyverein_response = _easyverein_payment_page(request, context, registration)
-    if easyverein_response:
-        return easyverein_response
 
     # Calculate payment quota - use installment quota if set, otherwise full balance
     if registration.quota:
@@ -1531,6 +1532,11 @@ def event_payments(request: HttpRequest, event_slug: str) -> HttpResponse:
     context["other_items"] = other_items
     context["remaining"] = remaining
     context["payment_run_status"] = run_status
+    if get_current_invoice(registration):
+        context["easyverein_documents_url"] = reverse(
+            "event_payments_registration",
+            kwargs={"event_slug": registration.run.get_slug(), "registration_uuid": str(registration.uuid)},
+        )
 
     return render(request, "larpmanager/member/event_payments.html", context)
 
