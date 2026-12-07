@@ -53,7 +53,88 @@ EASYVEREIN_SYNC_CHUNK = 100
 EASYVEREIN_PHONE_REGION = "DE"
 
 # Member fields managed by EasyVerein, locked in the profile when synchronized
-EASYVEREIN_LOCKED_FIELDS = ("name", "surname", "nickname", "birth_date", "residence_address", "phone_contact")
+EASYVEREIN_LOCKED_FIELDS = (
+    "name",
+    "surname",
+    "nickname",
+    "birth_date",
+    "residence_address",
+    "phone_contact",
+    "nationality",
+)
+
+# Names of the EasyVerein custom fields read at login, normalized (see _custom_key)
+CUSTOM_NICKNAME = ("nickname", "spitzname")
+CUSTOM_NATIONALITY = ("nationality", "nationalitaet", "staatsangehoerigkeit", "staatsbuergerschaft", "citizenship")
+
+# Nationality adjectives (German, English) of the countries whose name differs from them
+NATIONALITY_ADJECTIVES = {
+    "deutsch": "DE",
+    "german": "DE",
+    "oesterreichisch": "AT",
+    "austrian": "AT",
+    "schweizerisch": "CH",
+    "schweizer": "CH",
+    "swiss": "CH",
+    "italienisch": "IT",
+    "italian": "IT",
+    "franzoesisch": "FR",
+    "french": "FR",
+    "niederlaendisch": "NL",
+    "hollaendisch": "NL",
+    "dutch": "NL",
+    "belgisch": "BE",
+    "belgian": "BE",
+    "luxemburgisch": "LU",
+    "luxembourgish": "LU",
+    "daenisch": "DK",
+    "danish": "DK",
+    "polnisch": "PL",
+    "polish": "PL",
+    "tschechisch": "CZ",
+    "czech": "CZ",
+    "spanisch": "ES",
+    "spanish": "ES",
+    "portugiesisch": "PT",
+    "portuguese": "PT",
+    "britisch": "GB",
+    "british": "GB",
+    "englisch": "GB",
+    "english": "GB",
+    "irisch": "IE",
+    "irish": "IE",
+    "schwedisch": "SE",
+    "swedish": "SE",
+    "norwegisch": "NO",
+    "norwegian": "NO",
+    "finnisch": "FI",
+    "finnish": "FI",
+    "ungarisch": "HU",
+    "hungarian": "HU",
+    "slowakisch": "SK",
+    "slovak": "SK",
+    "slowenisch": "SI",
+    "slovenian": "SI",
+    "kroatisch": "HR",
+    "croatian": "HR",
+    "rumaenisch": "RO",
+    "romanian": "RO",
+    "bulgarisch": "BG",
+    "bulgarian": "BG",
+    "griechisch": "GR",
+    "greek": "GR",
+    "tuerkisch": "TR",
+    "turkish": "TR",
+    "russisch": "RU",
+    "russian": "RU",
+    "ukrainisch": "UA",
+    "ukrainian": "UA",
+    "amerikanisch": "US",
+    "american": "US",
+    "kanadisch": "CA",
+    "canadian": "CA",
+    "liechtensteinisch": "LI",
+}
 
 EASYVEREIN_MEMBER_QUERY = (
     "{id,resignationDate,_profilePicture,memberGroups{memberGroup{name}},"
@@ -106,6 +187,41 @@ def _country_codes() -> dict[str, str]:
                 codes[name.lower()] = country.alpha_2
         codes[country.alpha_2.lower()] = country.alpha_2
     return codes
+
+
+def _custom_key(name: str) -> str:
+    """Normalize the name of a custom field: lowercase letters only, umlauts spelled out."""
+    name = name.lower()
+    for umlaut, spelled in (("\u00e4", "ae"), ("\u00f6", "oe"), ("\u00fc", "ue"), ("\u00df", "ss")):
+        name = name.replace(umlaut, spelled)
+    return re.sub(r"[^a-z]", "", name)
+
+
+def _custom_value(custom: Any, names: tuple[str, ...]) -> str:
+    """Return the value of the first custom field with one of the given (normalized) names."""
+    if not isinstance(custom, dict):
+        return ""
+    values = {_custom_key(str(key)): value for key, value in custom.items()}
+    for name in names:
+        if values.get(name):
+            return str(values[name]).strip()
+    return ""
+
+
+def nationality_code(value: str | None) -> str:
+    """Return the ISO alpha-2 code of a nationality: a country code or name, or a nationality adjective."""
+    if not value:
+        return ""
+    code = _country_code(value)
+    if code:
+        return code
+    adjective = _custom_key(value)
+    for suffix in ("en", "er", "es", "e"):
+        if adjective not in NATIONALITY_ADJECTIVES and adjective.endswith(suffix):
+            stem = adjective.removesuffix(suffix)
+            if stem in NATIONALITY_ADJECTIVES:
+                return NATIONALITY_ADJECTIVES[stem]
+    return NATIONALITY_ADJECTIVES.get(adjective, "")
 
 
 def _country_code(name: str | None) -> str:
@@ -222,7 +338,8 @@ def profile_from_claims(claims: dict) -> dict:
         "contact_id": str(myself.get("id") or ""),
         "name": myself.get("first_name") or claims.get("given_name") or "",
         "surname": myself.get("family_name") or claims.get("family_name") or "",
-        "nickname": (custom.get("nickname") or custom.get("spitzname") or "") if isinstance(custom, dict) else "",
+        "nickname": _custom_value(custom, CUSTOM_NICKNAME),
+        "nationality": nationality_code(_custom_value(custom, CUSTOM_NATIONALITY)),
         "birth_date": _parse_date(myself.get("date_of_birth")),
         "residence_address": build_residence_address(myself),
         "phone_contact": _phone_number(myself.get("mobile_phone"), myself.get("private_phone")),
