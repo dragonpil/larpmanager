@@ -21,12 +21,14 @@
 """Tests for the EasyVerein registration invoices and payment reconciliation."""
 
 from decimal import Decimal
+import hashlib
+import json
 from typing import Any
 from unittest.mock import MagicMock, patch
 
 import requests
 from django.core.cache import cache
-from django.utils import timezone
+from django.utils import timezone, translation
 
 from larpmanager.accounting.registration import get_registration_iscr
 from larpmanager.cache.config import get_member_config, reset_element_configs, save_single_config
@@ -177,6 +179,50 @@ class TestEasyvereinInvoice(BaseTestCase):
         assert items[0]["quantity"] == 2
         assert all(item["taxRate"] == 7.0 and item["sphere"] == 3 for item in items)
 
+    def test_items_do_not_depend_on_the_language(self) -> None:
+        """Items are in German whoever triggers the sync, so the page in another language finds the invoice."""
+        discount = Discount.objects.create(
+            name="Members", value=Decimal(20), max_redeem=0, typ=DiscountType.STANDARD, event=self.run.event, number=1
+        )
+        AccountingItemDiscount.objects.create(
+            registration=self.registration, disc=discount, value=discount.value, association=self.association
+        )
+        with translation.override("en"):
+            sync_registration_invoice(self.registration.id)
+        with translation.override("it"):
+            display = get_invoice_display(self._refresh())
+        assert not display["pending"]
+        assert "Rabatt: Members" in [item["title"] for item in display["items"]]
+
+    def test_invoice_before_fingerprint_is_kept(self) -> None:
+        """An invoice stored with the old title hash is recognized, not issued again."""
+        discount = Discount.objects.create(
+            name="Members", value=Decimal(20), max_redeem=0, typ=DiscountType.STANDARD, event=self.run.event, number=1
+        )
+        AccountingItemDiscount.objects.create(
+            registration=self.registration, disc=discount, value=discount.value, association=self.association
+        )
+        sync_registration_invoice(self.registration.id)
+        registration = self._refresh()
+        state = get_invoice_state(registration)
+        invoice = state["invoices"][-1]
+        items = [
+            {name: value for name, value in item.items() if name != "key"}
+            for item in build_invoice_items(registration, self.association.id, "en")
+        ]
+        invoice.pop("fingerprint")
+        invoice["hash"] = hashlib.sha256(
+            json.dumps([*items, {"billingAccount": "43010"}], sort_keys=True).encode()
+        ).hexdigest()
+        save_single_config(registration.member, f"easyverein_invoice_{registration.uuid}", json.dumps(state))
+        posts = len(self.fake.posts)
+
+        with translation.override("de"):
+            assert not get_invoice_display(self._refresh())["pending"]
+        sync_registration_invoice(self.registration.id)
+        assert len(self.fake.posts) == posts
+        assert "fingerprint" in get_current_invoice(self._refresh())
+
     def test_paid_options_are_separate_items(self) -> None:
         """Every paid option chosen in the registration form is its own invoice item."""
         event = self.run.event
@@ -242,6 +288,20 @@ class TestEasyvereinInvoice(BaseTestCase):
         assert new_invoice["invNumber"] == self.number(2)
         state = get_invoice_state(self._refresh())
         assert [invoice.get("cancelled", False) for invoice in state["invoices"]] == [True, False]
+
+    def test_reissue_only_on_booking_changes(self) -> None:
+        """Accounting settings and titles do not issue a new invoice; items, amounts and member do."""
+        sync_registration_invoice(self.registration.id)
+        save_single_config(self.association, "easyverein_tax_rate", "19")
+        save_single_config(self.association, "easyverein_billing_account", "43020")
+        RegistrationTicket.objects.filter(pk=self.registration.ticket_id).update(name="Renamed")
+        sync_registration_invoice(self.registration.id)
+        assert self.fake.paths().count("invoice/create-invoice") == 1
+
+        Registration.objects.filter(pk=self.registration.pk).update(
+            member=self.create_member(self.create_user(username="other", email="other@example.com"))
+        )
+        assert get_invoice_display(self._refresh())["pending"]
 
     def test_tax_rate(self) -> None:
         """The VAT rate accepts percent signs and decimal commas, and defaults to 7 percent."""

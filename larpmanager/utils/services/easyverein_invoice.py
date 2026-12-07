@@ -43,9 +43,10 @@ from urllib.parse import urlparse
 
 import qrcode
 import requests
+from django.conf import settings
 from django.core.cache import cache
 from django.db import transaction
-from django.utils import timezone
+from django.utils import timezone, translation
 from django.utils.html import escape, format_html, linebreaks
 from django.utils.safestring import mark_safe
 from django.utils.translation import gettext as _
@@ -74,6 +75,8 @@ SEQUENCE_CONFIG_PREFIX = "easyverein_invoice_sequence_"
 INVOICE_QUERY = "{id,invNumber,totalPrice,paymentDifference}"
 BILLING_ACCOUNT_CACHE_SECONDS = 24 * 60 * 60
 EPC_QR_PLACEHOLDER = "{epc_qr}"
+# EasyVerein is a German service: invoice texts do not depend on who triggers them
+INVOICE_LANGUAGE = "de"
 BANK_ACCOUNT_PLACEHOLDERS = ("{iban}", "{bic}", "{account_holder}")
 # Formatting of the rich text editor kept in the payment instructions (alignment, table layout)
 PAYMENT_INFO_EXTRA_ATTRS = {
@@ -156,11 +159,21 @@ def get_current_invoice(registration: Registration) -> dict | None:
     return _current_invoice(get_invoice_state(registration))
 
 
-def build_invoice_items(registration: Registration, association_id: int) -> list[dict]:
+def build_invoice_items(
+    registration: Registration, association_id: int, language: str = INVOICE_LANGUAGE
+) -> list[dict]:
     """Build the invoice items of a registration; their total matches the registration fee.
 
-    The billing account is added when sending, as it needs an API lookup.
+    Each item has a "key" naming its source (ticket, option, discount...): changes are
+    detected on keys and amounts, never on the titles, which are translated. The key
+    is removed and the billing account added when sending, as it needs an API lookup.
     """
+    with translation.override(language):
+        return _build_invoice_items(registration, association_id)
+
+
+def _build_invoice_items(registration: Registration, association_id: int) -> list[dict]:
+    """Build the invoice items of a registration in the active language."""
     tax_rate = float(parse_tax_rate(get_association_config(association_id, "easyverein_tax_rate")))
     defaults: dict[str, Any] = {"taxRate": tax_rate, "gross": True}
     sphere = get_association_config(association_id, "easyverein_sphere")
@@ -173,6 +186,7 @@ def build_invoice_items(registration: Registration, association_id: int) -> list
     if registration.ticket and registration.ticket.price:
         items.append(
             {
+                "key": f"ticket:{registration.ticket.uuid}",
                 "title": f"{event_name}: {registration.ticket.name}"[:300],
                 "quantity": 1 + (registration.additionals or 0),
                 "unitPrice": float(registration.ticket.price),
@@ -180,7 +194,14 @@ def build_invoice_items(registration: Registration, association_id: int) -> list
         )
 
     if registration.pay_what:
-        items.append({"title": _("Voluntary donation"), "quantity": 1, "unitPrice": float(registration.pay_what)})
+        items.append(
+            {
+                "key": "pay_what",
+                "title": _("Voluntary donation"),
+                "quantity": 1,
+                "unitPrice": float(registration.pay_what),
+            }
+        )
 
     choices = RegistrationChoice.objects.filter(
         registration=registration,
@@ -189,6 +210,7 @@ def build_invoice_items(registration: Registration, association_id: int) -> list
     ).select_related("question", "option")
     items.extend(
         {
+            "key": f"option:{choice.option.uuid}",
             "title": f"{choice.question.name}: {choice.option.name}"[:300],
             "quantity": 1,
             "unitPrice": float(choice.option.price),
@@ -200,6 +222,7 @@ def build_invoice_items(registration: Registration, association_id: int) -> list
         discounts = AccountingItemDiscount.objects.filter(registration=registration).select_related("disc")
         items.extend(
             {
+                "key": f"discount:{item.disc_id}",
                 "title": (_("Discount") + f": {item.disc.name}")[:300],
                 "quantity": 1,
                 "unitPrice": -float(item.disc.value),
@@ -208,7 +231,9 @@ def build_invoice_items(registration: Registration, association_id: int) -> list
         )
 
     if registration.surcharge:
-        items.append({"title": _("Surcharge"), "quantity": 1, "unitPrice": float(registration.surcharge)})
+        items.append(
+            {"key": "surcharge", "title": _("Surcharge"), "quantity": 1, "unitPrice": float(registration.surcharge)}
+        )
 
     return [{**defaults, **item} for item in items]
 
@@ -262,10 +287,55 @@ def _items_total(items: list[dict]) -> Decimal:
 
 
 def _items_hash(items: list[dict]) -> str:
-    """Return a stable fingerprint of invoice items."""
+    """Return a stable hash of invoice items."""
     return hashlib.sha256(json.dumps(items, sort_keys=True).encode()).hexdigest()
 
 
+def _strip_keys(items: list[dict]) -> list[dict]:
+    """Return the items as sent to EasyVerein, without their source key."""
+    return [{name: value for name, value in item.items() if name != "key"} for item in items]
+
+
+def _items_fingerprint(items: list[dict], member_id: int) -> str:
+    """Return the fingerprint of an invoice: who is invoiced, for which items and amounts.
+
+    Only a change of these issues a new invoice; titles (translated) and accounting
+    settings (tax rate, billing account...) do not.
+    """
+    if not items:
+        return _items_hash([])
+    data = [{name: item.get(name) for name in ("key", "quantity", "unitPrice")} for item in items]
+    return _items_hash([*data, {"member": member_id}])
+
+
+def _matches_legacy_hash(registration: Registration, association_id: int, stored_hash: str | None) -> bool:
+    """Return whether an invoice issued before the fingerprint matches the registration.
+
+    Those invoices stored a hash including the titles, built in the language active
+    when they were issued: the default one for the background task.
+    """
+    if registration.deleted or registration.cancellation_date:
+        return False
+    account_number = str(get_association_config(association_id, "easyverein_billing_account") or "").strip()
+    for language in dict.fromkeys([settings.LANGUAGE_CODE, translation.get_language(), INVOICE_LANGUAGE]):
+        if not language:
+            continue
+        items = _strip_keys(build_invoice_items(registration, association_id, language))
+        if items and _items_hash([*items, {"billingAccount": account_number}]) == stored_hash:
+            return True
+    return False
+
+
+def _is_current(current: dict | None, fingerprint: str, registration: Registration, association_id: int) -> bool:
+    """Return whether the current invoice matches the expected items."""
+    if not current:
+        return False
+    if "fingerprint" in current:
+        return current["fingerprint"] == fingerprint
+    return _matches_legacy_hash(registration, association_id, current.get("hash"))
+
+
+@translation.override(INVOICE_LANGUAGE)
 def _invoice_payload(
     registration: Registration, contact_id: int, number: str, items: list[dict], bank_account_id: int | None
 ) -> dict:
@@ -379,6 +449,7 @@ def _contact_payload(member: Member) -> dict:
     return payload
 
 
+@translation.override(INVOICE_LANGUAGE)
 def _cancel_invoice(client: EasyvereinClient, invoice: dict, contact_id: int, registration: Registration) -> None:
     """Issue a cancellation invoice of an EasyVerein invoice, freezing its reconciled amount.
 
@@ -426,9 +497,7 @@ def _expected_items(registration: Registration, association_id: int) -> tuple[li
     """Return the items the invoice of a registration should have, and their fingerprint."""
     active = not registration.deleted and not registration.cancellation_date
     items = build_invoice_items(registration, association_id) if active else []
-    account_number = str(get_association_config(association_id, "easyverein_billing_account") or "").strip()
-    items_hash = _items_hash([*items, {"billingAccount": account_number}]) if items else _items_hash([])
-    return items, items_hash
+    return items, _items_fingerprint(items, registration.member_id)
 
 
 @background_auto(queue="easyverein", skip_duplicates=True)
@@ -445,9 +514,14 @@ def sync_registration_invoice(registration_id: int) -> None:
 
     state = get_invoice_state(registration)
     current = _current_invoice(state)
-    items, items_hash = _expected_items(registration, association_id)
+    items, fingerprint = _expected_items(registration, association_id)
     account_number = str(get_association_config(association_id, "easyverein_billing_account") or "").strip()
-    if current and current.get("hash") == items_hash:
+    if _is_current(current, fingerprint, registration, association_id):
+        if current.get("fingerprint") != fingerprint:
+            # Invoice issued before the fingerprint: keep it, recording its fingerprint
+            current["fingerprint"] = fingerprint
+            current.pop("hash", None)
+            _save_invoice_state(registration, state)
         return
     if not current and (not items or _items_total(items) <= 0):
         return
@@ -460,6 +534,7 @@ def sync_registration_invoice(registration_id: int) -> None:
         if current:
             _cancel_invoice(client, current, contact_id, registration)
         if items and _items_total(items) > 0:
+            items = _strip_keys(items)
             account_id = get_billing_account_id(client, account_number)
             if account_id:
                 items = [{**item, "billingAccount": account_id} for item in items]
@@ -478,7 +553,7 @@ def sync_registration_invoice(registration_id: int) -> None:
                     "id": created["id"],
                     "number": created.get("invNumber") or number,
                     "total": float(_items_total(items)),
-                    "hash": items_hash,
+                    "fingerprint": fingerprint,
                     "items": items,
                     "paid": 0,
                 }
@@ -623,8 +698,8 @@ def get_invoice_display(registration: Registration) -> dict | None:
     if not is_easyverein_invoicing(association_id):
         return None
     current = get_current_invoice(registration)
-    items, items_hash = _expected_items(registration, association_id)
-    pending = not current or current.get("hash") != items_hash
+    items, fingerprint = _expected_items(registration, association_id)
+    pending = not _is_current(current, fingerprint, registration, association_id)
     if pending and (not items or _items_total(items) <= 0):
         return None
     open_amount = max(Decimal(0), _decimal(registration.tot_iscr) - _decimal(registration.tot_payed))
