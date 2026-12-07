@@ -44,6 +44,7 @@ def test_exe_easyverein_calendar(pw_page: Any) -> None:
     with (
         patch.object(EasyvereinClient, "post", autospec=True, return_value={"id": 700}) as mock_post,
         patch.object(EasyvereinClient, "patch", autospec=True, return_value={}) as mock_patch,
+        patch.object(EasyvereinClient, "get", autospec=True, return_value={"id": 700, "canceled": False}),
     ):
         login_orga(page, live_server)
         go_to(page, live_server, "/manage/features/easyverein/on")
