@@ -3085,6 +3085,9 @@ msgstr "Εμφάνιση συμβουλής βοήθειας"
 msgid "Show inactive"
 msgstr "Εμφάνιση ανενεργών"
 
+msgid "Show invoices"
+msgstr "Εμφάνιση τιμολογίων"
+
 msgid "Signup update"
 msgstr "Ενημέρωση εγγραφής"
 

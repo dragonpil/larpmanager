@@ -3085,6 +3085,9 @@ msgstr "Näytä ohjevihje"
 msgid "Show inactive"
 msgstr "Näytä inaktiiviset"
 
+msgid "Show invoices"
+msgstr "Näytä laskut"
+
 msgid "Signup update"
 msgstr "Ilmoittautumisen päivitys"
 

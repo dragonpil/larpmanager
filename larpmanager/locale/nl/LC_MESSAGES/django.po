@@ -3085,6 +3085,9 @@ msgstr "Help-tip weergeven"
 msgid "Show inactive"
 msgstr "Niet actief tonen"
 
+msgid "Show invoices"
+msgstr "Facturen weergeven"
+
 msgid "Signup update"
 msgstr "Registratie bijwerken"
 

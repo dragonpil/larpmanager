@@ -3085,6 +3085,9 @@ msgstr "Zobrazit tip nápovědy"
 msgid "Show inactive"
 msgstr "Zobrazit neaktivní"
 
+msgid "Show invoices"
+msgstr "Zobrazit faktury"
+
 msgid "Signup update"
 msgstr "Aktualizace registrace"
 

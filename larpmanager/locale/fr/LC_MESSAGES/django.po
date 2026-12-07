@@ -3085,6 +3085,9 @@ msgstr "Afficher l'astuce d'aide"
 msgid "Show inactive"
 msgstr "Afficher les inactifs"
 
+msgid "Show invoices"
+msgstr "Afficher les factures"
+
 msgid "Signup update"
 msgstr "Mise à jour de l'inscription"
 

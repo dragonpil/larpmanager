@@ -101,6 +101,11 @@ def test_user_easyverein_invoice(pw_page: Any) -> None:
         registration.refresh_from_db()
         assert registration.tot_payed == registration.tot_iscr == 100
 
+        # Fully paid, the invoice is still shown, linked from the payments overview
+        go_to(page, live_server, f"/{registration.run.get_slug()}/payments/")
+        page.locator("#easyverein_documents").click()
+        expect(page.locator(".easyverein_document")).to_have_count(1)
+
         # Right after a change the invoice is pending, and the page updates by itself once the difference
         # (the invoice is paid, so it cannot change anymore) is issued
         Registration.objects.filter(pk=registration.pk).update(pay_what=10, tot_iscr=110)

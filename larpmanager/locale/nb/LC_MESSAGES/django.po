@@ -3085,6 +3085,9 @@ msgstr "Vis hjelpetips"
 msgid "Show inactive"
 msgstr "Vis inaktive"
 
+msgid "Show invoices"
+msgstr "Vis fakturaer"
+
 msgid "Signup update"
 msgstr "Oppdatering av registrering"
 
