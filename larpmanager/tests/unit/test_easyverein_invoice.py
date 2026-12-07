@@ -81,8 +81,12 @@ class FakeEasyverein:
         return {"id": new_id, "invNumber": payload.get("invNumber")}
 
     def patch(self, _client: Any, path: str, payload: dict | None = None) -> dict:
-        """Record updated contacts."""
+        """Record updated contacts and finalized cancellations, linking them as EasyVerein does."""
         self.patches.append((path, payload))
+        cancelled = (payload or {}).get("canceledInvoice")
+        if cancelled in self.invoices:
+            self.invoices[cancelled]["cancelInvoice"] = path
+            self.invoices[cancelled]["paymentDifference"] = 0
         return {}
 
     def get(self, _client: Any, path: str, params: dict | None = None) -> dict:
@@ -208,14 +212,24 @@ class TestEasyvereinInvoice(BaseTestCase):
         Registration.objects.filter(pk=self.registration.pk).update(pay_what=0)
         sync_registration_invoice(self.registration.id)
 
-        assert self.fake.paths() == ["contact-details", "invoice/create-invoice"] + ["invoice/create-invoice"] * 2
+        items = len(self.fake.posts[1][1]["invoiceItems"])
+        assert self.fake.paths() == [
+            "contact-details",
+            "invoice/create-invoice",
+            "invoice",
+            *["invoice-item"] * items,
+            "invoice/create-invoice",
+        ]
         cancellation = self.fake.posts[2][1]
-        assert cancellation["canceledInvoice"] == 502
-        assert (cancellation["kind"], cancellation["totalPrice"]) == ("cancel", 210.0)
-        assert all(item["unitPrice"] > 0 for item in cancellation["invoiceItems"])
-        assert self.fake.posts[3][1]["totalPrice"] == 200.0
+        assert (cancellation["kind"], cancellation["totalPrice"], cancellation["isDraft"]) == ("cancel", 210.0, True)
+        cancel_items = [payload for path, payload in self.fake.posts if path == "invoice-item"]
+        assert all(item["unitPrice"] > 0 and item["relatedInvoice"] == 503 for item in cancel_items)
+        assert self.fake.patches[-1] == ("invoice/503", {"isDraft": False, "canceledInvoice": 502, "paymentDifference": 0})
+        assert self.fake.invoices[502]["cancelInvoice"]
+        new_invoice = self.fake.posts[-1][1]
+        assert new_invoice["totalPrice"] == 200.0
         assert cancellation["invNumber"] == f"{self.number(1)}-S"
-        assert self.fake.posts[3][1]["invNumber"] == self.number(2)
+        assert new_invoice["invNumber"] == self.number(2)
         state = get_invoice_state(self._refresh())
         assert [invoice.get("cancelled", False) for invoice in state["invoices"]] == [True, False]
 
@@ -244,8 +258,25 @@ class TestEasyvereinInvoice(BaseTestCase):
         Registration.objects.filter(pk=self.registration.pk).update(cancellation_date="2026-01-01")
         sync_registration_invoice(self.registration.id)
 
-        assert len(self.fake.paths()) == 3
+        assert "invoice" in self.fake.paths()
         assert get_current_invoice(self._refresh()) is None
+
+    def test_deleted_or_cancelled_invoice_not_cancelled_again(self) -> None:
+        """An invoice deleted or already cancelled in EasyVerein gets no further cancellation."""
+        for remove in (True, False):
+            Registration.objects.filter(pk=self.registration.pk).update(cancellation_date=None)
+            sync_registration_invoice(self.registration.id)
+            invoice_id = get_current_invoice(self._refresh())["id"]
+            if remove:
+                del self.fake.invoices[invoice_id]
+            else:
+                self.fake.invoices[invoice_id]["cancelInvoice"] = "invoice/1"
+            self.fake.posts.clear()
+            Registration.objects.filter(pk=self.registration.pk).update(cancellation_date="2026-01-01")
+            sync_registration_invoice(self.registration.id)
+
+            assert "invoice" not in self.fake.paths()
+            assert get_current_invoice(self._refresh()) is None
 
     def test_payments_booked_once(self) -> None:
         """Amounts reconciled in EasyVerein become registration payments, without duplicates."""
