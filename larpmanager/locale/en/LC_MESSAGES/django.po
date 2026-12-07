@@ -14074,6 +14074,9 @@ msgstr ""
 msgid "Registration to %(event)s changed or cancelled"
 msgstr ""
 
+msgid "0 EUR booking to settle an automatically cancelled invoice"
+msgstr ""
+
 msgid "Your registration ticket"
 msgstr ""
 

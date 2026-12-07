@@ -571,7 +571,9 @@ def _cancel_invoice(client: EasyvereinClient, invoice: dict, contact_id: int, re
     invoice deleted or already cancelled in EasyVerein is not cancelled again.
     Both are then excluded from booking, as nothing is left to reconcile on them.
     """
-    found = client.get_all("invoice", {"id__in": str(invoice["id"]), "query": "{id,cancelInvoice,receiver}"})
+    found = client.get_all(
+        "invoice", {"id__in": str(invoice["id"]), "query": "{id,cancelInvoice,receiver,bankAccount}"}
+    )
     if not found or found[0].get("cancelInvoice"):
         invoice["cancelled"] = True
         return
@@ -600,21 +602,32 @@ def _cancel_invoice(client: EasyvereinClient, invoice: dict, contact_id: int, re
     )
     invoice["cancelled"] = True
     invoice["cancel_id"] = draft["id"]
-    _exclude_from_booking(client, [invoice["id"], draft["id"]], found[0].get("receiver") or str(registration.member))
+    _exclude_from_booking(
+        client,
+        [invoice["id"], draft["id"]],
+        found[0].get("receiver") or str(registration.member),
+        _reference_id(found[0].get("bankAccount")),
+    )
 
 
-def _exclude_from_booking(client: EasyvereinClient, invoice_ids: list[int], receiver: str) -> None:
-    """Exclude invoices from booking, as EasyVerein does: with a booking of no amount linked to them."""
+def _exclude_from_booking(
+    client: EasyvereinClient, invoice_ids: list[int], receiver: str, bank_account_id: int | None
+) -> None:
+    """Exclude invoices from booking, as EasyVerein does: with a booking of no amount linked to them.
+
+    The booking is on the bank account of the invoice, with a purpose telling why it has no amount.
+    """
+    payload = {
+        "amount": "0.00",
+        "relatedInvoice": invoice_ids,
+        "receiver": receiver[:500],
+        "description": _("0 EUR booking to settle an automatically cancelled invoice"),
+        "date": timezone.now().isoformat(timespec="seconds"),
+    }
+    if bank_account_id:
+        payload["bankAccount"] = bank_account_id
     try:
-        client.post(
-            "booking",
-            {
-                "amount": "0.00",
-                "relatedInvoice": invoice_ids,
-                "receiver": receiver[:500],
-                "date": timezone.now().isoformat(timespec="seconds"),
-            },
-        )
+        client.post("booking", payload)
     except EasyvereinError:
         logger.warning("Cannot exclude the EasyVerein invoices %s from booking", invoice_ids)
 

@@ -9524,6 +9524,9 @@ msgstr "Unik kod som används för att generera den hemliga registreringslänken
 msgid "You cannot redeem a membership, you are already a member!"
 msgstr "Du kan inte lösa in ett medlemskap, du är redan medlem!"
 
+msgid "0 EUR booking to settle an automatically cancelled invoice"
+msgstr "Bokning på 0 EUR för att reglera en automatiskt annullerad faktura"
+
 msgid "Allows you to copy any element directly from another event"
 msgstr ""
 "Gör det möjligt att kopiera valfritt element direkt från ett annat evenemang"

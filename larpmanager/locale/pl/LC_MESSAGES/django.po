@@ -9544,6 +9544,11 @@ msgstr "Unikalny kod używany do wygenerowania tajnego linku rejestracyjnego"
 msgid "You cannot redeem a membership, you are already a member!"
 msgstr "Nie możesz wykupić członkostwa, jesteś już członkiem!"
 
+msgid "0 EUR booking to settle an automatically cancelled invoice"
+msgstr ""
+"Rezerwacja na kwotę 0 EUR w celu uregulowania automatycznie anulowanej "
+"faktury"
+
 msgid "Allows you to copy any element directly from another event"
 msgstr ""
 "Umożliwia skopiowanie dowolnego elementu bezpośrednio z innego zdarzenia"

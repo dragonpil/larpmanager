@@ -9521,6 +9521,9 @@ msgstr "Jedinečný kód použitý k vygenerování tajného registračního odk
 msgid "You cannot redeem a membership, you are already a member!"
 msgstr "Členství nemůžeš uplatnit, již jsi členem!"
 
+msgid "0 EUR booking to settle an automatically cancelled invoice"
+msgstr "Rezervace ve výši 0 EUR k vyrovnání automaticky zrušené faktury"
+
 msgid "Allows you to copy any element directly from another event"
 msgstr "Umožňuje zkopírovat libovolný prvek přímo z jiné události"
 
