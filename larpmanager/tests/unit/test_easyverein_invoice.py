@@ -22,8 +22,9 @@
 
 from decimal import Decimal
 from typing import Any
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
+import requests
 from django.core.cache import cache
 from django.utils import timezone
 
@@ -43,6 +44,7 @@ from larpmanager.utils.services.easyverein_invoice import (
     get_bank_account_id,
     get_current_invoice,
     get_invoice_display,
+    get_invoice_pdf,
     get_invoice_state,
     parse_tax_rate,
     sync_easyverein_payments,
@@ -63,6 +65,8 @@ class FakeEasyverein:
         self.patches: list[tuple[str, dict]] = []
         self.contacts: list[dict] = []
         self.fail_invoices = False
+        self.pdf_url = ""
+        self.pdf_requests: list[str] = []
 
     def post(self, _client: Any, path: str, payload: dict | None = None) -> dict:
         """Record created contacts and invoices."""
@@ -90,7 +94,10 @@ class FakeEasyverein:
         return {}
 
     def get(self, _client: Any, path: str, params: dict | None = None) -> dict:
-        """Find the configured existing contacts."""
+        """Return the PDF link of an invoice, or find the configured existing contacts."""
+        if path.startswith("invoice/"):
+            self.pdf_requests.append(path)
+            return {"path": self.pdf_url}
         return {"results": self.contacts}
 
     def get_all(self, _client: Any, path: str, params: dict | None = None) -> list[dict]:
@@ -302,6 +309,26 @@ class TestEasyvereinInvoice(BaseTestCase):
         assert display["number"] == self.number(1)
         assert display["open"] == Decimal(200)
         assert display["payment_info"] == f"IBAN DE00, reference {self.number(1)}"
+
+    def test_display_items_and_pdf(self) -> None:
+        """The participant sees the invoice items, and gets its PDF downloaded with the API token."""
+        sync_registration_invoice(self.registration.id)
+        display = get_invoice_display(self._refresh())
+        assert sum(item["total"] for item in display["items"]) == display["total"] == Decimal(210)
+
+        invoice_id = get_current_invoice(self._refresh())["id"]
+        self.fake.pdf_url = "https://easyverein.com/app/file?category=invoice&path=x.pdf"
+        response = MagicMock(headers={"Content-Type": "application/pdf;charset=utf-8"})
+        response.raw.read.return_value = b"%PDF-1.4"
+        with patch.object(requests.Session, "get", autospec=True, return_value=response) as download:
+            assert get_invoice_pdf(self._refresh()) == (f"{self.number(1)}.pdf", b"%PDF-1.4")
+        assert self.fake.pdf_requests == [f"invoice/{invoice_id}"]
+        assert download.call_args.args[1] == self.fake.pdf_url
+        assert download.call_args.kwargs["headers"] == {"Authorization": "Bearer token"}
+
+        # A link to another host is never followed with the token
+        self.fake.pdf_url = "https://evil.example/x.pdf"
+        assert get_invoice_pdf(self._refresh()) is None
 
     def test_display_pending(self) -> None:
         """Until the changed registration is invoiced again, the previous invoice is not shown."""

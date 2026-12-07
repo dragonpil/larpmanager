@@ -114,7 +114,7 @@ from larpmanager.utils.core.common import (
 from larpmanager.utils.core.exceptions import RedirectError, check_association_feature
 from larpmanager.utils.larpmanager.tasks import notify_admins
 from larpmanager.utils.registrations.status import _status_payment, registration_status
-from larpmanager.utils.services.easyverein_invoice import get_invoice_display
+from larpmanager.utils.services.easyverein_invoice import get_invoice_display, get_invoice_pdf
 from larpmanager.utils.users.fiscal_code import calculate_fiscal_code
 
 logger = logging.getLogger(__name__)
@@ -411,6 +411,24 @@ def _redirect_registration_payment(event_slug: str, registration_uuid: str, meth
             "event_payments_registration", event_slug=event_slug, registration_uuid=registration_uuid, method=method
         )
     return redirect("event_payments_registration", event_slug=event_slug, registration_uuid=registration_uuid)
+
+
+@login_required
+def event_payments_registration_invoice(request: HttpRequest, event_slug: str, registration_uuid: str) -> HttpResponse:
+    """Download the PDF of the EasyVerein invoice of the user's registration."""
+    context = get_context(request)
+    check_association_feature(request, context, "payment")
+    registration = get_accounting_registration(request, context, registration_uuid)
+    if registration.run.get_slug() != event_slug:
+        raise Http404
+    pdf = get_invoice_pdf(registration)
+    if not pdf:
+        messages.error(request, _("The invoice is not available yet, please try again later"))
+        return _redirect_registration_payment(event_slug, registration_uuid, None)
+    filename, content = pdf
+    response = HttpResponse(content, content_type="application/pdf")
+    response["Content-Disposition"] = f'attachment; filename="{filename}"'
+    return response
 
 
 @login_required
