@@ -62,6 +62,7 @@ from larpmanager.models.association import AssociationConfig
 from larpmanager.models.form import BaseQuestionType, RegistrationChoice
 from larpmanager.models.member import Member, MemberConfig
 from larpmanager.models.registration import Registration
+from larpmanager.templatetags.show_tags import sanitize_html
 from larpmanager.utils.larpmanager.tasks import background_auto
 from larpmanager.utils.services.easyverein import EasyvereinClient, EasyvereinError, is_easyverein_active
 from larpmanager.utils.services.easyverein_member import country_name
@@ -73,6 +74,7 @@ SEQUENCE_CONFIG_PREFIX = "easyverein_invoice_sequence_"
 INVOICE_QUERY = "{id,invNumber,totalPrice,paymentDifference}"
 BILLING_ACCOUNT_CACHE_SECONDS = 24 * 60 * 60
 EPC_QR_PLACEHOLDER = "{epc_qr}"
+BANK_ACCOUNT_PLACEHOLDERS = ("{iban}", "{bic}", "{account_holder}")
 INVOICE_PDF_MAX_SIZE = 10 * 1024 * 1024
 INVOICE_PDF_TIMEOUT = 30
 
@@ -648,18 +650,52 @@ def get_invoice_display(registration: Registration) -> dict | None:
 
 
 def _render_payment_info(text: str, association_id: int, number: str, amount: Decimal) -> str:
-    """Render the payment instructions as HTML, filling in the placeholders.
+    """Render the formatted payment instructions, filling in the placeholders.
 
-    {number} is the invoice number, {amount} the amount to pay and {epc_qr} the EPC
-    QR code (GiroCode) that banking apps scan to fill in the transfer.
+    {number} is the invoice number, {amount} the amount to pay, {iban}, {bic} and
+    {account_holder} the configured bank account and {epc_qr} the EPC QR code
+    (GiroCode) that banking apps scan to fill in the transfer.
     """
     if not text:
         return ""
-    html = str(escape(text)).replace("{number}", str(escape(number))).replace("{amount}", f"{amount:.2f}")
-    if EPC_QR_PLACEHOLDER in html:
-        image = epc_qr_image(association_id, number, amount)
-        html = html.replace(EPC_QR_PLACEHOLDER, image)
-    return mark_safe(linebreaks(html))  # noqa: S308  # user text escaped above, image built here
+    if not re.search(r"<[a-zA-Z/][^>]*>", text):
+        # Plain text from before the rich text editor: keep its line breaks
+        text = linebreaks(escape(text))
+    html = str(sanitize_html(text))
+    values = {"{number}": number, "{amount}": f"{amount:.2f}"}
+    if any(key in html for key in BANK_ACCOUNT_PLACEHOLDERS) or EPC_QR_PLACEHOLDER in html:
+        details = get_configured_bank_account(association_id)
+        values.update(
+            {
+                "{iban}": _format_iban(details.get("IBAN") or ""),
+                "{bic}": details.get("BIC") or "",
+                "{account_holder}": details.get("accountHolder") or details.get("name") or "",
+            }
+        )
+        if EPC_QR_PLACEHOLDER in html:
+            html = html.replace(EPC_QR_PLACEHOLDER, epc_qr_image(details, number, amount))
+    for key, value in values.items():
+        html = html.replace(key, str(escape(value)))
+    return mark_safe(html)  # noqa: S308  # user html sanitized above, values escaped, image built here
+
+
+def _format_iban(iban: str) -> str:
+    """Format an IBAN in groups of four characters."""
+    compact = re.sub(r"\s+", "", iban).upper()
+    return " ".join(compact[i : i + 4] for i in range(0, len(compact), 4))
+
+
+def get_configured_bank_account(association_id: int) -> dict:
+    """Return IBAN, BIC and holder of the bank account configured for the invoices, or {}."""
+    try:
+        client = EasyvereinClient(association_id)
+        account_id = get_bank_account_id(
+            client, str(get_association_config(association_id, "easyverein_bank_account") or "")
+        )
+        return get_bank_account_details(client, account_id) if account_id else {}
+    except EasyvereinError:
+        logger.warning("Cannot load the EasyVerein bank account of association %s", association_id)
+        return {}
 
 
 def get_bank_account_details(client: EasyvereinClient, account_id: int) -> dict:
@@ -690,17 +726,8 @@ def epc_qr_payload(holder: str, iban: str, bic: str, amount: Decimal, reference:
     return "\n".join(lines)
 
 
-def epc_qr_image(association_id: int, number: str, amount: Decimal) -> str:
+def epc_qr_image(details: dict, number: str, amount: Decimal) -> str:
     """Return an <img> with the EPC QR code to pay an invoice, or "" if the bank account is unknown."""
-    try:
-        client = EasyvereinClient(association_id)
-        account_id = get_bank_account_id(
-            client, str(get_association_config(association_id, "easyverein_bank_account") or "")
-        )
-        details = get_bank_account_details(client, account_id) if account_id else {}
-    except EasyvereinError:
-        logger.warning("Cannot load the EasyVerein bank account of association %s", association_id)
-        return ""
     if not details.get("IBAN"):
         return ""
     holder = details.get("accountHolder") or details.get("name") or ""
