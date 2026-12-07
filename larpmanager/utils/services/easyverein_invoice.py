@@ -102,11 +102,6 @@ def _decimal(value: Any) -> Decimal:
         return Decimal(0)
 
 
-def parse_tax_rate(value: Any) -> Decimal:
-    """Parse a configured VAT rate such as "7", "7 %" or "7,5"."""
-    return _decimal(str(value or "").replace("%", "").replace(",", ".").strip())
-
-
 def next_invoice_number(association_id: int, prefix: str) -> str:
     """Return the next invoice number of the organization: prefix, year and a yearly running number."""
     year = timezone.localdate().year
@@ -174,8 +169,10 @@ def build_invoice_items(
 
 def _build_invoice_items(registration: Registration, association_id: int) -> list[dict]:
     """Build the invoice items of a registration in the active language."""
-    tax_rate = float(parse_tax_rate(get_association_config(association_id, "easyverein_tax_rate")))
-    defaults: dict[str, Any] = {"taxRate": tax_rate, "gross": True}
+    # VAT rates of the VAT feature: one for the ticket, one for the registration options
+    ticket_tax = float(_decimal(get_association_config(association_id, "vat_ticket")))
+    options_tax = float(_decimal(get_association_config(association_id, "vat_options")))
+    defaults: dict[str, Any] = {"taxRate": ticket_tax, "gross": True}
     sphere = get_association_config(association_id, "easyverein_sphere")
     if sphere:
         defaults["sphere"] = int(sphere)
@@ -211,6 +208,7 @@ def _build_invoice_items(registration: Registration, association_id: int) -> lis
     items.extend(
         {
             "key": f"option:{choice.option.uuid}",
+            "taxRate": options_tax,
             "title": f"{choice.question.name}: {choice.option.name}"[:300],
             "quantity": 1,
             "unitPrice": float(choice.option.price),
@@ -461,8 +459,9 @@ def _cancel_invoice(client: EasyvereinClient, invoice: dict, contact_id: int, re
     gets its items, and is finalized together with the link and its amount: like
     the cancellations made in EasyVerein, both then show no open amount. An
     invoice deleted or already cancelled in EasyVerein is not cancelled again.
+    Both are then excluded from booking, as nothing is left to reconcile on them.
     """
-    found = client.get_all("invoice", {"id__in": str(invoice["id"]), "query": "{id,cancelInvoice}"})
+    found = client.get_all("invoice", {"id__in": str(invoice["id"]), "query": "{id,cancelInvoice,receiver}"})
     if not found or found[0].get("cancelInvoice"):
         invoice["cancelled"] = True
         return
@@ -491,6 +490,23 @@ def _cancel_invoice(client: EasyvereinClient, invoice: dict, contact_id: int, re
         f"invoice/{draft['id']}", {"isDraft": False, "canceledInvoice": invoice["id"], "totalPrice": invoice["total"]}
     )
     invoice["cancelled"] = True
+    _exclude_from_booking(client, [invoice["id"], draft["id"]], found[0].get("receiver") or str(registration.member))
+
+
+def _exclude_from_booking(client: EasyvereinClient, invoice_ids: list[int], receiver: str) -> None:
+    """Exclude invoices from booking, as EasyVerein does: with a booking of no amount linked to them."""
+    try:
+        client.post(
+            "booking",
+            {
+                "amount": "0.00",
+                "relatedInvoice": invoice_ids,
+                "receiver": receiver[:500],
+                "date": timezone.now().isoformat(timespec="seconds"),
+            },
+        )
+    except EasyvereinError:
+        logger.warning("Cannot exclude the EasyVerein invoices %s from booking", invoice_ids)
 
 
 def _expected_items(registration: Registration, association_id: int) -> tuple[list[dict], str]:
@@ -637,17 +653,37 @@ def sync_easyverein_payments() -> int:
             logger.exception("EasyVerein client of association %s not usable", association_id)
             continue
         for registration in association_registrations:
-            state = get_invoice_state(registration)
-            state.setdefault("association_id", association_id)
-            try:
-                _refresh_paid(client, state["invoices"])
-            except EasyvereinError:
-                logger.exception("EasyVerein payment sync failed for registration %s", registration.id)
-                continue
-            if _book_payments(registration, state):
+            if _sync_registration_payments(client, registration, association_id):
                 updated += 1
-            _save_invoice_state(registration, state)
     return updated
+
+
+def _sync_registration_payments(client: EasyvereinClient, registration: Registration, association_id: int) -> bool:
+    """Book the payments reconciled in EasyVerein on the invoices of a registration; return whether any was booked."""
+    state = get_invoice_state(registration)
+    if not state["invoices"]:
+        return False
+    state.setdefault("association_id", association_id)
+    try:
+        _refresh_paid(client, state["invoices"])
+    except EasyvereinError:
+        logger.exception("EasyVerein payment sync failed for registration %s", registration.id)
+        return False
+    booked = _book_payments(registration, state)
+    _save_invoice_state(registration, state)
+    return booked
+
+
+def refresh_registration_payments(registration: Registration) -> bool:
+    """Book right away the payments reconciled in EasyVerein on a registration (e.g. on its payment page)."""
+    association_id = get_run_basic_cache(registration.run_id)["association_id"]
+    if not is_easyverein_invoicing(association_id):
+        return False
+    try:
+        client = EasyvereinClient(association_id)
+    except EasyvereinError:
+        return False
+    return _sync_registration_payments(client, registration, association_id)
 
 
 def sync_member_missing_invoices(member_id: int) -> int:

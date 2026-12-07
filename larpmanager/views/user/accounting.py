@@ -117,6 +117,7 @@ from larpmanager.utils.registrations.status import _status_payment, registration
 from larpmanager.utils.services.easyverein_invoice import (
     get_invoice_display,
     get_invoice_pdf,
+    refresh_registration_payments,
     sync_registration_invoice,
 )
 from larpmanager.utils.users.fiscal_code import calculate_fiscal_code
@@ -435,6 +436,14 @@ def event_payments_registration_invoice(request: HttpRequest, event_slug: str, r
     return response
 
 
+def _get_payment_registration(request: HttpRequest, context: dict, registration_uuid: str) -> Registration:
+    """Return the registration to pay, with the payments reconciled in EasyVerein since the last daily sync."""
+    registration = get_accounting_registration(request, context, registration_uuid)
+    if refresh_registration_payments(registration):
+        registration = get_accounting_registration(request, context, registration_uuid)
+    return registration
+
+
 def _easyverein_payment_page(request: HttpRequest, context: dict, registration: Registration) -> HttpResponse | None:
     """Render the EasyVerein invoice of a registration, or None if it is not invoiced in EasyVerein."""
     context["easyverein_invoice"] = get_invoice_display(registration)
@@ -474,7 +483,7 @@ def event_payments_registration(
     check_association_feature(request, context, "payment")
 
     # Get event context and mark as accounting page
-    registration = get_accounting_registration(request, context, registration_uuid)
+    registration = _get_payment_registration(request, context, registration_uuid)
     if registration.run.get_slug() != event_slug:
         return _redirect_registration_payment(registration.run.get_slug(), registration_uuid, method)
     context = get_event_context(request, registration.run.get_slug())
