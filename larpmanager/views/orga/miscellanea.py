@@ -67,12 +67,6 @@ from larpmanager.utils.edit.backend import backend_edit
 from larpmanager.utils.edit.base import render_frame_or_fallback
 from larpmanager.utils.edit.orga import OrgaAction, orga_delete, orga_edit, orga_new
 from larpmanager.utils.services.bulk import handle_bulk_orga_items, handle_bulk_orga_manifest
-from larpmanager.utils.services.easyverein import EasyvereinError
-from larpmanager.utils.services.easyverein_inventory import (
-    is_easyverein_inventory,
-    request_easyverein_loans,
-    return_easyverein_loans,
-)
 from larpmanager.utils.services.miscellanea import get_warehouse_optionals, upload_albums
 from larpmanager.utils.services.writing import writing_post
 
@@ -441,30 +435,7 @@ def orga_warehouse_items(request: HttpRequest, event_slug: str) -> HttpResponse:
 
     get_warehouse_optionals(context, [5])
 
-    context["easyverein_inventory"] = is_easyverein_inventory(context["association_id"])
-
     return render(request, "larpmanager/orga/warehouse/items.html", context)
-
-
-@login_required
-@require_POST
-def orga_warehouse_easyverein_loans(request: HttpRequest, event_slug: str, action: str) -> HttpResponse:
-    """Request (lend) or return in EasyVerein the loans of the items assigned to the event."""
-    context = check_event_context(request, event_slug, "orga_warehouse_items")
-    if not is_easyverein_inventory(context["association_id"]) or action not in ("lend", "return"):
-        raise Http404
-
-    try:
-        if action == "lend":
-            count = request_easyverein_loans(context["event"], context["member"])
-            messages.success(request, _("Loans requested in EasyVerein") + f": {count}")
-        else:
-            count = return_easyverein_loans(context["event"])
-            messages.success(request, _("Loans returned in EasyVerein") + f": {count}")
-    except EasyvereinError:
-        messages.error(request, _("EasyVerein is not reachable, please try again later"))
-
-    return redirect("orga_warehouse_items", context["run"].get_slug())
 
 
 @login_required

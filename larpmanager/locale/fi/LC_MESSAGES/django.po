@@ -1185,9 +1185,6 @@ msgstr "Työskentely"
 msgid "Writing"
 msgstr "Kirjoittaminen"
 
-msgid "removed"
-msgstr "poistettu"
-
 msgid "Accepted"
 msgstr "Hyväksytty"
 
@@ -1575,9 +1572,6 @@ msgstr "Osallistuja"
 msgid "Available"
 msgstr "Saatavilla"
 
-msgid "Box field"
-msgstr "Ruutukenttä"
-
 msgid "Campaign:"
 msgstr "Kampanja:"
 
@@ -1769,9 +1763,6 @@ msgstr "Asuinpaikka"
 
 msgid "Return as"
 msgstr "Palauta muodossa"
-
-msgid "Row field"
-msgstr "Rivikenttä"
 
 msgid "Set quest"
 msgstr "Aseta Quest"
@@ -2477,9 +2468,6 @@ msgstr "Lähetä sähköposti"
 
 msgid "Send emails"
 msgstr "Lähetä sähköposteja"
-
-msgid "Shelf field"
-msgstr "Hyllykenttä"
 
 msgid "Shorten URL"
 msgstr "Lyhennä URL-osoitetta"
@@ -4348,9 +4336,6 @@ msgstr "Valitut vaihtoehdot:"
 msgid "Set progress step"
 msgstr "Aseta edistymisvaihe"
 
-msgid "Shelf board field"
-msgstr "Hyllylevyjen alue"
-
 msgid "Show availability"
 msgstr "Näytä saatavuus"
 
@@ -5351,9 +5336,6 @@ msgstr "Siirry Castingiin:"
 msgid "How can we contact you"
 msgstr "Miten voimme ottaa sinuun yhteyttä"
 
-msgid "Import from EasyVerein"
-msgstr "Tuo EasyVereinista"
-
 #, python-format
 msgid "Invalid CSS: %(error)s"
 msgstr "Virheellinen CSS: %(error)s"
@@ -6055,9 +6037,6 @@ msgstr "Ilmoittautuminen ei ole vielä auki"
 msgid "Regular participant ticket"
 msgstr "Tavallinen osallistujalippu"
 
-msgid "Return loans in EasyVerein"
-msgstr "Lainojen palauttaminen EasyVerein-palvelussa"
-
 msgid "Select one or more options"
 msgstr "Valitse yksi tai useampi vaihtoehto"
 
@@ -6217,9 +6196,6 @@ msgstr "Palautus %(registration)s"
 msgid "Registration form questions"
 msgstr "Rekisteröintilomakkeen kysymykset"
 
-msgid "Request loans in EasyVerein"
-msgstr "Hae lainaa EasyVerein-palvelussa"
-
 msgid "Set up dynamic installments"
 msgstr "Määritä dynaamiset erät"
 
@@ -6314,9 +6290,6 @@ msgstr "Siirry organisaation kojelautaan"
 #, python-format
 msgid "Invitation sent to %(email)s"
 msgstr "Kutsu lähetetty osoitteeseen %(email)s"
-
-msgid "Loans returned in EasyVerein"
-msgstr "EasyVerein-palvelussa palautetut lainat"
 
 msgid "Manage modules for workshops"
 msgstr "Hallitse työpajojen moduuleja"
@@ -6417,9 +6390,6 @@ msgstr "Ominaisuus %(name)s poistettu käytöstä!"
 
 msgid "I Understand - Access Content"
 msgstr "Ymmärrän - Siirry sisältöön"
-
-msgid "Loans requested in EasyVerein"
-msgstr "EasyVerein-palvelussa haetut lainat"
 
 msgid "Membership Application Status"
 msgstr "Jäsenhakemuksen tila"
@@ -6553,9 +6523,6 @@ msgstr "Jos valittu, jäsenet voivat äänestää."
 
 msgid "Invalid code, please try again"
 msgstr "Virheellinen koodi, yritä uudelleen"
-
-msgid "Items imported from EasyVerein"
-msgstr "EasyVereinista tuodut tuotteet"
 
 msgid "Manage all guilds of the event"
 msgstr "Hallinnoi kaikkia tapahtuman kiltoja"
@@ -9014,19 +8981,11 @@ msgstr "Tutustu tapahtuman hahmoihin ja osallistujiin"
 msgid "Complete the setup to unlock full platform features"
 msgstr "Suorita asennus loppuun, jotta voit avata kaikki alustan ominaisuudet"
 
-msgid "EasyVerein is not reachable, please try again later"
-msgstr ""
-"EasyVerein-palvelua ei ole tällä hetkellä käytettävissä. Yritä myöhemmin "
-"uudelleen."
-
 msgid "Enter a song you want to dedicate to your character"
 msgstr "Syötä kappale, jonka haluat omistaa hahmollesi"
 
 msgid "Enter the 6-digit code from your authenticator app."
 msgstr "Syötä 6-numeroinen koodi autentikointisovelluksestasi."
-
-msgid "Identifier of the EasyVerein inventory custom field"
-msgstr "EasyVerein-inventaariojärjestelmän mukautetun kentän tunniste"
 
 msgid "If enabled, automatically show shortcuts on mobile."
 msgstr "Jos käytössä, näytä pikavalinnat automaattisesti mobiilissa."
@@ -11203,6 +11162,12 @@ msgstr ""
 "tarkasteluun."
 
 msgid ""
+"Integration with EasyVerein for members, discounts, invoices and calendar"
+msgstr ""
+"Integrointi EasyVerein-palveluun jäsenten, alennusten, laskujen ja "
+"kalenterin hallintaa varten"
+
+msgid ""
 "Manage custom navigation buttons displayed to participants for this event"
 msgstr ""
 "Hallitse tapahtuman osallistujille näkyviä mukautettuja "
@@ -12699,13 +12664,6 @@ msgid ""
 "version."
 msgstr ""
 "Jos käytössä, näytetään alkuperäinen täysikokoinen kuva pienoiskuvan sijaan."
-
-msgid ""
-"Integration with EasyVerein for members, discounts, invoices, inventory and "
-"calendar"
-msgstr ""
-"Integrointi EasyVerein-palveluun jäsenten, alennusten, laskujen, varaston ja"
-" kalenterin hallintaa varten"
 
 msgid ""
 "Lets participants submit character preferences, then finds the optimal "
@@ -16229,14 +16187,6 @@ msgstr ""
 "Luo yksilöllisen QR-koodin jokaiselle ilmoittautumiselle ja antaa "
 "henkilökunnan skannata sen paikan päällä osallistujien merkitsemiseksi "
 "paikalla oleviksi, myös offline-tilassa automaattisen synkronoinnin kanssa"
-
-msgid ""
-"If checked, the warehouse items are imported daily from the EasyVerein "
-"inventory, and the items assigned to events can be requested as loans"
-msgstr ""
-"Jos tämä valinta on valittuna, varastotuotteet tuodaan päivittäin "
-"EasyVerein-varastotiedoista, ja tapahtumiin osoitetut tuotteet voidaan "
-"varata lainaa varten"
 
 msgid ""
 "If the first name shown on your documents is different from the one you "

@@ -1185,9 +1185,6 @@ msgstr "Zpracování"
 msgid "Writing"
 msgstr "Psaní"
 
-msgid "removed"
-msgstr "odstraněno"
-
 msgid "Accepted"
 msgstr "Přijato"
 
@@ -1575,9 +1572,6 @@ msgstr "Účast"
 msgid "Available"
 msgstr "Dostupné"
 
-msgid "Box field"
-msgstr "Pole „Box“"
-
 msgid "Campaign:"
 msgstr "Kampaň:"
 
@@ -1769,9 +1763,6 @@ msgstr "Rezidence"
 
 msgid "Return as"
 msgstr "Vrátit jako"
-
-msgid "Row field"
-msgstr "Pole řádků"
 
 msgid "Set quest"
 msgstr "Nastavit Quest"
@@ -2477,9 +2468,6 @@ msgstr "Odeslat e-mail"
 
 msgid "Send emails"
 msgstr "Odeslat e-maily"
-
-msgid "Shelf field"
-msgstr "Pole police"
 
 msgid "Shorten URL"
 msgstr "Zkrátit URL"
@@ -4348,9 +4336,6 @@ msgstr "Vybrané možnosti:"
 msgid "Set progress step"
 msgstr "Nastavení kroku postupu"
 
-msgid "Shelf board field"
-msgstr "Plocha police"
-
 msgid "Show availability"
 msgstr "Zobrazit dostupnost"
 
@@ -5351,9 +5336,6 @@ msgstr "Přejdi na casting pro:"
 msgid "How can we contact you"
 msgstr "Jak tě můžeme kontaktovat"
 
-msgid "Import from EasyVerein"
-msgstr "Import z EasyVerein"
-
 #, python-format
 msgid "Invalid CSS: %(error)s"
 msgstr "Neplatné CSS: %(error)s"
@@ -6055,9 +6037,6 @@ msgstr "Registrace zatím nejsou otevřené"
 msgid "Regular participant ticket"
 msgstr "Běžná vstupenka pro účastníka"
 
-msgid "Return loans in EasyVerein"
-msgstr "Vrácení půjček v EasyVereinu"
-
 msgid "Select one or more options"
 msgstr "Vyber jednu nebo více možností"
 
@@ -6217,9 +6196,6 @@ msgstr "Vrácení peněz za %(registration)s"
 msgid "Registration form questions"
 msgstr "Otázky k registračnímu formuláři"
 
-msgid "Request loans in EasyVerein"
-msgstr "Žádosti o půjčky v EasyVerein"
-
 msgid "Set up dynamic installments"
 msgstr "Nastavení dynamických splátek"
 
@@ -6314,9 +6290,6 @@ msgstr "Přejdi na řídicí panel organizace"
 #, python-format
 msgid "Invitation sent to %(email)s"
 msgstr "Pozvánka zaslaná na %(email)s"
-
-msgid "Loans returned in EasyVerein"
-msgstr "Vrácené půjčky v EasyVerein"
 
 msgid "Manage modules for workshops"
 msgstr "Spravovat moduly pro workshopy"
@@ -6417,9 +6390,6 @@ msgstr "Funkce %(name)s deaktivována!"
 
 msgid "I Understand - Access Content"
 msgstr "Rozumím – Přejít k obsahu"
-
-msgid "Loans requested in EasyVerein"
-msgstr "Žádosti o půjčky v aplikaci EasyVerein"
 
 msgid "Membership Application Status"
 msgstr "Stav žádosti o členství"
@@ -6553,9 +6523,6 @@ msgstr "Je-li vybráno, členové mohou hlasovat."
 
 msgid "Invalid code, please try again"
 msgstr "Neplatný kód, zkus to prosím znovu"
-
-msgid "Items imported from EasyVerein"
-msgstr "Položky importované z EasyVerein"
 
 msgid "Manage all guilds of the event"
 msgstr "Spravuj všechny cechy v rámci této akce"
@@ -9010,17 +8977,11 @@ msgstr "Prohlédni si postavy a účastníky akce"
 msgid "Complete the setup to unlock full platform features"
 msgstr "Dokončením nastavení odemkneš všechny funkce platformy"
 
-msgid "EasyVerein is not reachable, please try again later"
-msgstr "Služba EasyVerein není momentálně dostupná, zkuste to prosím později"
-
 msgid "Enter a song you want to dedicate to your character"
 msgstr "Zadej píseň, kterou chceš věnovat své postavě"
 
 msgid "Enter the 6-digit code from your authenticator app."
 msgstr "Zadej šestimístný kód z aplikace autentizátoru."
-
-msgid "Identifier of the EasyVerein inventory custom field"
-msgstr "Identifikátor vlastního pole inventáře EasyVerein"
 
 msgid "If enabled, automatically show shortcuts on mobile."
 msgstr "Je-li povoleno, automaticky zobrazovat zkratky na mobilu."
@@ -11045,6 +11006,11 @@ msgstr ""
 "uživatele."
 
 msgid ""
+"Integration with EasyVerein for members, discounts, invoices and calendar"
+msgstr ""
+"Propojení s aplikací EasyVerein pro správu členů, slev, faktur a kalendáře"
+
+msgid ""
 "Manage custom navigation buttons displayed to participants for this event"
 msgstr "Spravuj vlastní navigační tlačítka zobrazená účastníkům této akce"
 
@@ -12507,13 +12473,6 @@ msgid ""
 msgstr ""
 "Je-li povoleno, zobrazí původní obrázek v plné velikosti místo verze "
 "náhledu."
-
-msgid ""
-"Integration with EasyVerein for members, discounts, invoices, inventory and "
-"calendar"
-msgstr ""
-"Propojení s aplikací EasyVerein pro správu členů, slev, faktur, skladových "
-"zásob a kalendáře"
 
 msgid ""
 "Lets participants submit character preferences, then finds the optimal "
@@ -16003,13 +15962,6 @@ msgstr ""
 "Vygeneruje jedinečný QR kód pro každou registraci a umožní personálu jej na "
 "místě naskenovat a označit účastníky jako přítomné; funguje offline s "
 "automatickou synchronizací"
-
-msgid ""
-"If checked, the warehouse items are imported daily from the EasyVerein "
-"inventory, and the items assigned to events can be requested as loans"
-msgstr ""
-"Je-li tato položka zaškrtnuta, skladové položky se denně importují ze skladu"
-" EasyVerein a položky přiřazené k akcím lze vyžádat k zapůjčení"
 
 msgid ""
 "If the first name shown on your documents is different from the one you "

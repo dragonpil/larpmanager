@@ -1185,9 +1185,6 @@ msgstr "In behandeling"
 msgid "Writing"
 msgstr "Schrijven"
 
-msgid "removed"
-msgstr "verwijderd"
-
 msgid "Accepted"
 msgstr "Geaccepteerd"
 
@@ -1575,9 +1572,6 @@ msgstr "Aanwezige"
 msgid "Available"
 msgstr "Beschikbaar"
 
-msgid "Box field"
-msgstr "Vakje"
-
 msgid "Campaign:"
 msgstr "Campagne:"
 
@@ -1769,9 +1763,6 @@ msgstr "Woonplaats"
 
 msgid "Return as"
 msgstr "Terugbetalen als"
-
-msgid "Row field"
-msgstr "Rijveld"
 
 msgid "Set quest"
 msgstr "Quest instellen"
@@ -2477,9 +2468,6 @@ msgstr "E-mail verzenden"
 
 msgid "Send emails"
 msgstr "Stuur e-mails"
-
-msgid "Shelf field"
-msgstr "Veld ‘Plank’"
 
 msgid "Shorten URL"
 msgstr "URL verkorten"
@@ -4348,9 +4336,6 @@ msgstr "Geselecteerde opties:"
 msgid "Set progress step"
 msgstr "Voortgangsstap instellen"
 
-msgid "Shelf board field"
-msgstr "Veld voor plank"
-
 msgid "Show availability"
 msgstr "Beschikbaarheid tonen"
 
@@ -5351,9 +5336,6 @@ msgstr "Ga naar casting voor:"
 msgid "How can we contact you"
 msgstr "Hoe kunnen we contact met je opnemen"
 
-msgid "Import from EasyVerein"
-msgstr "Importeren vanuit EasyVerein"
-
 #, python-format
 msgid "Invalid CSS: %(error)s"
 msgstr "Ongeldige CSS: %(error)s"
@@ -6055,9 +6037,6 @@ msgstr "Inschrijvingen nog niet open"
 msgid "Regular participant ticket"
 msgstr "Regulier deelnemersticket"
 
-msgid "Return loans in EasyVerein"
-msgstr "Leningen teruggeven in EasyVerein"
-
 msgid "Select one or more options"
 msgstr "Kies één of meerdere opties"
 
@@ -6217,9 +6196,6 @@ msgstr "Terugbetaling voor %(registration)s"
 msgid "Registration form questions"
 msgstr "Vragen over registratieformulier"
 
-msgid "Request loans in EasyVerein"
-msgstr "Leningen aanvragen in EasyVerein"
-
 msgid "Set up dynamic installments"
 msgstr "Dynamische afbetalingen instellen"
 
@@ -6314,9 +6290,6 @@ msgstr "Ga naar het dashboard van de organisatie"
 #, python-format
 msgid "Invitation sent to %(email)s"
 msgstr "Uitnodiging verstuurd naar %(email)s"
-
-msgid "Loans returned in EasyVerein"
-msgstr "Terugbetaalde leningen in EasyVerein"
 
 msgid "Manage modules for workshops"
 msgstr "Beheer modules voor workshops"
@@ -6417,9 +6390,6 @@ msgstr "Functie %(name)s gedeactiveerd!"
 
 msgid "I Understand - Access Content"
 msgstr "Ik begrijp het - Inhoud openen"
-
-msgid "Loans requested in EasyVerein"
-msgstr "In EasyVerein aangevraagde leningen"
 
 msgid "Membership Application Status"
 msgstr "Status van de lidmaatschapsaanvraag"
@@ -6553,9 +6523,6 @@ msgstr "Indien geselecteerd, kunnen leden stemmen."
 
 msgid "Invalid code, please try again"
 msgstr "Ongeldige code, probeer het opnieuw"
-
-msgid "Items imported from EasyVerein"
-msgstr "Items geïmporteerd uit EasyVerein"
 
 msgid "Manage all guilds of the event"
 msgstr "Beheer alle gilden van het evenement"
@@ -9023,17 +8990,11 @@ msgid "Complete the setup to unlock full platform features"
 msgstr ""
 "Voltooi de installatie om alle functies van het platform te ontgrendelen"
 
-msgid "EasyVerein is not reachable, please try again later"
-msgstr "EasyVerein is momenteel niet bereikbaar. Probeer het later nog eens."
-
 msgid "Enter a song you want to dedicate to your character"
 msgstr "Voer een nummer in dat je aan je personage wilt opdragen"
 
 msgid "Enter the 6-digit code from your authenticator app."
 msgstr "Voer de 6-cijferige code van je authenticator-app in."
-
-msgid "Identifier of the EasyVerein inventory custom field"
-msgstr "Identificatiecode van het aangepaste veld in de EasyVerein-inventaris"
 
 msgid "If enabled, automatically show shortcuts on mobile."
 msgstr "Indien ingeschakeld, toon snelkoppelingen automatisch op mobiel."
@@ -11362,6 +11323,10 @@ msgstr ""
 "gebruiker te bekijken."
 
 msgid ""
+"Integration with EasyVerein for members, discounts, invoices and calendar"
+msgstr "Integratie met EasyVerein voor leden, kortingen, facturen en agenda"
+
+msgid ""
 "Manage custom navigation buttons displayed to participants for this event"
 msgstr ""
 "Beheer de aangepaste navigatieknoppen die aan deelnemers voor dit evenement "
@@ -12943,13 +12908,6 @@ msgid ""
 msgstr ""
 "Indien ingeschakeld, wordt de oorspronkelijke afbeelding op volledige "
 "grootte weergegeven in plaats van de miniatuurversie."
-
-msgid ""
-"Integration with EasyVerein for members, discounts, invoices, inventory and "
-"calendar"
-msgstr ""
-"Integratie met EasyVerein voor leden, kortingen, facturen, voorraad en "
-"agenda"
 
 msgid ""
 "Lets participants submit character preferences, then finds the optimal "
@@ -16512,14 +16470,6 @@ msgstr ""
 "Genereert een unieke QR-code per registratie en laat medewerkers deze ter "
 "plaatse scannen om deelnemers als aanwezig te markeren, offline werkend met "
 "automatische synchronisatie"
-
-msgid ""
-"If checked, the warehouse items are imported daily from the EasyVerein "
-"inventory, and the items assigned to events can be requested as loans"
-msgstr ""
-"Als dit vakje is aangevinkt, worden de magazijnartikelen dagelijks "
-"geïmporteerd uit de EasyVerein-voorraad, en kun je de artikelen die aan "
-"evenementen zijn toegewezen, als uitleenstukken aanvragen"
 
 msgid ""
 "If the first name shown on your documents is different from the one you "

@@ -19,12 +19,10 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later OR Proprietary
 
 
-from django.contrib import messages
 from django.contrib.auth.decorators import login_required
-from django.http import Http404, HttpRequest, HttpResponse
+from django.http import HttpRequest, HttpResponse
 from django.shortcuts import redirect, render
 from django.utils.translation import gettext_lazy as _
-from django.views.decorators.http import require_POST
 
 from larpmanager.cache.warehouse import get_association_warehouse_cache
 from larpmanager.models.member import LogOperationType
@@ -47,8 +45,6 @@ from larpmanager.utils.services.bulk import (
     recoverable_scope,
     restore_object,
 )
-from larpmanager.utils.services.easyverein import EasyvereinError
-from larpmanager.utils.services.easyverein_inventory import import_easyverein_inventory, is_easyverein_inventory
 from larpmanager.utils.services.miscellanea import get_warehouse_optionals
 
 
@@ -170,29 +166,7 @@ def exe_warehouse_items(request: HttpRequest) -> HttpResponse:
     # Add optional warehouse context data
     get_warehouse_optionals(context, [5])
 
-    context["easyverein_inventory"] = is_easyverein_inventory(context["association_id"])
-
     return render(request, "larpmanager/exe/warehouse/items.html", context)
-
-
-@login_required
-@require_POST
-def exe_warehouse_easyverein_import(request: HttpRequest) -> HttpResponse:
-    """Import the warehouse items from the EasyVerein inventory."""
-    context = check_association_context(request, "exe_warehouse_items")
-    if not is_easyverein_inventory(context["association_id"]):
-        raise Http404
-
-    try:
-        result = import_easyverein_inventory(context["association_id"])
-        messages.success(
-            request,
-            _("Items imported from EasyVerein") + f": {result['imported']} ({_('removed')}: {result['removed']})",
-        )
-    except EasyvereinError:
-        messages.error(request, _("EasyVerein is not reachable, please try again later"))
-
-    return redirect("exe_warehouse_items")
 
 
 @login_required

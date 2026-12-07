@@ -85,21 +85,5 @@
     <div id="imagePopup">
         <img id="popupImg" alt="popup image" />
     </div>
-    {% if easyverein_inventory %}
-        <form method="post"
-              action="{% url 'orga_warehouse_easyverein_loans' run.get_slug 'lend' %}">
-            {% csrf_token %}
-            <input type="submit"
-                   id="easyverein_lend"
-                   value="{% trans "Request loans in EasyVerein" %}" />
-        </form>
-        <form method="post"
-              action="{% url 'orga_warehouse_easyverein_loans' run.get_slug 'return' %}">
-            {% csrf_token %}
-            <input type="submit"
-                   id="easyverein_return"
-                   value="{% trans "Return loans in EasyVerein" %}" />
-        </form>
-    {% endif %}
     {% include "elements/table/footer.html" %}
 {% endblock content %}

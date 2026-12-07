@@ -1185,9 +1185,6 @@ msgstr "Pågår"
 msgid "Writing"
 msgstr "Skriving"
 
-msgid "removed"
-msgstr "fjernet"
-
 msgid "Accepted"
 msgstr "Akseptert"
 
@@ -1575,9 +1572,6 @@ msgstr "Tilstede"
 msgid "Available"
 msgstr "Tilgjengelige"
 
-msgid "Box field"
-msgstr "Boksfelt"
-
 msgid "Campaign:"
 msgstr "Kampanje:"
 
@@ -1769,9 +1763,6 @@ msgstr "Bolig"
 
 msgid "Return as"
 msgstr "Tilbakebetal som"
-
-msgid "Row field"
-msgstr "Radfelt"
 
 msgid "Set quest"
 msgstr "Sett Quest"
@@ -2477,9 +2468,6 @@ msgstr "Send e-post"
 
 msgid "Send emails"
 msgstr "Send e-post"
-
-msgid "Shelf field"
-msgstr "Hyllefelt"
 
 msgid "Shorten URL"
 msgstr "Forkort URL-adressen"
@@ -4348,9 +4336,6 @@ msgstr "Utvalgte alternativer:"
 msgid "Set progress step"
 msgstr "Angi fremdriftstrinn"
 
-msgid "Shelf board field"
-msgstr "Hylleplatefelt"
-
 msgid "Show availability"
 msgstr "Vis tilgjengelighet"
 
@@ -5351,9 +5336,6 @@ msgstr "Gå til casting for:"
 msgid "How can we contact you"
 msgstr "Hvordan kan vi kontakte deg"
 
-msgid "Import from EasyVerein"
-msgstr "Importer fra EasyVerein"
-
 #, python-format
 msgid "Invalid CSS: %(error)s"
 msgstr "Ugyldig CSS: %(error)s"
@@ -6055,9 +6037,6 @@ msgstr "Påmeldingen er ikke åpen ennå"
 msgid "Regular participant ticket"
 msgstr "Vanlig deltakerbillett"
 
-msgid "Return loans in EasyVerein"
-msgstr "Lever tilbake lån i EasyVerein"
-
 msgid "Select one or more options"
 msgstr "Velg ett eller flere alternativer"
 
@@ -6217,9 +6196,6 @@ msgstr "Tilbakebetaling for %(registration)s"
 msgid "Registration form questions"
 msgstr "Spørsmål til registreringsskjemaet"
 
-msgid "Request loans in EasyVerein"
-msgstr "Søk om lån i EasyVerein"
-
 msgid "Set up dynamic installments"
 msgstr "Sett opp dynamiske avdrag"
 
@@ -6314,9 +6290,6 @@ msgstr "Gå til organisasjonens dashbord"
 #, python-format
 msgid "Invitation sent to %(email)s"
 msgstr "Invitasjon sendt til %(email)s"
-
-msgid "Loans returned in EasyVerein"
-msgstr "Lån som er levert tilbake i EasyVerein"
 
 msgid "Manage modules for workshops"
 msgstr "Administrer moduler for workshoper"
@@ -6417,9 +6390,6 @@ msgstr "Funksjon %(name)s deaktivert!"
 
 msgid "I Understand - Access Content"
 msgstr "Jeg forstår - Få tilgang til innhold"
-
-msgid "Loans requested in EasyVerein"
-msgstr "Lån som er søkt om i EasyVerein"
 
 msgid "Membership Application Status"
 msgstr "Status på medlemssøknaden"
@@ -6553,9 +6523,6 @@ msgstr "Hvis valgt, kan medlemmer stemme."
 
 msgid "Invalid code, please try again"
 msgstr "Ugyldig kode, vennligst prøv igjen"
-
-msgid "Items imported from EasyVerein"
-msgstr "Elementer importert fra EasyVerein"
 
 msgid "Manage all guilds of the event"
 msgstr "Administrer alle gilder i arrangementet"
@@ -9010,18 +8977,11 @@ msgstr "Se gjennom karakterene og deltakerne på arrangementet"
 msgid "Complete the setup to unlock full platform features"
 msgstr "Fullfør oppsettet for å låse opp alle plattformfunksjonene"
 
-msgid "EasyVerein is not reachable, please try again later"
-msgstr "EasyVerein er ikke tilgjengelig. Prøv igjen senere."
-
 msgid "Enter a song you want to dedicate to your character"
 msgstr "Angi en sang du vil dedikere til karakteren din"
 
 msgid "Enter the 6-digit code from your authenticator app."
 msgstr "Skriv inn den sekssifrede koden fra autentiseringsappen din."
-
-msgid "Identifier of the EasyVerein inventory custom field"
-msgstr ""
-"Identifikator for det tilpassede feltet i EasyVerein-lagerbeholdningen"
 
 msgid "If enabled, automatically show shortcuts on mobile."
 msgstr "Hvis aktivert, vis snarveier automatisk på mobil."
@@ -11174,6 +11134,11 @@ msgstr ""
 "Hvis valgt, viser sidefeltet en lenke for å se alle en brukers karakterer."
 
 msgid ""
+"Integration with EasyVerein for members, discounts, invoices and calendar"
+msgstr ""
+"Integrasjon med EasyVerein for medlemmer, rabatter, fakturaer og kalender"
+
+msgid ""
 "Manage custom navigation buttons displayed to participants for this event"
 msgstr ""
 "Administrer tilpassede navigasjonsknapper som vises for deltakerne på dette "
@@ -12693,13 +12658,6 @@ msgid ""
 msgstr ""
 "Hvis aktivert, vises det opprinnelige bildet i full størrelse i stedet for "
 "miniatyrversjonen."
-
-msgid ""
-"Integration with EasyVerein for members, discounts, invoices, inventory and "
-"calendar"
-msgstr ""
-"Integrasjon med EasyVerein for medlemmer, rabatter, fakturaer, "
-"lagerbeholdning og kalender"
 
 msgid ""
 "Lets participants submit character preferences, then finds the optimal "
@@ -16227,14 +16185,6 @@ msgstr ""
 "Genererer en unik QR-kode for hver registrering og lar personalet skanne den"
 " på stedet for å markere deltakerne som til stede, også offline med "
 "automatisk synkronisering"
-
-msgid ""
-"If checked, the warehouse items are imported daily from the EasyVerein "
-"inventory, and the items assigned to events can be requested as loans"
-msgstr ""
-"Hvis denne boksen er merket av, importeres varene i lageret daglig fra "
-"EasyVerein-lagerbeholdningen, og varene som er tilordnet arrangementer kan "
-"lånes ut"
 
 msgid ""
 "If the first name shown on your documents is different from the one you "

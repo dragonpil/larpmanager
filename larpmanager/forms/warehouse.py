@@ -45,7 +45,6 @@ from larpmanager.models.miscellanea import (
     WarehouseTag,
 )
 from larpmanager.models.writing import get_event_elements
-from larpmanager.utils.services.easyverein_inventory import LINK_ITEM, get_linked_object_ids, is_easyverein_inventory
 from larpmanager.utils.services.miscellanea import warehouse_add_assignment, warehouse_available_quantity
 
 
@@ -82,18 +81,6 @@ class ExeWarehouseItemForm(BaseModelForm):
 
         # Remove optional warehouse fields based on configuration
         _delete_optionals_warehouse(self)
-
-        # Fields of items imported from EasyVerein are managed there
-        association_id = self.params.get("association_id")
-        if (
-            self.instance.pk
-            and is_easyverein_inventory(association_id)
-            and self.instance.pk in get_linked_object_ids(association_id, LINK_ITEM)
-        ):
-            for field_name in ("name", "quantity", "description", "container"):
-                if field_name in self.fields:
-                    self.fields[field_name].disabled = True
-                    self.fields[field_name].help_text = _("Managed in EasyVerein")
 
 
 class ExeWarehouseContainerForm(BaseModelForm):
