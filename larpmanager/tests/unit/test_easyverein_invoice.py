@@ -86,7 +86,7 @@ class FakeEasyverein:
         if path == "billing-account":
             return [{"id": 58291, "number": 43010}]
         if path == "bank-account":
-            return [{"id": 7001, "IBAN": "DE33701694130408645000", "name": "Girokonto", "short": "GK"}]
+            return [{"id": 7001, "IBAN": "DE89370400440532013000", "name": "Girokonto", "short": "GK"}]
         ids = params["id__in"].split(",")
         return [invoice for invoice_id, invoice in self.invoices.items() if str(invoice_id) in ids]
 
@@ -166,7 +166,7 @@ class TestEasyvereinInvoice(BaseTestCase):
 
     def test_bank_account_by_iban(self) -> None:
         """The bank account can be configured by IBAN, name or id."""
-        save_single_config(self.association, "easyverein_bank_account", "DE33 7016 9413 0408 6450 00")
+        save_single_config(self.association, "easyverein_bank_account", "DE89 3704 0044 0532 0130 00")
         sync_registration_invoice(self.registration.id)
         assert self.fake.posts[1][1]["bankAccount"] == 7001
 
