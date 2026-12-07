@@ -72,7 +72,8 @@ logger = logging.getLogger(__name__)
 
 INVOICE_CONFIG_PREFIX = "easyverein_invoice_"
 SEQUENCE_CONFIG_PREFIX = "easyverein_invoice_sequence_"
-INVOICE_QUERY = "{id,invNumber,totalPrice,paymentDifference}"
+KIND_REVENUE = "revenue"
+KIND_EXPENSE = "expense"
 BILLING_ACCOUNT_CACHE_SECONDS = 24 * 60 * 60
 EPC_QR_PLACEHOLDER = "{epc_qr}"
 # EasyVerein is a German service: invoice texts do not depend on who triggers them
@@ -141,16 +142,19 @@ def _save_invoice_state(registration: Registration, state: dict) -> None:
     save_single_config(member, _config_name(registration), json.dumps(state))
 
 
+def _active_documents(state: dict) -> list[dict]:
+    """Return the documents of a tracked state that are not cancelled: invoices and corrections."""
+    return [document for document in state["invoices"] if not document.get("cancelled")]
+
+
 def _current_invoice(state: dict) -> dict | None:
-    """Return the current (not cancelled) invoice of a tracked state."""
-    for invoice in reversed(state["invoices"]):
-        if not invoice.get("cancelled"):
-            return invoice
-    return None
+    """Return the last document of a tracked state that is not cancelled."""
+    active = _active_documents(state)
+    return active[-1] if active else None
 
 
 def get_current_invoice(registration: Registration) -> dict | None:
-    """Return the current (not cancelled) EasyVerein invoice of a registration."""
+    """Return the last EasyVerein document of a registration that is not cancelled."""
     return _current_invoice(get_invoice_state(registration))
 
 
@@ -325,7 +329,7 @@ def _matches_legacy_hash(registration: Registration, association_id: int, stored
 
 
 def _is_current(current: dict | None, fingerprint: str, registration: Registration, association_id: int) -> bool:
-    """Return whether the current invoice matches the expected items."""
+    """Return whether a document issued before the ledger matches the expected items."""
     if not current:
         return False
     if "fingerprint" in current:
@@ -333,19 +337,125 @@ def _is_current(current: dict | None, fingerprint: str, registration: Registrati
     return _matches_legacy_hash(registration, association_id, current.get("hash"))
 
 
+def _item_amount(item: dict) -> Decimal:
+    """Return the gross amount of an invoice item."""
+    return _decimal(item["unitPrice"]) * _decimal(item["quantity"])
+
+
+def _amounts_by_key(items: list[dict]) -> dict[str, Decimal]:
+    """Return the gross amount of the items by source key."""
+    amounts: dict[str, Decimal] = {}
+    for item in items:
+        amounts[item["key"]] = amounts.get(item["key"], Decimal(0)) + _item_amount(item)
+    return amounts
+
+
+def _document_sign(document: dict) -> int:
+    """Return how a document counts for the organization: revenue invoices add, expense invoices subtract."""
+    return -1 if document.get("kind") == KIND_EXPENSE else 1
+
+
+def _issued_amounts(state: dict) -> dict[str, Decimal]:
+    """Return the amounts invoiced by source key: all the documents not cancelled, taken together."""
+    issued: dict[str, Decimal] = {}
+    for document in _active_documents(state):
+        for key, amount in (document.get("amounts") or {}).items():
+            issued[key] = issued.get(key, Decimal(0)) + _document_sign(document) * _decimal(amount)
+    return issued
+
+
+def _differences(expected: dict[str, Decimal], issued: dict[str, Decimal]) -> dict[str, Decimal]:
+    """Return by source key the amounts still to invoice (positive) or to refund (negative)."""
+    keys = dict.fromkeys([*expected, *issued])
+    differences = {key: expected.get(key, Decimal(0)) - issued.get(key, Decimal(0)) for key in keys}
+    return {key: difference for key, difference in differences.items() if difference}
+
+
+def _upgrade_documents(state: dict, registration: Registration, association_id: int, items: list[dict]) -> bool:
+    """Give the amounts by source key to the documents issued before the ledger; return whether any changed.
+
+    A document matching the registration gets its current items; any other counts
+    as a single amount, so it is corrected (or reissued) as a whole.
+    """
+    changed = False
+    fingerprint = _items_fingerprint(items, registration.member_id)
+    for document in _active_documents(state):
+        if "amounts" in document:
+            continue
+        if items and _is_current(document, fingerprint, registration, association_id):
+            document["items"] = [dict(item) for item in items]
+            document["amounts"] = {key: str(amount) for key, amount in _amounts_by_key(items).items()}
+        else:
+            key = f"invoice:{document['id']}"
+            document["amounts"] = {key: str(_decimal(document.get("total")))}
+            document["items"] = [
+                {
+                    "key": key,
+                    "title": f"{document.get('number', '')}"[:300],
+                    "quantity": 1,
+                    "unitPrice": float(_decimal(document.get("total"))),
+                }
+            ]
+        document.pop("fingerprint", None)
+        document.pop("hash", None)
+        changed = True
+    if "member_id" not in state:
+        state["member_id"] = registration.member_id
+        changed = True
+    if "booked" not in state:
+        state["booked"] = float(sum((_decimal(document.get("paid")) for document in state["invoices"]), Decimal(0)))
+        changed = True
+    return changed
+
+
+def _item_template(key: str, items: list[dict], state: dict) -> dict:
+    """Return title and accounting of the items of a source key, from the registration or the documents."""
+    for item in items:
+        if item["key"] == key:
+            return item
+    for document in reversed(state["invoices"]):
+        for item in document.get("items", []):
+            if item.get("key") == key:
+                return item
+    return {"key": key, "title": key}
+
+
+def _difference_items(differences: dict[str, Decimal], items: list[dict], state: dict, sign: int) -> list[dict]:
+    """Build the items of a correction document: one line by source key with its difference."""
+    lines = []
+    for key, difference in differences.items():
+        template = _item_template(key, items, state)
+        line = {name: value for name, value in template.items() if name not in ("billingAccount", "relatedInvoice")}
+        line.update({"key": key, "quantity": 1, "unitPrice": float(difference * sign)})
+        lines.append(line)
+    return lines
+
+
 @translation.override(INVOICE_LANGUAGE)
 def _invoice_payload(
-    registration: Registration, contact_id: int, number: str, items: list[dict], bank_account_id: int | None
+    registration: Registration,
+    contact_id: int,
+    number: str,
+    items: list[dict],
+    bank_account_id: int | None,
+    kind: str = KIND_REVENUE,
+    corrected: list[str] | None = None,
 ) -> dict:
-    """Build the create-invoice payload of a registration invoice."""
+    """Build the create-invoice payload of a registration invoice, or of a correction of its invoices."""
     today = timezone.localdate().isoformat()
+    description = _("Registration to %(event)s") % {"event": registration.run}
+    if corrected:
+        description = _("Change of the registration to %(event)s, correcting %(invoices)s") % {
+            "event": registration.run,
+            "invoices": ", ".join(corrected),
+        }
     payload = {
         "invNumber": number,
         "relatedAddress": contact_id,
-        "description": _("Registration to %(event)s") % {"event": registration.run},
+        "description": description,
         "totalPrice": float(_items_total(items)),
         "gross": True,
-        "kind": "revenue",
+        "kind": kind,
         "isDraft": False,
         "isTemplate": False,
         "isRequest": False,
@@ -466,7 +576,6 @@ def _cancel_invoice(client: EasyvereinClient, invoice: dict, contact_id: int, re
         invoice["cancelled"] = True
         return
 
-    _refresh_paid(client, [invoice])
     today = timezone.localdate().isoformat()
     draft = client.post(
         "invoice",
@@ -484,12 +593,13 @@ def _cancel_invoice(client: EasyvereinClient, invoice: dict, contact_id: int, re
             "dateItHappend": today,
         },
     )
-    for item in invoice.get("items", []):
+    for item in _strip_keys(invoice.get("items", [])):
         client.post("invoice-item", {**item, "relatedInvoice": draft["id"]})
     client.patch(
         f"invoice/{draft['id']}", {"isDraft": False, "canceledInvoice": invoice["id"], "totalPrice": invoice["total"]}
     )
     invoice["cancelled"] = True
+    invoice["cancel_id"] = draft["id"]
     _exclude_from_booking(client, [invoice["id"], draft["id"]], found[0].get("receiver") or str(registration.member))
 
 
@@ -518,7 +628,14 @@ def _expected_items(registration: Registration, association_id: int) -> tuple[li
 
 @background_auto(queue="easyverein", skip_duplicates=True)
 def sync_registration_invoice(registration_id: int) -> None:
-    """Bring the EasyVerein invoice of a registration in line with its current fee."""
+    """Bring the EasyVerein documents of a registration in line with its current fee.
+
+    All the documents of the registration are taken together. While nothing is paid,
+    a change cancels them and issues a new invoice. Once something is paid, invoices
+    cannot change anymore: the difference is issued as a correction, a revenue
+    invoice if positive or an expense invoice if negative, linked to the payments of
+    the registration so that EasyVerein computes the open amount on all of them.
+    """
     registration = (
         Registration.all_objects.select_related("ticket", "run", "run__event").filter(pk=registration_id).first()
     )
@@ -529,57 +646,136 @@ def sync_registration_invoice(registration_id: int) -> None:
         return
 
     state = get_invoice_state(registration)
-    current = _current_invoice(state)
-    items, fingerprint = _expected_items(registration, association_id)
-    account_number = str(get_association_config(association_id, "easyverein_billing_account") or "").strip()
-    if _is_current(current, fingerprint, registration, association_id):
-        if current.get("fingerprint") != fingerprint:
-            # Invoice issued before the fingerprint: keep it, recording its fingerprint
-            current["fingerprint"] = fingerprint
-            current.pop("hash", None)
+    items, _fingerprint = _expected_items(registration, association_id)
+    upgraded = _upgrade_documents(state, registration, association_id, items)
+    differences = _differences(_amounts_by_key(items), _issued_amounts(state))
+    member_changed = state["member_id"] != registration.member_id
+    if not differences and not member_changed:
+        if upgraded:
             _save_invoice_state(registration, state)
         return
-    if not current and (not items or _items_total(items) <= 0):
+    if not _active_documents(state) and _items_total(items) <= 0:
         return
 
     try:
-        client = EasyvereinClient(association_id)
-        member = Member.objects.get(pk=registration.member_id)
-        contact_id = get_easyverein_contact_id(client, member)
-        update_guest_contact(client, member)
-        if current:
-            _cancel_invoice(client, current, contact_id, registration)
-        if items and _items_total(items) > 0:
-            items = _strip_keys(items)
-            account_id = get_billing_account_id(client, account_number)
-            if account_id:
-                items = [{**item, "billingAccount": account_id} for item in items]
-            bank_account_id = get_bank_account_id(
-                client, str(get_association_config(association_id, "easyverein_bank_account") or "")
-            )
-            prefix = get_association_config(association_id, "easyverein_invoice_prefix")
-            # Reserve the number first, so a failed request retries with it and leaves no gap
-            number = state.get("pending_number") or next_invoice_number(association_id, prefix)
-            state["pending_number"] = number
-            created = client.post(
-                "invoice/create-invoice", _invoice_payload(registration, contact_id, number, items, bank_account_id)
-            )
-            state["invoices"].append(
-                {
-                    "id": created["id"],
-                    "number": created.get("invNumber") or number,
-                    "total": float(_items_total(items)),
-                    "fingerprint": fingerprint,
-                    "items": items,
-                    "paid": 0,
-                }
-            )
-            state.pop("pending_number", None)
+        _apply_changes(EasyvereinClient(association_id), state, registration, items, differences)
+        state["member_id"] = registration.member_id
     except EasyvereinError:
         logger.exception("EasyVerein invoice sync failed for registration %s", registration_id)
     finally:
         state["association_id"] = association_id
         _save_invoice_state(registration, state)
+
+
+def _apply_changes(
+    client: EasyvereinClient, state: dict, registration: Registration, items: list[dict], differences: dict
+) -> None:
+    """Cancel and reissue the documents while nothing is paid, else issue the difference as a correction."""
+    member = Member.objects.get(pk=registration.member_id)
+    contact_id = get_easyverein_contact_id(client, member)
+    update_guest_contact(client, member)
+    booked, booking_ids = _group_bookings(client, state)
+    expenses = any(document.get("kind") == KIND_EXPENSE for document in _active_documents(state))
+    if not booked and not booking_ids and not expenses:
+        for document in _active_documents(state):
+            _cancel_invoice(client, document, contact_id, registration)
+        if items and _items_total(items) > 0:
+            _issue_document(client, state, registration, contact_id, KIND_REVENUE, items)
+    elif differences:
+        _issue_correction(client, state, registration, contact_id, differences, items, booking_ids)
+
+
+def _issue_document(
+    client: EasyvereinClient,
+    state: dict,
+    registration: Registration,
+    contact_id: int,
+    kind: str,
+    items: list[dict],
+    corrected: list[str] | None = None,
+) -> dict:
+    """Issue an EasyVerein invoice of the registration with the given items, tracking it in the state."""
+    association_id = state.get("association_id") or get_run_basic_cache(registration.run_id)["association_id"]
+    sent_items = _strip_keys(items)
+    account_number = str(get_association_config(association_id, "easyverein_billing_account") or "").strip()
+    account_id = get_billing_account_id(client, account_number)
+    if account_id:
+        sent_items = [{**item, "billingAccount": account_id} for item in sent_items]
+    bank_account_id = get_bank_account_id(
+        client, str(get_association_config(association_id, "easyverein_bank_account") or "")
+    )
+    prefix = get_association_config(association_id, "easyverein_invoice_prefix")
+    # Reserve the number first, so a failed request retries with it and leaves no gap
+    number = state.get("pending_number") or next_invoice_number(association_id, prefix)
+    state["pending_number"] = number
+    created = client.post(
+        "invoice/create-invoice",
+        _invoice_payload(registration, contact_id, number, sent_items, bank_account_id, kind, corrected),
+    )
+    document = {
+        "id": created["id"],
+        "number": created.get("invNumber") or number,
+        "kind": kind,
+        "total": float(_items_total(items)),
+        "items": [{**item, "billingAccount": account_id} if account_id else dict(item) for item in items],
+        "amounts": {key: str(amount) for key, amount in _amounts_by_key(items).items()},
+    }
+    state["invoices"].append(document)
+    state.pop("pending_number", None)
+    return document
+
+
+def _issue_correction(
+    client: EasyvereinClient,
+    state: dict,
+    registration: Registration,
+    contact_id: int,
+    differences: dict[str, Decimal],
+    items: list[dict],
+    booking_ids: list[int],
+) -> None:
+    """Issue the difference to the paid documents: a revenue invoice if positive, an expense invoice if negative."""
+    total = sum(differences.values(), Decimal(0))
+    kind = KIND_EXPENSE if total < 0 else KIND_REVENUE
+    sign = -1 if kind == KIND_EXPENSE else 1
+    corrected = [document["number"] for document in _active_documents(state)]
+    lines = _difference_items(differences, items, state, sign)
+    document = _issue_document(client, state, registration, contact_id, kind, lines, corrected)
+    if booking_ids:
+        # Linked to the payments, the open amount is computed on all the documents of the registration
+        client.patch(f"invoice/{document['id']}", {"relatedBookings": booking_ids})
+
+
+def _reference_id(value: Any) -> int | None:
+    """Return the id of an EasyVerein reference, given as id or as URL."""
+    match = re.search(r"(\d+)/?$", str(value or ""))
+    return int(match.group(1)) if match else None
+
+
+def _group_bookings(client: EasyvereinClient, state: dict) -> tuple[Decimal, list[int]]:
+    """Return the net amount booked in EasyVerein on the documents of a registration, and those bookings.
+
+    Bookings without amount (exclusions from booking) are not counted.
+    """
+    ids = [str(document["id"]) for document in state["invoices"]]
+    ids += [str(document["cancel_id"]) for document in state["invoices"] if document.get("cancel_id")]
+    if not ids:
+        return Decimal(0), []
+    invoices = client.get_all("invoice", {"id__in": ",".join(ids), "query": "{id,relatedBookings}"})
+    booking_ids = {
+        booking_id
+        for invoice in invoices
+        for reference in invoice.get("relatedBookings") or []
+        if (booking_id := _reference_id(reference))
+    }
+    if not booking_ids:
+        return Decimal(0), []
+    bookings = client.get_all(
+        "booking", {"id__in": ",".join(str(booking_id) for booking_id in sorted(booking_ids)), "query": "{id,amount}"}
+    )
+    paid = [booking for booking in bookings if _decimal(booking.get("amount"))]
+    total = sum((_decimal(booking.get("amount")) for booking in paid), Decimal(0))
+    return total, sorted(int(booking["id"]) for booking in paid)
 
 
 def queue_registration_invoice(registration: Registration) -> None:
@@ -591,39 +787,27 @@ def queue_registration_invoice(registration: Registration) -> None:
     transaction.on_commit(lambda: sync_registration_invoice(registration_id))
 
 
-def _refresh_paid(client: EasyvereinClient, invoices: list[dict]) -> None:
-    """Update the amount reconciled in EasyVerein on not cancelled invoices (``easyverein_paid``)."""
-    open_invoices = {str(invoice["id"]): invoice for invoice in invoices if not invoice.get("cancelled")}
-    if not open_invoices:
-        return
-    results = client.get_all("invoice", {"id__in": ",".join(open_invoices), "query": INVOICE_QUERY})
-    for data in results:
-        invoice = open_invoices.get(str(data.get("id")))
-        if invoice is None:
-            continue
-        total = _decimal(data.get("totalPrice"))
-        difference = _decimal(data.get("paymentDifference"))
-        invoice["easyverein_paid"] = float(max(Decimal(0), total - difference))
+def _book_payments(registration: Registration, state: dict, booked: Decimal) -> bool:
+    """Book as registration payment (or refund, if negative) what was newly booked in EasyVerein.
 
+    Returns:
+        Whether a payment or refund was booked.
 
-def _book_payments(registration: Registration, state: dict) -> bool:
-    """Book as registration payments the amounts newly reconciled in EasyVerein; return whether any was booked."""
-    booked = False
-    for invoice in state["invoices"]:
-        delta = _decimal(invoice.get("easyverein_paid", invoice.get("paid", 0))) - _decimal(invoice.get("paid", 0))
-        if delta <= 0:
-            continue
-        AccountingItemPayment.objects.create(
-            member_id=registration.member_id,
-            registration=registration,
-            value=delta,
-            pay=PaymentChoices.MONEY,
-            info=f"EasyVerein {invoice['number']}"[:150],
-            association_id=state["association_id"],
-        )
-        invoice["paid"] = float(_decimal(invoice.get("paid", 0)) + delta)
-        booked = True
-    return booked
+    """
+    delta = booked - _decimal(state.get("booked"))
+    if not delta:
+        return False
+    numbers = ", ".join(document["number"] for document in _active_documents(state))
+    AccountingItemPayment.objects.create(
+        member_id=registration.member_id,
+        registration=registration,
+        value=delta,
+        pay=PaymentChoices.MONEY,
+        info=f"EasyVerein {numbers}"[:150],
+        association_id=state["association_id"],
+    )
+    state["booked"] = float(booked)
+    return True
 
 
 def sync_easyverein_payments() -> int:
@@ -664,14 +848,16 @@ def _sync_registration_payments(client: EasyvereinClient, registration: Registra
     if not state["invoices"]:
         return False
     state.setdefault("association_id", association_id)
+    if "booked" not in state:
+        state["booked"] = float(sum((_decimal(document.get("paid")) for document in state["invoices"]), Decimal(0)))
     try:
-        _refresh_paid(client, state["invoices"])
+        booked, _booking_ids = _group_bookings(client, state)
     except EasyvereinError:
         logger.exception("EasyVerein payment sync failed for registration %s", registration.id)
         return False
-    booked = _book_payments(registration, state)
+    changed = _book_payments(registration, state, booked)
     _save_invoice_state(registration, state)
-    return booked
+    return changed
 
 
 def refresh_registration_payments(registration: Registration) -> bool:
@@ -725,17 +911,23 @@ def sync_missing_invoices() -> int:
 
 
 def get_invoice_display(registration: Registration) -> dict | None:
-    """Return the data shown to the participant about the current EasyVerein invoice.
+    """Return the data shown to the participant about the EasyVerein documents of a registration.
 
-    Right after a registration is saved its invoice is still being issued in the
-    background: until then the invoice is shown as pending, not the previous one.
+    Right after a registration is saved its documents are still being issued in the
+    background: until then they are shown as pending, not the previous ones.
     """
     association_id = get_run_basic_cache(registration.run_id)["association_id"]
     if not is_easyverein_invoicing(association_id):
         return None
-    current = get_current_invoice(registration)
-    items, fingerprint = _expected_items(registration, association_id)
-    pending = not _is_current(current, fingerprint, registration, association_id)
+    state = get_invoice_state(registration)
+    items, _fingerprint = _expected_items(registration, association_id)
+    _upgrade_documents(state, registration, association_id, items)
+    active = _active_documents(state)
+    pending = (
+        not active
+        or state["member_id"] != registration.member_id
+        or bool(_differences(_amounts_by_key(items), _issued_amounts(state)))
+    )
     if pending and (not items or _items_total(items) <= 0):
         return None
     open_amount = max(Decimal(0), _decimal(registration.tot_iscr) - _decimal(registration.tot_payed))
@@ -743,27 +935,38 @@ def get_invoice_display(registration: Registration) -> dict | None:
         return {
             "pending": True,
             "number": "",
-            "items": [],
+            "documents": [],
             "total": _items_total(items),
             "open": open_amount,
             "payment_info": "",
         }
+    documents = [
+        {
+            "id": document["id"],
+            "number": document["number"],
+            "refund": document.get("kind") == KIND_EXPENSE,
+            "items": [
+                {
+                    "title": item["title"],
+                    "quantity": item["quantity"],
+                    "price": _decimal(item["unitPrice"]),
+                    "total": _item_amount(item),
+                }
+                for item in document.get("items", [])
+            ],
+            "total": _decimal(document["total"]),
+        }
+        for document in active
+    ]
+    number = active[-1]["number"]
     payment_info = get_association_config(association_id, "easyverein_payment_info") or ""
     return {
         "pending": False,
-        "number": current["number"],
-        "items": [
-            {
-                "title": item["title"],
-                "quantity": item["quantity"],
-                "price": _decimal(item["unitPrice"]),
-                "total": _decimal(item["unitPrice"]) * item["quantity"],
-            }
-            for item in current.get("items", [])
-        ],
-        "total": _decimal(current["total"]),
+        "number": number,
+        "documents": documents,
+        "total": _items_total(items),
         "open": open_amount,
-        "payment_info": _render_payment_info(payment_info, association_id, current["number"], open_amount),
+        "payment_info": _render_payment_info(payment_info, association_id, number, open_amount),
     }
 
 
@@ -857,34 +1060,42 @@ def epc_qr_image(details: dict, number: str, amount: Decimal) -> str:
     return format_html('<img class="epc-qr" src="data:image/png;base64,{}" alt="EPC QR code" />', data)
 
 
-def get_invoice_pdf(registration: Registration) -> tuple[str, bytes] | None:
-    """Return file name and content of the PDF of the current EasyVerein invoice of a registration.
+def get_invoice_pdf(registration: Registration, document_id: int | None = None) -> tuple[str, bytes] | None:
+    """Return file name and content of the PDF of an EasyVerein document of a registration (by default the last).
 
     EasyVerein serves the PDF only with an API token, so it is downloaded here and
-    passed on to the participant. None if there is no invoice or no PDF yet.
+    passed on to the participant. None if there is no such document or no PDF yet.
     """
     display = get_invoice_display(registration)
-    current = get_current_invoice(registration)
-    if not display or display["pending"] or not current:
+    if not display or display["pending"]:
         return None
+    active = _active_documents(get_invoice_state(registration))
+    if document_id is not None:
+        active = [document for document in active if str(document["id"]) == str(document_id)]
+    if not active:
+        return None
+    document = active[-1]
     association_id = get_run_basic_cache(registration.run_id)["association_id"]
     try:
-        client = EasyvereinClient(association_id)
-        data = client.get(f"invoice/{current['id']}", {"query": "{path}"}) or {}
-        url = data.get("path") or ""
-        parsed = urlparse(url)
-        if parsed.scheme != "https" or parsed.netloc != urlparse(client.base_url).netloc:
-            return None
-        response = client.session.get(
-            url, headers={"Authorization": f"Bearer {client.token}"}, timeout=INVOICE_PDF_TIMEOUT, stream=True
-        )
-        response.raise_for_status()
-        if not response.headers.get("Content-Type", "").startswith("application/pdf"):
-            return None
-        content = response.raw.read(INVOICE_PDF_MAX_SIZE + 1, decode_content=True)
+        content = _download_pdf(EasyvereinClient(association_id), document["id"])
     except (EasyvereinError, requests.RequestException):
         logger.exception("Cannot download the EasyVerein invoice of registration %s", registration.id)
         return None
-    if len(content) > INVOICE_PDF_MAX_SIZE:
+    return (f"{document['number']}.pdf", content) if content else None
+
+
+def _download_pdf(client: EasyvereinClient, invoice_id: int) -> bytes | None:
+    """Download the PDF of an EasyVerein invoice, only from EasyVerein itself and within the size limit."""
+    data = client.get(f"invoice/{invoice_id}", {"query": "{path}"}) or {}
+    url = data.get("path") or ""
+    parsed = urlparse(url)
+    if parsed.scheme != "https" or parsed.netloc != urlparse(client.base_url).netloc:
         return None
-    return f"{current['number']}.pdf", content
+    response = client.session.get(
+        url, headers={"Authorization": f"Bearer {client.token}"}, timeout=INVOICE_PDF_TIMEOUT, stream=True
+    )
+    response.raise_for_status()
+    if not response.headers.get("Content-Type", "").startswith("application/pdf"):
+        return None
+    content = response.raw.read(INVOICE_PDF_MAX_SIZE + 1, decode_content=True)
+    return content if len(content) <= INVOICE_PDF_MAX_SIZE else None

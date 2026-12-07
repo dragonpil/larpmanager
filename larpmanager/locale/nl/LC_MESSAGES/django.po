@@ -2298,6 +2298,9 @@ msgstr "Verbindingen"
 msgid "Cover image"
 msgstr "Afbeelding omslag"
 
+msgid "Credit note"
+msgstr "Creditnota"
+
 msgid "Custom IBAN"
 msgstr "Aangepaste IBAN"
 
@@ -2600,6 +2603,9 @@ msgstr "Beschrijving:"
 
 msgid "Deselect all"
 msgstr "Alles deselecteren"
+
+msgid "Download PDF"
+msgstr "PDF downloaden"
 
 msgid "Event hidden"
 msgstr "Evenement verborgen"
@@ -4119,6 +4125,9 @@ msgstr "Een nieuwe demo aanmaken"
 msgid "Credit assignment"
 msgstr "Tegoedtoewijzing"
 
+msgid "Credit note total"
+msgstr "Totaal creditnota"
+
 msgid "Current template:"
 msgstr "Huidig sjabloon:"
 
@@ -5320,9 +5329,6 @@ msgstr "Aangepaste mailserver"
 
 msgid "Disable free abilities"
 msgstr "Gratis vaardigheden uitschakelen"
-
-msgid "Download invoice (PDF)"
-msgstr "Factuur downloaden (PDF)"
 
 msgid "Expenses collaborators"
 msgstr "Onkosten medewerkers"
@@ -10202,6 +10208,11 @@ msgstr "Je moet minstens één Quest maken voordat je Traits kunt maken"
 #, python-format
 msgid "Are you sure you want to unsubscribe <strong>%(email)s</strong>?"
 msgstr "Weet je zeker dat je <strong>%(email)s</strong> wilt uitschrijven?"
+
+#, python-format
+msgid "Change of the registration to %(event)s, correcting %(invoices)s"
+msgstr ""
+"De registratie aangepast naar %(evenement)en, %(facturen) gecorrigeerd"
 
 msgid "Close the collection? No further contributions will be possible."
 msgstr "De collection sluiten? Daarna kan niemand meer bijdragen."

@@ -2298,6 +2298,9 @@ msgstr "Verbindungen"
 msgid "Cover image"
 msgstr "Titelbild"
 
+msgid "Credit note"
+msgstr "Gutschrift"
+
 msgid "Custom IBAN"
 msgstr "Eigene IBAN"
 
@@ -2600,6 +2603,9 @@ msgstr "Beschreibung:"
 
 msgid "Deselect all"
 msgstr "Auswahl aufheben"
+
+msgid "Download PDF"
+msgstr "PDF herunterladen"
 
 msgid "Event hidden"
 msgstr "Veranstaltung verborgen"
@@ -4119,6 +4125,9 @@ msgstr "Eine neue Demo erstellen"
 msgid "Credit assignment"
 msgstr "Kreditvergabe"
 
+msgid "Credit note total"
+msgstr "Gesamtbetrag der Gutschrift"
+
 msgid "Current template:"
 msgstr "Aktuelle Vorlage:"
 
@@ -5320,9 +5329,6 @@ msgstr "Kundenspezifischer Mail-Server"
 
 msgid "Disable free abilities"
 msgstr "Kostenlose Fähigkeiten deaktivieren"
-
-msgid "Download invoice (PDF)"
-msgstr "Rechnung herunterladen (PDF)"
 
 msgid "Expenses collaborators"
 msgstr "Ausgaben der Mitarbeitenden"
@@ -10274,6 +10280,12 @@ msgstr ""
 msgid "Are you sure you want to unsubscribe <strong>%(email)s</strong>?"
 msgstr ""
 "Bist du sicher, dass du die <strong>%(email)s</strong> abbestellen willst?"
+
+#, python-format
+msgid "Change of the registration to %(event)s, correcting %(invoices)s"
+msgstr ""
+"Änderung der Registrierung auf %(Veranstaltungen)s, Korrektur von "
+"%(Rechnungen)s"
 
 msgid "Close the collection? No further contributions will be possible."
 msgstr ""

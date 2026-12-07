@@ -2298,6 +2298,9 @@ msgstr "Forbindelser"
 msgid "Cover image"
 msgstr "Forsidebillede"
 
+msgid "Credit note"
+msgstr "Kreditnota"
+
 msgid "Custom IBAN"
 msgstr "Tilpasset IBAN"
 
@@ -2600,6 +2603,9 @@ msgstr "Beskrivelse:"
 
 msgid "Deselect all"
 msgstr "Fravælg alle"
+
+msgid "Download PDF"
+msgstr "Download PDF"
 
 msgid "Event hidden"
 msgstr "Event skjult"
@@ -4119,6 +4125,9 @@ msgstr "Opret en ny demo"
 msgid "Credit assignment"
 msgstr "Tildeling af credits"
 
+msgid "Credit note total"
+msgstr "Kreditnotaens samlede beløb"
+
 msgid "Current template:"
 msgstr "Nuværende skabelon:"
 
@@ -5320,9 +5329,6 @@ msgstr "Tilpasset mailserver"
 
 msgid "Disable free abilities"
 msgstr "Deaktivér gratis evner"
-
-msgid "Download invoice (PDF)"
-msgstr "Download faktura (PDF)"
 
 msgid "Expenses collaborators"
 msgstr "Samarbejdspartneres udgifter"
@@ -10083,6 +10089,11 @@ msgstr "Du skal oprette mindst én quest, før du kan oprette traits"
 #, python-format
 msgid "Are you sure you want to unsubscribe <strong>%(email)s</strong>?"
 msgstr "Er du sikker på, at du vil afmelde <strong>%(email)s</strong>?"
+
+#, python-format
+msgid "Change of the registration to %(event)s, correcting %(invoices)s"
+msgstr ""
+"Ændring af registreringen til %(begivenhed)er, rettelse af %(fakturaer)"
 
 msgid "Close the collection? No further contributions will be possible."
 msgstr "Luk indsamlingen? Der kan ikke gives flere bidrag."

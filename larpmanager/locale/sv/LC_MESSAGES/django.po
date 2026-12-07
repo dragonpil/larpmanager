@@ -2298,6 +2298,9 @@ msgstr "Anslutningar"
 msgid "Cover image"
 msgstr "Omslagsbild"
 
+msgid "Credit note"
+msgstr "Kreditnota"
+
 msgid "Custom IBAN"
 msgstr "Anpassat IBAN"
 
@@ -2600,6 +2603,9 @@ msgstr "Beskrivning:"
 
 msgid "Deselect all"
 msgstr "Avmarkera alla"
+
+msgid "Download PDF"
+msgstr "Ladda ner PDF"
 
 msgid "Event hidden"
 msgstr "Dolt evenemang"
@@ -4119,6 +4125,9 @@ msgstr "Skapa en ny demo"
 msgid "Credit assignment"
 msgstr "Tilldelning av krediter"
 
+msgid "Credit note total"
+msgstr "Totalt belopp på kreditnotan"
+
 msgid "Current template:"
 msgstr "Nuvarande mall:"
 
@@ -5320,9 +5329,6 @@ msgstr "Skräddarsydd e-postserver"
 
 msgid "Disable free abilities"
 msgstr "Inaktivera fria förmågor"
-
-msgid "Download invoice (PDF)"
-msgstr "Ladda ner faktura (PDF)"
 
 msgid "Expenses collaborators"
 msgstr "Medarbetarnas utgifter"
@@ -10105,6 +10111,11 @@ msgid "Are you sure you want to unsubscribe <strong>%(email)s</strong>?"
 msgstr ""
 "Är du säker på att du vill avsluta prenumerationen på "
 "<strong>%(email)s</strong>?"
+
+#, python-format
+msgid "Change of the registration to %(event)s, correcting %(invoices)s"
+msgstr ""
+"Ändring av registreringen av %(evenemang)en, korrigering av %(fakturor)en"
 
 msgid "Close the collection? No further contributions will be possible."
 msgstr "Stäng insamlingen? Inga fler bidrag kommer att vara möjliga."

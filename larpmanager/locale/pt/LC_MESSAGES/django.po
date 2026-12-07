@@ -2298,6 +2298,9 @@ msgstr "Ligações"
 msgid "Cover image"
 msgstr "Imagem de capa"
 
+msgid "Credit note"
+msgstr "Nota de crédito"
+
 msgid "Custom IBAN"
 msgstr "IBAN personalizado"
 
@@ -2600,6 +2603,9 @@ msgstr "Descrição:"
 
 msgid "Deselect all"
 msgstr "Desselecionar tudo"
+
+msgid "Download PDF"
+msgstr "Descarregar PDF"
 
 msgid "Event hidden"
 msgstr "Evento oculto"
@@ -4119,6 +4125,9 @@ msgstr "Criar uma nova demonstração"
 msgid "Credit assignment"
 msgstr "Atribuição de créditos"
 
+msgid "Credit note total"
+msgstr "Total da nota de crédito"
+
 msgid "Current template:"
 msgstr "Modelo atual:"
 
@@ -5320,9 +5329,6 @@ msgstr "Servidor de e-mail personalizado"
 
 msgid "Disable free abilities"
 msgstr "Desativar habilidades gratuitas"
-
-msgid "Download invoice (PDF)"
-msgstr "Descarregar fatura (PDF)"
 
 msgid "Expenses collaborators"
 msgstr "Despesas dos colaboradores"
@@ -10129,6 +10135,10 @@ msgid "Are you sure you want to unsubscribe <strong>%(email)s</strong>?"
 msgstr ""
 "Tens a certeza de que queres cancelar a subscrição de "
 "<strong>%(email)s</strong>?"
+
+#, python-format
+msgid "Change of the registration to %(event)s, correcting %(invoices)s"
+msgstr "Alteração do registo para %(eventos)s, corrigindo %(faturas)s"
 
 msgid "Close the collection? No further contributions will be possible."
 msgstr "Fechar a coleta? Não será mais possível fazer contribuições."
