@@ -10242,9 +10242,6 @@ msgstr ""
 "Hier kannst du dir die Veranstaltungsdetails ansehen und die öffentliche "
 "Seite besuchen"
 
-msgid "Identifier of the EasyVerein bank account shown on the invoices"
-msgstr "Die auf den Rechnungen angegebene Kontonummer des EasyVerein-Kontos"
-
 msgid "Manage credit assignments issued to participants for this event"
 msgstr ""
 "Verwalte die Guthaben, die Teilnehmern dieser Veranstaltung zugewiesen "
@@ -10923,6 +10920,11 @@ msgid "Enter any useful information for the organizers to verify the payment"
 msgstr ""
 "Gib alle Informationen ein, die für die Organisatoren nützlich sind, um die "
 "Zahlung zu überprüfen"
+
+msgid "IBAN, name or id of the EasyVerein bank account shown on the invoices"
+msgstr ""
+"IBAN, Name oder ID des EasyVerein-Bankkontos, wie auf den Rechnungen "
+"angegeben"
 
 msgid "If you need to attach a file, indicate it here, otherwise leave blank"
 msgstr ""

@@ -36,6 +36,7 @@ from larpmanager.models.registration import Registration, RegistrationTicket
 from larpmanager.tests.unit.base import BaseTestCase
 from larpmanager.utils.services.easyverein import EasyvereinClient, EasyvereinError, save_easyverein_token
 from larpmanager.utils.services.easyverein_invoice import (
+    get_bank_account_id,
     build_invoice_items,
     get_current_invoice,
     get_invoice_display,
@@ -84,6 +85,8 @@ class FakeEasyverein:
         """Return the billing account 43010, or the requested invoices."""
         if path == "billing-account":
             return [{"id": 58291, "number": 43010}]
+        if path == "bank-account":
+            return [{"id": 7001, "IBAN": "DE33701694130408645000", "name": "Girokonto", "short": "GK"}]
         ids = params["id__in"].split(",")
         return [invoice for invoice_id, invoice in self.invoices.items() if str(invoice_id) in ids]
 
@@ -160,6 +163,17 @@ class TestEasyvereinInvoice(BaseTestCase):
         assert all(item["billingAccount"] == 58291 and item["sphere"] == 3 for item in payload["invoiceItems"])
         assert get_member_config(self.registration.member_id, "easyverein_contact_id") == "501"
         assert get_current_invoice(self._refresh())["number"] == f"IDM-{self.registration.id}-1"
+
+    def test_bank_account_by_iban(self) -> None:
+        """The bank account can be configured by IBAN, name or id."""
+        save_single_config(self.association, "easyverein_bank_account", "DE33 7016 9413 0408 6450 00")
+        sync_registration_invoice(self.registration.id)
+        assert self.fake.posts[1][1]["bankAccount"] == 7001
+
+        client = EasyvereinClient(self.association.id)
+        assert get_bank_account_id(client, "Girokonto") == 7001
+        assert get_bank_account_id(client, "7001") == 7001
+        assert get_bank_account_id(client, "") is None
 
     def test_change_cancels_and_reissues(self) -> None:
         """A changed fee cancels the invoice and issues a new one."""

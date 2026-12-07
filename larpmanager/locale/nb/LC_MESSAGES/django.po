@@ -10101,10 +10101,6 @@ msgstr ""
 "Her kan du se nærmere på detaljene om arrangementet og besøke den offentlige"
 " siden for arrangementet"
 
-msgid "Identifier of the EasyVerein bank account shown on the invoices"
-msgstr ""
-"Identifikasjonsnummeret til EasyVerein-bankkontoen som fremgår av fakturaene"
-
 msgid "Manage credit assignments issued to participants for this event"
 msgstr ""
 "Administrer kredittildelinger gitt til deltakerne for dette arrangementet"
@@ -10686,6 +10682,10 @@ msgid "Enter any useful information for the organizers to verify the payment"
 msgstr ""
 "Oppgi all informasjon som er nyttig for arrangørene for å verifisere "
 "betalingen"
+
+msgid "IBAN, name or id of the EasyVerein bank account shown on the invoices"
+msgstr ""
+"IBAN, navn eller ID på EasyVerein-bankkontoen som fremgår av fakturaene"
 
 msgid "If you need to attach a file, indicate it here, otherwise leave blank"
 msgstr ""

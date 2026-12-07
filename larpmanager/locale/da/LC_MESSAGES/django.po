@@ -10064,11 +10064,6 @@ msgstr "Hej! Din tilmelding til <b>%(event)s</b> er blevet opdateret."
 msgid "Here you can review the event details and visit its public page"
 msgstr "Her kan du gennemgå eventdetaljerne og besøge dets offentlige side"
 
-msgid "Identifier of the EasyVerein bank account shown on the invoices"
-msgstr ""
-"Identifikationsnummeret for EasyVerein-bankkontoen, som fremgår af "
-"fakturaerne"
-
 msgid "Manage credit assignments issued to participants for this event"
 msgstr "Administrer kredittildelinger udstedt til deltagere i dette event"
 
@@ -10625,6 +10620,11 @@ msgstr ""
 msgid "Enter any useful information for the organizers to verify the payment"
 msgstr ""
 "Indtast oplysninger, der kan hjælpe arrangørerne med at bekræfte betalingen"
+
+msgid "IBAN, name or id of the EasyVerein bank account shown on the invoices"
+msgstr ""
+"IBAN, navn eller ID-nummer på den EasyVerein-bankkonto, der er angivet på "
+"fakturaerne"
 
 msgid "If you need to attach a file, indicate it here, otherwise leave blank"
 msgstr ""

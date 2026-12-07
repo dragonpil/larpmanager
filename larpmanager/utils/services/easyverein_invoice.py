@@ -34,6 +34,7 @@ from __future__ import annotations
 import hashlib
 import json
 import logging
+import re
 from decimal import Decimal, InvalidOperation
 from typing import Any
 
@@ -184,6 +185,29 @@ def get_billing_account_id(client: EasyvereinClient, account_number: str) -> int
     return account_id
 
 
+def get_bank_account_id(client: EasyvereinClient, value: str) -> int | None:
+    """Return the EasyVerein id of a bank account given its id, IBAN, name or short name (cached for a day)."""
+    value = (value or "").strip()
+    if not value:
+        return None
+    if value.isdigit():
+        return int(value)
+    cache_key = f"easyverein_bank_account_{client.association_id}_{value}"
+    account_id = cache.get(cache_key)
+    if account_id:
+        return account_id
+    iban = re.sub(r"\s+", "", value).upper()
+    for data in client.get_all("bank-account", {"query": "{id,IBAN,name,short}"}):
+        if re.sub(r"\s+", "", data.get("IBAN") or "").upper() == iban or value in (data.get("name"), data.get("short")):
+            account_id = data["id"]
+            break
+    if not account_id:
+        msg = f"EasyVerein bank account {value} not found"
+        raise EasyvereinError(msg)
+    cache.set(cache_key, account_id, BILLING_ACCOUNT_CACHE_SECONDS)
+    return account_id
+
+
 def _items_total(items: list[dict]) -> Decimal:
     """Return the gross total of invoice items."""
     return sum((_decimal(item["unitPrice"]) * item["quantity"] for item in items), Decimal(0))
@@ -195,7 +219,7 @@ def _items_hash(items: list[dict]) -> str:
 
 
 def _invoice_payload(
-    registration: Registration, association_id: int, contact_id: int, number: str, items: list[dict]
+    registration: Registration, contact_id: int, number: str, items: list[dict], bank_account_id: int | None
 ) -> dict:
     """Build the create-invoice payload of a registration invoice."""
     today = timezone.localdate().isoformat()
@@ -214,9 +238,8 @@ def _invoice_payload(
         "dateItHappend": today,
         "invoiceItems": items,
     }
-    bank_account = get_association_config(association_id, "easyverein_bank_account")
-    if bank_account:
-        payload["bankAccount"] = int(bank_account)
+    if bank_account_id:
+        payload["bankAccount"] = bank_account_id
     return payload
 
 
@@ -370,10 +393,13 @@ def sync_registration_invoice(registration_id: int) -> None:
             account_id = get_billing_account_id(client, account_number)
             if account_id:
                 items = [{**item, "billingAccount": account_id} for item in items]
+            bank_account_id = get_bank_account_id(
+                client, str(get_association_config(association_id, "easyverein_bank_account") or "")
+            )
             prefix = get_association_config(association_id, "easyverein_invoice_prefix")
             number = f"{prefix}{registration.id}-{len(state['invoices']) + 1}"
             created = client.post(
-                "invoice/create-invoice", _invoice_payload(registration, association_id, contact_id, number, items)
+                "invoice/create-invoice", _invoice_payload(registration, contact_id, number, items, bank_account_id)
             )
             state["invoices"].append(
                 {
