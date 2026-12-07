@@ -11111,6 +11111,11 @@ msgstr ""
 "Wprowadź wszelkie informacje przydatne organizatorom do weryfikacji "
 "płatności"
 
+msgid "IBAN, name or id of the EasyVerein bank account shown on the invoices"
+msgstr ""
+"Numer IBAN, nazwa lub numer identyfikacyjny konta bankowego EasyVerein "
+"podanego na fakturach"
+
 msgid "If you need to attach a file, indicate it here, otherwise leave blank"
 msgstr ""
 "Jeśli chcesz załączyć plik, wskaż go tutaj, w przeciwnym razie pozostaw "

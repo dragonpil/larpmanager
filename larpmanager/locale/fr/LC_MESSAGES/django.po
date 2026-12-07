@@ -11280,6 +11280,11 @@ msgid "Enter any useful information for the organizers to verify the payment"
 msgstr ""
 "Saisis toute information utile aux organisateurs pour vérifier le paiement"
 
+msgid "IBAN, name or id of the EasyVerein bank account shown on the invoices"
+msgstr ""
+"IBAN, nom ou numéro d'identification du compte bancaire EasyVerein indiqué "
+"sur les factures"
+
 msgid "If you need to attach a file, indicate it here, otherwise leave blank"
 msgstr ""
 "Si tu dois joindre un fichier, indique-le ici, sinon laisse le champ vide"

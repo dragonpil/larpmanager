@@ -11041,6 +11041,10 @@ msgstr ""
 "Ange alla uppgifter som kan vara till hjälp för organisatörerna för att "
 "kontrollera betalningen"
 
+msgid "IBAN, name or id of the EasyVerein bank account shown on the invoices"
+msgstr ""
+"IBAN, namn eller ID-nummer för EasyVereins bankkonto som anges på fakturorna"
+
 msgid "If you need to attach a file, indicate it here, otherwise leave blank"
 msgstr ""
 "Om du behöver bifoga en fil anger du det här, annars lämnar du fältet tomt"

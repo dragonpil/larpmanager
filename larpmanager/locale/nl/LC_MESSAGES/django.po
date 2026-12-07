@@ -11203,6 +11203,11 @@ msgstr ""
 "Voer alle informatie in die nuttig is voor de organisatoren om de betaling "
 "te verifiëren"
 
+msgid "IBAN, name or id of the EasyVerein bank account shown on the invoices"
+msgstr ""
+"IBAN, naam of nummer van de EasyVerein-bankrekening die op de facturen staat"
+" vermeld"
+
 msgid "If you need to attach a file, indicate it here, otherwise leave blank"
 msgstr ""
 "Als je een bestand moet bijvoegen, geef dat dan hier aan, laat het anders "

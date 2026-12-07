@@ -11058,6 +11058,10 @@ msgstr ""
 "Oppgi all informasjon som er nyttig for arrangørene for å verifisere "
 "betalingen"
 
+msgid "IBAN, name or id of the EasyVerein bank account shown on the invoices"
+msgstr ""
+"IBAN, navn eller ID på EasyVerein-bankkontoen som fremgår av fakturaene"
+
 msgid "If you need to attach a file, indicate it here, otherwise leave blank"
 msgstr ""
 "Hvis du må legge ved en fil, angir du det her, ellers lar du feltet stå tomt"
