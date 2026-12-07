@@ -1252,6 +1252,10 @@ msgstr ""
 msgid "The question is shown read only, the player cannot change it"
 msgstr ""
 
+msgid ""
+"The question can be filled when first saved, then the player cannot change it"
+msgstr ""
+
 msgid "The question is not shown to the player"
 msgstr ""
 
@@ -5089,6 +5093,9 @@ msgid "Ranking"
 msgstr ""
 
 msgid "Mandatory"
+msgstr ""
+
+msgid "Read only once saved"
 msgstr ""
 
 msgid "Searchable"
