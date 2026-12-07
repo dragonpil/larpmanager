@@ -334,15 +334,18 @@ class TestEasyvereinInvoice(BaseTestCase):
             self.association,
             "easyverein_payment_info",
             '<p><b>{account_holder}</b><br>IBAN {iban}, BIC {bic}</p><script>alert(1)</script>'
-            '<p onclick="x()">Ref {number}</p>',
+            '<p onclick="x()">Ref {number}</p>'
+            '<table><tr><td style="vertical-align: top;">{epc_qr}</td>'
+            '<td style="background: url(x)" valign="top">Scan</td></tr></table>',
         )
         sync_registration_invoice(self.registration.id)
 
         info = get_invoice_display(self._refresh())["payment_info"]
-        assert info == (
+        assert info.startswith(
             "<p><b>Test Verein</b><br>IBAN DE89 3704 0044 0532 0130 00, BIC COBADEFFXXX</p>alert(1)"
-            f"<p>Ref {self.number(1)}</p>"
+            f'<p>Ref {self.number(1)}</p><table><tr><td style="vertical-align: top;"><img class="epc-qr"'
         )
+        assert info.endswith('<td valign="top">Scan</td></tr></table>')
 
     def test_display_items_and_pdf(self) -> None:
         """The participant sees the invoice items, and gets its PDF downloaded with the API token."""
