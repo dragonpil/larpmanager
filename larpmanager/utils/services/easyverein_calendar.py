@@ -21,7 +21,8 @@
 """Sessions published as events in the EasyVerein department calendar.
 
 Visible and concluded sessions with dates are created or updated in the
-configured calendar; cancelled sessions are marked as cancelled; hidden or
+configured calendar; cancelled sessions are marked as cancelled (then final in
+EasyVerein: a session active again gets a new event); hidden or
 deleted sessions are removed.
 """
 
@@ -113,7 +114,14 @@ def sync_run_calendar(run_id: int) -> None:
         calendar_id = get_calendar_id(client, get_association_config(association_id, "easyverein_calendar_id"))
         payload = _calendar_payload(run, association_id, calendar_id)
         if link:
-            client.patch(f"event/{link.easyverein_id}", payload)
+            # A cancelled EasyVerein event cannot be changed anymore
+            remote = client.get(f"event/{link.easyverein_id}", {"query": "{id,canceled}"}) or {}
+            if not remote.get("canceled"):
+                client.patch(f"event/{link.easyverein_id}", payload)
+            elif not payload["canceled"]:
+                # The session is active again: publish it as a new event
+                link.easyverein_id = str(client.post("event", payload)["id"])
+                link.save()
         else:
             created = client.post("event", payload)
             EasyvereinLink.objects.create(
