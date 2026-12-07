@@ -5001,6 +5001,9 @@ msgstr "Fortsæt til betaling"
 msgid "Questions: %(count)s"
 msgstr "Spørgsmål: %(count)s"
 
+msgid "Read only once saved"
+msgstr "Kan kun læses, når den er gemt"
+
 msgid "Registration Tickets"
 msgstr "Registreringsbilletter"
 
@@ -11769,6 +11772,13 @@ msgid ""
 "The event will not take place: hidden from users and excluded from "
 "accounting"
 msgstr "Eventet afholdes ikke: skjult for brugere og udelukket fra regnskabet"
+
+msgid ""
+"The question can be filled when first saved, then the player cannot change "
+"it"
+msgstr ""
+"Spørgsmålet kan udfyldes, når det gemmes første gang, hvorefter spilleren "
+"ikke kan ændre det"
 
 msgid ""
 "To use the feature you requested, you need to activate the following "

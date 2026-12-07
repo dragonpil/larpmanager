@@ -5001,6 +5001,9 @@ msgstr "Fortsett med betalingen"
 msgid "Questions: %(count)s"
 msgstr "Spørsmål: %(count)s"
 
+msgid "Read only once saved"
+msgstr "Leses først etter at den er lagret"
+
 msgid "Registration Tickets"
 msgstr "Påmeldingsbilletter"
 
@@ -11836,6 +11839,13 @@ msgid ""
 msgstr ""
 "Arrangementet vil ikke finne sted: skjult for brukerne og utelatt fra "
 "regnskapet"
+
+msgid ""
+"The question can be filled when first saved, then the player cannot change "
+"it"
+msgstr ""
+"Spørsmålet kan fylles ut når det lagres for første gang, og deretter kan "
+"ikke spilleren endre det"
 
 msgid ""
 "To use the feature you requested, you need to activate the following "

@@ -5001,6 +5001,9 @@ msgstr "Pokračuj v platbě"
 msgid "Questions: %(count)s"
 msgstr "Otázky: %(count)s"
 
+msgid "Read only once saved"
+msgstr "Přečíst až po uložení"
+
 msgid "Registration Tickets"
 msgstr "Registrační vstupenky"
 
@@ -11683,6 +11686,12 @@ msgid ""
 msgstr ""
 "Událost se neuskuteční: bude skrytá před uživateli a nebude zahrnuta do "
 "výkaznictví"
+
+msgid ""
+"The question can be filled when first saved, then the player cannot change "
+"it"
+msgstr ""
+"Otázku lze vyplnit při prvním uložení, poté ji hráč již nemůže změnit."
 
 msgid ""
 "To use the feature you requested, you need to activate the following "

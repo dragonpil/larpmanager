@@ -5001,6 +5001,9 @@ msgstr "Jatka maksamiseen"
 msgid "Questions: %(count)s"
 msgstr "Kysymykset: %(count)s"
 
+msgid "Read only once saved"
+msgstr "Lue vasta, kun se on tallennettu"
+
 msgid "Registration Tickets"
 msgstr "Ilmoittautumisliput"
 
@@ -11858,6 +11861,13 @@ msgid ""
 msgstr ""
 "Tapahtumaa ei järjestetä: se piilotetaan käyttäjiltä ja jätetään kirjanpidon"
 " ulkopuolelle"
+
+msgid ""
+"The question can be filled when first saved, then the player cannot change "
+"it"
+msgstr ""
+"Kysymys voidaan täyttää ensimmäisen tallennuksen yhteydessä, minkä jälkeen "
+"pelaaja ei voi enää muuttaa sitä"
 
 msgid ""
 "To use the feature you requested, you need to activate the following "

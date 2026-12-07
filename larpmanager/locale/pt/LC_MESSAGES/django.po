@@ -5001,6 +5001,9 @@ msgstr "Prosseguir para o pagamento"
 msgid "Questions: %(count)s"
 msgstr "Perguntas: %(count)s"
 
+msgid "Read only once saved"
+msgstr "Só se lê depois de guardado"
+
 msgid "Registration Tickets"
 msgstr "Bilhetes de inscrição"
 
@@ -11935,6 +11938,13 @@ msgid ""
 "accounting"
 msgstr ""
 "O evento não terá lugar: oculto dos utilizadores e excluído da contabilidade"
+
+msgid ""
+"The question can be filled when first saved, then the player cannot change "
+"it"
+msgstr ""
+"A resposta pode ser preenchida quando guardares pela primeira vez; depois "
+"disso, já não podes alterá-la"
 
 msgid ""
 "To use the feature you requested, you need to activate the following "
