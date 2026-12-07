@@ -15313,6 +15313,13 @@ msgstr ""
 "href=\"%(accounting_refund_url)s\">Złóż nowy wniosek o zwrot kosztów</a>."
 
 msgid ""
+"Your invoice is being issued: reload this page in a few seconds to see its "
+"number and the payment instructions."
+msgstr ""
+"Twoja faktura jest właśnie wystawiana: odśwież tę stronę za kilka sekund, "
+"żeby zobaczyć jej numer i instrukcje dotyczące płatności."
+
+msgid ""
 "Enables fixed installment deadlines for registration fees, allowing you to "
 "define multiple due dates and amounts"
 msgstr ""

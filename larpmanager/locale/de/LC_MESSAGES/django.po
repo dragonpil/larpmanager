@@ -15644,6 +15644,13 @@ msgstr ""
 "stellen</a>."
 
 msgid ""
+"Your invoice is being issued: reload this page in a few seconds to see its "
+"number and the payment instructions."
+msgstr ""
+"Deine Rechnung wird gerade erstellt: Lade diese Seite in ein paar Sekunden "
+"neu, um die Rechnungsnummer und die Zahlungshinweise zu sehen."
+
+msgid ""
 "Enables fixed installment deadlines for registration fees, allowing you to "
 "define multiple due dates and amounts"
 msgstr ""

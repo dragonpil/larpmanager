@@ -15501,6 +15501,13 @@ msgstr ""
 "in</a>."
 
 msgid ""
+"Your invoice is being issued: reload this page in a few seconds to see its "
+"number and the payment instructions."
+msgstr ""
+"Je factuur wordt nu aangemaakt: ververs deze pagina over een paar seconden "
+"om het factuurnummer en de betalingsinstructies te zien."
+
+msgid ""
 "Enables fixed installment deadlines for registration fees, allowing you to "
 "define multiple due dates and amounts"
 msgstr ""

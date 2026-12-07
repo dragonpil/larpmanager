@@ -9422,6 +9422,11 @@ msgstr ""
 msgid "Would you like to pay a different amount?"
 msgstr ""
 
+msgid ""
+"Your invoice is being issued: reload this page in a few seconds to see its "
+"number and the payment instructions."
+msgstr ""
+
 msgid "Invoice"
 msgstr ""
 

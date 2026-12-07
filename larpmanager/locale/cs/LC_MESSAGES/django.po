@@ -15027,6 +15027,13 @@ msgstr ""
 "novou žádost o vrácení peněz</a>."
 
 msgid ""
+"Your invoice is being issued: reload this page in a few seconds to see its "
+"number and the payment instructions."
+msgstr ""
+"Vaše faktura se právě vystavuje: za několik sekund tuto stránku znovu "
+"načtěte, abyste si mohli prohlédnout její číslo a platební údaje."
+
+msgid ""
 "Enables fixed installment deadlines for registration fees, allowing you to "
 "define multiple due dates and amounts"
 msgstr ""

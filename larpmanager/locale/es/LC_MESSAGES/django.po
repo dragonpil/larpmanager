@@ -15488,6 +15488,13 @@ msgstr ""
 " una nueva solicitud de reembolso</a>."
 
 msgid ""
+"Your invoice is being issued: reload this page in a few seconds to see its "
+"number and the payment instructions."
+msgstr ""
+"Se está generando tu factura: actualiza esta página dentro de unos segundos "
+"para ver el número y las instrucciones de pago."
+
+msgid ""
 "Enables fixed installment deadlines for registration fees, allowing you to "
 "define multiple due dates and amounts"
 msgstr ""

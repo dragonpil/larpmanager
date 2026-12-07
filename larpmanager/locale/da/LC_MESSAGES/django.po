@@ -15164,6 +15164,13 @@ msgstr ""
 "tilbagebetalingsanmodning</a>."
 
 msgid ""
+"Your invoice is being issued: reload this page in a few seconds to see its "
+"number and the payment instructions."
+msgstr ""
+"Din faktura er ved at blive udstedt: Opdater denne side om et par sekunder "
+"for at se fakturanummeret og betalingsoplysningerne."
+
+msgid ""
 "Enables fixed installment deadlines for registration fees, allowing you to "
 "define multiple due dates and amounts"
 msgstr ""
