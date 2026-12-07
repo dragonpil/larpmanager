@@ -364,27 +364,38 @@ def _cancel_invoice(client: EasyvereinClient, invoice: dict, contact_id: int, re
     """Issue a cancellation invoice of an EasyVerein invoice, freezing its reconciled amount.
 
     As in EasyVerein, the cancellation has kind "cancel" and repeats the items of
-    the cancelled invoice with their positive amounts.
+    the cancelled invoice with their positive amounts. EasyVerein only links a
+    cancellation to the cancelled invoice (which then shows no open amount) when
+    a draft is finalized, so the cancellation is created as a draft, gets its
+    items, and is then finalized together with the link. An invoice deleted or
+    already cancelled in EasyVerein is not cancelled again.
     """
+    found = client.get_all("invoice", {"id__in": str(invoice["id"]), "query": "{id,cancelInvoice}"})
+    if not found or found[0].get("cancelInvoice"):
+        invoice["cancelled"] = True
+        return
+
     _refresh_paid(client, [invoice])
     today = timezone.localdate().isoformat()
-    client.post(
-        "invoice/create-invoice",
+    draft = client.post(
+        "invoice",
         {
             "invNumber": f"{invoice['number']}-S",
             "relatedAddress": contact_id,
-            "canceledInvoice": invoice["id"],
             "cancellationDescription": _("Registration to %(event)s changed or cancelled")
             % {"event": registration.run},
             "totalPrice": invoice["total"],
             "gross": True,
             "kind": "cancel",
-            "isDraft": False,
+            "isDraft": True,
+            "paymentInformation": "nothing",
             "date": today,
             "dateItHappend": today,
-            "invoiceItems": invoice.get("items", []),
         },
     )
+    for item in invoice.get("items", []):
+        client.post("invoice-item", {**item, "relatedInvoice": draft["id"]})
+    client.patch(f"invoice/{draft['id']}", {"isDraft": False, "canceledInvoice": invoice["id"], "paymentDifference": 0})
     invoice["cancelled"] = True
 
 
