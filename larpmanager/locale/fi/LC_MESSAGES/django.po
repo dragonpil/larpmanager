@@ -10148,7 +10148,7 @@ msgstr ""
 
 #, python-format
 msgid "Change of the registration to %(event)s, correcting %(invoices)s"
-msgstr "Rekisteröinnin muuttaminen %(tapahtuma)ksi, %(lasku)jen korjaaminen"
+msgstr "Ilmoittautumisen muutos tapahtumaan %(event)s, korjaa %(invoices)s"
 
 msgid "Close the collection? No further contributions will be possible."
 msgstr "Suljetaanko keräys? Uusia osuuksia ei voi enää maksaa."

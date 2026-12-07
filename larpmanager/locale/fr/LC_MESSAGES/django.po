@@ -10280,9 +10280,7 @@ msgstr "Es-tu sûr de vouloir te désabonner de <strong>%(email)s</strong> ?"
 
 #, python-format
 msgid "Change of the registration to %(event)s, correcting %(invoices)s"
-msgstr ""
-"Modification de l'enregistrement de %(événement)s, correction de "
-"%(factures)s"
+msgstr "Modification de l'inscription à %(event)s, corrigeant %(invoices)s"
 
 msgid "Close the collection? No further contributions will be possible."
 msgstr "Clôturer la collecte ? Plus aucune contribution ne sera possible."

@@ -10092,8 +10092,7 @@ msgstr "Er du sikker på, at du vil afmelde <strong>%(email)s</strong>?"
 
 #, python-format
 msgid "Change of the registration to %(event)s, correcting %(invoices)s"
-msgstr ""
-"Ændring af registreringen til %(begivenhed)er, rettelse af %(fakturaer)"
+msgstr "Ændring af tilmeldingen til %(event)s, korrektion af %(invoices)s"
 
 msgid "Close the collection? No further contributions will be possible."
 msgstr "Luk indsamlingen? Der kan ikke gives flere bidrag."

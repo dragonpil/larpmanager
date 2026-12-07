@@ -10114,8 +10114,7 @@ msgstr ""
 
 #, python-format
 msgid "Change of the registration to %(event)s, correcting %(invoices)s"
-msgstr ""
-"Ändring av registreringen av %(evenemang)en, korrigering av %(fakturor)en"
+msgstr "Ändring av anmälan till %(event)s, korrigerar %(invoices)s"
 
 msgid "Close the collection? No further contributions will be possible."
 msgstr "Stäng insamlingen? Inga fler bidrag kommer att vara möjliga."
