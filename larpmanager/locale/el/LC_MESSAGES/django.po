@@ -4995,6 +4995,9 @@ msgstr "Συνέχισε στην πληρωμή"
 msgid "Questions: %(count)s"
 msgstr "Ερωτήσεις: %(count)s"
 
+msgid "Read only once saved"
+msgstr "Διαβάζεται μόνο αφού αποθηκευτεί"
+
 msgid "Registration Tickets"
 msgstr "Εισιτήρια εγγραφής"
 
@@ -12162,6 +12165,13 @@ msgid ""
 msgstr ""
 "Το event δεν θα πραγματοποιηθεί: κρυφό από τους χρήστες και εξαιρείται από "
 "τη λογιστική"
+
+msgid ""
+"The question can be filled when first saved, then the player cannot change "
+"it"
+msgstr ""
+"Το πεδίο μπορεί να συμπληρωθεί κατά την πρώτη αποθήκευση, και στη συνέχεια ο"
+" παίκτης δεν μπορεί να το αλλάξει"
 
 msgid ""
 "To use the feature you requested, you need to activate the following "

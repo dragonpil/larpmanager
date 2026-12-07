@@ -4995,6 +4995,9 @@ msgstr "Fortsätt med betalningen"
 msgid "Questions: %(count)s"
 msgstr "Frågor: %(count)s"
 
+msgid "Read only once saved"
+msgstr "Läs endast efter att den har sparats"
+
 msgid "Registration Tickets"
 msgstr "Anmälningsbiljetter"
 
@@ -11813,6 +11816,13 @@ msgid ""
 msgstr ""
 "Evenemanget kommer inte att äga rum: det döljs för användarna och tas inte "
 "med i redovisningen"
+
+msgid ""
+"The question can be filled when first saved, then the player cannot change "
+"it"
+msgstr ""
+"Frågan kan fyllas i när den sparas för första gången, därefter kan spelaren "
+"inte ändra den"
 
 msgid ""
 "To use the feature you requested, you need to activate the following "

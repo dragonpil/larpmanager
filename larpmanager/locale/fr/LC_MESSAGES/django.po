@@ -4995,6 +4995,9 @@ msgstr "Passer au paiement"
 msgid "Questions: %(count)s"
 msgstr "Questions : %(count)s"
 
+msgid "Read only once saved"
+msgstr "À lire uniquement une fois enregistré"
+
 msgid "Registration Tickets"
 msgstr "Billets d'inscription"
 
@@ -12158,6 +12161,13 @@ msgid ""
 msgstr ""
 "L'événement n'aura pas lieu : il sera masqué aux utilisateurs et ne sera pas"
 " pris en compte dans la comptabilité"
+
+msgid ""
+"The question can be filled when first saved, then the player cannot change "
+"it"
+msgstr ""
+"La question peut être remplie lors de la première sauvegarde, après quoi le "
+"joueur ne peut plus la modifier"
 
 msgid ""
 "To use the feature you requested, you need to activate the following "
