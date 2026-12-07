@@ -396,6 +396,22 @@ class TestEasyvereinInvoice(BaseTestCase):
         assert [(item["title"], item["unitPrice"]) for item in refund["invoiceItems"]] == [("Freiwillige Spende", 10.0)]
         assert not AccountingItemPayment.objects.filter(registration=self.registration, value__lt=0).exists()
 
+    def test_sync_follows_deleted_documents(self) -> None:
+        """Saving the registration first follows the documents deleted in EasyVerein."""
+        sync_registration_invoice(self.registration.id)
+        self.fake.pay(502, 210)
+        refresh_registration_payments(self._refresh())
+        del self.fake.invoices[502]
+        sync_registration_invoice(self.registration.id)
+        state = get_invoice_state(self._refresh())
+        assert state["invoices"][0]["deleted"]
+        # Still paid: the payment of the deleted invoice counts, the new invoice is linked to it, no refund
+        added = self.fake.posts[-1][1]
+        assert (added["kind"], added["totalPrice"], added["invNumber"]) == ("revenue", 210.0, self.number(2))
+        assert self.fake.patches[-1][1] == {"relatedBookings": [9000]}
+        refresh_registration_payments(self._refresh())
+        assert not AccountingItemPayment.objects.filter(registration=self.registration, value__lt=0).exists()
+
     def test_paid_cancelled_registration(self) -> None:
         """A paid registration cancelled gets an expense invoice of the whole amount, to refund."""
         sync_registration_invoice(self.registration.id)
