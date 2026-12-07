@@ -114,7 +114,11 @@ from larpmanager.utils.core.common import (
 from larpmanager.utils.core.exceptions import RedirectError, check_association_feature
 from larpmanager.utils.larpmanager.tasks import notify_admins
 from larpmanager.utils.registrations.status import _status_payment, registration_status
-from larpmanager.utils.services.easyverein_invoice import get_invoice_display, get_invoice_pdf
+from larpmanager.utils.services.easyverein_invoice import (
+    get_invoice_display,
+    get_invoice_pdf,
+    sync_registration_invoice,
+)
 from larpmanager.utils.users.fiscal_code import calculate_fiscal_code
 
 logger = logging.getLogger(__name__)
@@ -431,6 +435,17 @@ def event_payments_registration_invoice(request: HttpRequest, event_slug: str, r
     return response
 
 
+def _easyverein_payment_page(request: HttpRequest, context: dict, registration: Registration) -> HttpResponse | None:
+    """Render the EasyVerein invoice of a registration, or None if it is not invoiced in EasyVerein."""
+    context["easyverein_invoice"] = get_invoice_display(registration)
+    if not context["easyverein_invoice"]:
+        return None
+    # Issue the missing invoice (e.g. after a failed sync) once, not on every automatic reload
+    if context["easyverein_invoice"]["pending"] and "invoice_wait" not in request.GET:
+        sync_registration_invoice(registration.id)
+    return render(request, "larpmanager/member/accounting_registration_easyverein.html", context)
+
+
 @login_required
 def event_payments_registration(
     request: HttpRequest, event_slug: str, registration_uuid: str, method: str | None = None
@@ -477,9 +492,9 @@ def event_payments_registration(
         return precondition_redirect
 
     # Registrations invoiced in EasyVerein are paid there
-    context["easyverein_invoice"] = get_invoice_display(registration)
-    if context["easyverein_invoice"]:
-        return render(request, "larpmanager/member/accounting_registration_easyverein.html", context)
+    easyverein_response = _easyverein_payment_page(request, context, registration)
+    if easyverein_response:
+        return easyverein_response
 
     # Calculate payment quota - use installment quota if set, otherwise full balance
     if registration.quota:
