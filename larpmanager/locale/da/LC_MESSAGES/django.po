@@ -2977,6 +2977,9 @@ msgstr "Ugyldigt token"
 msgid "Invalid token"
 msgstr "Ugyldigt token"
 
+msgid "Invoice total"
+msgstr "Fakturaens samlede beløb"
+
 msgid "Language Code"
 msgstr "Sprogkode"
 
@@ -5335,6 +5338,9 @@ msgstr "Tilpasset mailserver"
 
 msgid "Disable free abilities"
 msgstr "Deaktivér gratis evner"
+
+msgid "Download invoice (PDF)"
+msgstr "Download faktura (PDF)"
 
 msgid "Expenses collaborators"
 msgstr "Samarbejdspartneres udgifter"
@@ -9437,6 +9443,9 @@ msgstr "Gennemse deltagernes kostrestriktioner og allergier."
 msgid "The initial display mode when opening the ensemble page."
 msgstr "Den oprindelige visningstilstand, når Ensemble-siden åbnes."
 
+msgid "The invoice is not available yet, please try again later"
+msgstr "Fakturaen er endnu ikke tilgængelig. Prøv venligst igen senere."
+
 msgid "The link will be valid for the following number of days:"
 msgstr "Linket er gyldigt i følgende antal dage:"
 
@@ -11330,6 +11339,12 @@ msgstr ""
 "evner."
 
 msgid ""
+"Issuing the invoice takes longer than usual: please reload this page later."
+msgstr ""
+"Det tager længere tid end normalt at udstede fakturaen: Prøv at opdatere "
+"siden senere."
+
+msgid ""
 "No abilities defined yet. Use the button above to create the first ability."
 msgstr ""
 "Der er endnu ikke defineret nogen evner. Brug knappen ovenfor til at oprette"
@@ -11419,6 +11434,12 @@ msgid ""
 "You will continue to receive communications related to those registrations."
 msgstr ""
 "Du vil fortsat modtage kommunikation relateret til disse tilmeldinger."
+
+msgid ""
+"Your invoice is being issued, this page updates by itself in a few seconds."
+msgstr ""
+"Din faktura er ved at blive udstedt. Denne side opdateres automatisk om et "
+"par sekunder."
 
 #, python-format
 msgid ""
@@ -15207,13 +15228,6 @@ msgstr ""
 "Vil du anmode om en tilbagebetaling? <a "
 "href=\"%(accounting_refund_url)s\">Indsend en ny "
 "tilbagebetalingsanmodning</a>."
-
-msgid ""
-"Your invoice is being issued: reload this page in a few seconds to see its "
-"number and the payment instructions."
-msgstr ""
-"Din faktura er ved at blive udstedt: Opdater denne side om et par sekunder "
-"for at se fakturanummeret og betalingsoplysningerne."
 
 msgid ""
 "Enables fixed installment deadlines for registration fees, allowing you to "

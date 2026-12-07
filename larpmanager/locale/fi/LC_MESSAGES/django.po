@@ -2977,6 +2977,9 @@ msgstr "Virheellinen tunniste"
 msgid "Invalid token"
 msgstr "Virheellinen tunniste"
 
+msgid "Invoice total"
+msgstr "Laskun kokonaissumma"
+
 msgid "Language Code"
 msgstr "Kielikoodi"
 
@@ -5335,6 +5338,9 @@ msgstr "Mukautettu sähköpostipalvelin"
 
 msgid "Disable free abilities"
 msgstr "Poista ilmaiset kyvyt käytöstä"
+
+msgid "Download invoice (PDF)"
+msgstr "Lataa lasku (PDF)"
 
 msgid "Expenses collaborators"
 msgstr "Yhteistyökumppanien kulut"
@@ -9453,6 +9459,9 @@ msgstr "Tarkista osallistujien ruokavaliorajoitukset ja allergiat."
 msgid "The initial display mode when opening the ensemble page."
 msgstr "Alkuperäinen näyttötila Ensemble-sivua avattaessa."
 
+msgid "The invoice is not available yet, please try again later"
+msgstr "Laskua ei ole vielä saatavilla. Yritä myöhemmin uudelleen."
+
 msgid "The link will be valid for the following number of days:"
 msgstr "Linkki on voimassa seuraavan määrän päiviä:"
 
@@ -11431,6 +11440,11 @@ msgstr ""
 "hahmokenttien säännöt."
 
 msgid ""
+"Issuing the invoice takes longer than usual: please reload this page later."
+msgstr ""
+"Laskun laatiminen kestää tavallista kauemmin: päivitä tämä sivu myöhemmin."
+
+msgid ""
 "No abilities defined yet. Use the button above to create the first ability."
 msgstr ""
 "Kykyjä ei ole vielä määritelty. Luo ensimmäinen kyky yllä olevan painikkeen "
@@ -11520,6 +11534,12 @@ msgstr ""
 msgid ""
 "You will continue to receive communications related to those registrations."
 msgstr "Saat edelleen näihin rekisteröinteihin liittyvää viestintää."
+
+msgid ""
+"Your invoice is being issued, this page updates by itself in a few seconds."
+msgstr ""
+"Laskuasi laaditaan parhaillaan; tämä sivu päivittyy automaattisesti muutaman"
+" sekunnin kuluttua."
 
 #, python-format
 msgid ""
@@ -15275,13 +15295,6 @@ msgid ""
 msgstr ""
 "Haluatko hakea hyvitystä? <a href=\"%(accounting_refund_url)s\">Lähetä uusi "
 "hyvityspyyntö</a>."
-
-msgid ""
-"Your invoice is being issued: reload this page in a few seconds to see its "
-"number and the payment instructions."
-msgstr ""
-"Laskuasi laaditaan parhaillaan: päivitä tämä sivu muutaman sekunnin "
-"kuluttua, niin näet laskun numeron ja maksuohjeet."
 
 msgid ""
 "Enables fixed installment deadlines for registration fees, allowing you to "

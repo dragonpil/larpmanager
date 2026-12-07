@@ -2977,6 +2977,9 @@ msgstr "Nieprawidłowy token"
 msgid "Invalid token"
 msgstr "Nieprawidłowy token"
 
+msgid "Invoice total"
+msgstr "Suma faktury"
+
 msgid "Language Code"
 msgstr "Kod języka"
 
@@ -5335,6 +5338,9 @@ msgstr "Dostosowany serwer pocztowy"
 
 msgid "Disable free abilities"
 msgstr "Wyłącz darmowe umiejętności"
+
+msgid "Download invoice (PDF)"
+msgstr "Pobierz fakturę (PDF)"
 
 msgid "Expenses collaborators"
 msgstr "Wydatki współpracowników"
@@ -9456,6 +9462,9 @@ msgstr "Przeglądaj ograniczenia dietetyczne i alergie uczestników."
 msgid "The initial display mode when opening the ensemble page."
 msgstr "Początkowy tryb wyświetlania przy otwieraniu strony ensemble."
 
+msgid "The invoice is not available yet, please try again later"
+msgstr "Faktura nie jest jeszcze dostępna, spróbuj później"
+
 msgid "The link will be valid for the following number of days:"
 msgstr "Link będzie ważny przez następującą liczbę dni:"
 
@@ -11459,6 +11468,11 @@ msgstr ""
 "zdolnościach."
 
 msgid ""
+"Issuing the invoice takes longer than usual: please reload this page later."
+msgstr ""
+"Wystawienie faktury trwa dłużej niż zwykle: odśwież tę stronę później."
+
+msgid ""
 "No abilities defined yet. Use the button above to create the first ability."
 msgstr ""
 "Nie zdefiniowano jeszcze żadnych umiejętności. Użyj przycisku powyżej, żeby "
@@ -11548,6 +11562,12 @@ msgstr ""
 msgid ""
 "You will continue to receive communications related to those registrations."
 msgstr "Będziesz nadal otrzymywać wiadomości związane z tymi rejestracjami."
+
+msgid ""
+"Your invoice is being issued, this page updates by itself in a few seconds."
+msgstr ""
+"Twoja faktura jest właśnie wystawiana – ta strona zaktualizuje się sama za "
+"kilka sekund."
 
 #, python-format
 msgid ""
@@ -15358,13 +15378,6 @@ msgid ""
 msgstr ""
 "Chcesz złożyć wniosek o zwrot kosztów? <a "
 "href=\"%(accounting_refund_url)s\">Złóż nowy wniosek o zwrot kosztów</a>."
-
-msgid ""
-"Your invoice is being issued: reload this page in a few seconds to see its "
-"number and the payment instructions."
-msgstr ""
-"Twoja faktura jest właśnie wystawiana: odśwież tę stronę za kilka sekund, "
-"żeby zobaczyć jej numer i instrukcje dotyczące płatności."
 
 msgid ""
 "Enables fixed installment deadlines for registration fees, allowing you to "

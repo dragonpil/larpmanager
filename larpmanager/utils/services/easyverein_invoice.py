@@ -37,7 +37,9 @@ import logging
 import re
 from decimal import Decimal, InvalidOperation
 from typing import Any
+from urllib.parse import urlparse
 
+import requests
 from django.core.cache import cache
 from django.db import transaction
 from django.utils import timezone
@@ -65,6 +67,8 @@ INVOICE_CONFIG_PREFIX = "easyverein_invoice_"
 SEQUENCE_CONFIG_PREFIX = "easyverein_invoice_sequence_"
 INVOICE_QUERY = "{id,invNumber,totalPrice,paymentDifference}"
 BILLING_ACCOUNT_CACHE_SECONDS = 24 * 60 * 60
+INVOICE_PDF_MAX_SIZE = 10 * 1024 * 1024
+INVOICE_PDF_TIMEOUT = 30
 
 
 def is_easyverein_invoicing(association_id: int) -> bool:
@@ -610,12 +614,61 @@ def get_invoice_display(registration: Registration) -> dict | None:
         return None
     open_amount = max(Decimal(0), _decimal(registration.tot_iscr) - _decimal(registration.tot_payed))
     if pending:
-        return {"pending": True, "number": "", "total": _items_total(items), "open": open_amount, "payment_info": ""}
+        return {
+            "pending": True,
+            "number": "",
+            "items": [],
+            "total": _items_total(items),
+            "open": open_amount,
+            "payment_info": "",
+        }
     payment_info = get_association_config(association_id, "easyverein_payment_info") or ""
     return {
         "pending": False,
         "number": current["number"],
+        "items": [
+            {
+                "title": item["title"],
+                "quantity": item["quantity"],
+                "price": _decimal(item["unitPrice"]),
+                "total": _decimal(item["unitPrice"]) * item["quantity"],
+            }
+            for item in current.get("items", [])
+        ],
         "total": _decimal(current["total"]),
         "open": open_amount,
         "payment_info": payment_info.replace("{number}", current["number"]),
     }
+
+
+def get_invoice_pdf(registration: Registration) -> tuple[str, bytes] | None:
+    """Return file name and content of the PDF of the current EasyVerein invoice of a registration.
+
+    EasyVerein serves the PDF only with an API token, so it is downloaded here and
+    passed on to the participant. None if there is no invoice or no PDF yet.
+    """
+    display = get_invoice_display(registration)
+    current = get_current_invoice(registration)
+    if not display or display["pending"] or not current:
+        return None
+    association_id = get_run_basic_cache(registration.run_id)["association_id"]
+    try:
+        client = EasyvereinClient(association_id)
+        data = client.get(f"invoice/{current['id']}", {"query": "{path}"}) or {}
+        url = data.get("path") or ""
+        parsed = urlparse(url)
+        if parsed.scheme != "https" or parsed.netloc != urlparse(client.base_url).netloc:
+            return None
+        response = client.session.get(
+            url, headers={"Authorization": f"Bearer {client.token}"}, timeout=INVOICE_PDF_TIMEOUT, stream=True
+        )
+        response.raise_for_status()
+        if not response.headers.get("Content-Type", "").startswith("application/pdf"):
+            return None
+        content = response.raw.read(INVOICE_PDF_MAX_SIZE + 1, decode_content=True)
+    except (EasyvereinError, requests.RequestException):
+        logger.exception("Cannot download the EasyVerein invoice of registration %s", registration.id)
+        return None
+    if len(content) > INVOICE_PDF_MAX_SIZE:
+        return None
+    return f"{current['number']}.pdf", content

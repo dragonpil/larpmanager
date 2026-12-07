@@ -2977,6 +2977,9 @@ msgstr "Ongeldig token"
 msgid "Invalid token"
 msgstr "Ongeldig token"
 
+msgid "Invoice total"
+msgstr "Totaalbedrag van de factuur"
+
 msgid "Language Code"
 msgstr "Taalcode"
 
@@ -5335,6 +5338,9 @@ msgstr "Aangepaste mailserver"
 
 msgid "Disable free abilities"
 msgstr "Gratis vaardigheden uitschakelen"
+
+msgid "Download invoice (PDF)"
+msgstr "Factuur downloaden (PDF)"
 
 msgid "Expenses collaborators"
 msgstr "Onkosten medewerkers"
@@ -9467,6 +9473,9 @@ msgstr "Bekijk dieetbeperkingen en allergieën van deelnemers."
 msgid "The initial display mode when opening the ensemble page."
 msgstr "De initiële weergavemodus bij het openen van de Ensemble-pagina."
 
+msgid "The invoice is not available yet, please try again later"
+msgstr "De factuur is nog niet beschikbaar. Probeer het later nog eens."
+
 msgid "The link will be valid for the following number of days:"
 msgstr "De link blijft het volgende aantal dagen geldig:"
 
@@ -11613,6 +11622,12 @@ msgstr ""
 "personagevelden op basis van vaardigheden."
 
 msgid ""
+"Issuing the invoice takes longer than usual: please reload this page later."
+msgstr ""
+"Het opstellen van de factuur duurt langer dan normaal: ververs deze pagina "
+"even later."
+
+msgid ""
 "No abilities defined yet. Use the button above to create the first ability."
 msgstr ""
 "Er zijn nog geen vaardigheden gedefinieerd. Gebruik de knop hierboven om de "
@@ -11706,6 +11721,12 @@ msgid ""
 "You will continue to receive communications related to those registrations."
 msgstr ""
 "Je zult communicatie blijven ontvangen met betrekking tot deze registraties."
+
+msgid ""
+"Your invoice is being issued, this page updates by itself in a few seconds."
+msgstr ""
+"Je factuur wordt nu aangemaakt; deze pagina wordt over een paar seconden "
+"automatisch vernieuwd."
 
 #, python-format
 msgid ""
@@ -15547,13 +15568,6 @@ msgstr ""
 "Wil je een terugbetaling aanvragen? <a "
 "href=\"%(accounting_refund_url)s\">Dien een nieuw verzoek tot terugbetaling "
 "in</a>."
-
-msgid ""
-"Your invoice is being issued: reload this page in a few seconds to see its "
-"number and the payment instructions."
-msgstr ""
-"Je factuur wordt nu aangemaakt: ververs deze pagina over een paar seconden "
-"om het factuurnummer en de betalingsinstructies te zien."
 
 msgid ""
 "Enables fixed installment deadlines for registration fees, allowing you to "
