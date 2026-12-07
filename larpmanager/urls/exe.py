@@ -143,11 +143,6 @@ urlpatterns = [
         name="exe_warehouse_items_new",
     ),
     path(
-        "manage/warehouse/items/easyverein/",
-        views_ems.exe_warehouse_easyverein_import,
-        name="exe_warehouse_easyverein_import",
-    ),
-    path(
         "manage/warehouse/items/<slug:item_uuid>/edit/",
         views_ems.exe_warehouse_items_edit,
         name="exe_warehouse_items_edit",

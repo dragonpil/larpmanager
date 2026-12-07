@@ -72,13 +72,5 @@
     <div id="imagePopup">
         <img id="popupImg" alt="popup image" />
     </div>
-    {% if easyverein_inventory %}
-        <form method="post" action="{% url 'exe_warehouse_easyverein_import' %}">
-            {% csrf_token %}
-            <input type="submit"
-                   id="easyverein_import"
-                   value="{% trans "Import from EasyVerein" %}" />
-        </form>
-    {% endif %}
     {% include "elements/table/footer.html" %}
 {% endblock content %}
