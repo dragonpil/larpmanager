@@ -84,28 +84,28 @@ def test_user_easyverein_invoice(pw_page: Any) -> None:
         go_to(page, live_server, f"/accounting/registration/{registration.uuid}/")
         expect_normalized(page, page.locator("#one"), number)
         expect_normalized(page, page.locator("#one"), f"Pay to IBAN DE00 with reference {number}")
-        expect_normalized(page, page.locator("#easyverein_invoice_items"), "100")
+        expect_normalized(page, page.locator(".easyverein_invoice_items").first, "100")
 
         # The PDF of the invoice is passed on from EasyVerein
         with (
             patch("larpmanager.views.user.accounting.get_invoice_pdf", return_value=(f"{number}.pdf", b"%PDF-1.4")),
             page.expect_download() as download_info,
         ):
-            page.locator("#easyverein_invoice_pdf").click()
+            page.locator(".easyverein_invoice_pdf").first.click()
         assert download_info.value.suggested_filename == f"{number}.pdf"
 
-        # The invoice is fully reconciled in EasyVerein
-        invoice = next(invoice for invoice in fake.invoices.values() if invoice["invNumber"] == number)
-        invoice["paymentDifference"] = 0
+        # The invoice is paid in EasyVerein
+        invoice_id = next(key for key, invoice in fake.invoices.items() if invoice["invNumber"] == number)
+        fake.pay(invoice_id, 100)
         assert sync_easyverein_payments() == 1
         registration.refresh_from_db()
         assert registration.tot_payed == registration.tot_iscr == 100
 
-        # Right after a change the invoice is pending, and the page updates by itself once it is issued
+        # Right after a change the invoice is pending, and the page updates by itself once the difference
+        # (the invoice is paid, so it cannot change anymore) is issued
         Registration.objects.filter(pk=registration.pk).update(pay_what=10, tot_iscr=110)
         go_to(page, live_server, f"/accounting/registration/{registration.uuid}/")
         expect(page.locator("#easyverein_invoice_pending")).to_be_visible()
         sync_registration_invoice(registration.id)
-        expect(page.locator("#easyverein_invoice_number")).to_contain_text(
-            f"IDM-{timezone.localdate().year}-2", timeout=15000
-        )
+        expect(page.locator("#one")).to_contain_text(f"IDM-{timezone.localdate().year}-2", timeout=15000)
+        expect(page.locator(".easyverein_document")).to_have_count(2)

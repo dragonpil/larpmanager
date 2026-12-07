@@ -70,6 +70,16 @@ class FakeEasyverein:
         self.fail_invoices = False
         self.pdf_url = ""
         self.pdf_requests: list[str] = []
+        self.bookings: dict[int, dict] = {}
+
+    def pay(self, invoice_id: int, amount: float) -> int:
+        """Book in EasyVerein a payment (or a refund, if negative) on an invoice."""
+        booking_id = 9000 + len(self.bookings)
+        self.bookings[booking_id] = {"id": booking_id, "amount": f"{amount:.2f}"}
+        self.invoices[invoice_id].setdefault("relatedBookings", []).append(
+            f"https://easyverein.com/api/v2.0/booking/{booking_id}"
+        )
+        return booking_id
 
     def post(self, _client: Any, path: str, payload: dict | None = None) -> dict:
         """Record created contacts and invoices."""
@@ -90,6 +100,11 @@ class FakeEasyverein:
     def patch(self, _client: Any, path: str, payload: dict | None = None) -> dict:
         """Record updated contacts and finalized cancellations, linking them as EasyVerein does."""
         self.patches.append((path, payload))
+        invoice_id = int(path.split("/")[1]) if path.startswith("invoice/") else None
+        if invoice_id in self.invoices and "relatedBookings" in (payload or {}):
+            self.invoices[invoice_id]["relatedBookings"] = [
+                f"https://easyverein.com/api/v2.0/booking/{booking_id}" for booking_id in payload["relatedBookings"]
+            ]
         cancelled = (payload or {}).get("canceledInvoice")
         if cancelled in self.invoices:
             self.invoices[cancelled]["cancelInvoice"] = path
@@ -112,6 +127,8 @@ class FakeEasyverein:
         if path == "bank-account":
             return [{"id": 7001, "IBAN": "DE89370400440532013000", "name": "Girokonto", "short": "GK"}]
         ids = params["id__in"].split(",")
+        if path == "booking":
+            return [booking for booking_id, booking in self.bookings.items() if str(booking_id) in ids]
         return [invoice for invoice_id, invoice in self.invoices.items() if str(invoice_id) in ids]
 
     def paths(self) -> list[str]:
@@ -193,7 +210,7 @@ class TestEasyvereinInvoice(BaseTestCase):
         with translation.override("it"):
             display = get_invoice_display(self._refresh())
         assert not display["pending"]
-        assert "Rabatt: Members" in [item["title"] for item in display["items"]]
+        assert "Rabatt: Members" in [item["title"] for item in display["documents"][0]["items"]]
 
     def test_invoice_before_fingerprint_is_kept(self) -> None:
         """An invoice stored with the old title hash is recognized, not issued again."""
@@ -211,7 +228,12 @@ class TestEasyvereinInvoice(BaseTestCase):
             {name: value for name, value in item.items() if name != "key"}
             for item in build_invoice_items(registration, self.association.id, "en")
         ]
-        invoice.pop("fingerprint")
+        # As stored before the ledger: items without keys, a hash of the titles, no member nor booked amount
+        invoice.pop("amounts")
+        invoice.pop("kind")
+        invoice["items"] = items
+        state.pop("member_id")
+        state.pop("booked", None)
         invoice["hash"] = hashlib.sha256(
             json.dumps([*items, {"billingAccount": "43010"}], sort_keys=True).encode()
         ).hexdigest()
@@ -222,7 +244,7 @@ class TestEasyvereinInvoice(BaseTestCase):
             assert not get_invoice_display(self._refresh())["pending"]
         sync_registration_invoice(self.registration.id)
         assert len(self.fake.posts) == posts
-        assert "fingerprint" in get_current_invoice(self._refresh())
+        assert "amounts" in get_current_invoice(self._refresh())
 
     def test_paid_options_are_separate_items(self) -> None:
         """Every paid option chosen in the registration form is its own invoice item."""
@@ -294,6 +316,63 @@ class TestEasyvereinInvoice(BaseTestCase):
         state = get_invoice_state(self._refresh())
         assert [invoice.get("cancelled", False) for invoice in state["invoices"]] == [True, False]
 
+    def test_paid_change_issues_corrections(self) -> None:
+        """Once paid, changes issue the difference: revenue if positive, expense if negative, linked to the payments."""
+        sync_registration_invoice(self.registration.id)
+        booking_id = self.fake.pay(502, 210)
+        event = self.run.event
+        question = RegistrationQuestion.objects.create(event=event, typ="m", name="Extras", order=1)
+        meals = RegistrationOption.objects.create(event=event, question=question, name="Meals", price=30, order=1)
+        RegistrationChoice.objects.create(registration=self.registration, question=question, option=meals)
+        sync_registration_invoice(self.registration.id)
+
+        # No cancellation: a revenue invoice for the added option, linked to the payment
+        assert "invoice" not in self.fake.paths()
+        added = self.fake.posts[-1][1]
+        assert (added["kind"], added["totalPrice"], added["invNumber"]) == ("revenue", 30.0, self.number(2))
+        assert [item["title"] for item in added["invoiceItems"]] == ["Extras: Meals"]
+        assert self.number(1) in added["description"]
+        added_id = get_invoice_state(self._refresh())["invoices"][-1]["id"]
+        assert self.fake.patches[-1] == (f"invoice/{added_id}", {"relatedBookings": [booking_id]})
+
+        # Removing the option and the donation (40) while adding a bed (15): one expense invoice of 25
+        bed = RegistrationOption.objects.create(event=event, question=question, name="Bed", price=15, order=2)
+        RegistrationChoice.objects.filter(registration=self.registration).delete()
+        RegistrationChoice.objects.create(registration=self.registration, question=question, option=bed)
+        Registration.objects.filter(pk=self.registration.pk).update(pay_what=0)
+        sync_registration_invoice(self.registration.id)
+        refund = self.fake.posts[-1][1]
+        assert (refund["kind"], refund["totalPrice"]) == ("expense", 25.0)
+        assert {item["title"]: item["unitPrice"] for item in refund["invoiceItems"]} == {
+            "Extras: Meals": 30.0,
+            "Freiwillige Spende": 10.0,
+            "Extras: Bed": -15.0,
+        }
+        state = get_invoice_state(self._refresh())
+        assert [(document["kind"], document.get("cancelled", False)) for document in state["invoices"]] == [
+            ("revenue", False),
+            ("revenue", False),
+            ("expense", False),
+        ]
+
+        # Nothing changed: nothing issued
+        posts = len(self.fake.posts)
+        sync_registration_invoice(self.registration.id)
+        assert len(self.fake.posts) == posts
+        display = get_invoice_display(self._refresh())
+        assert not display["pending"]
+        assert [document["refund"] for document in display["documents"]] == [False, False, True]
+
+    def test_paid_cancelled_registration(self) -> None:
+        """A paid registration cancelled gets an expense invoice of the whole amount, to refund."""
+        sync_registration_invoice(self.registration.id)
+        self.fake.pay(502, 100)
+        Registration.objects.filter(pk=self.registration.pk).update(cancellation_date="2026-01-01")
+        sync_registration_invoice(self.registration.id)
+        refund = self.fake.posts[-1][1]
+        assert (refund["kind"], refund["totalPrice"]) == ("expense", 210.0)
+        assert "invoice" not in self.fake.paths()
+
     def test_reissue_only_on_booking_changes(self) -> None:
         """Accounting settings and titles do not issue a new invoice; items, amounts and member do."""
         sync_registration_invoice(self.registration.id)
@@ -364,24 +443,27 @@ class TestEasyvereinInvoice(BaseTestCase):
             assert get_current_invoice(self._refresh()) is None
 
     def test_payments_booked_once(self) -> None:
-        """Amounts reconciled in EasyVerein become registration payments, without duplicates."""
+        """Amounts booked in EasyVerein become registration payments, without duplicates; refunds are negative."""
         sync_registration_invoice(self.registration.id)
-        self.fake.invoices[502]["paymentDifference"] = 60
+        self.fake.pay(502, 150)
         assert sync_easyverein_payments() == 1
         assert sync_easyverein_payments() == 0
 
-        self.fake.invoices[502]["paymentDifference"] = 0
+        self.fake.pay(502, 60)
+        self.fake.bookings[self.fake.pay(502, 0)]["amount"] = "0.00"
+        sync_easyverein_payments()
+        self.fake.pay(502, -20)
         sync_easyverein_payments()
 
         payments = AccountingItemPayment.objects.filter(registration=self.registration).order_by("id")
-        assert [payment.value for payment in payments] == [Decimal("150.00"), Decimal("60.00")]
+        assert [payment.value for payment in payments] == [Decimal("150.00"), Decimal("60.00"), Decimal("-20.00")]
         assert payments[0].info == f"EasyVerein {self.number(1)}"
 
     def test_payments_refreshed_on_payment_page(self) -> None:
         """The payment page books right away the payment of its registration reconciled in EasyVerein."""
         sync_registration_invoice(self.registration.id)
         assert not refresh_registration_payments(self._refresh())
-        self.fake.invoices[502]["paymentDifference"] = 0
+        self.fake.pay(502, 210)
         assert refresh_registration_payments(self._refresh())
         assert not refresh_registration_payments(self._refresh())
         payments = AccountingItemPayment.objects.filter(registration=self.registration)
@@ -436,7 +518,7 @@ class TestEasyvereinInvoice(BaseTestCase):
         """The participant sees the invoice items, and gets its PDF downloaded with the API token."""
         sync_registration_invoice(self.registration.id)
         display = get_invoice_display(self._refresh())
-        assert sum(item["total"] for item in display["items"]) == display["total"] == Decimal(210)
+        assert sum(item["total"] for item in display["documents"][0]["items"]) == display["total"] == Decimal(210)
 
         invoice_id = get_current_invoice(self._refresh())["id"]
         self.fake.pdf_url = "https://easyverein.com/app/file?category=invoice&path=x.pdf"
