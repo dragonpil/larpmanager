@@ -14699,14 +14699,6 @@ msgstr ""
 "Συμπερίλαβε στοιχεία αναγνώρισης (π.χ. ρούχα, αποσκευές, ακριβές σημείο "
 "συνάντησης) για να μπορέσουμε να σε εντοπίσουμε."
 
-#, python-brace-format
-msgid ""
-"Instructions shown to participants to pay their invoice; {number} is "
-"replaced by the invoice number"
-msgstr ""
-"Οδηγίες που εμφανίζονται στους συμμετέχοντες για την εξόφληση του τιμολογίου"
-" τους· ο αριθμός {number} αντικαθίσταται από τον αριθμό του τιμολογίου"
-
 msgid ""
 "Note that existing exclusive groups with the same name, will be overwritten "
 "with the uploaded data."
@@ -17379,6 +17371,17 @@ msgstr ""
 "Εάν η επιλογή αυτή είναι ενεργοποιημένη, οι σταθερές δόσεις ισχύουν μόνο για"
 " την τιμή του εισιτηρίου· η εθελοντική δωρεά και η τιμή των επιλογών που "
 "έχουν επιλεγεί στη φόρμα εγγραφής προστίθενται στην πρώτη δόση."
+
+#, python-brace-format
+msgid ""
+"Instructions shown to participants to pay their invoice: {number} is "
+"replaced by the invoice number, {amount} by the amount to pay and {epc_qr} "
+"by the QR code (GiroCode) for banking apps"
+msgstr ""
+"Οδηγίες που εμφανίζονται στους συμμετέχοντες για την εξόφληση του τιμολογίου"
+" τους: το {number} αντικαθίσταται από τον αριθμό του τιμολογίου, το {amount}"
+" από το προς πληρωμή ποσό και το {epc_qr} από τον κωδικό QR (GiroCode) για "
+"τις τραπεζικές εφαρμογές"
 
 msgid ""
 "The following items will have their quantities reduced based on the "

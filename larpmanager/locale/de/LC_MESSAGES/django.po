@@ -14725,14 +14725,6 @@ msgstr ""
 "Gib bitte Erkennungsmerkmale an (z. B. Kleidung, Gepäck, genauer "
 "Treffpunkt), damit wir dich leichter finden können."
 
-#, python-brace-format
-msgid ""
-"Instructions shown to participants to pay their invoice; {number} is "
-"replaced by the invoice number"
-msgstr ""
-"Anweisungen für die Teilnehmer zur Begleichung ihrer Rechnung; {number} wird"
-" durch die Rechnungsnummer ersetzt"
-
 msgid ""
 "Note that existing exclusive groups with the same name, will be overwritten "
 "with the uploaded data."
@@ -17416,6 +17408,16 @@ msgstr ""
 "Wenn diese Option aktiviert ist, gelten die festen Raten nur für den "
 "Ticketpreis; die freiwillige Spende und der Preis für die im Anmeldeformular"
 " ausgewählten Optionen werden zur ersten Rate hinzugerechnet."
+
+#, python-brace-format
+msgid ""
+"Instructions shown to participants to pay their invoice: {number} is "
+"replaced by the invoice number, {amount} by the amount to pay and {epc_qr} "
+"by the QR code (GiroCode) for banking apps"
+msgstr ""
+"Anweisungen für die Teilnehmer zur Begleichung ihrer Rechnung: {number} wird"
+" durch die Rechnungsnummer ersetzt, {amount} durch den zu zahlenden Betrag "
+"und {epc_qr} durch den QR-Code (GiroCode) für Banking-Apps"
 
 msgid ""
 "The following items will have their quantities reduced based on the "

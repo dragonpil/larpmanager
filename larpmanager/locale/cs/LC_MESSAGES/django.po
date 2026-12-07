@@ -14118,13 +14118,6 @@ msgstr ""
 "Uveď identifikační údaje (např. oblečení, zavazadla, přesné místo setkání), "
 "které nám pomohou tě najít."
 
-#, python-brace-format
-msgid ""
-"Instructions shown to participants to pay their invoice; {number} is "
-"replaced by the invoice number"
-msgstr ""
-"Pokyny pro účastníky k úhradě faktury; {number} se nahrazuje číslem faktury"
-
 msgid ""
 "Note that existing exclusive groups with the same name, will be overwritten "
 "with the uploaded data."
@@ -16700,6 +16693,16 @@ msgstr ""
 "Je-li tato možnost zapnutá, pevně stanovené splátky se vztahují pouze na "
 "cenu vstupenky; dobrovolný příspěvek a cena možností vybraných v "
 "registračním formuláři se připočítávají k první splátce."
+
+#, python-brace-format
+msgid ""
+"Instructions shown to participants to pay their invoice: {number} is "
+"replaced by the invoice number, {amount} by the amount to pay and {epc_qr} "
+"by the QR code (GiroCode) for banking apps"
+msgstr ""
+"Pokyny pro účastníky k úhradě faktury: {number} se nahradí číslem faktury, "
+"{amount} částkou k úhradě a {epc_qr} QR kódem (GiroCode) pro bankovní "
+"aplikace"
 
 msgid ""
 "The following items will have their quantities reduced based on the "

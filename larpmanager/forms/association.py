@@ -1077,7 +1077,10 @@ class ExeConfigForm(ConfigForm):
             "easyverein_payment_info",
             ConfigType.TEXTAREA,
             _("Payment instructions"),
-            _("Instructions shown to participants to pay their invoice; {number} is replaced by the invoice number"),
+            _(
+                "Instructions shown to participants to pay their invoice: {number} is replaced by the invoice "
+                "number, {amount} by the amount to pay and {epc_qr} by the QR code (GiroCode) for banking apps"
+            ),
         )
 
         self.add_configs(

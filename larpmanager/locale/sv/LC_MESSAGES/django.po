@@ -14310,14 +14310,6 @@ msgstr ""
 "Ange identifierande uppgifter (t.ex. klädsel, bagage, exakt mötesplats) så "
 "att vi lättare kan hitta dig."
 
-#, python-brace-format
-msgid ""
-"Instructions shown to participants to pay their invoice; {number} is "
-"replaced by the invoice number"
-msgstr ""
-"Anvisningar som visas för deltagarna om hur de ska betala sin faktura; "
-"{number} ersätts med fakturanumret"
-
 msgid ""
 "Note that existing exclusive groups with the same name, will be overwritten "
 "with the uploaded data."
@@ -16925,6 +16917,16 @@ msgstr ""
 "Om denna funktion är aktiverad gäller de fasta delbetalningarna endast "
 "biljettpriset; den frivilliga donationen och priset för de alternativ som "
 "valts i anmälningsformuläret läggs till den första delbetalningen."
+
+#, python-brace-format
+msgid ""
+"Instructions shown to participants to pay their invoice: {number} is "
+"replaced by the invoice number, {amount} by the amount to pay and {epc_qr} "
+"by the QR code (GiroCode) for banking apps"
+msgstr ""
+"Anvisningar som visas för deltagarna för att betala sin faktura: {number} "
+"ersätts med fakturanumret, {amount} med det belopp som ska betalas och "
+"{epc_qr} med QR-koden (GiroCode) för bankappar"
 
 msgid ""
 "The following items will have their quantities reduced based on the "
