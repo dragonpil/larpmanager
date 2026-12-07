@@ -44,8 +44,14 @@ from django.utils import timezone
 from django.utils.translation import gettext as _
 
 from larpmanager.cache.basic import get_run_basic_cache
-from larpmanager.cache.config import get_association_config, get_member_config, save_single_config
+from larpmanager.cache.config import (
+    get_association_config,
+    get_member_config,
+    reset_element_configs,
+    save_single_config,
+)
 from larpmanager.models.accounting import AccountingItemDiscount, AccountingItemPayment, PaymentChoices
+from larpmanager.models.association import AssociationConfig
 from larpmanager.models.form import BaseQuestionType, RegistrationChoice
 from larpmanager.models.member import Member, MemberConfig
 from larpmanager.models.registration import Registration
@@ -56,6 +62,7 @@ from larpmanager.utils.services.easyverein_member import country_name
 logger = logging.getLogger(__name__)
 
 INVOICE_CONFIG_PREFIX = "easyverein_invoice_"
+SEQUENCE_CONFIG_PREFIX = "easyverein_invoice_sequence_"
 INVOICE_QUERY = "{id,invNumber,totalPrice,paymentDifference}"
 BILLING_ACCOUNT_CACHE_SECONDS = 24 * 60 * 60
 
@@ -71,6 +78,28 @@ def _decimal(value: Any) -> Decimal:
         return Decimal(str(value or 0))
     except InvalidOperation:
         return Decimal(0)
+
+
+def parse_tax_rate(value: Any) -> Decimal:
+    """Parse a configured VAT rate such as "7", "7 %" or "7,5"."""
+    return _decimal(str(value or "").replace("%", "").replace(",", ".").strip())
+
+
+def next_invoice_number(association_id: int, prefix: str) -> str:
+    """Return the next invoice number of the organization: prefix, year and a yearly running number."""
+    year = timezone.localdate().year
+    with transaction.atomic():
+        config, _created = AssociationConfig.objects.select_for_update().get_or_create(
+            association_id=association_id,
+            name=f"{SEQUENCE_CONFIG_PREFIX}{year}",
+            deleted=None,
+            defaults={"value": "0"},
+        )
+        sequence = int(_decimal(config.value)) + 1
+        config.value = str(sequence)
+        config.save()
+    reset_element_configs(association_id, "association")
+    return f"{prefix}{year}-{sequence}"
 
 
 def _config_name(registration: Registration) -> str:
@@ -113,7 +142,7 @@ def build_invoice_items(registration: Registration, association_id: int) -> list
 
     The billing account is added when sending, as it needs an API lookup.
     """
-    tax_rate = float(_decimal(get_association_config(association_id, "easyverein_tax_rate")))
+    tax_rate = float(parse_tax_rate(get_association_config(association_id, "easyverein_tax_rate")))
     defaults: dict[str, Any] = {"taxRate": tax_rate, "gross": True}
     sphere = get_association_config(association_id, "easyverein_sphere")
     if sphere:
@@ -397,7 +426,9 @@ def sync_registration_invoice(registration_id: int) -> None:
                 client, str(get_association_config(association_id, "easyverein_bank_account") or "")
             )
             prefix = get_association_config(association_id, "easyverein_invoice_prefix")
-            number = f"{prefix}{registration.id}-{len(state['invoices']) + 1}"
+            # Reserve the number first, so a failed request retries with it and leaves no gap
+            number = state.get("pending_number") or next_invoice_number(association_id, prefix)
+            state["pending_number"] = number
             created = client.post(
                 "invoice/create-invoice", _invoice_payload(registration, contact_id, number, items, bank_account_id)
             )
@@ -411,6 +442,7 @@ def sync_registration_invoice(registration_id: int) -> None:
                     "paid": 0,
                 }
             )
+            state.pop("pending_number", None)
     except EasyvereinError:
         logger.exception("EasyVerein invoice sync failed for registration %s", registration_id)
     finally:

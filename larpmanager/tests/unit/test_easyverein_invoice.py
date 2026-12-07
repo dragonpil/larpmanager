@@ -25,27 +25,31 @@ from typing import Any
 from unittest.mock import patch
 
 from django.core.cache import cache
+from django.utils import timezone
 
 from larpmanager.accounting.registration import get_registration_iscr
-from larpmanager.cache.config import get_member_config, save_single_config
+from larpmanager.cache.config import get_member_config, reset_element_configs, save_single_config
 from larpmanager.cache.feature import reset_association_features
 from larpmanager.models.accounting import AccountingItemDiscount, AccountingItemPayment, Discount, DiscountType
+from larpmanager.models.association import AssociationConfig
 from larpmanager.models.base import Feature
+from larpmanager.models.form import RegistrationChoice, RegistrationOption, RegistrationQuestion
 from larpmanager.models.member import Member
 from larpmanager.models.registration import Registration, RegistrationTicket
 from larpmanager.tests.unit.base import BaseTestCase
 from larpmanager.utils.services.easyverein import EasyvereinClient, EasyvereinError, save_easyverein_token
 from larpmanager.utils.services.easyverein_invoice import (
-    get_bank_account_id,
     build_invoice_items,
+    get_bank_account_id,
     get_current_invoice,
     get_invoice_display,
     get_invoice_state,
+    parse_tax_rate,
     sync_easyverein_payments,
     sync_member_missing_invoices,
     sync_missing_invoices,
-    update_guest_contact,
     sync_registration_invoice,
+    update_guest_contact,
 )
 
 
@@ -58,9 +62,13 @@ class FakeEasyverein:
         self.posts: list[tuple[str, dict]] = []
         self.patches: list[tuple[str, dict]] = []
         self.contacts: list[dict] = []
+        self.fail_invoices = False
 
     def post(self, _client: Any, path: str, payload: dict | None = None) -> dict:
         """Record created contacts and invoices."""
+        if self.fail_invoices and path == "invoice/create-invoice":
+            msg = "down"
+            raise EasyvereinError(msg)
         self.posts.append((path, payload))
         new_id = 500 + len(self.posts)
         if path == "invoice/create-invoice":
@@ -129,6 +137,11 @@ class TestEasyvereinInvoice(BaseTestCase):
             patcher.start()
             self.addCleanup(patcher.stop)
 
+    @staticmethod
+    def number(sequence: int) -> str:
+        """Return the expected invoice number with the given yearly running number."""
+        return f"IDM-{timezone.localdate().year}-{sequence}"
+
     def _refresh(self) -> Registration:
         """Reload the test registration."""
         return Registration.objects.select_related("ticket", "run").get(pk=self.registration.pk)
@@ -136,7 +149,7 @@ class TestEasyvereinInvoice(BaseTestCase):
     def test_items_match_registration_fee(self) -> None:
         """The invoice items add up to the registration fee, with tax and billing account."""
         discount = Discount.objects.create(
-            name="Members", value=Decimal("20"), max_redeem=0, typ=DiscountType.STANDARD, event=self.run.event, number=1
+            name="Members", value=Decimal(20), max_redeem=0, typ=DiscountType.STANDARD, event=self.run.event, number=1
         )
         AccountingItemDiscount.objects.create(
             registration=self.registration, disc=discount, value=discount.value, association=self.association
@@ -150,6 +163,20 @@ class TestEasyvereinInvoice(BaseTestCase):
         assert items[0]["quantity"] == 2
         assert all(item["taxRate"] == 7.0 and item["sphere"] == 3 for item in items)
 
+    def test_paid_options_are_separate_items(self) -> None:
+        """Every paid option chosen in the registration form is its own invoice item."""
+        event = self.run.event
+        question = RegistrationQuestion.objects.create(event=event, typ="m", name="Extras", order=1)
+        for order, (name, price) in enumerate([("Meals", 30), ("Bed", 15), ("Free", 0)], start=1):
+            option = RegistrationOption.objects.create(
+                event=event, question=question, name=name, price=price, order=order
+            )
+            RegistrationChoice.objects.create(registration=self.registration, question=question, option=option)
+
+        items = build_invoice_items(self._refresh(), self.association.id)
+        options = [(item["title"], item["unitPrice"]) for item in items if item["title"].startswith("Extras")]
+        assert options == [("Extras: Meals", 30.0), ("Extras: Bed", 15.0)]
+
     def test_issue_invoice_once(self) -> None:
         """A guest gets a contact and one invoice; an unchanged registration is not invoiced again."""
         sync_registration_invoice(self.registration.id)
@@ -157,12 +184,12 @@ class TestEasyvereinInvoice(BaseTestCase):
 
         assert self.fake.paths() == ["contact-details", "invoice/create-invoice"]
         payload = self.fake.posts[1][1]
-        assert payload["invNumber"] == f"IDM-{self.registration.id}-1"
+        assert payload["invNumber"] == self.number(1)
         assert payload["relatedAddress"] == 501
         assert payload["totalPrice"] == 210.0
         assert all(item["billingAccount"] == 58291 and item["sphere"] == 3 for item in payload["invoiceItems"])
         assert get_member_config(self.registration.member_id, "easyverein_contact_id") == "501"
-        assert get_current_invoice(self._refresh())["number"] == f"IDM-{self.registration.id}-1"
+        assert get_current_invoice(self._refresh())["number"] == self.number(1)
 
     def test_bank_account_by_iban(self) -> None:
         """The bank account can be configured by IBAN, name or id."""
@@ -187,8 +214,29 @@ class TestEasyvereinInvoice(BaseTestCase):
         assert (cancellation["kind"], cancellation["totalPrice"]) == ("cancel", 210.0)
         assert all(item["unitPrice"] > 0 for item in cancellation["invoiceItems"])
         assert self.fake.posts[3][1]["totalPrice"] == 200.0
+        assert cancellation["invNumber"] == f"{self.number(1)}-S"
+        assert self.fake.posts[3][1]["invNumber"] == self.number(2)
         state = get_invoice_state(self._refresh())
         assert [invoice.get("cancelled", False) for invoice in state["invoices"]] == [True, False]
+
+    def test_tax_rate(self) -> None:
+        """The VAT rate accepts percent signs and decimal commas, and defaults to 7 percent."""
+        assert parse_tax_rate("7 %") == Decimal(7)
+        assert parse_tax_rate("7,5") == Decimal("7.5")
+        AssociationConfig.objects.filter(association=self.association, name="easyverein_tax_rate").delete()
+        reset_element_configs(self.association.id, "association")
+        items = build_invoice_items(self._refresh(), self.association.id)
+        assert {item["taxRate"] for item in items} == {7.0}
+
+    def test_failed_invoice_keeps_its_number(self) -> None:
+        """A failed request retries with the reserved number, so the numbering has no gap."""
+        self.fake.fail_invoices = True
+        sync_registration_invoice(self.registration.id)
+        self.fake.fail_invoices = False
+        sync_registration_invoice(self.registration.id)
+
+        assert self.fake.posts[-1][1]["invNumber"] == self.number(1)
+        assert "pending_number" not in get_invoice_state(self._refresh())
 
     def test_cancelled_registration(self) -> None:
         """A cancelled registration only cancels its invoice."""
@@ -211,7 +259,7 @@ class TestEasyvereinInvoice(BaseTestCase):
 
         payments = AccountingItemPayment.objects.filter(registration=self.registration).order_by("id")
         assert [payment.value for payment in payments] == [Decimal("150.00"), Decimal("60.00")]
-        assert payments[0].info == f"EasyVerein IDM-{self.registration.id}-1"
+        assert payments[0].info == f"EasyVerein {self.number(1)}"
 
     def test_display(self) -> None:
         """The participant sees invoice number, open amount and payment instructions."""
@@ -220,9 +268,9 @@ class TestEasyvereinInvoice(BaseTestCase):
         Registration.objects.filter(pk=self.registration.pk).update(tot_iscr=210, tot_payed=10)
 
         display = get_invoice_display(self._refresh())
-        assert display["number"] == f"IDM-{self.registration.id}-1"
+        assert display["number"] == self.number(1)
         assert display["open"] == Decimal(200)
-        assert display["payment_info"] == f"IBAN DE00, reference IDM-{self.registration.id}-1"
+        assert display["payment_info"] == f"IBAN DE00, reference {self.number(1)}"
 
     def test_guest_contact(self) -> None:
         """A guest contact is created from the profile, with the country name as EasyVerein stores it."""
@@ -256,7 +304,7 @@ class TestEasyvereinInvoice(BaseTestCase):
         assert get_current_invoice(self._refresh()) is None
 
         assert sync_missing_invoices() == 1
-        assert get_current_invoice(self._refresh())["number"] == f"IDM-{self.registration.id}-1"
+        assert get_current_invoice(self._refresh())["number"] == self.number(1)
         assert sync_missing_invoices() == 0
 
         Registration.objects.filter(pk=self.registration.pk).update(cancellation_date="2026-01-01")
