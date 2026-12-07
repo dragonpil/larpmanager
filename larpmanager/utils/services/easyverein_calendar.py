@@ -139,3 +139,23 @@ def queue_event_calendar(event: Event) -> None:
     run_ids = list(Run.all_objects.filter(event_id=event.id).values_list("id", flat=True))
     for run_id in run_ids:
         transaction.on_commit(partial(sync_run_calendar, run_id))
+
+
+def sync_missing_calendar_events() -> int:
+    """Publish the visible sessions with dates that have no EasyVerein calendar event yet (e.g. after a failure).
+
+    Returns:
+        Number of sessions scheduled.
+
+    """
+    scheduled = 0
+    runs = Run.objects.filter(development__in=PUBLISHED_STATUSES, start__isnull=False).select_related("event")
+    for run in runs:
+        association_id = run.event.association_id
+        if not is_easyverein_calendar(association_id):
+            continue
+        if EasyvereinLink.objects.filter(association_id=association_id, kind=LINK_RUN, object_id=run.id).exists():
+            continue
+        sync_run_calendar(run.id)
+        scheduled += 1
+    return scheduled
