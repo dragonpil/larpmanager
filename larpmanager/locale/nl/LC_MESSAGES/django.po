@@ -9574,6 +9574,10 @@ msgstr ""
 msgid "You cannot redeem a membership, you are already a member!"
 msgstr "Je kunt geen lidmaatschap inwisselen, je bent al lid!"
 
+msgid "0 EUR booking to settle an automatically cancelled invoice"
+msgstr ""
+"Boeking van 0 EUR om een automatisch geannuleerde factuur te vereffenen"
+
 msgid "Allows you to copy any element directly from another event"
 msgstr ""
 "Hiermee kun je elk element rechtstreeks uit een ander evenement kopiëren"

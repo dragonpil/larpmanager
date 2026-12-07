@@ -9616,6 +9616,10 @@ msgstr ""
 msgid "You cannot redeem a membership, you are already a member!"
 msgstr "Δεν μπορείς να εξαργυρώσεις συνδρομή μέλους, είσαι ήδη μέλος!"
 
+msgid "0 EUR booking to settle an automatically cancelled invoice"
+msgstr ""
+"Κράτηση ύψους 0 ευρώ για την εξόφληση ενός τιμολογίου που ακυρώθηκε αυτόματα"
+
 msgid "Allows you to copy any element directly from another event"
 msgstr ""
 "Ti permette di copiare qualsiasi elemento direttamente da un altro evento"

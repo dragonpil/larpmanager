@@ -9604,6 +9604,9 @@ msgid "You cannot redeem a membership, you are already a member!"
 msgstr ""
 "Du kannst eine Mitgliedschaft nicht einlösen, du bist bereits Mitglied!"
 
+msgid "0 EUR booking to settle an automatically cancelled invoice"
+msgstr "0-€-Buchung zum Verbuchen einer automatisch stornierten Rechnung"
+
 msgid "Allows you to copy any element directly from another event"
 msgstr ""
 "Ermöglicht dir, ein beliebiges Element direkt aus einer anderen "

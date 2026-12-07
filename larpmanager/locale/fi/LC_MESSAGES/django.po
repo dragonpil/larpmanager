@@ -9553,6 +9553,9 @@ msgstr ""
 msgid "You cannot redeem a membership, you are already a member!"
 msgstr "Et voi lunastaa jäsenyyttä, olet jo jäsen!"
 
+msgid "0 EUR booking to settle an automatically cancelled invoice"
+msgstr "0 euron varaus automaattisesti peruutetun laskun maksamiseksi"
+
 msgid "Allows you to copy any element directly from another event"
 msgstr "Voit kopioida minkä tahansa elementin suoraan toisesta tapahtumasta"
 

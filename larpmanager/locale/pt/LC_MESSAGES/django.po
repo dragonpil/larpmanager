@@ -9543,6 +9543,9 @@ msgstr "Código único usado para gerar a ligação secreta de inscrição"
 msgid "You cannot redeem a membership, you are already a member!"
 msgstr "Não podes resgatar uma adesão, já és membro!"
 
+msgid "0 EUR booking to settle an automatically cancelled invoice"
+msgstr "Reserva de 0 EUR para liquidar uma fatura cancelada automaticamente"
+
 msgid "Allows you to copy any element directly from another event"
 msgstr "Permite-te copiar qualquer elemento diretamente de outro evento"
 

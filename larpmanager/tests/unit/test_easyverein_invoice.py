@@ -94,6 +94,8 @@ class FakeEasyverein:
                 "invNumber": payload["invNumber"],
                 "totalPrice": payload["totalPrice"],
                 "paymentDifference": payload["totalPrice"],
+                "receiver": "Erika Muster",
+                "bankAccount": f"https://easyverein.com/api/v2.0/bank-account/{payload.get('bankAccount', 7001)}",
             }
         return {"id": new_id, "invNumber": payload.get("invNumber")}
 
@@ -303,6 +305,8 @@ class TestEasyvereinInvoice(BaseTestCase):
         exclusion = dict(self.fake.posts)["booking"]
         assert (exclusion["amount"], exclusion["relatedInvoice"]) == ("0.00", [502, 503])
         assert exclusion["receiver"]
+        assert exclusion["bankAccount"] == 7001
+        assert exclusion["description"] == "0-\u20ac-Buchung zum Verbuchen einer automatisch stornierten Rechnung"
         cancellation = self.fake.posts[2][1]
         assert (cancellation["kind"], cancellation["totalPrice"], cancellation["isDraft"]) == ("cancel", 0, True)
         cancel_items = [payload for path, payload in self.fake.posts if path == "invoice-item"]
