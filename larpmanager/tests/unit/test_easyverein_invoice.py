@@ -367,6 +367,35 @@ class TestEasyvereinInvoice(BaseTestCase):
         assert not display["pending"]
         assert [document["refund"] for document in display["documents"]] == [False, False, True]
 
+    def test_documents_follow_easyverein(self) -> None:
+        """A document deleted in EasyVerein stops counting; an invoice whose cancellation was deleted counts again."""
+        sync_registration_invoice(self.registration.id)
+        self.fake.pay(502, 210)
+        refresh_registration_payments(self._refresh())
+        # As done before the corrections: the paid invoice was cancelled and a new one issued
+        Registration.objects.filter(pk=self.registration.pk).update(pay_what=0)
+        state = get_invoice_state(self._refresh())
+        state["invoices"][0]["cancelled"] = True
+        # Issued before the ledger: items without keys, no amounts
+        state["invoices"][0].pop("amounts")
+        state["invoices"][0]["items"] = [
+            {name: value for name, value in item.items() if name != "key"} for item in state["invoices"][0]["items"]
+        ]
+        state["invoices"].append(
+            {"id": 777, "number": "IDM-OLD", "kind": "revenue", "total": 200.0, "items": [], "amounts": {"x": "200"}}
+        )
+        save_single_config(self.registration.member, f"easyverein_invoice_{self.registration.uuid}", json.dumps(state))
+
+        # In EasyVerein the cancellation and the new invoice are deleted: the difference is issued as a correction
+        refresh_registration_payments(self._refresh())
+        state = get_invoice_state(self._refresh())
+        assert state["invoices"][0].get("cancelled") is False
+        assert state["invoices"][1]["deleted"]
+        refund = self.fake.posts[-1][1]
+        assert (refund["kind"], refund["totalPrice"]) == ("expense", 10.0)
+        assert [(item["title"], item["unitPrice"]) for item in refund["invoiceItems"]] == [("Freiwillige Spende", 10.0)]
+        assert not AccountingItemPayment.objects.filter(registration=self.registration, value__lt=0).exists()
+
     def test_paid_cancelled_registration(self) -> None:
         """A paid registration cancelled gets an expense invoice of the whole amount, to refund."""
         sync_registration_invoice(self.registration.id)
