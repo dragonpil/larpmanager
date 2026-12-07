@@ -15282,6 +15282,13 @@ msgstr ""
 "en ny refusjonsforespørsel</a>."
 
 msgid ""
+"Your invoice is being issued: reload this page in a few seconds to see its "
+"number and the payment instructions."
+msgstr ""
+"Fakturaen din blir nå utstedt: Oppdater denne siden om noen sekunder for å "
+"se fakturanummeret og betalingsinstruksjonene."
+
+msgid ""
 "Enables fixed installment deadlines for registration fees, allowing you to "
 "define multiple due dates and amounts"
 msgstr ""

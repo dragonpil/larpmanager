@@ -15660,6 +15660,13 @@ msgstr ""
 "href=\"%(accounting_refund_url)s\">Υπέβαλε νέο αίτημα επιστροφής</a>."
 
 msgid ""
+"Your invoice is being issued: reload this page in a few seconds to see its "
+"number and the payment instructions."
+msgstr ""
+"Το τιμολόγιό σας βρίσκεται σε διαδικασία έκδοσης: ανανεώστε αυτή τη σελίδα "
+"σε λίγα δευτερόλεπτα για να δείτε τον αριθμό του και τις οδηγίες πληρωμής."
+
+msgid ""
 "Enables fixed installment deadlines for registration fees, allowing you to "
 "define multiple due dates and amounts"
 msgstr ""

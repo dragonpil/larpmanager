@@ -303,6 +303,19 @@ class TestEasyvereinInvoice(BaseTestCase):
         assert display["open"] == Decimal(200)
         assert display["payment_info"] == f"IBAN DE00, reference {self.number(1)}"
 
+    def test_display_pending(self) -> None:
+        """Until the changed registration is invoiced again, the previous invoice is not shown."""
+        save_single_config(self.association, "easyverein_payment_info", "IBAN DE00, reference {number}")
+        display = get_invoice_display(self._refresh())
+        assert (display["pending"], display["number"], display["total"]) == (True, "", Decimal(210))
+
+        sync_registration_invoice(self.registration.id)
+        assert not get_invoice_display(self._refresh())["pending"]
+
+        Registration.objects.filter(pk=self.registration.pk).update(pay_what=0)
+        display = get_invoice_display(self._refresh())
+        assert (display["pending"], display["number"], display["payment_info"]) == (True, "", "")
+
     def test_guest_contact(self) -> None:
         """A guest contact is created from the profile, with the country name as EasyVerein stores it."""
         Member.objects.filter(pk=self.registration.member_id).update(

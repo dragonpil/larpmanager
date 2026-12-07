@@ -15277,6 +15277,13 @@ msgstr ""
 "hyvityspyyntö</a>."
 
 msgid ""
+"Your invoice is being issued: reload this page in a few seconds to see its "
+"number and the payment instructions."
+msgstr ""
+"Laskuasi laaditaan parhaillaan: päivitä tämä sivu muutaman sekunnin "
+"kuluttua, niin näet laskun numeron ja maksuohjeet."
+
+msgid ""
 "Enables fixed installment deadlines for registration fees, allowing you to "
 "define multiple due dates and amounts"
 msgstr ""

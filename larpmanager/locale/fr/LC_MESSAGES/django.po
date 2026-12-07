@@ -15665,6 +15665,13 @@ msgstr ""
 "remboursement</a>."
 
 msgid ""
+"Your invoice is being issued: reload this page in a few seconds to see its "
+"number and the payment instructions."
+msgstr ""
+"Ta facture est en cours d'émission : actualise cette page dans quelques "
+"secondes pour voir son numéro et les instructions de paiement."
+
+msgid ""
 "Enables fixed installment deadlines for registration fees, allowing you to "
 "define multiple due dates and amounts"
 msgstr ""

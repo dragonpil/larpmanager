@@ -15552,6 +15552,13 @@ msgstr ""
 " nuova richiesta di rimborso</a>."
 
 msgid ""
+"Your invoice is being issued: reload this page in a few seconds to see its "
+"number and the payment instructions."
+msgstr ""
+"La tua fattura è in fase di emissione: aggiorna questa pagina tra qualche "
+"secondo per vedere il numero e le istruzioni di pagamento."
+
+msgid ""
 "Enables fixed installment deadlines for registration fees, allowing you to "
 "define multiple due dates and amounts"
 msgstr ""
