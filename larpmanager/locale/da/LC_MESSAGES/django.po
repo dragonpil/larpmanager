@@ -10931,6 +10931,11 @@ msgid "Enter any useful information for the organizers to verify the payment"
 msgstr ""
 "Indtast oplysninger, der kan hjælpe arrangørerne med at bekræfte betalingen"
 
+msgid "IBAN, name or id of the EasyVerein bank account shown on the invoices"
+msgstr ""
+"IBAN, navn eller ID-nummer på den EasyVerein-bankkonto, der er angivet på "
+"fakturaerne"
+
 msgid "If you need to attach a file, indicate it here, otherwise leave blank"
 msgstr ""
 "Hvis du skal vedhæfte en fil, så angiv den her, ellers lad feltet stå tomt"

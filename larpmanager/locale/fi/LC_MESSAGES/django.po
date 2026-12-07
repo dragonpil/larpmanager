@@ -11015,6 +11015,10 @@ msgstr ""
 "Kirjoita kaikki hyödylliset tiedot, joita järjestäjät voivat käyttää maksun "
 "tarkistamiseksi"
 
+msgid "IBAN, name or id of the EasyVerein bank account shown on the invoices"
+msgstr ""
+"Laskuissa mainittu EasyVerein-pankkitilin IBAN-numero, nimi tai tunniste"
+
 msgid "If you need to attach a file, indicate it here, otherwise leave blank"
 msgstr "Jos haluat liittää tiedoston, ilmoita se tässä, muuten jätä tyhjäksi"
 
