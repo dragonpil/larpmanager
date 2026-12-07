@@ -18,8 +18,7 @@
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later OR Proprietary
 
-"""
-Test: Registration invoiced in EasyVerein.
+"""Test: Registration invoiced in EasyVerein.
 Verifies that a registration gets an EasyVerein invoice, that the payment page shows it
 with the payment instructions, and that the amounts reconciled in EasyVerein are booked.
 """
@@ -29,6 +28,7 @@ from typing import Any
 from unittest.mock import patch
 
 import pytest
+from django.utils import timezone
 
 from larpmanager.models.registration import Registration, RegistrationTicket
 from larpmanager.tests.unit.test_easyverein_invoice import FakeEasyverein
@@ -68,7 +68,7 @@ def test_user_easyverein_invoice(pw_page: Any) -> None:
         registration = Registration.objects.get(
             member__user__email="orga@test.it", run__event__slug="test", cancellation_date__isnull=True
         )
-        number = f"IDM-{registration.id}-1"
+        number = f"IDM-{timezone.localdate().year}-1"
         assert "invoice/create-invoice" in fake.paths()
 
         go_to(page, live_server, f"/accounting/registration/{registration.uuid}/")
