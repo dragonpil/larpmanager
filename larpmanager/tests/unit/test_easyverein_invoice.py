@@ -221,10 +221,10 @@ class TestEasyvereinInvoice(BaseTestCase):
             "invoice/create-invoice",
         ]
         cancellation = self.fake.posts[2][1]
-        assert (cancellation["kind"], cancellation["totalPrice"], cancellation["isDraft"]) == ("cancel", 210.0, True)
+        assert (cancellation["kind"], cancellation["totalPrice"], cancellation["isDraft"]) == ("cancel", 0, True)
         cancel_items = [payload for path, payload in self.fake.posts if path == "invoice-item"]
         assert all(item["unitPrice"] > 0 and item["relatedInvoice"] == 503 for item in cancel_items)
-        assert self.fake.patches[-1] == ("invoice/503", {"isDraft": False, "canceledInvoice": 502, "paymentDifference": 0})
+        assert self.fake.patches[-1] == ("invoice/503", {"isDraft": False, "canceledInvoice": 502, "totalPrice": 210.0})
         assert self.fake.invoices[502]["cancelInvoice"]
         new_invoice = self.fake.posts[-1][1]
         assert new_invoice["totalPrice"] == 200.0

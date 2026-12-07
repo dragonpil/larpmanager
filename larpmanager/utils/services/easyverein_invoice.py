@@ -366,9 +366,11 @@ def _cancel_invoice(client: EasyvereinClient, invoice: dict, contact_id: int, re
     As in EasyVerein, the cancellation has kind "cancel" and repeats the items of
     the cancelled invoice with their positive amounts. EasyVerein only links a
     cancellation to the cancelled invoice (which then shows no open amount) when
-    a draft is finalized, so the cancellation is created as a draft, gets its
-    items, and is then finalized together with the link. An invoice deleted or
-    already cancelled in EasyVerein is not cancelled again.
+    a draft is finalized, and fixes the open amount of the cancellation itself
+    when it is created. So the cancellation is created as a draft with no amount,
+    gets its items, and is finalized together with the link and its amount: like
+    the cancellations made in EasyVerein, both then show no open amount. An
+    invoice deleted or already cancelled in EasyVerein is not cancelled again.
     """
     found = client.get_all("invoice", {"id__in": str(invoice["id"]), "query": "{id,cancelInvoice}"})
     if not found or found[0].get("cancelInvoice"):
@@ -384,7 +386,7 @@ def _cancel_invoice(client: EasyvereinClient, invoice: dict, contact_id: int, re
             "relatedAddress": contact_id,
             "cancellationDescription": _("Registration to %(event)s changed or cancelled")
             % {"event": registration.run},
-            "totalPrice": invoice["total"],
+            "totalPrice": 0,
             "gross": True,
             "kind": "cancel",
             "isDraft": True,
@@ -395,7 +397,9 @@ def _cancel_invoice(client: EasyvereinClient, invoice: dict, contact_id: int, re
     )
     for item in invoice.get("items", []):
         client.post("invoice-item", {**item, "relatedInvoice": draft["id"]})
-    client.patch(f"invoice/{draft['id']}", {"isDraft": False, "canceledInvoice": invoice["id"], "paymentDifference": 0})
+    client.patch(
+        f"invoice/{draft['id']}", {"isDraft": False, "canceledInvoice": invoice["id"], "totalPrice": invoice["total"]}
+    )
     invoice["cancelled"] = True
 
 
