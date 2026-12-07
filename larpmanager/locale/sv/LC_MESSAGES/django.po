@@ -2968,6 +2968,9 @@ msgstr "Ogiltig Token"
 msgid "Invalid token"
 msgstr "Ogiltig token"
 
+msgid "Invoice total"
+msgstr "Fakturans totalsumma"
+
 msgid "Language Code"
 msgstr "Språkkod"
 
@@ -5332,6 +5335,9 @@ msgstr "Skräddarsydd e-postserver"
 
 msgid "Disable free abilities"
 msgstr "Inaktivera fria förmågor"
+
+msgid "Download invoice (PDF)"
+msgstr "Ladda ner faktura (PDF)"
 
 msgid "Expenses collaborators"
 msgstr "Medarbetarnas utgifter"
@@ -9425,6 +9431,9 @@ msgstr "Granska deltagarnas kostrestriktioner och allergier."
 msgid "The initial display mode when opening the ensemble page."
 msgstr "Det ursprungliga visningsläget när ensemblesidan öppnas."
 
+msgid "The invoice is not available yet, please try again later"
+msgstr "Fakturan är inte tillgänglig ännu. Vänligen försök igen senare."
+
 msgid "The link will be valid for the following number of days:"
 msgstr "Länken kommer att vara giltig under följande antal dagar:"
 
@@ -11369,6 +11378,12 @@ msgstr ""
 "förmågor."
 
 msgid ""
+"Issuing the invoice takes longer than usual: please reload this page later."
+msgstr ""
+"Det tar längre tid än vanligt att skapa fakturan: försök ladda om sidan "
+"senare."
+
+msgid ""
 "No abilities defined yet. Use the button above to create the first ability."
 msgstr ""
 "Inga förmågor har definierats ännu. Använd knappen ovan för att skapa den "
@@ -11461,6 +11476,12 @@ msgid ""
 msgstr ""
 "Du kommer att fortsätta att få kommunikation som är relaterad till dessa "
 "registreringar."
+
+msgid ""
+"Your invoice is being issued, this page updates by itself in a few seconds."
+msgstr ""
+"Din faktura håller på att skapas. Den här sidan uppdateras automatiskt om "
+"några sekunder."
 
 #, python-format
 msgid ""
@@ -15223,13 +15244,6 @@ msgstr ""
 "Vill du ansöka om återbetalning? <a "
 "href=\"%(accounting_refund_url)s\">Skicka in en ny "
 "återbetalningsansökan</a>."
-
-msgid ""
-"Your invoice is being issued: reload this page in a few seconds to see its "
-"number and the payment instructions."
-msgstr ""
-"Din faktura håller på att skapas: uppdatera sidan om några sekunder för att "
-"se fakturanumret och betalningsanvisningarna."
 
 msgid ""
 "Enables fixed installment deadlines for registration fees, allowing you to "

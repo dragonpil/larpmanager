@@ -2968,6 +2968,9 @@ msgstr "Token non valido"
 msgid "Invalid token"
 msgstr "Token non valido"
 
+msgid "Invoice total"
+msgstr "Totale della fattura"
+
 msgid "Language Code"
 msgstr "Codice lingua"
 
@@ -5332,6 +5335,9 @@ msgstr "Server mail personalizzato"
 
 msgid "Disable free abilities"
 msgstr "Disabilita le abilità gratuite"
+
+msgid "Download invoice (PDF)"
+msgstr "Scarica la fattura (PDF)"
 
 msgid "Expenses collaborators"
 msgstr "Spese dei collaboratori"
@@ -9461,6 +9467,9 @@ msgstr ""
 "La modalità di visualizzazione iniziale all'apertura della pagina "
 "dell'ensemble."
 
+msgid "The invoice is not available yet, please try again later"
+msgstr "La fattura non è ancora disponibile, riprova più tardi"
+
 msgid "The link will be valid for the following number of days:"
 msgstr "Il link sarà valido per il seguente numero di giorni:"
 
@@ -11595,6 +11604,12 @@ msgstr ""
 " sulle abilità."
 
 msgid ""
+"Issuing the invoice takes longer than usual: please reload this page later."
+msgstr ""
+"L'emissione della fattura richiede più tempo del solito: ricarica questa "
+"pagina più tardi."
+
+msgid ""
 "No abilities defined yet. Use the button above to create the first ability."
 msgstr ""
 "Non ci sono ancora abilità definite. Usa il pulsante qui sopra per creare la"
@@ -11688,6 +11703,12 @@ msgstr ""
 msgid ""
 "You will continue to receive communications related to those registrations."
 msgstr "Continuerai a ricevere comunicazioni relative a tali registrazioni."
+
+msgid ""
+"Your invoice is being issued, this page updates by itself in a few seconds."
+msgstr ""
+"La tua fattura è in fase di emissione; questa pagina si aggiornerà "
+"automaticamente tra pochi secondi."
 
 #, python-format
 msgid ""
@@ -15502,13 +15523,6 @@ msgid ""
 msgstr ""
 "Vuoi richiedere un rimborso? <a href=\"%(accounting_refund_url)s\">Invia una"
 " nuova richiesta di rimborso</a>."
-
-msgid ""
-"Your invoice is being issued: reload this page in a few seconds to see its "
-"number and the payment instructions."
-msgstr ""
-"La tua fattura è in fase di emissione: aggiorna questa pagina tra qualche "
-"secondo per vedere il numero e le istruzioni di pagamento."
 
 msgid ""
 "Enables fixed installment deadlines for registration fees, allowing you to "

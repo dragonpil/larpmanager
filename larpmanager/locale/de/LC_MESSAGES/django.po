@@ -2968,6 +2968,9 @@ msgstr "Ungültiges Token"
 msgid "Invalid token"
 msgstr "Ungültiges Token"
 
+msgid "Invoice total"
+msgstr "Rechnungsbetrag"
+
 msgid "Language Code"
 msgstr "Sprachcode"
 
@@ -5332,6 +5335,9 @@ msgstr "Kundenspezifischer Mail-Server"
 
 msgid "Disable free abilities"
 msgstr "Kostenlose Fähigkeiten deaktivieren"
+
+msgid "Download invoice (PDF)"
+msgstr "Rechnung herunterladen (PDF)"
 
 msgid "Expenses collaborators"
 msgstr "Ausgaben der Mitarbeitenden"
@@ -9483,6 +9489,10 @@ msgstr "Überprüfe Ernährungseinschränkungen und Allergien der Teilnehmenden.
 msgid "The initial display mode when opening the ensemble page."
 msgstr "Der anfängliche Anzeigemodus beim Öffnen der Ensemble-Seite."
 
+msgid "The invoice is not available yet, please try again later"
+msgstr ""
+"Die Rechnung ist noch nicht verfügbar, bitte versuch es später noch einmal"
+
 msgid "The link will be valid for the following number of days:"
 msgstr "Der Link wird für die folgende Anzahl von Tagen gültig sein:"
 
@@ -11719,6 +11729,12 @@ msgstr ""
 "Fähigkeiten aktiviert."
 
 msgid ""
+"Issuing the invoice takes longer than usual: please reload this page later."
+msgstr ""
+"Die Rechnungserstellung dauert länger als gewöhnlich: Bitte lade diese Seite"
+" später erneut."
+
+msgid ""
 "No abilities defined yet. Use the button above to create the first ability."
 msgstr ""
 "Es sind noch keine Fähigkeiten definiert. Klicke auf die Schaltfläche oben, "
@@ -11813,6 +11829,12 @@ msgid ""
 msgstr ""
 "Du wirst weiterhin Mitteilungen im Zusammenhang mit diesen Anmeldungen "
 "erhalten."
+
+msgid ""
+"Your invoice is being issued, this page updates by itself in a few seconds."
+msgstr ""
+"Deine Rechnung wird gerade erstellt; diese Seite wird in wenigen Sekunden "
+"automatisch aktualisiert."
 
 #, python-format
 msgid ""
@@ -15642,13 +15664,6 @@ msgstr ""
 "Möchtest du eine Rückerstattung beantragen? <a "
 "href=\"%(accounting_refund_url)s\">Einen neuen Rückerstattungsantrag "
 "stellen</a>."
-
-msgid ""
-"Your invoice is being issued: reload this page in a few seconds to see its "
-"number and the payment instructions."
-msgstr ""
-"Deine Rechnung wird gerade erstellt: Lade diese Seite in ein paar Sekunden "
-"neu, um die Rechnungsnummer und die Zahlungshinweise zu sehen."
 
 msgid ""
 "Enables fixed installment deadlines for registration fees, allowing you to "

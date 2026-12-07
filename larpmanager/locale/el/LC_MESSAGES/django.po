@@ -2968,6 +2968,9 @@ msgstr "Μη έγκυρο Token"
 msgid "Invalid token"
 msgstr "Μη έγκυρο token"
 
+msgid "Invoice total"
+msgstr "Σύνολο τιμολογίου"
+
 msgid "Language Code"
 msgstr "Κωδικός γλώσσας"
 
@@ -5332,6 +5335,9 @@ msgstr "Προσαρμοσμένος διακομιστής email"
 
 msgid "Disable free abilities"
 msgstr "Απενεργοποίηση δωρεάν ικανοτήτων"
+
+msgid "Download invoice (PDF)"
+msgstr "Λήψη τιμολογίου (PDF)"
 
 msgid "Expenses collaborators"
 msgstr "Έξοδα συνεργατών"
@@ -9492,6 +9498,10 @@ msgstr "Έλεγχος διατροφικών περιορισμών και αλ
 msgid "The initial display mode when opening the ensemble page."
 msgstr "Η αρχική λειτουργία εμφάνισης κατά το άνοιγμα της σελίδας Ensemble."
 
+msgid "The invoice is not available yet, please try again later"
+msgstr ""
+"Το τιμολόγιο δεν είναι ακόμα διαθέσιμο. Παρακαλώ, δοκιμάστε ξανά αργότερα."
+
 msgid "The link will be valid for the following number of days:"
 msgstr "Ο σύνδεσμος θα είναι έγκυρος για τον ακόλουθο αριθμό ημερών:"
 
@@ -11698,6 +11708,12 @@ msgstr ""
 "βάσει ικανοτήτων."
 
 msgid ""
+"Issuing the invoice takes longer than usual: please reload this page later."
+msgstr ""
+"Η έκδοση του τιμολογίου διαρκεί περισσότερο από το συνηθισμένο: παρακαλώ "
+"ανανεώστε αυτή τη σελίδα αργότερα."
+
+msgid ""
 "No abilities defined yet. Use the button above to create the first ability."
 msgstr ""
 "Δεν έχουν οριστεί ακόμη ικανότητες. Χρησιμοποίησε το παραπάνω κουμπί για να "
@@ -11792,6 +11808,12 @@ msgid ""
 "You will continue to receive communications related to those registrations."
 msgstr ""
 "Θα συνεχίσεις να λαμβάνεις επικοινωνίες σχετικά με αυτές τις εγγραφές."
+
+msgid ""
+"Your invoice is being issued, this page updates by itself in a few seconds."
+msgstr ""
+"Το τιμολόγιό σας βρίσκεται σε διαδικασία έκδοσης. Αυτή η σελίδα θα ανανεωθεί"
+" αυτόματα σε λίγα δευτερόλεπτα."
 
 #, python-format
 msgid ""
@@ -15610,13 +15632,6 @@ msgid ""
 msgstr ""
 "Θέλεις να ζητήσεις επιστροφή χρημάτων; <a "
 "href=\"%(accounting_refund_url)s\">Υπέβαλε νέο αίτημα επιστροφής</a>."
-
-msgid ""
-"Your invoice is being issued: reload this page in a few seconds to see its "
-"number and the payment instructions."
-msgstr ""
-"Το τιμολόγιό σας βρίσκεται σε διαδικασία έκδοσης: ανανεώστε αυτή τη σελίδα "
-"σε λίγα δευτερόλεπτα για να δείτε τον αριθμό του και τις οδηγίες πληρωμής."
 
 msgid ""
 "Enables fixed installment deadlines for registration fees, allowing you to "

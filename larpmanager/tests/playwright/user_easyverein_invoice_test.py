@@ -29,12 +29,13 @@ from unittest.mock import patch
 
 import pytest
 from django.utils import timezone
+from playwright.sync_api import expect
 
 from larpmanager.models.registration import Registration, RegistrationTicket
 from larpmanager.tests.unit.test_easyverein_invoice import FakeEasyverein
 from larpmanager.tests.utils import expect_normalized, go_to, login_orga, submit_confirm, submit_register
 from larpmanager.utils.services.easyverein import EasyvereinClient
-from larpmanager.utils.services.easyverein_invoice import sync_easyverein_payments
+from larpmanager.utils.services.easyverein_invoice import sync_easyverein_payments, sync_registration_invoice
 
 pytestmark = pytest.mark.e2e
 
@@ -47,6 +48,7 @@ def test_user_easyverein_invoice(pw_page: Any) -> None:
         patch.object(EasyvereinClient, "post", autospec=True, side_effect=fake.post),
         patch.object(EasyvereinClient, "get", autospec=True, side_effect=fake.get),
         patch.object(EasyvereinClient, "get_all", autospec=True, side_effect=fake.get_all),
+        patch.object(EasyvereinClient, "patch", autospec=True, side_effect=fake.patch),
     ):
         login_orga(page, live_server)
 
@@ -74,11 +76,28 @@ def test_user_easyverein_invoice(pw_page: Any) -> None:
         go_to(page, live_server, f"/accounting/registration/{registration.uuid}/")
         expect_normalized(page, page.locator("#one"), number)
         expect_normalized(page, page.locator("#one"), f"Pay to IBAN DE00 with reference {number}")
+        expect_normalized(page, page.locator("#easyverein_invoice_items"), "100")
+
+        # The PDF of the invoice is passed on from EasyVerein
+        with (
+            patch("larpmanager.views.user.accounting.get_invoice_pdf", return_value=(f"{number}.pdf", b"%PDF-1.4")),
+            page.expect_download() as download_info,
+        ):
+            page.locator("#easyverein_invoice_pdf").click()
+        assert download_info.value.suggested_filename == f"{number}.pdf"
 
         # The invoice is fully reconciled in EasyVerein
         invoice = next(invoice for invoice in fake.invoices.values() if invoice["invNumber"] == number)
         invoice["paymentDifference"] = 0
         assert sync_easyverein_payments() == 1
+        registration.refresh_from_db()
+        assert registration.tot_payed == registration.tot_iscr == 100
 
-    registration.refresh_from_db()
-    assert registration.tot_payed == registration.tot_iscr == 100
+        # Right after a change the invoice is pending, and the page updates by itself once it is issued
+        Registration.objects.filter(pk=registration.pk).update(pay_what=10, tot_iscr=110)
+        go_to(page, live_server, f"/accounting/registration/{registration.uuid}/")
+        expect(page.locator("#easyverein_invoice_pending")).to_be_visible()
+        sync_registration_invoice(registration.id)
+        expect(page.locator("#easyverein_invoice_number")).to_contain_text(
+            f"IDM-{timezone.localdate().year}-2", timeout=15000
+        )

@@ -9423,17 +9423,26 @@ msgid "Would you like to pay a different amount?"
 msgstr ""
 
 msgid ""
-"Your invoice is being issued: reload this page in a few seconds to see its "
-"number and the payment instructions."
+"Your invoice is being issued, this page updates by itself in a few seconds."
 msgstr ""
 
 msgid "Invoice"
+msgstr ""
+
+msgid "Invoice total"
+msgstr ""
+
+msgid "Download invoice (PDF)"
 msgstr ""
 
 msgid "Amount to pay"
 msgstr ""
 
 msgid "Payments are reconciled by the association and shown here within a day."
+msgstr ""
+
+msgid ""
+"Issuing the invoice takes longer than usual: please reload this page later."
 msgstr ""
 
 msgid "Go to the tokens history:"
@@ -14586,6 +14595,9 @@ msgstr ""
 msgid ""
 "We cannot find your registration for this event. Are you logged in as the "
 "correct user?"
+msgstr ""
+
+msgid "The invoice is not available yet, please try again later"
 msgstr ""
 
 msgid "Your tax code has a problem that we ask you to correct:"

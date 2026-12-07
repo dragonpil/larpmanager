@@ -2968,6 +2968,9 @@ msgstr "Token no válido"
 msgid "Invalid token"
 msgstr "Token no válido"
 
+msgid "Invoice total"
+msgstr "Total de la factura"
+
 msgid "Language Code"
 msgstr "Código de idioma"
 
@@ -5332,6 +5335,9 @@ msgstr "Servidor de correo personalizado"
 
 msgid "Disable free abilities"
 msgstr "Desactivar habilidades gratuitas"
+
+msgid "Download invoice (PDF)"
+msgstr "Descargar factura (PDF)"
 
 msgid "Expenses collaborators"
 msgstr "Gastos de colaboradores"
@@ -9459,6 +9465,9 @@ msgstr "Revisa las restricciones dietéticas y alergias de los participantes."
 msgid "The initial display mode when opening the ensemble page."
 msgstr "El modo de visualización inicial al abrir la página del ensemble."
 
+msgid "The invoice is not available yet, please try again later"
+msgstr "La factura aún no está disponible, inténtalo más tarde"
+
 msgid "The link will be valid for the following number of days:"
 msgstr "El enlace será válido durante el siguiente número de días:"
 
@@ -11581,6 +11590,12 @@ msgstr ""
 "habilidades."
 
 msgid ""
+"Issuing the invoice takes longer than usual: please reload this page later."
+msgstr ""
+"La emisión de la factura está tardando más de lo habitual: por favor, vuelve"
+" a cargar esta página más tarde."
+
+msgid ""
 "No abilities defined yet. Use the button above to create the first ability."
 msgstr ""
 "Aún no hay habilidades definidas. Usa el botón de arriba para crear la "
@@ -11673,6 +11688,12 @@ msgid ""
 "You will continue to receive communications related to those registrations."
 msgstr ""
 "Seguirás recibiendo comunicaciones relacionadas con esas inscripciones."
+
+msgid ""
+"Your invoice is being issued, this page updates by itself in a few seconds."
+msgstr ""
+"Se está generando tu factura; esta página se actualizará automáticamente en "
+"unos segundos."
 
 #, python-format
 msgid ""
@@ -15486,13 +15507,6 @@ msgid ""
 msgstr ""
 "¿Quieres solicitar un reembolso? <a href=\"%(accounting_refund_url)s\">Envía"
 " una nueva solicitud de reembolso</a>."
-
-msgid ""
-"Your invoice is being issued: reload this page in a few seconds to see its "
-"number and the payment instructions."
-msgstr ""
-"Se está generando tu factura: actualiza esta página dentro de unos segundos "
-"para ver el número y las instrucciones de pago."
 
 msgid ""
 "Enables fixed installment deadlines for registration fees, allowing you to "
