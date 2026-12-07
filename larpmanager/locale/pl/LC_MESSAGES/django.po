@@ -10179,7 +10179,7 @@ msgstr ""
 
 #, python-format
 msgid "Change of the registration to %(event)s, correcting %(invoices)s"
-msgstr "Zmiana wpisu na %(wydarzenie)s, poprawka %(faktur)s"
+msgstr "Zmiana rejestracji na %(event)s, korekta %(invoices)s"
 
 msgid "Close the collection? No further contributions will be possible."
 msgstr "Zamknąć zbiórkę? Dalsze wpłaty nie będą już możliwe."

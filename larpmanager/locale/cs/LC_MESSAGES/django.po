@@ -10105,7 +10105,7 @@ msgstr "Opravdu chceš odhlásit <strong>%(email)s</strong>?"
 
 #, python-format
 msgid "Change of the registration to %(event)s, correcting %(invoices)s"
-msgstr "Změna registrace u %(událostí) a oprava %(faktur)"
+msgstr "Změna registrace na %(event)s, oprava %(invoices)s"
 
 msgid "Close the collection? No further contributions will be possible."
 msgstr "Uzavřít sbírku? Další příspěvky už nebudou možné."
