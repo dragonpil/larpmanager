@@ -62,7 +62,7 @@ from larpmanager.models.association import AssociationConfig
 from larpmanager.models.form import BaseQuestionType, RegistrationChoice
 from larpmanager.models.member import Member, MemberConfig
 from larpmanager.models.registration import Registration
-from larpmanager.templatetags.show_tags import sanitize_html
+from larpmanager.templatetags.show_tags import _sanitize_html
 from larpmanager.utils.larpmanager.tasks import background_auto
 from larpmanager.utils.services.easyverein import EasyvereinClient, EasyvereinError, is_easyverein_active
 from larpmanager.utils.services.easyverein_member import country_name
@@ -75,6 +75,13 @@ INVOICE_QUERY = "{id,invNumber,totalPrice,paymentDifference}"
 BILLING_ACCOUNT_CACHE_SECONDS = 24 * 60 * 60
 EPC_QR_PLACEHOLDER = "{epc_qr}"
 BANK_ACCOUNT_PLACEHOLDERS = ("{iban}", "{bic}", "{account_holder}")
+# Formatting of the rich text editor kept in the payment instructions (alignment, table layout)
+PAYMENT_INFO_EXTRA_ATTRS = {
+    "*": {"style"},
+    "table": {"border", "cellpadding", "cellspacing", "width"},
+    "td": {"align", "valign", "width"},
+    "th": {"align", "valign", "width"},
+}
 INVOICE_PDF_MAX_SIZE = 10 * 1024 * 1024
 INVOICE_PDF_TIMEOUT = 30
 
@@ -661,7 +668,7 @@ def _render_payment_info(text: str, association_id: int, number: str, amount: De
     if not re.search(r"<[a-zA-Z/][^>]*>", text):
         # Plain text from before the rich text editor: keep its line breaks
         text = linebreaks(escape(text))
-    html = str(sanitize_html(text))
+    html = _sanitize_html(text, PAYMENT_INFO_EXTRA_ATTRS)
     values = {"{number}": number, "{amount}": f"{amount:.2f}"}
     if any(key in html for key in BANK_ACCOUNT_PLACEHOLDERS) or EPC_QR_PLACEHOLDER in html:
         details = get_configured_bank_account(association_id)
