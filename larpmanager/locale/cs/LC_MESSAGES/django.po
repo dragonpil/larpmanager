@@ -2301,6 +2301,9 @@ msgstr "Připojení"
 msgid "Cover image"
 msgstr "Obrázek na obálce"
 
+msgid "Credit note"
+msgstr "Dobropis"
+
 msgid "Custom IBAN"
 msgstr "Vlastní IBAN"
 
@@ -2603,6 +2606,9 @@ msgstr "Popis:"
 
 msgid "Deselect all"
 msgstr "Zrušit výběr všeho"
+
+msgid "Download PDF"
+msgstr "Stáhnout PDF"
 
 msgid "Event hidden"
 msgstr "Skrytá událost"
@@ -4125,6 +4131,9 @@ msgstr "Vytvořit novou ukázku"
 msgid "Credit assignment"
 msgstr "Přiřazení kreditů"
 
+msgid "Credit note total"
+msgstr "Celková částka dobropisu"
+
 msgid "Current template:"
 msgstr "Aktuální šablona:"
 
@@ -5323,9 +5332,6 @@ msgstr "Přizpůsobený poštovní server"
 
 msgid "Disable free abilities"
 msgstr "Vypnout bezplatné schopnosti"
-
-msgid "Download invoice (PDF)"
-msgstr "Stáhnout fakturu (PDF)"
 
 msgid "Expenses collaborators"
 msgstr "Výdaje spolupracovníků"
@@ -10096,6 +10102,10 @@ msgstr "Před vytvořením Traitů musíš vytvořit alespoň jednu Quest"
 #, python-format
 msgid "Are you sure you want to unsubscribe <strong>%(email)s</strong>?"
 msgstr "Opravdu chceš odhlásit <strong>%(email)s</strong>?"
+
+#, python-format
+msgid "Change of the registration to %(event)s, correcting %(invoices)s"
+msgstr "Změna registrace u %(událostí) a oprava %(faktur)"
 
 msgid "Close the collection? No further contributions will be possible."
 msgstr "Uzavřít sbírku? Další příspěvky už nebudou možné."

@@ -9441,13 +9441,22 @@ msgid ""
 "Your invoice is being issued, this page updates by itself in a few seconds."
 msgstr ""
 
+msgid "Credit note"
+msgstr ""
+
 msgid "Invoice"
+msgstr ""
+
+msgid "Credit note total"
 msgstr ""
 
 msgid "Invoice total"
 msgstr ""
 
-msgid "Download invoice (PDF)"
+msgid "Download PDF"
+msgstr ""
+
+msgid "Registration fee"
 msgstr ""
 
 msgid "Amount to pay"
@@ -9898,9 +9907,6 @@ msgstr ""
 msgid ""
 "Issue a refund in tokens or credits for a participant whose registration was "
 "cancelled"
-msgstr ""
-
-msgid "Registration fee"
 msgstr ""
 
 msgid "Money"
@@ -14090,6 +14096,10 @@ msgstr ""
 
 #, python-format
 msgid "Registration to %(event)s"
+msgstr ""
+
+#, python-format
+msgid "Change of the registration to %(event)s, correcting %(invoices)s"
 msgstr ""
 
 #, python-format

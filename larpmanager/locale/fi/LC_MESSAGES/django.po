@@ -2301,6 +2301,9 @@ msgstr "Yhteydet"
 msgid "Cover image"
 msgstr "Kannen kuva"
 
+msgid "Credit note"
+msgstr "Hyvityslasku"
+
 msgid "Custom IBAN"
 msgstr "Mukautettu IBAN"
 
@@ -2603,6 +2606,9 @@ msgstr "Kuvaus:"
 
 msgid "Deselect all"
 msgstr "Poista kaikkien valinta"
+
+msgid "Download PDF"
+msgstr "Lataa PDF"
 
 msgid "Event hidden"
 msgstr "Tapahtuma piilotettu"
@@ -4125,6 +4131,9 @@ msgstr "Luo uusi demo"
 msgid "Credit assignment"
 msgstr "Hyvitysten myöntäminen"
 
+msgid "Credit note total"
+msgstr "Hyvityslomakkeen kokonaissumma"
+
 msgid "Current template:"
 msgstr "Nykyinen malli:"
 
@@ -5323,9 +5332,6 @@ msgstr "Mukautettu sähköpostipalvelin"
 
 msgid "Disable free abilities"
 msgstr "Poista ilmaiset kyvyt käytöstä"
-
-msgid "Download invoice (PDF)"
-msgstr "Lataa lasku (PDF)"
 
 msgid "Expenses collaborators"
 msgstr "Yhteistyökumppanien kulut"
@@ -10155,6 +10161,10 @@ msgstr ""
 msgid "Are you sure you want to unsubscribe <strong>%(email)s</strong>?"
 msgstr ""
 "Oletko varma, että haluat peruuttaa <strong>%(email)s</strong>-tilauksen?"
+
+#, python-format
+msgid "Change of the registration to %(event)s, correcting %(invoices)s"
+msgstr "Rekisteröinnin muuttaminen %(tapahtuma)ksi, %(lasku)jen korjaaminen"
 
 msgid "Close the collection? No further contributions will be possible."
 msgstr "Suljetaanko keräys? Uusia osuuksia ei voi enää maksaa."

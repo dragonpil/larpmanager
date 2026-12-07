@@ -2301,6 +2301,9 @@ msgstr "Συνδέσεις"
 msgid "Cover image"
 msgstr "Εικόνα εξωφύλλου"
 
+msgid "Credit note"
+msgstr "Πιστωτικό σημείωμα"
+
 msgid "Custom IBAN"
 msgstr "Προσαρμοσμένο IBAN"
 
@@ -2603,6 +2606,9 @@ msgstr "Περιγραφή:"
 
 msgid "Deselect all"
 msgstr "Αποεπιλογή όλων"
+
+msgid "Download PDF"
+msgstr "Λήψη PDF"
 
 msgid "Event hidden"
 msgstr "Κρυφό event"
@@ -4125,6 +4131,9 @@ msgstr "Δημιούργησε ένα νέο demo"
 msgid "Credit assignment"
 msgstr "Ανάθεση credits"
 
+msgid "Credit note total"
+msgstr "Σύνολο πιστωτικού σημειώματος"
+
 msgid "Current template:"
 msgstr "Τρέχον πρότυπο:"
 
@@ -5323,9 +5332,6 @@ msgstr "Προσαρμοσμένος διακομιστής email"
 
 msgid "Disable free abilities"
 msgstr "Απενεργοποίηση δωρεάν ικανοτήτων"
-
-msgid "Download invoice (PDF)"
-msgstr "Λήψη τιμολογίου (PDF)"
 
 msgid "Expenses collaborators"
 msgstr "Έξοδα συνεργατών"
@@ -10292,6 +10298,10 @@ msgid "Are you sure you want to unsubscribe <strong>%(email)s</strong>?"
 msgstr ""
 "Είσαι σίγουρος ότι θέλεις να καταργήσεις την εγγραφή του "
 "<strong>%(email)s</strong>;"
+
+#, python-format
+msgid "Change of the registration to %(event)s, correcting %(invoices)s"
+msgstr "Αλλαγή της εγγραφής σε %(event)s, διόρθωση των %(invoices)s"
 
 msgid "Close the collection? No further contributions will be possible."
 msgstr "Να κλείσει η συλλογή; Δεν θα είναι δυνατές άλλες συνεισφορές."

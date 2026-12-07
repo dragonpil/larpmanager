@@ -2301,6 +2301,9 @@ msgstr "Connessioni"
 msgid "Cover image"
 msgstr "Immagine di copertina"
 
+msgid "Credit note"
+msgstr "Nota di credito"
+
 msgid "Custom IBAN"
 msgstr "IBAN personalizzato"
 
@@ -2603,6 +2606,9 @@ msgstr "Descrizione:"
 
 msgid "Deselect all"
 msgstr "Deseleziona tutto"
+
+msgid "Download PDF"
+msgstr "Scarica il PDF"
 
 msgid "Event hidden"
 msgstr "Evento nascosto"
@@ -4125,6 +4131,9 @@ msgstr "Crea una nuova demo"
 msgid "Credit assignment"
 msgstr "Assegnazione dei crediti"
 
+msgid "Credit note total"
+msgstr "Totale nota di credito"
+
 msgid "Current template:"
 msgstr "Modello attuale:"
 
@@ -5323,9 +5332,6 @@ msgstr "Server mail personalizzato"
 
 msgid "Disable free abilities"
 msgstr "Disabilita le abilità gratuite"
-
-msgid "Download invoice (PDF)"
-msgstr "Scarica la fattura (PDF)"
 
 msgid "Expenses collaborators"
 msgstr "Spese dei collaboratori"
@@ -10222,6 +10228,10 @@ msgstr "Devi creare almeno una Quest prima di poter creare dei Trait"
 msgid "Are you sure you want to unsubscribe <strong>%(email)s</strong>?"
 msgstr ""
 "Sei sicuro di voler annullare l'iscrizione a <strong>%(email)s</strong>?"
+
+#, python-format
+msgid "Change of the registration to %(event)s, correcting %(invoices)s"
+msgstr "Modifica della registrazione di %(eventi)s, correzione di %(fatture)s"
 
 msgid "Close the collection? No further contributions will be possible."
 msgstr "Vuoi chiudere la colletta? Non sarà più possibile contribuire."
