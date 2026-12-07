@@ -75,8 +75,10 @@ $(function(){
     }
 
     if (isMobileNonChrome()) {
-        $('.allauth_signin a').hide();
-        $('.allauth_signin').append('<p>To use Google Single Sign On, please use a Chrome browser</p>');
+        // Only the Google login needs Chrome on mobile; other providers (e.g. EasyVerein) work everywhere
+        const googleSignin = $('.allauth_signin').not('.easyverein_signin');
+        googleSignin.find('a').hide();
+        googleSignin.append('<p>To use Google Single Sign On, please use a Chrome browser</p>');
     }
 
 });
