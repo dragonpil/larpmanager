@@ -58,8 +58,6 @@ def test_user_easyverein_invoice(pw_page: Any) -> None:
 
         go_to(page, live_server, "/manage/config")
         page.locator("#main_form").get_by_role("link", name=re.compile(r"^EasyVerein")).click()
-        # The tax rate field shows the rate applied to the invoices
-        expect(page.locator("#id_easyverein_tax_rate")).to_have_value("7")
         page.locator("#id_easyverein_api_token").fill("token")
         page.locator("#id_easyverein_invoices").check()
         page.locator("#id_easyverein_invoice_prefix").fill("IDM-")

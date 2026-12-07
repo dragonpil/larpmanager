@@ -1503,9 +1503,6 @@ msgstr "Τυπική"
 msgid "Supplied"
 msgstr "Παρεχόμενο"
 
-msgid "Tax rate"
-msgstr "Φορολογικός συντελεστής"
-
 msgid "Template"
 msgstr "Πρότυπο"
 
@@ -11412,12 +11409,6 @@ msgid ""
 msgstr ""
 "Ανέβασε και διαχειρίσου ασφαλές περιεχόμενο βίντεο/ήχου με tokens πρόσβασης "
 "μίας χρήσης"
-
-msgid ""
-"VAT rate in percent applied to the invoice items, included in the prices"
-msgstr ""
-"Συντελεστής ΦΠΑ σε ποσοστό που εφαρμόζεται στα στοιχεία του τιμολογίου και "
-"περιλαμβάνεται στις τιμές"
 
 msgid ""
 "We have successfully received your membership fee payment for this year."

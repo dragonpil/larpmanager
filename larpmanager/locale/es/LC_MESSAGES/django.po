@@ -1503,9 +1503,6 @@ msgstr "Estándar"
 msgid "Supplied"
 msgstr "Suministrado"
 
-msgid "Tax rate"
-msgstr "Tipo impositivo"
-
 msgid "Template"
 msgstr "Plantilla"
 
@@ -11304,12 +11301,6 @@ msgid ""
 msgstr ""
 "Sube y gestiona contenido de vídeo/audio seguro con tokens de acceso de un "
 "solo uso"
-
-msgid ""
-"VAT rate in percent applied to the invoice items, included in the prices"
-msgstr ""
-"Tipo de IVA en porcentaje que se aplica a las partidas de la factura y que "
-"ya está incluido en los precios"
 
 msgid ""
 "We have successfully received your membership fee payment for this year."

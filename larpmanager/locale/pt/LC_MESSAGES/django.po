@@ -1503,9 +1503,6 @@ msgstr "Padrão"
 msgid "Supplied"
 msgstr "Fornecido"
 
-msgid "Tax rate"
-msgstr "Taxa de imposto"
-
 msgid "Template"
 msgstr "Modelo"
 
@@ -11190,12 +11187,6 @@ msgid ""
 msgstr ""
 "Carregar e gerir conteúdo seguro de vídeo/áudio com tokens de acesso de "
 "utilização única"
-
-msgid ""
-"VAT rate in percent applied to the invoice items, included in the prices"
-msgstr ""
-"Taxa de IVA, em percentagem, aplicada aos itens da fatura, já incluída nos "
-"preços"
 
 msgid ""
 "We have successfully received your membership fee payment for this year."

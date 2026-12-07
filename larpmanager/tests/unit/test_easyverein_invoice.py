@@ -49,7 +49,7 @@ from larpmanager.utils.services.easyverein_invoice import (
     get_invoice_display,
     get_invoice_pdf,
     get_invoice_state,
-    parse_tax_rate,
+    refresh_registration_payments,
     sync_easyverein_payments,
     sync_member_missing_invoices,
     sync_missing_invoices,
@@ -133,7 +133,8 @@ class TestEasyvereinInvoice(BaseTestCase):
         save_easyverein_token(self.association.id, "token")
         save_single_config(self.association, "easyverein_invoices", "True")
         save_single_config(self.association, "easyverein_invoice_prefix", "IDM-")
-        save_single_config(self.association, "easyverein_tax_rate", "7")
+        save_single_config(self.association, "vat_ticket", "7")
+        save_single_config(self.association, "vat_options", "19")
         save_single_config(self.association, "easyverein_billing_account", "43010")
         save_single_config(self.association, "easyverein_sphere", "3")
 
@@ -274,8 +275,12 @@ class TestEasyvereinInvoice(BaseTestCase):
             "invoice/create-invoice",
             "invoice",
             *["invoice-item"] * items,
+            "booking",
             "invoice/create-invoice",
         ]
+        exclusion = dict(self.fake.posts)["booking"]
+        assert (exclusion["amount"], exclusion["relatedInvoice"]) == ("0.00", [502, 503])
+        assert exclusion["receiver"]
         cancellation = self.fake.posts[2][1]
         assert (cancellation["kind"], cancellation["totalPrice"], cancellation["isDraft"]) == ("cancel", 0, True)
         cancel_items = [payload for path, payload in self.fake.posts if path == "invoice-item"]
@@ -292,7 +297,7 @@ class TestEasyvereinInvoice(BaseTestCase):
     def test_reissue_only_on_booking_changes(self) -> None:
         """Accounting settings and titles do not issue a new invoice; items, amounts and member do."""
         sync_registration_invoice(self.registration.id)
-        save_single_config(self.association, "easyverein_tax_rate", "19")
+        save_single_config(self.association, "vat_ticket", "19")
         save_single_config(self.association, "easyverein_billing_account", "43020")
         RegistrationTicket.objects.filter(pk=self.registration.ticket_id).update(name="Renamed")
         sync_registration_invoice(self.registration.id)
@@ -304,13 +309,23 @@ class TestEasyvereinInvoice(BaseTestCase):
         assert get_invoice_display(self._refresh())["pending"]
 
     def test_tax_rate(self) -> None:
-        """The VAT rate accepts percent signs and decimal commas, and defaults to 7 percent."""
-        assert parse_tax_rate("7 %") == Decimal(7)
-        assert parse_tax_rate("7,5") == Decimal("7.5")
-        AssociationConfig.objects.filter(association=self.association, name="easyverein_tax_rate").delete()
+        """Ticket and options get the VAT rates of the VAT feature; without them no VAT."""
+        question = RegistrationQuestion.objects.create(event=self.run.event, typ="s", name="Bed", order=1)
+        option = RegistrationOption.objects.create(
+            event=self.run.event, question=question, name="Single", price=15, order=1
+        )
+        RegistrationChoice.objects.create(registration=self.registration, question=question, option=option)
+        items = build_invoice_items(self._refresh(), self.association.id)
+        assert {item["title"].split(": ")[-1]: item["taxRate"] for item in items} == {
+            "Player": 7.0,
+            "Freiwillige Spende": 7.0,
+            "Single": 19.0,
+        }
+
+        AssociationConfig.objects.filter(association=self.association, name__startswith="vat_").delete()
         reset_element_configs(self.association.id, "association")
         items = build_invoice_items(self._refresh(), self.association.id)
-        assert {item["taxRate"] for item in items} == {7.0}
+        assert {item["taxRate"] for item in items} == {0.0}
 
     def test_failed_invoice_keeps_its_number(self) -> None:
         """A failed request retries with the reserved number, so the numbering has no gap."""
@@ -361,6 +376,16 @@ class TestEasyvereinInvoice(BaseTestCase):
         payments = AccountingItemPayment.objects.filter(registration=self.registration).order_by("id")
         assert [payment.value for payment in payments] == [Decimal("150.00"), Decimal("60.00")]
         assert payments[0].info == f"EasyVerein {self.number(1)}"
+
+    def test_payments_refreshed_on_payment_page(self) -> None:
+        """The payment page books right away the payment of its registration reconciled in EasyVerein."""
+        sync_registration_invoice(self.registration.id)
+        assert not refresh_registration_payments(self._refresh())
+        self.fake.invoices[502]["paymentDifference"] = 0
+        assert refresh_registration_payments(self._refresh())
+        assert not refresh_registration_payments(self._refresh())
+        payments = AccountingItemPayment.objects.filter(registration=self.registration)
+        assert [payment.value for payment in payments] == [Decimal("210.00")]
 
     def test_display(self) -> None:
         """The participant sees invoice number, open amount and payment instructions."""

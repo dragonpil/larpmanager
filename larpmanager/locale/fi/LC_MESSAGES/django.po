@@ -1503,9 +1503,6 @@ msgstr "Standardi"
 msgid "Supplied"
 msgstr "Toimitettu"
 
-msgid "Tax rate"
-msgstr "Verokanta"
-
 msgid "Template"
 msgstr "Malli"
 
@@ -11159,12 +11156,6 @@ msgid ""
 msgstr ""
 "Lataa ja hallitse suojattua video-/äänisisältöä kertakäyttöisillä "
 "käyttöoikeustunnuksilla"
-
-msgid ""
-"VAT rate in percent applied to the invoice items, included in the prices"
-msgstr ""
-"Laskun eriin sovellettava arvonlisäverokanta prosentteina, sisältyy "
-"hintoihin"
 
 msgid ""
 "We have successfully received your membership fee payment for this year."
