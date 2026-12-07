@@ -907,13 +907,6 @@ msgstr ""
 msgid "Prefix of the invoice numbers, unique for each organization"
 msgstr ""
 
-msgid "Tax rate"
-msgstr ""
-
-msgid ""
-"VAT rate in percent applied to the invoice items, included in the prices"
-msgstr ""
-
 msgid "Billing account"
 msgstr ""
 

@@ -1503,9 +1503,6 @@ msgstr "Standard"
 msgid "Supplied"
 msgstr "Medföljer"
 
-msgid "Tax rate"
-msgstr "Skattesats"
-
 msgid "Template"
 msgstr "Mall"
 
@@ -11100,11 +11097,6 @@ msgid ""
 "Upload and manage secure video/audio content with one-time access tokens"
 msgstr ""
 "Ladda upp och hantera säkert video-/ljudinnehåll med engångsåtkomsttoken"
-
-msgid ""
-"VAT rate in percent applied to the invoice items, included in the prices"
-msgstr ""
-"Moms i procent som tillämpas på fakturaposterna och som ingår i priserna"
 
 msgid ""
 "We have successfully received your membership fee payment for this year."

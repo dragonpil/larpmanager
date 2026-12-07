@@ -1503,9 +1503,6 @@ msgstr "Standardní"
 msgid "Supplied"
 msgstr "Dodáno"
 
-msgid "Tax rate"
-msgstr "Daňová sazba"
-
 msgid "Template"
 msgstr "Šablona"
 
@@ -10994,12 +10991,6 @@ msgid ""
 msgstr ""
 "Nahrávat a spravovat zabezpečený video/audio obsah s jednorázovými "
 "přístupovými tokeny"
-
-msgid ""
-"VAT rate in percent applied to the invoice items, included in the prices"
-msgstr ""
-"Sazba DPH v procentech uplatňovaná na jednotlivé položky faktury, zahrnutá v"
-" cenách"
 
 msgid ""
 "We have successfully received your membership fee payment for this year."

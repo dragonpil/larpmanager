@@ -1503,9 +1503,6 @@ msgstr "Standard"
 msgid "Supplied"
 msgstr "Dostarczone"
 
-msgid "Tax rate"
-msgstr "Stawka podatkowa"
-
 msgid "Template"
 msgstr "Szablon"
 
@@ -11172,11 +11169,6 @@ msgid ""
 msgstr ""
 "Przesyłaj i zarządzaj zabezpieczonymi treściami wideo/audio za pomocą "
 "jednorazowych tokenów dostępu"
-
-msgid ""
-"VAT rate in percent applied to the invoice items, included in the prices"
-msgstr ""
-"Stawka VAT w procentach stosowana do pozycji na fakturze, wliczona w ceny"
 
 msgid ""
 "We have successfully received your membership fee payment for this year."

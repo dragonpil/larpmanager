@@ -1503,9 +1503,6 @@ msgstr "Standaard"
 msgid "Supplied"
 msgstr "Geleverd"
 
-msgid "Tax rate"
-msgstr "Belastingtarief"
-
 msgid "Template"
 msgstr "Sjabloon"
 
@@ -11308,12 +11305,6 @@ msgid ""
 msgstr ""
 "Upload en beheer beveiligde video-/audio-inhoud met tokens voor eenmalige "
 "toegang"
-
-msgid ""
-"VAT rate in percent applied to the invoice items, included in the prices"
-msgstr ""
-"BTW-tarief in procenten dat op de factuurposten wordt toegepast, inbegrepen "
-"in de prijzen"
 
 msgid ""
 "We have successfully received your membership fee payment for this year."

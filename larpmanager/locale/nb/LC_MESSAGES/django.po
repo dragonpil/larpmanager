@@ -1503,9 +1503,6 @@ msgstr "Standard"
 msgid "Supplied"
 msgstr "Levert"
 
-msgid "Tax rate"
-msgstr "Skattesats"
-
 msgid "Template"
 msgstr "Mal"
 
@@ -11119,12 +11116,6 @@ msgid ""
 "Upload and manage secure video/audio content with one-time access tokens"
 msgstr ""
 "Last opp og administrer sikret video-/lydinnhold med engangstilgangstokener"
-
-msgid ""
-"VAT rate in percent applied to the invoice items, included in the prices"
-msgstr ""
-"Momsats i prosent som gjelder for fakturapostene, og som er inkludert i "
-"prisene"
 
 msgid ""
 "We have successfully received your membership fee payment for this year."

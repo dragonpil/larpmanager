@@ -1503,9 +1503,6 @@ msgstr "Standard"
 msgid "Supplied"
 msgstr "Mitgeliefert"
 
-msgid "Tax rate"
-msgstr "Steuersatz"
-
 msgid "Template"
 msgstr "Vorlage"
 
@@ -11416,12 +11413,6 @@ msgid ""
 msgstr ""
 "Lade sichere Video-/Audioinhalte mit Einmalzugangs-Tokens hoch und verwalte "
 "sie"
-
-msgid ""
-"VAT rate in percent applied to the invoice items, included in the prices"
-msgstr ""
-"Der auf die Rechnungspositionen angewandte Mehrwertsteuersatz in Prozent, "
-"der in den Preisen enthalten ist"
 
 msgid ""
 "We have successfully received your membership fee payment for this year."
