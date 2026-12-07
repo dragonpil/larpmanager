@@ -386,16 +386,8 @@ def _upgrade_documents(state: dict, registration: Registration, association_id: 
             document["items"] = [dict(item) for item in items]
             document["amounts"] = {key: str(amount) for key, amount in _amounts_by_key(items).items()}
         else:
-            key = f"invoice:{document['id']}"
-            document["amounts"] = {key: str(_decimal(document.get("total")))}
-            document["items"] = [
-                {
-                    "key": key,
-                    "title": f"{document.get('number', '')}"[:300],
-                    "quantity": 1,
-                    "unitPrice": float(_decimal(document.get("total"))),
-                }
-            ]
+            document["items"] = _keyed_legacy_items(document, items)
+            document["amounts"] = {key: str(amount) for key, amount in _amounts_by_key(document["items"]).items()}
         document.pop("fingerprint", None)
         document.pop("hash", None)
         changed = True
@@ -406,6 +398,22 @@ def _upgrade_documents(state: dict, registration: Registration, association_id: 
         state["booked"] = float(sum((_decimal(document.get("paid")) for document in state["invoices"]), Decimal(0)))
         changed = True
     return changed
+
+
+def _keyed_legacy_items(document: dict, items: list[dict]) -> list[dict]:
+    """Give source keys to the items of a document issued before the ledger.
+
+    Its items are matched by title to the items of the registration (both issued in
+    the invoice language); the others, or a document without items, keep their own key.
+    """
+    keys_by_title = {item["title"]: item["key"] for item in items}
+    stored = document.get("items") or [
+        {"title": document.get("number", ""), "quantity": 1, "unitPrice": float(_decimal(document.get("total")))}
+    ]
+    return [
+        {**item, "key": item.get("key") or keys_by_title.get(item.get("title")) or f"invoice:{document['id']}:{index}"}
+        for index, item in enumerate(stored)
+    ]
 
 
 def _item_template(key: str, items: list[dict], state: dict) -> dict:
@@ -864,12 +872,44 @@ def _sync_registration_payments(client: EasyvereinClient, registration: Registra
     if "booked" not in state:
         state["booked"] = float(sum((_decimal(document.get("paid")) for document in state["invoices"]), Decimal(0)))
     try:
+        reconciled = _reconcile_documents(client, state)
         booked, _booking_ids = _group_bookings(client, state)
     except EasyvereinError:
         logger.exception("EasyVerein payment sync failed for registration %s", registration.id)
         return False
     changed = _book_payments(registration, state, booked)
     _save_invoice_state(registration, state)
+    if reconciled:
+        # Documents were deleted or their cancellation undone in EasyVerein: bring them in line again
+        sync_registration_invoice(registration.id)
+    return changed
+
+
+def _reconcile_documents(client: EasyvereinClient, state: dict) -> bool:
+    """Follow in the tracked documents what was done on them in EasyVerein; return whether any changed.
+
+    A document deleted in EasyVerein does not count anymore; an invoice whose
+    cancellation was deleted counts again.
+    """
+    ids = [str(document["id"]) for document in state["invoices"] if not document.get("deleted")]
+    if not ids:
+        return False
+    found = {
+        str(invoice["id"]): invoice
+        for invoice in client.get_all("invoice", {"id__in": ",".join(ids), "query": "{id,cancelInvoice}"})
+    }
+    changed = False
+    for document in state["invoices"]:
+        if document.get("deleted"):
+            continue
+        invoice = found.get(str(document["id"]))
+        if invoice is None:
+            document.update({"cancelled": True, "deleted": True})
+            changed = True
+        elif document.get("cancelled") and not invoice.get("cancelInvoice"):
+            document["cancelled"] = False
+            document.pop("cancel_id", None)
+            changed = True
     return changed
 
 
