@@ -669,6 +669,14 @@ def sync_registration_invoice(registration_id: int) -> None:
     state = get_invoice_state(registration)
     items, _fingerprint = _expected_items(registration, association_id)
     upgraded = _upgrade_documents(state, registration, association_id, items)
+    if state["invoices"]:
+        # Follow first what was deleted or undone in EasyVerein
+        try:
+            upgraded = _reconcile_documents(EasyvereinClient(association_id), state) or upgraded
+        except EasyvereinError:
+            logger.exception("EasyVerein invoice sync failed for registration %s", registration_id)
+            return
+        upgraded = _upgrade_documents(state, registration, association_id, items) or upgraded
     differences = _differences(_amounts_by_key(items), _issued_amounts(state))
     member_changed = state["member_id"] != registration.member_id
     if not differences and not member_changed:
@@ -778,25 +786,27 @@ def _group_bookings(client: EasyvereinClient, state: dict) -> tuple[Decimal, lis
 
     Bookings without amount (exclusions from booking) are not counted.
     """
-    ids = [str(document["id"]) for document in state["invoices"]]
+    ids = [str(document["id"]) for document in state["invoices"] if not document.get("deleted")]
     ids += [str(document["cancel_id"]) for document in state["invoices"] if document.get("cancel_id")]
-    if not ids:
-        return Decimal(0), []
-    invoices = client.get_all("invoice", {"id__in": ",".join(ids), "query": "{id,relatedBookings}"})
-    booking_ids = {
-        booking_id
-        for invoice in invoices
-        for reference in invoice.get("relatedBookings") or []
-        if (booking_id := _reference_id(reference))
-    }
+    # Bookings seen before still count if their document was deleted: only a refund pays back
+    booking_ids = {int(booking_id) for booking_id in state.get("booking_ids", [])}
+    if ids:
+        invoices = client.get_all("invoice", {"id__in": ",".join(ids), "query": "{id,relatedBookings}"})
+        booking_ids |= {
+            booking_id
+            for invoice in invoices
+            for reference in invoice.get("relatedBookings") or []
+            if (booking_id := _reference_id(reference))
+        }
     if not booking_ids:
         return Decimal(0), []
     bookings = client.get_all(
         "booking", {"id__in": ",".join(str(booking_id) for booking_id in sorted(booking_ids)), "query": "{id,amount}"}
     )
     paid = [booking for booking in bookings if _decimal(booking.get("amount"))]
+    state["booking_ids"] = sorted(int(booking["id"]) for booking in paid)
     total = sum((_decimal(booking.get("amount")) for booking in paid), Decimal(0))
-    return total, sorted(int(booking["id"]) for booking in paid)
+    return total, state["booking_ids"]
 
 
 def queue_registration_invoice(registration: Registration) -> None:
