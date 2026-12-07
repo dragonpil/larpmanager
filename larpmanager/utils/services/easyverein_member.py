@@ -369,7 +369,7 @@ def sync_member_from_login(member: Member, extra_data: dict) -> None:
         logger.warning("EasyVerein login of member %s without member id claim", member.id)
         return
     apply_easyverein_profile(member, profile)
-    download_easyverein_picture(member, profile.get("picture", ""), _get_sync_client())
+    download_easyverein_picture(member, profile.get("picture", ""), get_sync_client())
 
     # Invoices that could not be issued before (e.g. EasyVerein unreachable) are retried at login
     from larpmanager.utils.services.easyverein_invoice import sync_member_missing_invoices  # noqa: PLC0415  # circular
@@ -377,7 +377,7 @@ def sync_member_from_login(member: Member, extra_data: dict) -> None:
     sync_member_missing_invoices(member.id)
 
 
-def _get_sync_client() -> EasyvereinClient | None:
+def get_sync_client() -> EasyvereinClient | None:
     """Return a client of any organization with the integration active (they share the same account)."""
     for association_id in Association.objects.order_by("id").values_list("id", flat=True):
         if not is_easyverein_active(association_id):
@@ -403,7 +403,7 @@ def sync_easyverein_members() -> int:
     )
     if not links:
         return 0
-    client = _get_sync_client()
+    client = get_sync_client()
     if not client:
         return 0
 

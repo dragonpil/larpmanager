@@ -32,7 +32,7 @@ from larpmanager.models.event import DevelopStatus, Run
 from larpmanager.models.miscellanea import EasyvereinLink
 from larpmanager.tests.unit.base import BaseTestCase
 from larpmanager.utils.services.easyverein import EasyvereinClient, save_easyverein_token
-from larpmanager.utils.services.easyverein_calendar import LINK_RUN, sync_run_calendar
+from larpmanager.utils.services.easyverein_calendar import LINK_RUN, sync_missing_calendar_events, sync_run_calendar
 
 
 class TestEasyvereinCalendar(BaseTestCase):
@@ -120,3 +120,9 @@ class TestEasyvereinCalendar(BaseTestCase):
         with patch.object(EasyvereinClient, "get_all", autospec=True, return_value=[]):
             sync_run_calendar(self.run.id)
         self.mocks["post"].assert_not_called()
+
+    def test_missing_events_caught_up(self) -> None:
+        """Visible sessions without a calendar event are published by the catch-up, once."""
+        assert sync_missing_calendar_events() == 1
+        assert EasyvereinLink.objects.filter(kind=LINK_RUN, object_id=self.run.id).exists()
+        assert sync_missing_calendar_events() == 0
