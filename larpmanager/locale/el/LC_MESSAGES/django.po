@@ -10227,11 +10227,6 @@ msgstr ""
 "Εδώ μπορείς να ελέγξεις τις λεπτομέρειες της εκδήλωσης και να επισκεφθείς τη"
 " δημόσια σελίδα της"
 
-msgid "Identifier of the EasyVerein bank account shown on the invoices"
-msgstr ""
-"Ο κωδικός αναγνώρισης του τραπεζικού λογαριασμού της EasyVerein που "
-"αναγράφεται στα τιμολόγια"
-
 msgid "Manage credit assignments issued to participants for this event"
 msgstr ""
 "Διαχειρίσου τις αναθέσεις credit που εκδόθηκαν στους συμμετέχοντες για αυτή "
@@ -10899,6 +10894,11 @@ msgid "Enter any useful information for the organizers to verify the payment"
 msgstr ""
 "Εισήγαγε οποιαδήποτε χρήσιμη πληροφορία για να επαληθεύσουν οι διοργανωτές "
 "την πληρωμή"
+
+msgid "IBAN, name or id of the EasyVerein bank account shown on the invoices"
+msgstr ""
+"IBAN, όνομα ή αριθμός ταυτότητας του τραπεζικού λογαριασμού της EasyVerein "
+"που αναγράφεται στα τιμολόγια"
 
 msgid "If you need to attach a file, indicate it here, otherwise leave blank"
 msgstr ""

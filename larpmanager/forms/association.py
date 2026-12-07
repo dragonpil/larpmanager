@@ -1069,7 +1069,7 @@ class ExeConfigForm(ConfigForm):
             "easyverein_bank_account",
             ConfigType.CHAR,
             _("Bank account"),
-            _("Identifier of the EasyVerein bank account shown on the invoices"),
+            _("IBAN, name or id of the EasyVerein bank account shown on the invoices"),
         )
 
         self.add_configs(

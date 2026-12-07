@@ -945,7 +945,7 @@ msgstr ""
 msgid "Bank account"
 msgstr ""
 
-msgid "Identifier of the EasyVerein bank account shown on the invoices"
+msgid "IBAN, name or id of the EasyVerein bank account shown on the invoices"
 msgstr ""
 
 msgid "Payment instructions"

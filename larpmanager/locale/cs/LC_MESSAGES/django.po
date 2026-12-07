@@ -10050,9 +10050,6 @@ msgstr ""
 "Tady si můžeš prohlédnout podrobnosti o akci a navštívit její veřejnou "
 "stránku"
 
-msgid "Identifier of the EasyVerein bank account shown on the invoices"
-msgstr "Identifikátor bankovního účtu EasyVerein uvedený na fakturách"
-
 msgid "Manage credit assignments issued to participants for this event"
 msgstr "Správa přidělení kreditů účastníkům této akce"
 
@@ -10584,6 +10581,11 @@ msgid "Enter any useful information for the organizers to verify the payment"
 msgstr ""
 "Zadej veškeré informace, které jsou pro organizátory užitečné pro ověření "
 "platby"
+
+msgid "IBAN, name or id of the EasyVerein bank account shown on the invoices"
+msgstr ""
+"IBAN, název nebo identifikační číslo bankovního účtu EasyVerein uvedené na "
+"fakturách"
 
 msgid "If you need to attach a file, indicate it here, otherwise leave blank"
 msgstr ""
