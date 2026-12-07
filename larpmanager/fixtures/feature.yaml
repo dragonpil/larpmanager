@@ -1750,8 +1750,7 @@
 - model: larpmanager.feature
   fields:
     name: EasyVerein
-    descr: Integration with EasyVerein for members, discounts, invoices, inventory
-      and calendar
+    descr: Integration with EasyVerein for members, discounts, invoices and calendar
     slug: easyverein
     overall: true
     placeholder: false
