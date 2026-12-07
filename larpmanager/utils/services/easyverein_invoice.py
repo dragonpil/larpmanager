@@ -31,18 +31,23 @@ The invoices of a registration are tracked as a JSON member config
 
 from __future__ import annotations
 
+import base64
 import hashlib
 import json
 import logging
 import re
 from decimal import Decimal, InvalidOperation
+from io import BytesIO
 from typing import Any
 from urllib.parse import urlparse
 
+import qrcode
 import requests
 from django.core.cache import cache
 from django.db import transaction
 from django.utils import timezone
+from django.utils.html import escape, format_html, linebreaks
+from django.utils.safestring import mark_safe
 from django.utils.translation import gettext as _
 
 from larpmanager.cache.basic import get_run_basic_cache
@@ -67,6 +72,7 @@ INVOICE_CONFIG_PREFIX = "easyverein_invoice_"
 SEQUENCE_CONFIG_PREFIX = "easyverein_invoice_sequence_"
 INVOICE_QUERY = "{id,invNumber,totalPrice,paymentDifference}"
 BILLING_ACCOUNT_CACHE_SECONDS = 24 * 60 * 60
+EPC_QR_PLACEHOLDER = "{epc_qr}"
 INVOICE_PDF_MAX_SIZE = 10 * 1024 * 1024
 INVOICE_PDF_TIMEOUT = 30
 
@@ -637,8 +643,73 @@ def get_invoice_display(registration: Registration) -> dict | None:
         ],
         "total": _decimal(current["total"]),
         "open": open_amount,
-        "payment_info": payment_info.replace("{number}", current["number"]),
+        "payment_info": _render_payment_info(payment_info, association_id, current["number"], open_amount),
     }
+
+
+def _render_payment_info(text: str, association_id: int, number: str, amount: Decimal) -> str:
+    """Render the payment instructions as HTML, filling in the placeholders.
+
+    {number} is the invoice number, {amount} the amount to pay and {epc_qr} the EPC
+    QR code (GiroCode) that banking apps scan to fill in the transfer.
+    """
+    if not text:
+        return ""
+    html = str(escape(text)).replace("{number}", str(escape(number))).replace("{amount}", f"{amount:.2f}")
+    if EPC_QR_PLACEHOLDER in html:
+        image = epc_qr_image(association_id, number, amount)
+        html = html.replace(EPC_QR_PLACEHOLDER, image)
+    return mark_safe(linebreaks(html))  # noqa: S308  # user text escaped above, image built here
+
+
+def get_bank_account_details(client: EasyvereinClient, account_id: int) -> dict:
+    """Return IBAN, BIC and holder of an EasyVerein bank account (cached for a day)."""
+    cache_key = f"easyverein_bank_account_details_{client.association_id}_{account_id}"
+    details = cache.get(cache_key)
+    if details is None:
+        details = client.get(f"bank-account/{account_id}", {"query": "{IBAN,BIC,accountHolder,name}"}) or {}
+        cache.set(cache_key, details, BILLING_ACCOUNT_CACHE_SECONDS)
+    return details
+
+
+def epc_qr_payload(holder: str, iban: str, bic: str, amount: Decimal, reference: str) -> str:
+    """Build the EPC069-12 payload (GiroCode) of a SEPA credit transfer."""
+    lines = [
+        "BCD",
+        "002",
+        "1",
+        "SCT",
+        re.sub(r"\s+", "", bic or "").upper(),
+        (holder or "")[:70],
+        re.sub(r"\s+", "", iban or "").upper(),
+        f"EUR{amount:.2f}" if amount > 0 else "",
+        "",
+        "",
+        reference[:140],
+    ]
+    return "\n".join(lines)
+
+
+def epc_qr_image(association_id: int, number: str, amount: Decimal) -> str:
+    """Return an <img> with the EPC QR code to pay an invoice, or "" if the bank account is unknown."""
+    try:
+        client = EasyvereinClient(association_id)
+        account_id = get_bank_account_id(
+            client, str(get_association_config(association_id, "easyverein_bank_account") or "")
+        )
+        details = get_bank_account_details(client, account_id) if account_id else {}
+    except EasyvereinError:
+        logger.warning("Cannot load the EasyVerein bank account of association %s", association_id)
+        return ""
+    if not details.get("IBAN"):
+        return ""
+    holder = details.get("accountHolder") or details.get("name") or ""
+    payload = epc_qr_payload(holder, details["IBAN"], details.get("BIC") or "", amount, number)
+    image = qrcode.make(payload, error_correction=qrcode.constants.ERROR_CORRECT_M, box_size=6, border=2)
+    buffer = BytesIO()
+    image.save(buffer, format="PNG")
+    data = base64.b64encode(buffer.getvalue()).decode()
+    return format_html('<img class="epc-qr" src="data:image/png;base64,{}" alt="EPC QR code" />', data)
 
 
 def get_invoice_pdf(registration: Registration) -> tuple[str, bytes] | None:

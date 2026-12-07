@@ -17410,6 +17410,16 @@ msgstr ""
 "biljettpriset; den frivilliga donationen och priset för de alternativ som "
 "valts i anmälningsformuläret läggs till den första delbetalningen."
 
+#, python-brace-format
+msgid ""
+"Instructions shown to participants to pay their invoice: {number} is "
+"replaced by the invoice number, {amount} by the amount to pay and {epc_qr} "
+"by the QR code (GiroCode) for banking apps"
+msgstr ""
+"Anvisningar som visas för deltagarna för att betala sin faktura: {number} "
+"ersätts med fakturanumret, {amount} med det belopp som ska betalas och "
+"{epc_qr} med QR-koden (GiroCode) för bankappar"
+
 msgid ""
 "The following items will have their quantities reduced based on the "
 "assignments for this event. Items marked in red will be deleted because "

@@ -41,6 +41,7 @@ from larpmanager.tests.unit.base import BaseTestCase
 from larpmanager.utils.services.easyverein import EasyvereinClient, EasyvereinError, save_easyverein_token
 from larpmanager.utils.services.easyverein_invoice import (
     build_invoice_items,
+    epc_qr_payload,
     get_bank_account_id,
     get_current_invoice,
     get_invoice_display,
@@ -95,6 +96,8 @@ class FakeEasyverein:
 
     def get(self, _client: Any, path: str, params: dict | None = None) -> dict:
         """Return the PDF link of an invoice, or find the configured existing contacts."""
+        if path.startswith("bank-account/"):
+            return {"IBAN": "DE89 3704 0044 0532 0130 00", "BIC": "COBADEFFXXX", "accountHolder": "Test Verein"}
         if path.startswith("invoice/"):
             self.pdf_requests.append(path)
             return {"path": self.pdf_url}
@@ -308,7 +311,21 @@ class TestEasyvereinInvoice(BaseTestCase):
         display = get_invoice_display(self._refresh())
         assert display["number"] == self.number(1)
         assert display["open"] == Decimal(200)
-        assert display["payment_info"] == f"IBAN DE00, reference {self.number(1)}"
+        assert display["payment_info"] == f"<p>IBAN DE00, reference {self.number(1)}</p>"
+
+    def test_epc_qr_code(self) -> None:
+        """The payment instructions can show amount and EPC QR code; the text itself stays escaped."""
+        assert epc_qr_payload("Test Verein", "DE89 3704 0044 0532 0130 00", "cobadeffxxx", Decimal(200), "IDM-1") == (
+            "BCD\n002\n1\nSCT\nCOBADEFFXXX\nTest Verein\nDE89370400440532013000\nEUR200.00\n\n\nIDM-1"
+        )
+        save_single_config(self.association, "easyverein_bank_account", "7001")
+        save_single_config(self.association, "easyverein_payment_info", "<b>Pay</b> {amount} EUR:\n{epc_qr}")
+        sync_registration_invoice(self.registration.id)
+        Registration.objects.filter(pk=self.registration.pk).update(tot_iscr=210, tot_payed=10)
+
+        info = get_invoice_display(self._refresh())["payment_info"]
+        assert info.startswith("<p>&lt;b&gt;Pay&lt;/b&gt; 200.00 EUR:<br>")
+        assert '<img class="epc-qr" src="data:image/png;base64,' in info
 
     def test_display_items_and_pdf(self) -> None:
         """The participant sees the invoice items, and gets its PDF downloaded with the API token."""
