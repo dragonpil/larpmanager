@@ -7805,6 +7805,9 @@ msgstr "Aby przetworzyć anulowanie, kliknij tutaj:"
 msgid "Value must be greater than or equal to 0"
 msgstr "Wartość musi być większa lub równa 0"
 
+msgid "We will transfer the amount back to you."
+msgstr "Przekażemy ci tę kwotę z powrotem."
+
 msgid "Well done, you've completed all modules!"
 msgstr "Brawo, ukończyłeś wszystkie moduły!"
 

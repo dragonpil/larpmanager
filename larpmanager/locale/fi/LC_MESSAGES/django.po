@@ -7805,6 +7805,9 @@ msgstr "Käsittele peruutus klikkaamalla tästä:"
 msgid "Value must be greater than or equal to 0"
 msgstr "Arvon on oltava suurempi tai yhtä suuri kuin 0"
 
+msgid "We will transfer the amount back to you."
+msgstr "Siirrämme summan takaisin sinulle."
+
 msgid "Well done, you've completed all modules!"
 msgstr "Hyvin tehty, olet suorittanut kaikki moduulit!"
 

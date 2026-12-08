@@ -7806,6 +7806,9 @@ msgstr "For å behandle avbestillingen, klikk her:"
 msgid "Value must be greater than or equal to 0"
 msgstr "Verdien må være større enn eller lik 0"
 
+msgid "We will transfer the amount back to you."
+msgstr "Vi vil overføre beløpet tilbake til deg."
+
 msgid "Well done, you've completed all modules!"
 msgstr "Godt gjort, du har fullført alle modulene!"
 

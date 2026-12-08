@@ -7805,6 +7805,9 @@ msgstr "Para tramitar la baja, haz clic aquí:"
 msgid "Value must be greater than or equal to 0"
 msgstr "El valor debe ser mayor o igual a 0"
 
+msgid "We will transfer the amount back to you."
+msgstr "Te devolveremos el importe."
+
 msgid "Well done, you've completed all modules!"
 msgstr "Bien hecho, has completado todos los módulos!"
 

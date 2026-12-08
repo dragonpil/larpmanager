@@ -7805,6 +7805,9 @@ msgstr "Klik her for at behandle annulleringen:"
 msgid "Value must be greater than or equal to 0"
 msgstr "Værdien skal være større end eller lig med 0"
 
+msgid "We will transfer the amount back to you."
+msgstr "Vi vil overføre beløbet tilbage til dig."
+
 msgid "Well done, you've completed all modules!"
 msgstr "Godt gået, du har gennemført alle moduler!"
 

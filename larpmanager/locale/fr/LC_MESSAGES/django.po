@@ -7805,6 +7805,9 @@ msgstr "Pour procéder à l'annulation, clique ici:"
 msgid "Value must be greater than or equal to 0"
 msgstr "La valeur doit être supérieure ou égale à 0"
 
+msgid "We will transfer the amount back to you."
+msgstr "On te remboursera ce montant."
+
 msgid "Well done, you've completed all modules!"
 msgstr "Bravo, tu as terminé tous les modules !"
 

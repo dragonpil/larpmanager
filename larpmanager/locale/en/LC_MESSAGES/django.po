@@ -14073,6 +14073,9 @@ msgstr ""
 msgid "Change of the registration to %(event)s, correcting %(invoices)s"
 msgstr ""
 
+msgid "We will transfer the amount back to you."
+msgstr ""
+
 #, python-format
 msgid "Registration to %(event)s changed or cancelled"
 msgstr ""

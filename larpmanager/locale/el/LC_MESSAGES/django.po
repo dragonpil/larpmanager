@@ -7806,6 +7806,9 @@ msgstr "Για να επεξεργαστείς την ακύρωση, κάνε �
 msgid "Value must be greater than or equal to 0"
 msgstr "Η τιμή πρέπει να είναι μεγαλύτερη ή ίση με 0"
 
+msgid "We will transfer the amount back to you."
+msgstr "Θα σας επιστρέψουμε το ποσό."
+
 msgid "Well done, you've completed all modules!"
 msgstr "Μπράβο, ολοκλήρωσες όλες τις ενότητες!"
 

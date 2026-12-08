@@ -474,6 +474,10 @@ def _invoice_payload(
     }
     if bank_account_id:
         payload["bankAccount"] = bank_account_id
+    if kind == KIND_EXPENSE:
+        # The organization pays back: no transfer request, but a closing text saying so
+        payload["paymentInformation"] = "nothing"
+        payload["closingDescription"] = _("We will transfer the amount back to you.")
     return payload
 
 
