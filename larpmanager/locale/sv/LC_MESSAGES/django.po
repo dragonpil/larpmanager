@@ -7811,6 +7811,9 @@ msgstr "För att hantera avbokningen, klicka här:"
 msgid "Value must be greater than or equal to 0"
 msgstr "Värdet måste vara större än eller lika med 0"
 
+msgid "We will transfer the amount back to you."
+msgstr "Vi kommer att överföra beloppet tillbaka till dig."
+
 msgid "Well done, you've completed all modules!"
 msgstr "Bra jobbat, du har klarat alla moduler!"
 

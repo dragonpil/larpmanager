@@ -7813,6 +7813,9 @@ msgstr "Um die Stornierung zu bearbeiten, klicke hier:"
 msgid "Value must be greater than or equal to 0"
 msgstr "Wert muss größer als oder gleich 0 sein"
 
+msgid "We will transfer the amount back to you."
+msgstr "Den Betrag überweisen wir dir zurück."
+
 msgid "Well done, you've completed all modules!"
 msgstr "Gut gemacht, du hast alle Module abgeschlossen!"
 

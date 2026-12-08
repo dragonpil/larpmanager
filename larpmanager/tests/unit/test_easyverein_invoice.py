@@ -347,6 +347,10 @@ class TestEasyvereinInvoice(BaseTestCase):
         sync_registration_invoice(self.registration.id)
         refund = self.fake.posts[-1][1]
         assert (refund["kind"], refund["totalPrice"]) == ("expense", 25.0)
+        assert refund["paymentInformation"] == "nothing"
+        assert refund["closingDescription"] == "Den Betrag \u00fcberweisen wir dir zur\u00fcck."
+        assert added["paymentInformation"] == "account"
+        assert "closingDescription" not in added
         assert {item["title"]: item["unitPrice"] for item in refund["invoiceItems"]} == {
             "Extras: Meals": 30.0,
             "Freiwillige Spende": 10.0,

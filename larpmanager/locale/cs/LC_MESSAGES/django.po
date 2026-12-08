@@ -7812,6 +7812,9 @@ msgstr "Pro zpracování zrušení klikni zde:"
 msgid "Value must be greater than or equal to 0"
 msgstr "Hodnota musí být větší nebo rovna 0"
 
+msgid "We will transfer the amount back to you."
+msgstr "Částku vám převedeme zpět."
+
 msgid "Well done, you've completed all modules!"
 msgstr "Výborně, dokončil/a jsi všechny moduly!"
 
