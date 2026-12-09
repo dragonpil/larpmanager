@@ -1,5 +1,6 @@
 {% load i18n static compress show_tags %}
 {% get_self_hosted_site as self_hosted %}
+{% get_current_language as LANGUAGE_CODE %}
 <!DOCTYPE html>
 <html lang="{{ LANGUAGE_CODE|default:'en' }}">
     <head>
@@ -178,9 +179,8 @@
                         {% if self_hosted.imprint_url %}
                             <a href="{{ self_hosted.imprint_url }}">{% trans "Imprint" %}</a>
                         {% endif %}
-                        {% if self_hosted.privacy_url %}
-                            <a href="{{ self_hosted.privacy_url }}">{% trans "Privacy Policy" %}</a>
-                        {% endif %}
+                        {% url 'privacy' as privacy_page %}
+                        <a href="{{ self_hosted.privacy_url|default:privacy_page }}">{% trans "Privacy Policy" %}</a>
                     </div>
                     <p>
                         {% trans "Powered by" %} <a href="https://larpmanager.com">LarpManager</a>

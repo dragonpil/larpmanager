@@ -908,6 +908,9 @@ msgstr "Sisältö"
 msgid "Context"
 msgstr "Konteksti"
 
+msgid "Cookies"
+msgstr "Evästeet"
+
 msgid "Correct"
 msgstr "Oikein"
 
@@ -1148,6 +1151,9 @@ msgstr "Järjestelmät"
 
 msgid "Tagline"
 msgstr "Tagline"
+
+msgid "Thanks!"
+msgstr "Kiitos!"
 
 msgid "Ticket:"
 msgstr "Lippu:"
@@ -1661,6 +1667,9 @@ msgstr "Pituusaste"
 
 msgid "Mandatory"
 msgstr "Pakollinen"
+
+msgid "Marketing"
+msgstr "Markkinointi"
 
 msgid "Milestone"
 msgstr "Virstanpylväs"
@@ -3651,6 +3660,9 @@ msgstr "Maksutavat"
 msgid "Payment summary"
 msgstr "Maksuyhteenveto"
 
+msgid "Personal photos"
+msgstr "Henkilökohtaiset valokuvat"
+
 msgid "Pickup location"
 msgstr "Noutopaikka"
 
@@ -3898,6 +3910,9 @@ msgstr "Intervallilähetys"
 msgid "Item assignments"
 msgstr "Kohteiden määritykset"
 
+msgid "Languages spoken"
+msgstr "Puhutut kielet"
+
 msgid "Letter landscape"
 msgstr "Letter vaaka"
 
@@ -3915,6 +3930,9 @@ msgstr "Puuttuva kysymys"
 
 msgid "Multiple systems"
 msgstr "Useita järjestelmiä"
+
+msgid "Name and surname"
+msgstr "Etunimi ja sukunimi"
 
 msgid "Number not found"
 msgstr "Numeroa ei löydy"
@@ -4991,6 +5009,9 @@ msgstr "Hyväksyttävät maksut"
 msgid "Personal preferences"
 msgstr "Henkilökohtaiset mieltymykset"
 
+msgid "Phone contact number"
+msgstr "Puhelinnumero"
+
 msgid "Player relationships"
 msgstr "Pelaajasuhteet"
 
@@ -5626,6 +5647,9 @@ msgstr "Näytä käytettävissä olevat ryhmittymät"
 msgid "Sign in with easyVerein"
 msgstr "Kirjaudu sisään easyVerein-palvelun kautta"
 
+msgid "Sign up to a LARP event"
+msgstr "Ilmoittaudu LARP-tapahtumaan"
+
 msgid "The ability type's name"
 msgstr "Kykytyypin nimi"
 
@@ -5692,6 +5716,9 @@ msgstr "Näytä kaikki lähetetyt sähköpostit"
 msgid "Edit registration status"
 msgstr "Muokkaa ilmoittautumistilaa"
 
+msgid "ID numbers and documents"
+msgstr "Henkilötunnukset ja asiakirjat"
+
 msgid "Invalid ticket selection"
 msgstr "Virheellinen lipun valinta"
 
@@ -5755,6 +5782,9 @@ msgstr "Suositellun ystävän alennus"
 msgid "Referrer Reward Discount"
 msgstr "Viittauspalkkioalennus"
 
+msgid "Register to the platform"
+msgstr "Rekisteröidy alustalle"
+
 msgid "Registration Installment"
 msgstr "Ilmoittautumiserä"
 
@@ -5802,6 +5832,9 @@ msgstr "Käyttäjä on jo jäsen"
 
 msgid "What are you doing here?"
 msgstr "Mitä teet täällä?"
+
+msgid "What data do we collect?"
+msgstr "Mitä tietoja keräämme?"
 
 msgid "When this token was used"
 msgstr "Kun tätä tokenia käytettiin"
@@ -6017,6 +6050,12 @@ msgstr "Siirry asetuksiin:"
 msgid "Hide unassigned characters"
 msgstr "Piilota osoittamattomat hahmot"
 
+msgid "How do we store your data?"
+msgstr "Miten tallennamme tietojasi?"
+
+msgid "How will we use your data?"
+msgstr "Miten käytämme tietojasi?"
+
 msgid "Manage experience criteria"
 msgstr "Hallitse kokemuskriteerejä"
 
@@ -6066,6 +6105,9 @@ msgstr "Lyhyt nimi - kansainvälinen"
 
 msgid "Signup requests handled by"
 msgstr "Ilmoittautumispyyntöjen käsittelijä"
+
+msgid "Social contact information"
+msgstr "Sosiaalisen median yhteystiedot"
 
 msgid "The collection is growing!"
 msgstr "Keräys kasvaa!"
@@ -6310,6 +6352,9 @@ msgstr "Sisäänkirjautuneilta osallistujilta"
 
 msgid "Go to organization dashboard"
 msgstr "Siirry organisaation kojelautaan"
+
+msgid "How do we collect your data?"
+msgstr "Miten keräämme tietojasi?"
 
 #, python-format
 msgid "Invitation sent to %(email)s"
@@ -6955,6 +7000,9 @@ msgstr "Jäsenhakemuksen muistutusviesti"
 msgid "Name to be displayed for credits."
 msgstr "Krediiteille näytettävä nimi."
 
+msgid "Nationality, birth date and place"
+msgstr "Kansalaisuus, syntymäaika ja -paikka"
+
 #, python-format
 msgid "New support request from %(user)s"
 msgstr "Uusi tukipyyntö käyttäjältä %(user)s"
@@ -7001,6 +7049,9 @@ msgstr "Vahvista manuaalisesti hyväksytyt maksut"
 
 msgid "Votes will appear here once cast."
 msgstr "Äänet näkyvät tässä, kun ne on annettu."
+
+msgid "Who is responsible for your data?"
+msgstr "Kuka on vastuussa tietojesi käsittelystä?"
 
 msgid "You can now set the taxes options"
 msgstr "Voit nyt määrittää veroasetukset"
@@ -7070,6 +7121,9 @@ msgstr "Avoinna: %(open)s, kiireelliset: %(urgent)s"
 #, python-format
 msgid "Option %(name)s already activated!"
 msgstr "Vaihtoehto %(name)s on jo käytössä!"
+
+msgid "Privacy policies of other websites"
+msgstr "Muiden verkkosivustojen tietosuojakäytännöt"
 
 msgid "Promotion: website and advertising"
 msgstr "Markkinointi: verkkosivusto ja mainonta"
@@ -7499,6 +7553,9 @@ msgstr "Päivitä tässä ilmoittautumisvaihtoehtojasi!"
 msgid "View the complete list of our events!"
 msgstr "Katso täydellinen luettelo tapahtumistamme!"
 
+msgid "What are your data protection rights?"
+msgstr "Mitkä ovat tietosuojaoikeutesi?"
+
 msgid "You are currently logged in with the:"
 msgstr "Olet tällä hetkellä kirjautuneena sisään käyttäen:"
 
@@ -7568,6 +7625,9 @@ msgstr "Ylätasolle ei ole valittu arvoa."
 
 msgid "Please select your casting preferences"
 msgstr "Valitse haluamasi casting-mieltymykset"
+
+msgid "Preferred pronouns and gender identity"
+msgstr "Halutut pronominit ja sukupuoli-identiteetti"
 
 #, python-format
 msgid "Registration for %(event)s by %(user)s"
@@ -7640,6 +7700,9 @@ msgstr "Mahdollistaa ilmaisen ennakkoilmoittautumisen tapahtumiin"
 
 msgid "Here's the link to the management panel"
 msgstr "Tässä linkki hallintapaneeliin"
+
+msgid "Historical information on event signups"
+msgstr "Tapahtumiin ilmoittautumista koskevat historiatiedot"
 
 msgid "Link to an external registration system"
 msgstr "Linkki ulkoiseen ilmoittautumisjärjestelmään"
@@ -7761,6 +7824,9 @@ msgstr "Anna tarkka kokemusalasi"
 
 msgid "From participants who filled the debrief"
 msgstr "Jälkipuinnin täyttäneiltä osallistujilta"
+
+msgid "How to contact the appropriate authority"
+msgstr "Miten ottaa yhteyttä asianmukaiseen viranomaiseen"
 
 msgid "IP address from which the token was used"
 msgstr "IP-osoite, josta tunnusta käytettiin"
@@ -7947,6 +8013,9 @@ msgstr "Lähetä joukkopostitus tapahtuman osallistujille"
 msgid "The modifier's number (unique identifier)"
 msgstr "Modifikaattorin numero (yksilöllinen tunniste)"
 
+msgid "The right of access to your personal data"
+msgstr "Oikeus saada pääsy omiin henkilötietoihisi"
+
 msgid "This collection has already been redeemed"
 msgstr "Tämä keräys on jo lunastettu"
 
@@ -7968,6 +8037,9 @@ msgstr "Tervetuloa organisaation %(organization)s staffiin!"
 
 msgid "Would you like to pay a different amount?"
 msgstr "Haluatko maksaa eri summan?"
+
+msgid "You are entitled to the following rights:"
+msgstr "Sinulla on seuraavat oikeudet:"
 
 msgid "You are excluding (none of these filters)"
 msgstr "Suljet pois (ei mitään näistä suodattimista)"
@@ -8070,6 +8142,9 @@ msgstr "Tällä numerolla on jo jäsen"
 msgid "This invitation has already been redeemed."
 msgstr "Tämä kutsu on jo lunastettu."
 
+msgid "Which service providers process your data?"
+msgstr "Mitkä palveluntarjoajat käsittelevät tietojasi?"
+
 msgid "You can now configure the payment methods."
 msgstr "Voit nyt määrittää maksutavat."
 
@@ -8106,6 +8181,10 @@ msgstr "kopioi tämä linkki ja anna se ystävällesi:"
 #, python-format
 msgid "%(amount)s%(currency)s within %(days)s days"
 msgstr "%(amount)s%(currency)s %(days)s päivän kuluessa"
+
+#, python-format
+msgid "%(controller)s collects the following data:"
+msgstr "%(controller)s collects the following data:"
 
 msgid "(Optional) The amount of voluntary donation"
 msgstr "(Valinnainen) Vapaaehtoisen lahjoituksen määrä"
@@ -8398,6 +8477,9 @@ msgstr "Syötä, miten menot kohdennetaan budjetissa"
 msgid "Extra price applied when this quota is active"
 msgstr "Lisähintaa sovelletaan, kun tämä kiintiö on aktiivinen"
 
+msgid "How can I exercise my data protection rights?"
+msgstr "Miten voin käyttää tietosuojaoikeuksiani?"
+
 msgid "Insert a number of centimeters, like 2 or 1.5"
 msgstr "Syota senttimetrien maara, kuten 2 tai 1.5"
 
@@ -8490,6 +8572,9 @@ msgstr "Fonttitiedosto (TTF), jota kaytetaan kaikkeen muuhun tekstiin."
 
 msgid "Hint: The correct answers to this question are"
 msgstr "Vihje: Oikeat vastaukset tähän kysymykseen ovat seuraavat"
+
+msgid "Information on diet, physical or mental health"
+msgstr "Tietoa ruokavaliosta, fyysisestä tai henkisestä terveydestä"
 
 msgid "Italian birth province must be a 2-letter code"
 msgstr "Italian syntymämaakunnan on oltava 2-kirjaiminen koodi"
@@ -8875,6 +8960,10 @@ msgstr "Sen vaihtoehtojen paikat ovat nyt taas vapaina."
 
 msgid "This page lets you add or edit an inventory type."
 msgstr "Tällä sivulla voit lisätä tai muokata inventaariotyppiä."
+
+#, python-format
+msgid "This privacy policy was last updated on %(date)s."
+msgstr "Tämä tietosuojakäytäntö on päivitetty viimeksi %(date)s."
 
 msgid "Tolerance exceeded, proceed with the cancellation"
 msgstr "Toleranssi ylitetty, jatka peruutusta"
@@ -9363,6 +9452,9 @@ msgstr "Valitse taulukon rivit ja valitse sovellettava toiminto"
 msgid "Switch to the latest interface version for your account"
 msgstr "Vaihda tilisi käyttöliittymän uusimpaan versioon"
 
+msgid "The right to data portability, under certain conditions"
+msgstr "Oikeus tietojen siirrettävyyteen tietyin ehdoin"
+
 msgid "This character is already played by another participant"
 msgstr "Tätä hahmoa esittää jo toinen osallistuja"
 
@@ -9729,6 +9821,9 @@ msgstr "Symmetriset tunnisteet koskevat suhteen molempia hahmoja"
 msgid "The question visibility to participants, allowed values are"
 msgstr "Kysymyksen näkyvyys osallistujille, sallitut arvot ovat seuraavat"
 
+msgid "The right to rectification of inaccurate or incomplete data"
+msgstr "Oikeus virheellisten tai puutteellisten tietojen oikaisemiseen"
+
 msgid "There are no open questions from participants at this time."
 msgstr "Tällä hetkellä osallistujilta ei ole esitetty avoimia kysymyksiä."
 
@@ -9948,6 +10043,12 @@ msgid "No pending questions have been answered in the last 3 months."
 msgstr ""
 "Viimeisten kolmen kuukauden aikana ei ole vastattu mihinkään avoimiin "
 "kysymyksiin."
+
+msgid "Note that if the cost is 0, it will be automatically assigned"
+msgstr "Huomaa, että jos hinta on 0, se määritetään automaattisesti"
+
+msgid "Payment status on the event's tickets and additional services"
+msgstr "Tapahtuman lippujen ja lisäpalveluiden maksutilanne"
 
 msgid "Toggle between administrative backend and public-facing pages"
 msgstr ""
@@ -10504,6 +10605,10 @@ msgstr ""
 "Osoita kaikki tämän tuotteen jäljellä oleva saatavilla oleva varasto "
 "tapahtuma-alueelle."
 
+msgid "Choices and preferences on event specific information and questions"
+msgstr ""
+"Valinnat ja mieltymykset tapahtumakohtaisista tiedoista ja kysymyksistä"
+
 msgid "Configure event discounts, discount types, values, and promo codes."
 msgstr ""
 "Määritä tapahtuma-alennukset, alennustyypit, alennusmäärät ja tarjouskoodit."
@@ -10671,8 +10776,14 @@ msgstr ""
 msgid "Participants can now create refund requests, and you can review them"
 msgstr "Osallistujat voivat nyt tehdä hyvityspyyntöjä, ja voit tarkistaa ne"
 
+msgid "Thank you for getting in touch with us, we'll contact you very soon!"
+msgstr "Kiitos, että otit meihin yhteyttä. Otamme sinuun yhteyttä pian!"
+
 msgid "The maximum must be lower than the number of abilities in the group."
 msgstr "Enimmäismäärän on oltava pienempi kuin ryhmän kykyjen määrä."
+
+msgid "The right to erasure of your personal data, under certain conditions"
+msgstr "Oikeus henkilötietojesi poistamiseen tietyin edellytyksin"
 
 msgid "This access link has already been used and cannot be accessed again."
 msgstr "Tämä linkki on jo käytetty, eikä sitä voi käyttää uudelleen."
@@ -11378,6 +11489,12 @@ msgstr ""
 msgid ""
 "The custom translation that will replace the default for this organization"
 msgstr "Mukautettu käännös, joka korvaa tämän organisaation oletusarvon"
+
+msgid ""
+"The right to withdraw your consent at any time, with effect for the future"
+msgstr ""
+"Oikeus peruuttaa suostumuksesi milloin tahansa, jolloin peruutus astuu "
+"voimaan tulevaisuudessa"
 
 msgid ""
 "This discount code is already used in one or more of the selected sessions"
@@ -12141,6 +12258,12 @@ msgid ""
 msgstr "Hahmo %(character)s on hylännyt kutsun liittyä kiltaan %(guild)s"
 
 msgid ""
+"The controller responsible for the processing of your data on this platform "
+"is:"
+msgstr ""
+"Tällä alustalla tietojesi käsittelystä vastuussa oleva rekisterinpitäjä on:"
+
+msgid ""
 "The event has taken place: archived among past events, registrations are "
 "frozen"
 msgstr ""
@@ -12208,6 +12331,14 @@ msgid ""
 "sold"
 msgstr ""
 "Alennettu lippu, sen saatavuus riippuu myytyjen kannatuslippujen määrästä"
+
+#, python-format
+msgid ""
+"For any other request, please write to <a "
+"href=\"mailto:%(email)s\">%(email)s</a>."
+msgstr ""
+"Muissa asioissa voit ottaa yhteyttä osoitteeseen <a "
+"href=\"mailto:%(email)s\">%(email)s</a>."
 
 msgid ""
 "If selected, participants must provide a receipt or invoice for manual "
@@ -12848,6 +12979,11 @@ msgstr ""
 "Radarissa."
 
 msgid ""
+"The right to restrict the processing of your personal data, under certain "
+"conditions"
+msgstr "Oikeus rajoittaa henkilötietojesi käsittelyä tietyin edellytyksin"
+
+msgid ""
 "When enabled, expense approvals can only be managed from the organization "
 "dashboard."
 msgstr ""
@@ -12929,6 +13065,11 @@ msgid ""
 msgstr ""
 "Tiedoston ensimmäisellä rivillä on oltava sarakkeiden nimet, katso alla "
 "olevat kuvaukset:"
+
+msgid ""
+"The right to object to the processing of your personal data, under certain "
+"conditions"
+msgstr "Oikeus vastustaa henkilötietojesi käsittelyä tietyin edellytyksin"
 
 msgid ""
 "The secret code may only contain letters (a-z, A-Z), digits, hyphens and "
@@ -13177,6 +13318,13 @@ msgid ""
 msgstr ""
 "Olet nyt rekisteröitynyt, mutta tilisi ei ole aktiivinen. Olemme lähettäneet"
 " aktivointisähköpostin."
+
+msgid ""
+"You directly provide us with the data we collect. We collect and process "
+"data when you:"
+msgstr ""
+"Annat meille suoraan ne tiedot, joita keräämme. Keräämme ja käsittelemme "
+"tietoja, kun:"
 
 msgid ""
 "Attention: the operation is final, please double-check the assignments "
@@ -15632,6 +15780,14 @@ msgstr ""
 "Lataa profiilikuva. Se näkyy muille osallistujille. Valitse selkeä ja "
 "helposti tunnistettava kuva!"
 
+#, python-format
+msgid ""
+"You have the right to lodge a complaint with a supervisory authority. The "
+"authority responsible for us is the %(name)s."
+msgstr ""
+"Sinulla on oikeus tehdä valitus valvontaviranomaiselle. Meitä koskeva "
+"toimivaltainen viranomainen on %(name)s."
+
 msgid ""
 "Your membership application is being reviewed by the organization. Payment "
 "will be available once it has been approved."
@@ -15894,6 +16050,14 @@ msgstr ""
 "Valittu tiedosto on liian suuri, jotta se voitaisiin valmistella "
 "lähetettäväksi. Jos se on tallennettu pilveen, lataa se laitteellesi ja "
 "yritä uudelleen."
+
+#, python-format
+msgid ""
+"You can manage at any moment the sharing permissions of your data on <a "
+"href=\"%(privacy_url)s\">your privacy profile page</a>."
+msgstr ""
+"Voit hallita tietojesi jakamisoikeuksia milloin tahansa osoitteessa <a "
+"href=\"%(privacy_url)s\">tietosuojaprofiilisivullasi</a>."
 
 msgid ""
 "Enables 'lottery' tickets with unlimited availability and no cost, from "
@@ -16184,6 +16348,14 @@ msgstr ""
 "Tätä kiltaa muokattiin toisessa ikkunassa: täällä tekemäsi muutokset eivät "
 "ole tallentuneet. Kopioi teksti, jonka haluat säilyttää, ja lataa sitten "
 "sivu uudelleen."
+
+msgid ""
+"To run the platform we use the following service providers, which process "
+"your data on our behalf and only as needed for their service:"
+msgstr ""
+"Alustan ylläpitoon käytämme seuraavia palveluntarjoajia, jotka käsittelevät "
+"tietojasi puolestamme ja ainoastaan siinä laajuudessa kuin se on "
+"välttämätöntä heidän palvelunsa tarjoamiseksi:"
 
 msgid ""
 "Recovery of deleted data will <b>not</b> be available. <i>If you're not sure"
@@ -16888,6 +17060,16 @@ msgstr ""
 "määritetty."
 
 msgid ""
+"This platform contains links to other websites. This privacy policy applies "
+"only to this platform: if you click on a link to another website, you should"
+" read its privacy policy."
+msgstr ""
+"Tämä alusta sisältää linkkejä muihin verkkosivustoihin. Tämä "
+"tietosuojakäytäntö koskee ainoastaan tätä alustaa: jos klikkaat linkkiä "
+"toiseen verkkosivustoon, sinun tulee lukea kyseisen sivuston "
+"tietosuojakäytäntö."
+
+msgid ""
 "Select a file with extension csv. The first column contains the amounts, the"
 " second the receipts. Get this data from the bank or an equivalent entity to"
 " verify the marked entries."
@@ -16989,6 +17171,17 @@ msgstr ""
 "lahjana avaamalla tämän erityislinkin!"
 
 msgid ""
+"The organizers of an event can access the data of only the participants that"
+" signed up to at least one of their events, never the data of participants "
+"that never signed up to any of their events."
+msgstr ""
+"Tapahtuman järjestäjät pääsevät käsiksi vain niiden osallistujien tietoihin,"
+" jotka ovat ilmoittautuneet vähintään yhteen heidän järjestämästään "
+"tapahtumasta; he eivät koskaan pääse käsiksi niiden osallistujien tietoihin,"
+" jotka eivät ole ilmoittautuneet mihinkään heidän järjestämästään "
+"tapahtumasta."
+
+msgid ""
 "The character on the left has in relationships the one on the right, but the"
 " reverse is not true. Check whether to remove the relationship to the one on"
 " the left, or add it on the one on the right."
@@ -16996,6 +17189,27 @@ msgstr ""
 "Vasemmalla olevalla hahmolla on suhteita oikealla olevaan hahmoon, mutta ei "
 "päinvastoin. Tarkista, poistetaanko suhde vasemmalla olevasta vai lisätäänkö"
 " se oikealla olevaan hahmoon."
+
+msgid ""
+"Cookies are text files placed on your computer. We use cookies for the sole "
+"purpose of keeping you signed in; you can set your browser not to accept "
+"cookies, but you will then not be able to sign in."
+msgstr ""
+"Evästeet ovat tietokoneellesi tallennettavia tekstitiedostoja. Käytämme "
+"evästeitä yksinomaan sen varmistamiseksi, että pysyt kirjautuneena sisään; "
+"voit asettaa selaimesi hylkäämään evästeet, mutta tällöin et voi kirjautua "
+"sisään."
+
+#, python-format
+msgid ""
+"When you register to the platform, you have the option to agree to receive "
+"marketing. You may always opt out at a later date, by updating the "
+"preference on <a href=\"%(profile_url)s\">your profile</a>."
+msgstr ""
+"Kun rekisteröidyt alustalle, sinulla on mahdollisuus suostua "
+"markkinointiviestien vastaanottamiseen. Voit milloin tahansa perua "
+"suostumuksesi myöhemmin päivittämällä asetuksesi osoitteessa <a "
+"href=\"%(profile_url)s\">profiilissasi</a>."
 
 msgid ""
 "The ratio between reduced and patron tickets, multiplied by 10. Example: 10 "
@@ -17122,6 +17336,17 @@ msgstr ""
 " muotoja:"
 
 msgid ""
+"When you confirm the registration to a LARP event on our platform, you are "
+"giving us your permission to share your data with the organizers of that "
+"event. Your data is used to organize the events you sign up to, including "
+"invoicing and payments."
+msgstr ""
+"Kun vahvistat ilmoittautumisesi LARP-tapahtumaan alustallamme, annat meille "
+"luvan jakaa tietosi kyseisen tapahtuman järjestäjille. Tietojasi käytetään "
+"ilmoittautumiesi tapahtumien järjestämiseen, mukaan lukien laskutus ja "
+"maksut."
+
+msgid ""
 "If you prefer that your real name and surname not be publicly visible, "
 "please indicate an alias that will be displayed instead. Note: If you "
 "register for an event, your real first and last name will be shown to other "
@@ -17141,6 +17366,17 @@ msgstr ""
 "Vasemmalla olevan elementin tekstissä näkyy hahmo, jolla on oikealla "
 "ilmoitettu numero, mutta suhteissa hahmoa ei ole liitetty. Tarkista, onko "
 "tarpeen luoda suhde tai poistaa viittaus tekstistä."
+
+msgid ""
+"Your data is stored securely on servers located in the European Union. All "
+"passwords are encrypted and non-recoverable. The servers are kept updated "
+"with the latest security patches, and the database containing your data is "
+"not accessible from outside the servers."
+msgstr ""
+"Tietosi säilytetään turvallisesti Euroopan unionissa sijaitsevilla "
+"palvelimilla. Kaikki salasanat on salattu, eikä niitä voi palauttaa. "
+"Palvelimet pidetään ajan tasalla uusimmilla tietoturvapäivityksillä, eikä "
+"tietojasi sisältävään tietokantaan pääse käsiksi palvelimien ulkopuolelta."
 
 msgid ""
 "In the text of the element on the left, a character is NOT indicated with "

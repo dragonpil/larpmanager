@@ -57,3 +57,32 @@ class TestSelfHostedHome(BaseTestCase):
         self._main_site()
         content = self.client.get("/").content.decode()
         assert 'id="self_hosted_associations"' not in content
+
+    @override_settings(
+        SELF_HOSTED=True,
+        SELF_HOSTED_PRIVACY_CONTROLLER="Example e.V.\nMain street 1\n12345 Town",
+        SELF_HOSTED_PRIVACY_EMAIL="info@example.org",
+        SELF_HOSTED_PRIVACY_AUTHORITY_NAME="Example Data Protection Authority",
+        SELF_HOSTED_PRIVACY_AUTHORITY_URL="https://authority.example.org",
+        SELF_HOSTED_PRIVACY_PROCESSORS=["Hosting Ltd (servers in Germany)"],
+    )
+    def test_privacy_policy(self) -> None:
+        """The privacy policy names the installation as controller, its authority and its service providers."""
+        self._main_site()
+        content = self.client.get("/privacy/").content.decode()
+        assert 'id="self_hosted_privacy"' in content
+        assert "Example e.V.<br>Main street 1" in content
+        assert "Example e.V. collects the following data" in content
+        assert "Example Data Protection Authority" in content
+        assert "Hosting Ltd (servers in Germany)" in content
+        assert "mailto:info@example.org" in content
+        assert "larpmanager.com/contact" not in content
+        assert "garanteprivacy" not in content
+
+    @override_settings(SELF_HOSTED=True, SELF_HOSTED_PRIVACY_URL="https://example.org/privacy/")
+    def test_privacy_policy_elsewhere(self) -> None:
+        """A self-hosted installation can keep its privacy policy on its own website."""
+        self._main_site()
+        response = self.client.get("/privacy/")
+        assert response.status_code == 302
+        assert response["Location"] == "https://example.org/privacy/"

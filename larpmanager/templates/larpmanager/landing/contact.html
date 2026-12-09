@@ -2,9 +2,9 @@
 {% load i18n static %}
 {% block maintitle %}
     {% if form %}
-        Contact us
+        {% trans "Contact us" %}
     {% else %}
-        Thanks!
+        {% trans "Thanks!" %}
     {% endif %}
 {% endblock maintitle %}
 {% block meta %}
@@ -14,19 +14,19 @@
           content="Get in touch with the LarpManager team. We're here to help with questions, support, and feedback about our LARP event management platform.">
 {% endblock meta %}
 {% block landing_eyebrow %}
-    Contact
+    {% trans "Contact" %}
 {% endblock landing_eyebrow %}
 {% block landing_title %}
     {% if form %}
-        Contact us
+        {% trans "Contact us" %}
     {% else %}
-        Thanks!
+        {% trans "Thanks!" %}
     {% endif %}
 {% endblock landing_title %}
 {% block landing_content %}
     {% if form %}
         {% include "elements/structure/contact_form.html" with contact_form=form %}
     {% else %}
-        <p class="contact-alt">Thank you for getting in touch with us, we'll contact you very soon!</p>
+        <p class="contact-alt">{% trans "Thank you for getting in touch with us, we'll contact you very soon!" %}</p>
     {% endif %}
 {% endblock landing_content %}

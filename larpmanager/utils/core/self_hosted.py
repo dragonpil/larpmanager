@@ -51,3 +51,23 @@ def self_hosted_site() -> dict | None:
         "imprint_url": getattr(settings, "SELF_HOSTED_IMPRINT_URL", ""),
         "privacy_url": getattr(settings, "SELF_HOSTED_PRIVACY_URL", ""),
     }
+
+
+def self_hosted_privacy() -> dict | None:
+    """Return the data of the privacy policy of a self-hosted installation, or None if not self-hosted.
+
+    The policy names the installation as controller, its supervisory authority and the
+    service providers processing the data on its behalf.
+    """
+    if not is_self_hosted():
+        return None
+    controller = getattr(settings, "SELF_HOSTED_PRIVACY_CONTROLLER", "")
+    return {
+        "controller": controller,
+        "controller_name": controller.splitlines()[0] if controller else "",
+        "email": getattr(settings, "SELF_HOSTED_PRIVACY_EMAIL", ""),
+        "authority_name": getattr(settings, "SELF_HOSTED_PRIVACY_AUTHORITY_NAME", ""),
+        "authority_url": getattr(settings, "SELF_HOSTED_PRIVACY_AUTHORITY_URL", ""),
+        "processors": list(getattr(settings, "SELF_HOSTED_PRIVACY_PROCESSORS", [])),
+        "updated": getattr(settings, "SELF_HOSTED_PRIVACY_UPDATED", ""),
+    }
