@@ -26,6 +26,7 @@ from decimal import Decimal
 from django.core.cache import cache
 
 from larpmanager.cache.config import save_single_config
+from larpmanager.forms.accounting import OrgaDiscountForm
 from larpmanager.models.accounting import AccountingItemDiscount, Discount, DiscountType
 from larpmanager.models.event import Run
 from larpmanager.models.form import RegistrationChoice, RegistrationOption, RegistrationQuestion
@@ -124,3 +125,36 @@ class TestAgeDiscount(BaseTestCase):
         Registration.objects.filter(pk=self.registration.pk).update(redeem_code="gift")
         apply_age_discount(self._born(date(2017, 1, 1)), self.association.id)
         assert self._age_discounts() == []
+
+    def test_amount_age_discount(self) -> None:
+        """An age discount can also be an amount, at most the fee."""
+        Discount.objects.filter(typ=DiscountType.AGE, min_age=7).update(percent=None, value=Decimal(30))
+        apply_age_discount(self._born(date(2017, 1, 1)), self.association.id)
+        assert self._age_discounts() == [("Age 7-12", Decimal("30.00"))]
+
+    def test_form_percentage_toggle(self) -> None:
+        """The value is stored as percentage when toggled, for age discounts only."""
+        context = {"run": self.run, "event": self.event, "features": {}, "elementTyp": Discount}
+        data = {
+            "name": "Kids",
+            "value": "40",
+            "as_percentage": "on",
+            "max_redeem": 0,
+            "cod": "kids",
+            "typ": DiscountType.AGE,
+            "min_age": 7,
+            "max_age": 12,
+            "runs": [self.run.id],
+        }
+        form = OrgaDiscountForm(data=data, context=context)
+        assert form.is_valid(), form.errors
+        discount = form.save()
+        assert (discount.percent, discount.value) == (Decimal(40), Decimal(0))
+
+        form = OrgaDiscountForm(instance=discount, context=context)
+        assert (form.initial["value"], form.initial["as_percentage"]) == (Decimal(40), True)
+
+        form = OrgaDiscountForm(data={**data, "typ": DiscountType.STANDARD}, context=context)
+        assert "as_percentage" in form.errors
+        form = OrgaDiscountForm(data={**data, "value": "120"}, context=context)
+        assert "value" in form.errors

@@ -2926,6 +2926,9 @@ msgstr "Zu zahlender Betrag"
 msgid "Apply Upgrade"
 msgstr "Upgrade anwenden"
 
+msgid "As percentage"
+msgstr "Als Prozentsatz"
+
 msgid "Assign Badges"
 msgstr "Badges zuweisen"
 
@@ -6998,6 +7001,9 @@ msgstr "Summe der erhaltenen Zahlungen durch"
 msgid "Thank you for your contribution!"
 msgstr "Vielen Dank für deinen Beitrag!"
 
+msgid "The percentage cannot exceed 100"
+msgstr "Der Prozentsatz darf 100 nicht überschreiten"
+
 msgid "Total of recorded money outflows"
 msgstr "Summe der verbuchten Geldabflüsse"
 
@@ -7907,9 +7913,6 @@ msgstr "Aktueller finanzieller Saldo für diese Veranstaltung"
 
 msgid "Enter precisely your field of experience"
 msgstr "Gib dein Erfahrungsgebiet genau an"
-
-msgid "Enter the percentage of the age discount"
-msgstr "Gib den Prozentsatz des Altersrabatts ein"
 
 msgid "From participants who filled the debrief"
 msgstr "Von Teilnehmern, die das Debriefing ausgefüllt haben"
@@ -8871,6 +8874,9 @@ msgstr "Du musst sofort %(amount)s%(currency)s bezahlen"
 
 msgid "Your preferences have been saved in the system:"
 msgstr "Deine Präferenzen wurden im System gespeichert:"
+
+msgid "A percentage is available for age discounts only"
+msgstr "Ein Prozentsatz ist nur bei Altersrabatten möglich"
 
 msgid "Access the pages to manage each different aspect"
 msgstr "Ruf die Seiten auf, um die verschiedenen Aspekte zu verwalten"
@@ -14058,6 +14064,14 @@ msgid ""
 msgstr ""
 "Hallo! Wir melden uns bei dir bezüglich deiner vorläufigen Anmeldung für "
 "<b>%(event)s</b>."
+
+msgid ""
+"If checked, the value is a percentage of the fee instead of an amount (age "
+"discounts only)"
+msgstr ""
+"Wenn dieses Kästchen angekreuzt ist, handelt es sich bei dem Wert um einen "
+"Prozentsatz der Gebühr statt um einen festen Betrag (gilt nur für "
+"Altersrabatte)"
 
 msgid ""
 "If enabled, allows characters and registrations to be exported to an easily "
