@@ -2427,8 +2427,14 @@ msgstr "Lekki"
 msgid "Lock events"
 msgstr "Zablokuj wydarzenia"
 
+msgid "Maximum age"
+msgstr "Maksymalny wiek"
+
 msgid "Media files"
 msgstr "Pliki multimedialne"
+
+msgid "Minimum age"
+msgstr "Minimalny wiek"
 
 msgid "Nationality"
 msgstr "Narodowość"
@@ -5587,6 +5593,9 @@ msgstr "następny termin %(date)s"
 msgid "submit your vote here!"
 msgstr "oddaj swój głos tutaj!"
 
+msgid "Age discount on options"
+msgstr "Zniżka wiekowa na opcje"
+
 msgid "Association Translation"
 msgstr "Tłumaczenie stowarzyszenia"
 
@@ -7903,6 +7912,9 @@ msgstr "Aktualny bilans finansowy dla tego wydarzenia"
 msgid "Enter precisely your field of experience"
 msgstr "Podaj dokładnie swoją dziedzinę doświadczenia"
 
+msgid "Enter the percentage of the age discount"
+msgstr "Wpisz procent zniżki wiekowej"
+
 msgid "From participants who filled the debrief"
 msgstr "Od uczestników, którzy wypełnili podsumowanie"
 
@@ -9456,6 +9468,9 @@ msgstr "Skanuj na miejscu kody QR uczestników, aby oznaczyć ich jako obecnych"
 msgid "Some features require 'Character', which is not active"
 msgstr "Niektóre funkcje wymagają modułu „Postać”, który nie jest aktywny"
 
+msgid "The maximum age must not be lower than the minimum age"
+msgstr "Maksymalny wiek nie może być niższy od minimalnego wieku"
+
 msgid "The question is shown, and can be filled by the player"
 msgstr "Pytanie jest widoczne i gracz może na nie odpowiedzieć"
 
@@ -10709,6 +10724,11 @@ msgstr ""
 msgid "<b>%(type)s</b>: hidden faction visible only to assigned characters"
 msgstr ""
 "<b>%(type)s</b>: ukryta frakcja widoczna tylko dla przypisanych postaci"
+
+msgid "Age discounts only: percentage deducted, after the member discounts"
+msgstr ""
+"Tylko zniżki wiekowe: procent odliczany po uwzględnieniu zniżek "
+"członkowskich"
 
 msgid "Assign all remaining available stock of this item to an event area."
 msgstr ""
@@ -12462,6 +12482,18 @@ msgid ""
 msgstr ""
 "(Opcjonalnie) Postacie, które mogą zobaczyć umiejętność, gdy nie jest "
 "widoczna, oddzielone przecinkami"
+
+msgid ""
+"Age discounts only: maximum age of the participant on the first day of the "
+"event"
+msgstr ""
+"Tylko zniżki wiekowe: maksymalny wiek uczestnika w pierwszym dniu imprezy"
+
+msgid ""
+"Age discounts only: minimum age of the participant on the first day of the "
+"event"
+msgstr ""
+"Tylko zniżki wiekowe: minimalny wiek uczestnika w pierwszym dniu imprezy"
 
 msgid ""
 "Cannot be changed after creation; delete this flag and create a new one "
@@ -16281,6 +16313,14 @@ msgstr ""
 "czytaj ich przed aktem, którego dotyczą!"
 
 msgid ""
+"If checked, the age discounts apply to the ticket and to the paid options of"
+" the registration form; otherwise to the ticket only"
+msgstr ""
+"Jeśli to pole jest zaznaczone, zniżki wiekowe dotyczą zarówno biletu, jak i "
+"płatnych opcji w formularzu rejestracyjnym; w przeciwnym razie dotyczą tylko"
+" biletu"
+
+msgid ""
 "The event is in preparation: hidden from the homepage and calendar, only "
 "staff and already registered participants can access it"
 msgstr ""
@@ -17276,6 +17316,16 @@ msgstr ""
 "Po naciśnięciu jednego ze specjalnych symboli referencyjnych wyskakujące "
 "okienko pomoże ci uzyskać numer referencyjny postaci; możesz także wybrać "
 "numer referencyjny, aby zobaczyć nazwę postaci."
+
+msgid ""
+"Age discounts deduct a percentage by the age of the participant on the first"
+" day of the event, applied automatically after the member discounts; "
+"participants without birth date get none"
+msgstr ""
+"Zniżki wiekowe polegają na odliczeniu określonego procentu w zależności od "
+"wieku uczestnika w pierwszym dniu imprezy; są one naliczane automatycznie po"
+" uwzględnieniu zniżek członkowskich; uczestnicy bez podanej daty urodzenia "
+"nie otrzymują żadnej zniżki"
 
 msgid ""
 "If enabled, the fixed installments apply only to the ticket price; the "

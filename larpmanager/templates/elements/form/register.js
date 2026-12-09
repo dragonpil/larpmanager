@@ -157,22 +157,59 @@ $(document).ready(function(){
             }
         }
 
+        // Ticket price and paid options, kept apart as base of the age discount
+        var ticket_part = price_map["id_ticket"];
+        var options_part = 0;
+        $('select').each(function() {
+            if (this.id !== "id_ticket" && price_map[this.id]) options_part += price_map[this.id];
+        });
+
         $('input:checked').each(function () {
-           sum += get_option_price($(this).parent());
+           var price = get_option_price($(this).parent());
+           sum += price;
+           if ($(this).attr('name') === 'ticket') {
+               ticket_part = price;
+           } else {
+               options_part += price;
+           }
         });
 
         // Options of read only questions are shown as text, with the price of the selection
         $('.plot[data-price]').each(function () {
-           sum += parseFloat($(this).data('price')) || 0;
+           var price = parseFloat($(this).data('price')) || 0;
+           sum += price;
+           options_part += price;
         });
+        if (ticket_part === undefined) ticket_part = ticket_price;
 
         $('#id_pay_what').each(function(index, value) {
            sum += parseInt($(this).val()) || 0;
         });
 
+        // Member discounts first, then the age discount (a percentage of what is left), then the others
+        var member_discounts = 0;
+        var other_discounts = 0;
+        var age_discount = $('.discount_ac[data-kind="age"]').first();
         $('.discount_ac').each(function(index, value) {
-           sum -= parseInt($(this).html());
+           var kind = $(this).data('kind');
+           if (kind === 'age') return;
+           var amount = parseFloat($(this).html()) || 0;
+           if (kind === 'member') {
+               member_discounts += amount;
+           } else {
+               other_discounts += amount;
+           }
         });
+        sum -= member_discounts;
+        if (age_discount.length) {
+           var age_base = ticket_part + (String(age_discount.data('options')) === 'true' ? options_part : 0);
+           age_base = Math.max(0, age_base - member_discounts);
+           var age_amount = Math.round(age_base * (parseFloat(age_discount.data('percent')) || 0)) / 100;
+           age_discount.text(age_amount.toFixed(2));
+           sum -= age_amount;
+        }
+        sum -= other_discounts;
+        sum = Math.round(sum * 100) / 100;
 
         var selected_ticket = $('#id_ticket').val() || $('input[name="ticket"]:checked').val();
         var mem_amount = window['texts']['mem_amount'] || 0;
@@ -323,7 +360,8 @@ function show_discount_list(rep=true) {
             for (var i = 0; i < data.lst.length; i++) {
                 var el = data.lst[i];
 
-                $('#discount_tbl tr:last').after('<tr><td>{0}</td><td><span class="discount_ac">{1}</span>{{ currency_symbol }}</td><td>{2}</td></tr>'.format(el.name, el.value, el.expires));
+                var percent = el.percent ? ' (' + parseFloat(el.percent) + '%)' : '';
+                $('#discount_tbl tr:last').after('<tr><td>{0}{3}</td><td><span class="discount_ac" data-kind="{4}" data-percent="{5}" data-options="{6}">{1}</span>{{ currency_symbol }}</td><td>{2}</td></tr>'.format(el.name, el.value, el.expires, percent, el.kind || 'code', el.percent || 0, el.options ? 'true' : 'false'));
             }
 
             if (data.lst.length == 0) { vel.hide(200); return; }

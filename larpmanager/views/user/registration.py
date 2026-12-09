@@ -57,6 +57,7 @@ from larpmanager.models.access import get_event_organizers
 from larpmanager.models.accounting import (
     AccountingItemDiscount,
     Discount,
+    DiscountType,
 )
 from larpmanager.models.association import AssociationTextType
 from larpmanager.models.event import (
@@ -92,6 +93,11 @@ from larpmanager.utils.edit.autosave import (
 )
 from larpmanager.utils.edit.backend import user_edit
 from larpmanager.utils.larpmanager.tasks import my_send_mail
+from larpmanager.utils.registrations.age_discount import (
+    AUTOMATIC_DISCOUNT_TYPES,
+    MEMBER_DISCOUNT_TYPES,
+    matching_age_discount,
+)
 from larpmanager.utils.registrations.casting_status import casting_preferences_pending
 from larpmanager.utils.registrations.context import (
     _register_prepare,
@@ -106,7 +112,7 @@ from larpmanager.utils.registrations.shared_requests import (
 )
 from larpmanager.utils.registrations.signals import get_reduced_available_count
 from larpmanager.utils.registrations.status import _set_membership_context
-from larpmanager.utils.services.easyverein_discount import EASYVEREIN_DISCOUNT_TYPES, upcoming_easyverein_discounts
+from larpmanager.utils.services.easyverein_discount import upcoming_easyverein_discounts
 
 logger = logging.getLogger(__name__)
 
@@ -783,10 +789,10 @@ def discount(request: HttpRequest, event_slug: str) -> JsonResponse:
     # Extract and validate discount code from request
     cod = request.POST.get("cod")
     try:
-        # EasyVerein member discounts are applied automatically, never by code
+        # Member and age discounts are applied automatically, never by code
         disc = (
             Discount.objects.filter(runs__in=[context["run"]], cod=cod)
-            .exclude(typ__in=EASYVEREIN_DISCOUNT_TYPES)
+            .exclude(typ__in=AUTOMATIC_DISCOUNT_TYPES)
             .distinct()
             .get()
         )
@@ -825,6 +831,15 @@ def discount(request: HttpRequest, event_slug: str) -> JsonResponse:
     )
 
 
+def _discount_kind(discount: Discount) -> str:
+    """Return how the registration summary deducts a discount: member, age (percentage) or code."""
+    if discount.typ == DiscountType.AGE:
+        return "age"
+    if discount.typ in MEMBER_DISCOUNT_TYPES:
+        return "member"
+    return "code"
+
+
 @login_required
 def discount_list(request: HttpRequest, event_slug: str) -> JsonResponse:
     """Get list of valid discount items for the current user and event run.
@@ -845,16 +860,20 @@ def discount_list(request: HttpRequest, event_slug: str) -> JsonResponse:
     member = context["member"]
     run = context["run"]
 
-    # Discounts confirmed on the member active registrations for this run
-    lst = [
-        {"name": item.disc.name, "value": item.value, "expires": ""}
-        for item in AccountingItemDiscount.objects.filter(
-            registration__run=run,
-            registration__member=member,
-            registration__cancellation_date__isnull=True,
-            registration__deleted__isnull=True,
-        ).select_related("disc")
-    ]
+    # Discounts confirmed on the member active registrations for this run; the age discount is
+    # given as percentage, computed by the summary on the chosen ticket (and options)
+    age_options = bool(get_event_config(context["event"].id, "discount_age_options", context=context))
+    lst = []
+    for item in AccountingItemDiscount.objects.filter(
+        registration__run=run,
+        registration__member=member,
+        registration__cancellation_date__isnull=True,
+        registration__deleted__isnull=True,
+    ).select_related("disc"):
+        entry = {"name": item.disc.name, "value": item.value, "expires": "", "kind": _discount_kind(item.disc)}
+        if item.disc.typ == DiscountType.AGE:
+            entry.update({"percent": item.disc.percent, "options": age_options})
+        lst.append(entry)
 
     # EasyVerein member discounts, applied when the new registration is saved
     if (
@@ -864,15 +883,29 @@ def discount_list(request: HttpRequest, event_slug: str) -> JsonResponse:
         ).exists()
     ):
         lst.extend(
-            {"name": disc.name, "value": disc.value, "expires": ""}
+            {"name": disc.name, "value": disc.value, "expires": "", "kind": "member"}
             for disc in upcoming_easyverein_discounts(member.id, run.id, context["association_id"])
+        )
+
+    # Age discount, applied when the registration is saved
+    age_discount = matching_age_discount(member, run)
+    if age_discount and not any(entry["kind"] == "age" for entry in lst):
+        lst.append(
+            {
+                "name": age_discount.name,
+                "value": 0,
+                "expires": "",
+                "kind": "age",
+                "percent": age_discount.percent,
+                "options": age_options,
+            }
         )
 
     # Discounts reserved by the member, pending registration save
     reservations = get_member_reservations(run.id, list(run.discounts.values_list("id", flat=True)), member.id)
     for disc in Discount.objects.filter(id__in=reservations):
         expires = timezone.localtime(datetime.fromtimestamp(reservations[disc.id], tz=UTC))
-        lst.append({"name": disc.name, "value": disc.value, "expires": expires.strftime("%H:%M")})
+        lst.append({"name": disc.name, "value": disc.value, "expires": expires.strftime("%H:%M"), "kind": "code"})
 
     return JsonResponse({"lst": lst})
 

@@ -2427,8 +2427,14 @@ msgstr "Ligero"
 msgid "Lock events"
 msgstr "Bloquear eventos"
 
+msgid "Maximum age"
+msgstr "Edad máxima"
+
 msgid "Media files"
 msgstr "Archivos multimedia"
+
+msgid "Minimum age"
+msgstr "Edad mínima"
 
 msgid "Nationality"
 msgstr "Nacionalidad"
@@ -5587,6 +5593,9 @@ msgstr "próximo plazo %(date)s"
 msgid "submit your vote here!"
 msgstr "envía tu voto aquí!"
 
+msgid "Age discount on options"
+msgstr "Descuento por edad en las opciones"
+
 msgid "Association Translation"
 msgstr "Traducción de la Asociación"
 
@@ -7903,6 +7912,9 @@ msgstr "Saldo financiero actual para este evento"
 msgid "Enter precisely your field of experience"
 msgstr "Introduce con precisión tu campo de experiencia"
 
+msgid "Enter the percentage of the age discount"
+msgstr "Introduce el porcentaje del descuento por edad"
+
 msgid "From participants who filled the debrief"
 msgstr "De los participantes que han completado la evaluación"
 
@@ -9473,6 +9485,9 @@ msgstr ""
 msgid "Some features require 'Character', which is not active"
 msgstr "Algunas funciones requieren \"Personaje\", que no está activo"
 
+msgid "The maximum age must not be lower than the minimum age"
+msgstr "La edad máxima no puede ser inferior a la edad mínima"
+
 msgid "The question is shown, and can be filled by the player"
 msgstr "La pregunta se muestra y el jugador puede rellenarla"
 
@@ -10773,6 +10788,11 @@ msgstr ""
 msgid "<b>%(type)s</b>: hidden faction visible only to assigned characters"
 msgstr ""
 "<b>%(type)s</b>: facción oculta, visible solo para los personajes asignados"
+
+msgid "Age discounts only: percentage deducted, after the member discounts"
+msgstr ""
+"Solo descuentos por edad: porcentaje que se descuenta, después de los "
+"descuentos para socios"
 
 msgid "Assign all remaining available stock of this item to an event area."
 msgstr ""
@@ -12617,6 +12637,20 @@ msgid ""
 msgstr ""
 "(Opcional) Personajes que pueden ver la habilidad cuando no es visible, "
 "separados por comas"
+
+msgid ""
+"Age discounts only: maximum age of the participant on the first day of the "
+"event"
+msgstr ""
+"Solo descuentos por edad: edad máxima del participante el primer día del "
+"evento"
+
+msgid ""
+"Age discounts only: minimum age of the participant on the first day of the "
+"event"
+msgstr ""
+"Solo descuentos por edad: edad mínima del participante el primer día del "
+"evento"
 
 msgid ""
 "Cannot be changed after creation; delete this flag and create a new one "
@@ -16454,6 +16488,14 @@ msgstr ""
 "leas antes del acto al que se refiere!"
 
 msgid ""
+"If checked, the age discounts apply to the ticket and to the paid options of"
+" the registration form; otherwise to the ticket only"
+msgstr ""
+"Si está marcada, los descuentos por edad se aplican tanto a la entrada como "
+"a las opciones de pago del formulario de inscripción; si no, solo se aplican"
+" a la entrada"
+
+msgid ""
 "The event is in preparation: hidden from the homepage and calendar, only "
 "staff and already registered participants can access it"
 msgstr ""
@@ -17454,6 +17496,16 @@ msgstr ""
 "ventana emergente que te ayudará a obtener el número de referencia de un "
 "personaje; también puedes seleccionar un número de referencia para ver el "
 "nombre del personaje."
+
+msgid ""
+"Age discounts deduct a percentage by the age of the participant on the first"
+" day of the event, applied automatically after the member discounts; "
+"participants without birth date get none"
+msgstr ""
+"Los descuentos por edad consisten en un porcentaje que depende de la edad "
+"del participante el primer día del evento y se aplican automáticamente "
+"después de los descuentos para socios; los participantes que no hayan "
+"indicado su fecha de nacimiento no se benefician de ningún descuento"
 
 msgid ""
 "If enabled, the fixed installments apply only to the ticket price; the "

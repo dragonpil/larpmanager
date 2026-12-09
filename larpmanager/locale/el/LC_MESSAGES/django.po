@@ -2427,8 +2427,14 @@ msgstr "Ελαφρύ"
 msgid "Lock events"
 msgstr "Κλείδωμα εκδηλώσεων"
 
+msgid "Maximum age"
+msgstr "Μέγιστη ηλικία"
+
 msgid "Media files"
 msgstr "Αρχεία πολυμέσων"
+
+msgid "Minimum age"
+msgstr "Ελάχιστη ηλικία"
 
 msgid "Nationality"
 msgstr "Υπηκοότητα"
@@ -5587,6 +5593,9 @@ msgstr "επόμενη προθεσμία %(date)s"
 msgid "submit your vote here!"
 msgstr "υπέβαλε την ψήφο σου εδώ!"
 
+msgid "Age discount on options"
+msgstr "Έκπτωση λόγω ηλικίας στις επιλογές"
+
 msgid "Association Translation"
 msgstr "Μετάφραση συλλόγου"
 
@@ -7904,6 +7913,9 @@ msgstr "Τρέχον οικονομικό υπόλοιπο για αυτή τη�
 msgid "Enter precisely your field of experience"
 msgstr "Δήλωσε με ακρίβεια τον τομέα εμπειρίας σου"
 
+msgid "Enter the percentage of the age discount"
+msgstr "Εισάγετε το ποσοστό της έκπτωσης λόγω ηλικίας"
+
 msgid "From participants who filled the debrief"
 msgstr "Από συμμετέχοντες που συμπλήρωσαν τον απολογισμό"
 
@@ -9495,6 +9507,10 @@ msgid "Some features require 'Character', which is not active"
 msgstr ""
 "Ορισμένες λειτουργίες απαιτούν το «Χαρακτήρας», το οποίο δεν είναι ενεργό"
 
+msgid "The maximum age must not be lower than the minimum age"
+msgstr ""
+"Η ανώτατη ηλικία δεν πρέπει να είναι μικρότερη από την ελάχιστη ηλικία"
+
 msgid "The question is shown, and can be filled by the player"
 msgstr "Η ερώτηση εμφανίζεται και ο παίκτης μπορεί να τη συμπληρώσει"
 
@@ -10861,6 +10877,11 @@ msgstr ""
 msgid "<b>%(type)s</b>: hidden faction visible only to assigned characters"
 msgstr ""
 "<b>%(type)s</b>: κρυφή παράταξη ορατή μόνο στους ανατεθειμένους χαρακτήρες"
+
+msgid "Age discounts only: percentage deducted, after the member discounts"
+msgstr ""
+"Μόνο εκπτώσεις λόγω ηλικίας: το ποσοστό αφαιρείται μετά τις εκπτώσεις για τα"
+" μέλη"
 
 msgid "Assign all remaining available stock of this item to an event area."
 msgstr ""
@@ -12754,6 +12775,20 @@ msgid ""
 msgstr ""
 "(Προαιρετικό) Χαρακτήρες που μπορούν να δουν την ικανότητα όταν δεν είναι "
 "ορατή, χωρισμένοι με κόμμα"
+
+msgid ""
+"Age discounts only: maximum age of the participant on the first day of the "
+"event"
+msgstr ""
+"Μόνο εκπτώσεις βάσει ηλικίας: μέγιστη ηλικία του συμμετέχοντα την πρώτη "
+"ημέρα της εκδήλωσης"
+
+msgid ""
+"Age discounts only: minimum age of the participant on the first day of the "
+"event"
+msgstr ""
+"Μόνο εκπτώσεις βάσει ηλικίας: ελάχιστη ηλικία του συμμετέχοντα την πρώτη "
+"ημέρα της εκδήλωσης"
 
 msgid ""
 "Cannot be changed after creation; delete this flag and create a new one "
@@ -16605,6 +16640,14 @@ msgstr ""
 "πράξη. ΜΗΝ τις διαβάσεις πριν από την πράξη στην οποία αναφέρονται!"
 
 msgid ""
+"If checked, the age discounts apply to the ticket and to the paid options of"
+" the registration form; otherwise to the ticket only"
+msgstr ""
+"Εάν είναι επιλεγμένο, οι εκπτώσεις λόγω ηλικίας ισχύουν τόσο για το "
+"εισιτήριο όσο και για τις πληρωμένες επιλογές της φόρμας εγγραφής· "
+"διαφορετικά, ισχύουν μόνο για το εισιτήριο"
+
+msgid ""
 "The event is in preparation: hidden from the homepage and calendar, only "
 "staff and already registered participants can access it"
 msgstr ""
@@ -17627,6 +17670,16 @@ msgstr ""
 "Όταν πατήσεις ένα από τα ειδικά σύμβολα αναφοράς, ένα αναδυόμενο παράθυρο θα"
 " σε βοηθήσει να βρεις τον αριθμό αναφοράς ενός χαρακτήρα· μπορείς επίσης να "
 "επιλέξεις έναν αριθμό αναφοράς για να δεις το όνομα του χαρακτήρα."
+
+msgid ""
+"Age discounts deduct a percentage by the age of the participant on the first"
+" day of the event, applied automatically after the member discounts; "
+"participants without birth date get none"
+msgstr ""
+"Οι εκπτώσεις λόγω ηλικίας αντιστοιχούν σε ένα ποσοστό που εξαρτάται από την "
+"ηλικία του συμμετέχοντα την πρώτη ημέρα της εκδήλωσης και εφαρμόζονται "
+"αυτόματα μετά τις εκπτώσεις για τα μέλη· οι συμμετέχοντες χωρίς ημερομηνία "
+"γέννησης δεν δικαιούνται καμία έκπτωση"
 
 msgid ""
 "If enabled, the fixed installments apply only to the ticket price; the "
