@@ -34,6 +34,7 @@ from axes.helpers import get_lockout_response
 from django.conf import settings as conf_settings
 from django.contrib import messages
 from django.contrib.auth import login, user_logged_in
+from django.contrib.auth.backends import ModelBackend
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User, update_last_login
 from django.contrib.auth.signals import user_login_failed
@@ -53,6 +54,7 @@ from django.http import (
 )
 from django.shortcuts import redirect, render
 from django.utils import timezone
+from django.utils.module_loading import import_string
 from django.utils.translation import activate, get_language, gettext_lazy as _
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
@@ -1208,6 +1210,14 @@ def get_user_backend() -> str:
     return "allauth.account.auth_backends.AuthenticationBackend"
 
 
+def _model_backend() -> str:
+    """Return the path of the first configured authentication backend based on Django's ModelBackend."""
+    for backend_path in conf_settings.AUTHENTICATION_BACKENDS:
+        if issubclass(import_string(backend_path), ModelBackend):
+            return backend_path
+    return "django.contrib.auth.backends.ModelBackend"
+
+
 def _switch_account(request: HttpRequest, target_user: User, success_message: str) -> HttpResponse:
     """Switch to a different user account (parent or delegated).
 
@@ -1222,9 +1232,10 @@ def _switch_account(request: HttpRequest, target_user: User, success_message: st
     # Disable last login update to avoid tracking when switching accounts
     user_logged_in.disconnect(update_last_login, dispatch_uid="update_last_login")
     try:
-        # Log in as the target user using Django's ModelBackend
-        # We use ModelBackend instead of allauth because delegated users don't have EmailAddress records
-        login(request, target_user, backend="django.contrib.auth.backends.ModelBackend")
+        # Log in as the target user with a model backend configured in the installation:
+        # not allauth, since delegated users don't have EmailAddress records, and only a
+        # configured backend keeps the session valid on the next request
+        login(request, target_user, backend=_model_backend())
         # Explicitly save the session to ensure login persists
         request.session.save()
     finally:
