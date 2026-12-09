@@ -106,7 +106,7 @@ from larpmanager.utils.core.base import get_context, get_event_context
 from larpmanager.utils.core.common import ensure_timezone_aware
 from larpmanager.utils.core.exceptions import UserPermissionError
 from larpmanager.utils.core.headers import get_url
-from larpmanager.utils.core.self_hosted import is_self_hosted
+from larpmanager.utils.core.self_hosted import is_self_hosted, self_hosted_privacy, self_hosted_site
 from larpmanager.utils.larpmanager.chat import (
     CHAT_MAX_QUESTION_LENGTH,
     build_chat_context,
@@ -1097,6 +1097,14 @@ def privacy(request: HttpRequest) -> Any:
     """Display privacy policy page."""
     context = get_lm_contact(request)
     context.update({"text": get_association_text(context["association_id"], AssociationTextType.PRIVACY)})
+    # Self-hosted installations show their own policy, as controller of the data
+    self_hosted_policy = self_hosted_privacy()
+    if self_hosted_policy is not None and not context["text"]:
+        site = self_hosted_site() or {}
+        if site.get("privacy_url"):
+            return redirect(site["privacy_url"])
+        context["privacy"] = self_hosted_policy
+        return render(request, "larpmanager/landing/privacy_self_hosted.html", context)
     return render(request, "larpmanager/landing/privacy.html", context)
 
 
