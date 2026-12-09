@@ -227,7 +227,7 @@ def _build_invoice_items(registration: Registration, association_id: int) -> lis
                 "key": f"discount:{item.disc_id}",
                 "title": (_("Discount") + f": {item.disc.name}")[:300],
                 "quantity": 1,
-                "unitPrice": -float(item.disc.value),
+                "unitPrice": -float(item.deducted),
             }
             for item in discounts
         )

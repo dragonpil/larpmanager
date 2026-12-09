@@ -22,7 +22,7 @@ from decimal import Decimal
 from typing import Any, ClassVar
 
 from django.core.exceptions import ValidationError
-from django.core.validators import MinValueValidator
+from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models, transaction
 from django.db.models import Q
 from django.db.models.constraints import UniqueConstraint
@@ -564,6 +564,7 @@ class DiscountType(models.TextChoices):
     GIFT = "g", _("Gift")
     EASYVEREIN_MEMBER = "m", _("Association member")
     EASYVEREIN_DEPARTMENT = "d", _("Department member")
+    AGE = "y", _("Age")
 
 
 class Discount(UuidMixin, OrderMixin, BaseModel):
@@ -589,6 +590,30 @@ class Discount(UuidMixin, OrderMixin, BaseModel):
 
     max_redeem = models.IntegerField(
         help_text=_("The maximum number of uses (0 for unlimited uses)"),
+    )
+
+    min_age = models.PositiveSmallIntegerField(
+        null=True,
+        blank=True,
+        verbose_name=_("Minimum age"),
+        help_text=_("Age discounts only: minimum age of the participant on the first day of the event"),
+    )
+
+    max_age = models.PositiveSmallIntegerField(
+        null=True,
+        blank=True,
+        verbose_name=_("Maximum age"),
+        help_text=_("Age discounts only: maximum age of the participant on the first day of the event"),
+    )
+
+    percent = models.DecimalField(
+        max_digits=5,
+        decimal_places=2,
+        null=True,
+        blank=True,
+        validators=[MinValueValidator(Decimal("0.00")), MaxValueValidator(Decimal("100.00"))],
+        verbose_name=_("Percentage"),
+        help_text=_("Age discounts only: percentage deducted, after the member discounts"),
     )
 
     cod = models.CharField(
@@ -680,6 +705,13 @@ class AccountingItemDiscount(AccountingItem):
     registration = models.ForeignKey(Registration, on_delete=models.CASCADE, related_name="discount_items")
 
     disc = models.ForeignKey(Discount, on_delete=models.CASCADE, related_name="accounting_items")
+
+    @property
+    def deducted(self) -> Decimal:
+        """Return the amount deducted: computed on the registration for age discounts, else the discount value."""
+        if self.disc.typ == DiscountType.AGE:
+            return self.value
+        return self.disc.value
 
     class Meta:
         constraints: ClassVar[list] = [
