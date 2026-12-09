@@ -20,6 +20,10 @@
 
 """Tests for switching to a delegated account."""
 
+import ast
+from pathlib import Path
+
+from django.conf import settings
 from django.contrib.auth.models import User
 from django.test import override_settings
 
@@ -27,16 +31,24 @@ from larpmanager.cache.feature import reset_association_features
 from larpmanager.models.base import Feature
 from larpmanager.tests.unit.base import BaseTestCase
 
-PRODUCTION_BACKENDS = [
-    "axes.backends.AxesStandaloneBackend",
-    "larpmanager.utils.auth.backend.EmailOrUsernameModelBackend",
-    "allauth.account.auth_backends.AuthenticationBackend",
-]
+
+def _production_backends() -> list[str]:
+    """Return the authentication backends of the example production settings."""
+    tree = ast.parse((Path(settings.BASE_DIR) / "settings" / "prod_example.py").read_text())
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and any(
+            isinstance(target, ast.Name) and target.id == "AUTHENTICATION_BACKENDS" for target in node.targets
+        ):
+            return ast.literal_eval(node.value)
+    return []
+
+
+PRODUCTION_BACKENDS = _production_backends()
 
 
 @override_settings(AUTHENTICATION_BACKENDS=PRODUCTION_BACKENDS)
 class TestDelegatedSwitch(BaseTestCase):
-    """Switching to a delegated account keeps a valid session with the production backends."""
+    """Switching to a delegated account keeps a valid session with the backends of the production settings."""
 
     def test_switch_to_delegated(self) -> None:
         """After switching, the next request is made as the delegated member."""
@@ -55,7 +67,7 @@ class TestDelegatedSwitch(BaseTestCase):
         session["debug_slug"] = association.slug
         session.save()
         response = self.client.post("/delegated/", {"account": str(child.uuid)})
-        assert response.status_code == 302, [t.name for t in response.templates][:3]
+        assert response.status_code == 302
 
         response = self.client.get("/delegated/")
         assert response.wsgi_request.user == child.user
