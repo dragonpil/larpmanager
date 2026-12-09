@@ -8747,6 +8747,15 @@ msgstr ""
 msgid "Confirm Unsubscribe"
 msgstr ""
 
+msgid "Register a new organization"
+msgstr ""
+
+msgid "Imprint"
+msgstr ""
+
+msgid "Powered by"
+msgstr ""
+
 msgid ""
 "An organization hosts your events, and each event can have one or more "
 "sessions. Participants register for a session by choosing a ticket and "
@@ -8907,6 +8916,12 @@ msgid "Read"
 msgstr ""
 
 msgid "Partners"
+msgstr ""
+
+msgid "Choose your organization to see its events and register."
+msgstr ""
+
+msgid "No organization yet."
 msgstr ""
 
 msgid ""

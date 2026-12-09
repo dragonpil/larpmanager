@@ -968,6 +968,9 @@ msgstr "Karta identyfikacyjna"
 msgid "Ignored"
 msgstr "Zignorowano"
 
+msgid "Imprint"
+msgstr "Informacje o wydawcy"
+
 msgid "Inflows"
 msgstr "Wpływy"
 
@@ -2078,6 +2081,9 @@ msgstr "Etykieta Pool"
 
 msgid "Pool types"
 msgstr "Typy Pool"
+
+msgid "Powered by"
+msgstr "Opracowano przy wsparciu"
 
 msgid "Preference"
 msgstr "Preferencja"
@@ -4943,6 +4949,9 @@ msgstr "Nazwa - międzynarodowa"
 msgid "New pre-registration"
 msgstr "Nowa rejestracja wstępna"
 
+msgid "No organization yet."
+msgstr "Na razie nie ma żadnej organizacji."
+
 msgid "Not available, kiddo"
 msgstr "Niedostępne, dzieciaku"
 
@@ -6204,6 +6213,9 @@ msgstr "Pytanie zapisane pomyślnie"
 #, python-format
 msgid "Refund for %(registration)s"
 msgstr "Zwrot kosztów za %(registration)s"
+
+msgid "Register a new organization"
+msgstr "Zarejestruj nową organizację"
 
 msgid "Registration form questions"
 msgstr "Pytania dotyczące formularza rejestracyjnego"
@@ -9389,6 +9401,10 @@ msgid "Application to be given to them to sign and then upload:"
 msgstr ""
 "Wniosek zostanie im przekazany do podpisania, a następnie przesłany do "
 "systemu:"
+
+msgid "Choose your organization to see its events and register."
+msgstr ""
+"Wybierz swoją organizację, żeby zobaczyć jej wydarzenia i się zapisać."
 
 msgid "Customize textual elements of the organization interface"
 msgstr "Dostosuj elementy tekstowe interfejsu organizacji"

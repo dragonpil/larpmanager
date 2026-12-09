@@ -968,6 +968,9 @@ msgstr "Identitetskort"
 msgid "Ignored"
 msgstr "Ignorerad"
 
+msgid "Imprint"
+msgstr "Utgivningsuppgifter"
+
 msgid "Inflows"
 msgstr "Intäkter"
 
@@ -2078,6 +2081,9 @@ msgstr "Pooletikett"
 
 msgid "Pool types"
 msgstr "Pooltyper"
+
+msgid "Powered by"
+msgstr "Drivs av"
 
 msgid "Preference"
 msgstr "Preferens"
@@ -4943,6 +4949,9 @@ msgstr "Internationellt namn"
 msgid "New pre-registration"
 msgstr "Ny förhandsregistrering"
 
+msgid "No organization yet."
+msgstr "Ingen organisation ännu."
+
 msgid "Not available, kiddo"
 msgstr "Inte tillgänglig, grabben"
 
@@ -6204,6 +6213,9 @@ msgstr "Frågan sparades framgångsrikt"
 #, python-format
 msgid "Refund for %(registration)s"
 msgstr "Återbetalning för %(registration)s"
+
+msgid "Register a new organization"
+msgstr "Registrera en ny organisation"
 
 msgid "Registration form questions"
 msgstr "Frågor om registreringsformulär"
@@ -9374,6 +9386,9 @@ msgstr "Avancerat läge aktiverat! Alla funktioner är nu tillgängliga."
 
 msgid "Application to be given to them to sign and then upload:"
 msgstr "Ansökan ska ges till dem för undertecknande och sedan laddas upp:"
+
+msgid "Choose your organization to see its events and register."
+msgstr "Välj din organisation för att se dess evenemang och anmäla dig."
 
 msgid "Customize textual elements of the organization interface"
 msgstr "Anpassa textdelarna i organisationens gränssnitt"

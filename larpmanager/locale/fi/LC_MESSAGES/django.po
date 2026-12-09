@@ -968,6 +968,9 @@ msgstr "Henkilökortti"
 msgid "Ignored"
 msgstr "Ohitettu"
 
+msgid "Imprint"
+msgstr "Julkaisutiedot"
+
 msgid "Inflows"
 msgstr "Tulot"
 
@@ -2078,6 +2081,9 @@ msgstr "Poolin etiketti"
 
 msgid "Pool types"
 msgstr "Poolityypit"
+
+msgid "Powered by"
+msgstr "Teknologia:"
 
 msgid "Preference"
 msgstr "Mieltymys"
@@ -4943,6 +4949,9 @@ msgstr "Nimi - kansainvälinen"
 msgid "New pre-registration"
 msgstr "Uusi ennakkorekisteröinti"
 
+msgid "No organization yet."
+msgstr "Organisaatiota ei ole vielä."
+
 msgid "Not available, kiddo"
 msgstr "Ei saatavilla, kaveri"
 
@@ -6204,6 +6213,9 @@ msgstr "Kysymys tallennettu onnistuneesti"
 #, python-format
 msgid "Refund for %(registration)s"
 msgstr "Palautus %(registration)s"
+
+msgid "Register a new organization"
+msgstr "Rekisteröi uusi organisaatio"
 
 msgid "Registration form questions"
 msgstr "Rekisteröintilomakkeen kysymykset"
@@ -9386,6 +9398,11 @@ msgstr "Edistynyt tila aktivoitu! Kaikki ominaisuudet ovat nyt käytettävissä.
 
 msgid "Application to be given to them to sign and then upload:"
 msgstr "Hakemus annetaan heille allekirjoitettavaksi ja ladattavaksi:"
+
+msgid "Choose your organization to see its events and register."
+msgstr ""
+"Valitse organisaatiosi, jotta voit tarkastella sen tapahtumia ja "
+"ilmoittautua niihin."
 
 msgid "Customize textual elements of the organization interface"
 msgstr "Mukauta organisaation käyttöliittymän tekstielementtejä"
