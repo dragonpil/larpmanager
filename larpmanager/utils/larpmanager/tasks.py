@@ -627,8 +627,10 @@ def _prepare_email_metadata(
     Returns:
         Dict containing sender_email, sender_name, headers, and bcc_recipients
     """
+    # Installations sending through their own mail server set the address it accepts as sender
+    default_sender = getattr(conf_settings, "MAIL_DEFAULT_SENDER", "")
     metadata = {
-        "sender_email": "info@larpmanager.com",
+        "sender_email": default_sender or "info@larpmanager.com",
         "sender_name": "LarpManager",
         "headers": {},
         "bcc_recipients": [],
@@ -676,11 +678,20 @@ def _prepare_email_metadata(
                 metadata["sender_email"] = assoc_smtp_user
                 metadata["sender_name"] = association.name
             else:
-                # Use subdomain sender
-                metadata["sender_email"] = f"{association.slug}@larpmanager.com"
+                # Use the installation sender, or the subdomain one
+                metadata["sender_email"] = default_sender or f"{association.slug}@larpmanager.com"
                 metadata["sender_name"] = association.name
 
     _add_email_headers(metadata, headers or MailHeaders())
+
+    # Replies to the installation sender go to the organization
+    if (
+        default_sender
+        and metadata["sender_email"] == default_sender
+        and metadata.get("org_main_mail")
+        and "Reply-To" not in metadata["headers"]
+    ):
+        metadata["headers"]["Reply-To"] = metadata["org_main_mail"]
 
     return metadata
 
