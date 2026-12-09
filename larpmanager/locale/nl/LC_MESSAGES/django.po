@@ -2932,6 +2932,9 @@ msgstr "Te betalen bedrag"
 msgid "Apply Upgrade"
 msgstr "Upgrade toepassen"
 
+msgid "As percentage"
+msgstr "Als percentage"
+
 msgid "Assign Badges"
 msgstr "Badges toewijzen"
 
@@ -7001,6 +7004,9 @@ msgstr "Som van betalingen ontvangen via"
 msgid "Thank you for your contribution!"
 msgstr "Bedankt voor je bijdrage!"
 
+msgid "The percentage cannot exceed 100"
+msgstr "Het percentage mag niet hoger zijn dan 100"
+
 msgid "Total of recorded money outflows"
 msgstr "Totaal van geregistreerde uitgaande geldstromen"
 
@@ -7911,9 +7917,6 @@ msgstr "Huidige financiële balans voor dit evenement"
 
 msgid "Enter precisely your field of experience"
 msgstr "Vul nauwkeurig je ervaringsgebied in"
-
-msgid "Enter the percentage of the age discount"
-msgstr "Voer het percentage van de leeftijdskorting in"
 
 msgid "From participants who filled the debrief"
 msgstr "Van deelnemers die de nabespreking hebben ingevuld"
@@ -8889,6 +8892,9 @@ msgstr "Je moet %(amount)s%(currency)s meteen betalen"
 
 msgid "Your preferences have been saved in the system:"
 msgstr "Je voorkeuren zijn opgeslagen in het systeem:"
+
+msgid "A percentage is available for age discounts only"
+msgstr "Er geldt alleen een kortingspercentage voor leeftijdskortingen"
 
 msgid "Access the pages to manage each different aspect"
 msgstr "Ga naar de pagina’s om de verschillende aspecten te beheren"
@@ -13966,6 +13972,13 @@ msgid ""
 msgstr ""
 "Hoi! We nemen contact met je op over je voorlopige inschrijving voor "
 "<b>%(event)s</b>."
+
+msgid ""
+"If checked, the value is a percentage of the fee instead of an amount (age "
+"discounts only)"
+msgstr ""
+"Als dit aangevinkt is, is de waarde een percentage van de vergoeding in "
+"plaats van een vast bedrag (alleen bij leeftijdskortingen)"
 
 msgid ""
 "If enabled, allows characters and registrations to be exported to an easily "

@@ -2932,6 +2932,9 @@ msgstr "Importo da pagare"
 msgid "Apply Upgrade"
 msgstr "Applica l'aggiornamento"
 
+msgid "As percentage"
+msgstr "In percentuale"
+
 msgid "Assign Badges"
 msgstr "Assegna i badge"
 
@@ -7001,6 +7004,9 @@ msgstr "Somma dei pagamenti ricevuti tramite"
 msgid "Thank you for your contribution!"
 msgstr "Grazie per il tuo contributo!"
 
+msgid "The percentage cannot exceed 100"
+msgstr "La percentuale non può superare il 100%"
+
 msgid "Total of recorded money outflows"
 msgstr "Totale dei flussi di denaro in uscita registrati"
 
@@ -7911,9 +7917,6 @@ msgstr "Bilancio finanziario attuale per questo evento"
 
 msgid "Enter precisely your field of experience"
 msgstr "Inserisci precisamente il tuo ambito di esperienza"
-
-msgid "Enter the percentage of the age discount"
-msgstr "Inserisci la percentuale dello sconto per età"
 
 msgid "From participants who filled the debrief"
 msgstr "Dai partecipanti che hanno compilato il debrief"
@@ -8888,6 +8891,9 @@ msgstr "Devi pagare subito %(amount)s%(currency)s"
 
 msgid "Your preferences have been saved in the system:"
 msgstr "Le tue preferenze sono state salvate nel sistema:"
+
+msgid "A percentage is available for age discounts only"
+msgstr "La percentuale si applica solo agli sconti per età"
 
 msgid "Access the pages to manage each different aspect"
 msgstr "Accedi alle pagine per gestire ogni singolo aspetto"
@@ -13968,6 +13974,13 @@ msgid ""
 msgstr ""
 "Ciao! Ti scriviamo in merito alla tua iscrizione provvisoria a "
 "<b>%(event)s</b>."
+
+msgid ""
+"If checked, the value is a percentage of the fee instead of an amount (age "
+"discounts only)"
+msgstr ""
+"Se selezionata, il valore è una percentuale della quota anziché un importo "
+"(solo per gli sconti legati all'età)"
 
 msgid ""
 "If enabled, allows characters and registrations to be exported to an easily "

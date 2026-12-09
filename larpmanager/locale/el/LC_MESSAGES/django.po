@@ -2932,6 +2932,9 @@ msgstr "Ποσό προς πληρωμή"
 msgid "Apply Upgrade"
 msgstr "Εφαρμογή αναβάθμισης"
 
+msgid "As percentage"
+msgstr "Ως ποσοστό"
+
 msgid "Assign Badges"
 msgstr "Ανάθεση Badges"
 
@@ -7001,6 +7004,9 @@ msgstr "Σύνολο πληρωμών που ελήφθησαν μέσω"
 msgid "Thank you for your contribution!"
 msgstr "Σε ευχαριστούμε για τη συνεισφορά σου!"
 
+msgid "The percentage cannot exceed 100"
+msgstr "Το ποσοστό δεν μπορεί να υπερβαίνει το 100"
+
 msgid "Total of recorded money outflows"
 msgstr "Συνολικό ποσό καταγεγραμμένων χρηματικών εκροών"
 
@@ -7912,9 +7918,6 @@ msgstr "Τρέχον οικονομικό υπόλοιπο για αυτή τη�
 
 msgid "Enter precisely your field of experience"
 msgstr "Δήλωσε με ακρίβεια τον τομέα εμπειρίας σου"
-
-msgid "Enter the percentage of the age discount"
-msgstr "Εισάγετε το ποσοστό της έκπτωσης λόγω ηλικίας"
 
 msgid "From participants who filled the debrief"
 msgstr "Από συμμετέχοντες που συμπλήρωσαν τον απολογισμό"
@@ -8891,6 +8894,9 @@ msgstr "Πρέπει να πληρώσεις %(amount)s%(currency)s άμεσα"
 
 msgid "Your preferences have been saved in the system:"
 msgstr "Οι προτιμήσεις σου αποθηκεύτηκαν στο σύστημα:"
+
+msgid "A percentage is available for age discounts only"
+msgstr "Το ποσοστό αυτό ισχύει μόνο για τις εκπτώσεις λόγω ηλικίας"
 
 msgid "Access the pages to manage each different aspect"
 msgstr "Πρόσβαση στις σελίδες για τη διαχείριση κάθε διαφορετικής πτυχής"
@@ -14084,6 +14090,13 @@ msgid ""
 msgstr ""
 "Γεια! Επικοινωνούμε μαζί σου σχετικά με την προσωρινή εγγραφή σου για το "
 "<b>%(event)s</b>."
+
+msgid ""
+"If checked, the value is a percentage of the fee instead of an amount (age "
+"discounts only)"
+msgstr ""
+"Εάν είναι επιλεγμένο, η τιμή αποτελεί ποσοστό της χρέωσης αντί για "
+"συγκεκριμένο ποσό (μόνο για εκπτώσεις λόγω ηλικίας)"
 
 msgid ""
 "If enabled, allows characters and registrations to be exported to an easily "

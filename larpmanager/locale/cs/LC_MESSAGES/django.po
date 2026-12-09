@@ -2932,6 +2932,9 @@ msgstr "Částka k zaplacení"
 msgid "Apply Upgrade"
 msgstr "Použít upgrade"
 
+msgid "As percentage"
+msgstr "V procentech"
+
 msgid "Assign Badges"
 msgstr "Přiřadit Badges"
 
@@ -7001,6 +7004,9 @@ msgstr "Součet plateb přijatých prostřednictvím"
 msgid "Thank you for your contribution!"
 msgstr "Děkujeme za tvůj příspěvek!"
 
+msgid "The percentage cannot exceed 100"
+msgstr "Tento procentní podíl nesmí překročit 100"
+
 msgid "Total of recorded money outflows"
 msgstr "Součet zaznamenaných odlivů peněz"
 
@@ -7912,9 +7918,6 @@ msgstr "Aktuální finanční zůstatek pro tuto akci"
 
 msgid "Enter precisely your field of experience"
 msgstr "Přesně zadej svou oblast zkušeností"
-
-msgid "Enter the percentage of the age discount"
-msgstr "Zadejte procentuální sazbu věkové slevy"
 
 msgid "From participants who filled the debrief"
 msgstr "Od účastníků, kteří vyplnili debrief"
@@ -8882,6 +8885,9 @@ msgstr "Musíš neprodleně uhradit %(amount)s%(currency)s."
 
 msgid "Your preferences have been saved in the system:"
 msgstr "Tvé předvolby byly uloženy do systému:"
+
+msgid "A percentage is available for age discounts only"
+msgstr "Procentní sleva se vztahuje pouze na věkové slevy"
 
 msgid "Access the pages to manage each different aspect"
 msgstr "Otevři stránky, kde můžeš spravovat jednotlivé aspekty"
@@ -13496,6 +13502,13 @@ msgid ""
 msgstr ""
 "Ahoj! Obracíme se na tebe ohledně tvé předběžné registrace na "
 "<b>%(event)s</b>."
+
+msgid ""
+"If checked, the value is a percentage of the fee instead of an amount (age "
+"discounts only)"
+msgstr ""
+"Je-li tato možnost zaškrtnuta, hodnota představuje procentuální podíl z "
+"poplatku namísto konkrétní částky (pouze u věkových slev)"
 
 msgid ""
 "If enabled, allows characters and registrations to be exported to an easily "

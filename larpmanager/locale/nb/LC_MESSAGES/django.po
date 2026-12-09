@@ -2932,6 +2932,9 @@ msgstr "Beløp som skal betales"
 msgid "Apply Upgrade"
 msgstr "Bruk oppgradering"
 
+msgid "As percentage"
+msgstr "I prosent"
+
 msgid "Assign Badges"
 msgstr "Tildel Badges"
 
@@ -7001,6 +7004,9 @@ msgstr "Summen av betalinger mottatt gjennom"
 msgid "Thank you for your contribution!"
 msgstr "Takk for bidraget ditt!"
 
+msgid "The percentage cannot exceed 100"
+msgstr "Prosentandelen kan ikke overstige 100"
+
 msgid "Total of recorded money outflows"
 msgstr "Summen av registrerte pengeutbetalinger"
 
@@ -7912,9 +7918,6 @@ msgstr "Nåværende økonomisk balanse for dette arrangementet"
 
 msgid "Enter precisely your field of experience"
 msgstr "Oppgi nøyaktig erfaringsområdet ditt"
-
-msgid "Enter the percentage of the age discount"
-msgstr "Angi prosentandelen for aldersrabatten"
 
 msgid "From participants who filled the debrief"
 msgstr "Fra deltakere som fylte ut debriefen"
@@ -8883,6 +8886,9 @@ msgstr "Du må betale %(amount)s%(currency)s umiddelbart"
 
 msgid "Your preferences have been saved in the system:"
 msgstr "Dine preferanser er lagret i systemet:"
+
+msgid "A percentage is available for age discounts only"
+msgstr "Prosentavslaget gjelder kun aldersrabatter"
 
 msgid "Access the pages to manage each different aspect"
 msgstr "Gå til sidene for å administrere de ulike områdene"
@@ -13699,6 +13705,13 @@ msgid ""
 msgstr ""
 "Hei! Vi tar kontakt med deg angående din foreløpige påmelding til "
 "<b>%(event)s</b>."
+
+msgid ""
+"If checked, the value is a percentage of the fee instead of an amount (age "
+"discounts only)"
+msgstr ""
+"Hvis dette feltet er merket av, angis verdien som en prosentandel av gebyret"
+" i stedet for et beløp (gjelder kun aldersrabatter)"
 
 msgid ""
 "If enabled, allows characters and registrations to be exported to an easily "

@@ -236,7 +236,18 @@ msgid ""
 "participants without birth date get none"
 msgstr ""
 
-msgid "Enter the percentage of the age discount"
+msgid "As percentage"
+msgstr ""
+
+msgid ""
+"If checked, the value is a percentage of the fee instead of an amount (age "
+"discounts only)"
+msgstr ""
+
+msgid "A percentage is available for age discounts only"
+msgstr ""
+
+msgid "The percentage cannot exceed 100"
 msgstr ""
 
 msgid "The maximum age must not be lower than the minimum age"
