@@ -43,13 +43,22 @@ class TestMailDefaultSender(BaseTestCase):
         assert metadata["sender_email"] == f"{self.association.slug}@larpmanager.com"
         assert "Reply-To" not in metadata["headers"]
 
-    @override_settings(MAIL_DEFAULT_SENDER="events@example.org")
+    @override_settings(SELF_HOSTED_MAIL_SENDER="events@example.org")
+    def test_installation_sender_only_when_self_hosted(self) -> None:
+        """The installation sender applies only to self-hosted installations."""
+        metadata = _prepare_email_metadata(self.association.id, None)
+        assert metadata["sender_email"] == f"{self.association.slug}@larpmanager.com"
+
+    @override_settings(
+        SELF_HOSTED=True, SELF_HOSTED_MAIL_SENDER="events@example.org", SELF_HOSTED_MAIL_SENDER_NAME="Events"
+    )
     def test_installation_sender(self) -> None:
         """With an installation sender, the organization sends from it, replies going to its main mail."""
         metadata = _prepare_email_metadata(self.association.id, None)
         assert (metadata["sender_email"], metadata["sender_name"]) == ("events@example.org", self.association.name)
         assert metadata["headers"]["Reply-To"] == "orga@example.com"
-        assert _prepare_email_metadata(None, None)["sender_email"] == "events@example.org"
+        metadata = _prepare_email_metadata(None, None)
+        assert (metadata["sender_email"], metadata["sender_name"]) == ("events@example.org", "Events")
 
         # An explicit reply-to is kept
         metadata = _prepare_email_metadata(self.association.id, None, MailHeaders(reply_to="staff@example.com"))

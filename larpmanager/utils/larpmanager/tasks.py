@@ -54,6 +54,7 @@ from larpmanager.models.larpmanager import LarpManagerNewsletter, NewsletterStat
 from larpmanager.models.member import Member, Membership, MembershipStatus, NewsletterChoices
 from larpmanager.models.miscellanea import EmailContent, EmailRecipient
 from larpmanager.utils.core.headers import get_url
+from larpmanager.utils.core.self_hosted import self_hosted_mail_sender
 from larpmanager.utils.services.miscellanea import _newsletter_set_non_active
 
 if TYPE_CHECKING:
@@ -627,11 +628,11 @@ def _prepare_email_metadata(
     Returns:
         Dict containing sender_email, sender_name, headers, and bcc_recipients
     """
-    # Installations sending through their own mail server set the address it accepts as sender
-    default_sender = getattr(conf_settings, "MAIL_DEFAULT_SENDER", "")
+    # Self-hosted installations send from the account of their own mail server
+    default_sender, default_sender_name = self_hosted_mail_sender()
     metadata = {
         "sender_email": default_sender or "info@larpmanager.com",
-        "sender_name": "LarpManager",
+        "sender_name": default_sender_name or "LarpManager",
         "headers": {},
         "bcc_recipients": [],
         "base_url": get_url("").rstrip("/"),

@@ -968,6 +968,9 @@ msgstr "Průkaz totožnosti"
 msgid "Ignored"
 msgstr "Ignorováno"
 
+msgid "Imprint"
+msgstr "Vydavatelské údaje"
+
 msgid "Inflows"
 msgstr "Příjmy"
 
@@ -2075,6 +2078,9 @@ msgstr "Štítek poolu"
 
 msgid "Pool types"
 msgstr "Typy poolů"
+
+msgid "Powered by"
+msgstr "Provozováno společností"
 
 msgid "Preference"
 msgstr "Preference"
@@ -4937,6 +4943,9 @@ msgstr "Mezinárodní název"
 msgid "New pre-registration"
 msgstr "Nová předběžná registrace"
 
+msgid "No organization yet."
+msgstr "Zatím žádná organizace."
+
 msgid "Not available, kiddo"
 msgstr "Není k dispozici, kámo"
 
@@ -6201,6 +6210,9 @@ msgstr "Otázka byla úspěšně uložena"
 #, python-format
 msgid "Refund for %(registration)s"
 msgstr "Vrácení peněz za %(registration)s"
+
+msgid "Register a new organization"
+msgstr "Zaregistrovat novou organizaci"
 
 msgid "Registration form questions"
 msgstr "Otázky k registračnímu formuláři"
@@ -9358,6 +9370,11 @@ msgstr "Pokročilý režim aktivován! Nyní jsou k dispozici všechny funkce."
 
 msgid "Application to be given to them to sign and then upload:"
 msgstr "Žádost jim musí být dána k podpisu a pak nahrána:"
+
+msgid "Choose your organization to see its events and register."
+msgstr ""
+"Vyberte si svou organizaci, abyste si mohli prohlédnout její akce a "
+"zaregistrovat se."
 
 msgid "Customize textual elements of the organization interface"
 msgstr "Přizpůsobit textové prvky rozhraní organizace"

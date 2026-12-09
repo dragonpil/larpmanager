@@ -968,6 +968,9 @@ msgstr "Identiteitskaart"
 msgid "Ignored"
 msgstr "Genegeerd"
 
+msgid "Imprint"
+msgstr "Colofon"
+
 msgid "Inflows"
 msgstr "Inkomsten"
 
@@ -2075,6 +2078,9 @@ msgstr "Pool-label"
 
 msgid "Pool types"
 msgstr "Soorten pools"
+
+msgid "Powered by"
+msgstr "Aangedreven door"
 
 msgid "Preference"
 msgstr "Voorkeur"
@@ -4937,6 +4943,9 @@ msgstr "Internationale naam"
 msgid "New pre-registration"
 msgstr "Nieuwe voorinschrijving"
 
+msgid "No organization yet."
+msgstr "Er is nog geen organisatie."
+
 msgid "Not available, kiddo"
 msgstr "Niet beschikbaar, kerel"
 
@@ -6201,6 +6210,9 @@ msgstr "Vraag succesvol opgeslagen"
 #, python-format
 msgid "Refund for %(registration)s"
 msgstr "Terugbetaling voor %(registration)s"
+
+msgid "Register a new organization"
+msgstr "Een nieuwe organisatie aanmelden"
 
 msgid "Registration form questions"
 msgstr "Vragen over registratieformulier"
@@ -9385,6 +9397,10 @@ msgid "Application to be given to them to sign and then upload:"
 msgstr ""
 "Aanvraag die hun moet worden gegeven om te ondertekenen en vervolgens te "
 "uploaden:"
+
+msgid "Choose your organization to see its events and register."
+msgstr ""
+"Kies je organisatie om de evenementen te bekijken en je in te schrijven."
 
 msgid "Customize textual elements of the organization interface"
 msgstr "Pas tekstelementen van de organisatie-interface aan"

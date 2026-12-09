@@ -968,6 +968,9 @@ msgstr "Δελτίο ταυτότητας"
 msgid "Ignored"
 msgstr "Αγνοήθηκε"
 
+msgid "Imprint"
+msgstr "Στοιχεία έκδοσης"
+
 msgid "Inflows"
 msgstr "Εισροές"
 
@@ -2075,6 +2078,9 @@ msgstr "Ετικέτα Pool"
 
 msgid "Pool types"
 msgstr "Τύποι Pools"
+
+msgid "Powered by"
+msgstr "Με την υποστήριξη της"
 
 msgid "Preference"
 msgstr "Προτίμηση"
@@ -4937,6 +4943,9 @@ msgstr "Όνομα - διεθνές"
 msgid "New pre-registration"
 msgstr "Νέα προεγγραφή"
 
+msgid "No organization yet."
+msgstr "Δεν έχει δημιουργηθεί ακόμη οργανισμός."
+
 msgid "Not available, kiddo"
 msgstr "Δεν είναι διαθέσιμο, μικρέ"
 
@@ -6201,6 +6210,9 @@ msgstr "Η ερώτηση αποθηκεύτηκε επιτυχώς"
 #, python-format
 msgid "Refund for %(registration)s"
 msgstr "Επιστροφή χρημάτων για %(registration)s"
+
+msgid "Register a new organization"
+msgstr "Καταχώριση νέου οργανισμού"
 
 msgid "Registration form questions"
 msgstr "Ερωτήσεις φόρμας εγγραφής"
@@ -9421,6 +9433,11 @@ msgstr ""
 msgid "Application to be given to them to sign and then upload:"
 msgstr ""
 "Αίτηση που πρέπει να τους δοθεί για υπογραφή και έπειτα να μεταφορτωθεί:"
+
+msgid "Choose your organization to see its events and register."
+msgstr ""
+"Επιλέξτε τον οργανισμό σας για να δείτε τις εκδηλώσεις του και να "
+"εγγραφείτε."
 
 msgid "Customize textual elements of the organization interface"
 msgstr "Προσαρμογή κειμενικών στοιχείων της διεπαφής του οργανισμού"
