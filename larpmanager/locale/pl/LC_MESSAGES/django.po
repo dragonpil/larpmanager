@@ -2972,6 +2972,9 @@ msgstr "Wybór wieku"
 msgid "Apply Upgrade"
 msgstr "Zastosuj aktualizację"
 
+msgid "As percentage"
+msgstr "W procentach"
+
 msgid "Assign Badges"
 msgstr "Przyznaj Badges"
 
@@ -7090,6 +7093,9 @@ msgstr "Suma płatności otrzymanych za pośrednictwem"
 msgid "Thank you for your contribution!"
 msgstr "Dzięki za wkład!"
 
+msgid "The percentage cannot exceed 100"
+msgstr "Ta wartość procentowa nie może przekroczyć 100"
+
 msgid "Total of recorded money outflows"
 msgstr "Suma zarejestrowanych wypływów pieniężnych"
 
@@ -8988,6 +8994,8 @@ msgstr "Twoje preferencje zostały zapisane w systemie:"
 
 msgid "participants who did not send their preferences"
 msgstr "uczestnicy, którzy nie wysłali swoich preferencji"
+msgid "A percentage is available for age discounts only"
+msgstr "Procentowa zniżka dotyczy wyłącznie zniżek wiekowych"
 
 msgid "Access the pages to manage each different aspect"
 msgstr "Wejdź na te strony, żeby zarządzać poszczególnymi aspektami"
@@ -13862,6 +13870,13 @@ msgid ""
 msgstr ""
 "Cześć! Piszemy do ciebie w sprawie twojej wstępnej rejestracji na "
 "<b>%(event)s</b>."
+
+msgid ""
+"If checked, the value is a percentage of the fee instead of an amount (age "
+"discounts only)"
+msgstr ""
+"Jeśli to pole jest zaznaczone, wartość jest wyrażona jako procent opłaty, a "
+"nie jako konkretna kwota (dotyczy tylko zniżek wiekowych)"
 
 msgid ""
 "If enabled, allows characters and registrations to be exported to an easily "

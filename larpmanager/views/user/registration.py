@@ -834,7 +834,7 @@ def discount(request: HttpRequest, event_slug: str) -> JsonResponse:
 def _discount_kind(discount: Discount) -> str:
     """Return how the registration summary deducts a discount: member, age (percentage) or code."""
     if discount.typ == DiscountType.AGE:
-        return "age"
+        return "age" if discount.percent else "code"
     if discount.typ in MEMBER_DISCOUNT_TYPES:
         return "member"
     return "code"
@@ -871,7 +871,7 @@ def discount_list(request: HttpRequest, event_slug: str) -> JsonResponse:
         registration__deleted__isnull=True,
     ).select_related("disc"):
         entry = {"name": item.disc.name, "value": item.value, "expires": "", "kind": _discount_kind(item.disc)}
-        if item.disc.typ == DiscountType.AGE:
+        if item.disc.typ == DiscountType.AGE and item.disc.percent:
             entry.update({"percent": item.disc.percent, "options": age_options})
         lst.append(entry)
 
@@ -889,17 +889,14 @@ def discount_list(request: HttpRequest, event_slug: str) -> JsonResponse:
 
     # Age discount, applied when the registration is saved
     age_discount = matching_age_discount(member, run)
-    if age_discount and not any(entry["kind"] == "age" for entry in lst):
-        lst.append(
-            {
-                "name": age_discount.name,
-                "value": 0,
-                "expires": "",
-                "kind": "age",
-                "percent": age_discount.percent,
-                "options": age_options,
-            }
-        )
+    already_applied = AccountingItemDiscount.objects.filter(
+        registration__run=run, registration__member=member, disc__typ=DiscountType.AGE
+    ).exists()
+    if age_discount and not already_applied:
+        entry = {"name": age_discount.name, "value": age_discount.value, "expires": "", "kind": "code"}
+        if age_discount.percent:
+            entry.update({"value": 0, "kind": "age", "percent": age_discount.percent, "options": age_options})
+        lst.append(entry)
 
     # Discounts reserved by the member, pending registration save
     reservations = get_member_reservations(run.id, list(run.discounts.values_list("id", flat=True)), member.id)

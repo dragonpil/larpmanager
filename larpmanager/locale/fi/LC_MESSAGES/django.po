@@ -2972,6 +2972,9 @@ msgstr "Iän valinta"
 msgid "Apply Upgrade"
 msgstr "Käytä päivitystä"
 
+msgid "As percentage"
+msgstr "Prosentteina"
+
 msgid "Assign Badges"
 msgstr "Myönnä Badges"
 
@@ -7087,6 +7090,9 @@ msgstr "Seuraavien kautta saatujen maksujen summa"
 msgid "Thank you for your contribution!"
 msgstr "Kiitos panoksestasi!"
 
+msgid "The percentage cannot exceed 100"
+msgstr "Prosenttiosuus ei saa ylittää 100:aa"
+
 msgid "Total of recorded money outflows"
 msgstr "Kirjattujen rahamenojen kokonaismäärä"
 
@@ -8984,6 +8990,8 @@ msgstr "Mieltymyksesi on tallennettu järjestelmään:"
 
 msgid "participants who did not send their preferences"
 msgstr "osallistujat, jotka eivät lähettäneet preferenssejään"
+msgid "A percentage is available for age discounts only"
+msgstr "Prosenttiosuus koskee ainoastaan ikäalennuksia"
 
 msgid "Access the pages to manage each different aspect"
 msgstr "Siirry sivuille hallinnoidaksesi kunkin eri osa-alueen"
@@ -13773,6 +13781,13 @@ msgid ""
 msgstr ""
 "Hei! Otamme sinuun yhteyttä koskien väliaikaista ilmoittautumistasi "
 "<b>%(event)s</b>."
+
+msgid ""
+"If checked, the value is a percentage of the fee instead of an amount (age "
+"discounts only)"
+msgstr ""
+"Jos valinta on valittuna, arvo ilmaistaan prosenttiosuutena maksusta eikä "
+"kiinteänä summana (koskee vain ikäalennuksia)"
 
 msgid ""
 "If enabled, allows characters and registrations to be exported to an easily "
