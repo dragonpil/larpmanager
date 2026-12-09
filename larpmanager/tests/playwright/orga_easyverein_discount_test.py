@@ -86,6 +86,11 @@ def test_orga_easyverein_discount(pw_page: Any) -> None:
     page.locator("#discount_go").click()
     expect_normalized(page, page.locator("#discount_res"), "Discount code not valid")
 
+    # Before registering, the summary already shows the fee with the discount
+    expect(page.locator("#discount_tbl")).to_contain_text("Members")
+    page.locator("#confirm").click()
+    expect_normalized(page, page.locator("#riepilogo"), "80")
+
     # The discount is applied when registering
     submit_register(page)
     registration = Registration.objects.get(member=member, run__event__slug="test", cancellation_date__isnull=True)

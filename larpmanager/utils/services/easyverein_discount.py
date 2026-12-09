@@ -47,20 +47,35 @@ def _eligible_types(member_id: int, association_id: int) -> set[str]:
     return eligible
 
 
-def _has_free_slot(discount: Discount, registration: Registration) -> bool:
-    """Return whether the discount can still be redeemed on the registration run."""
+def _has_free_slot(discount: Discount, run_id: int, registration_id: int | None = None) -> bool:
+    """Return whether the discount can still be redeemed on the run (by the registration, if given)."""
     if discount.max_redeem <= 0:
         return True
     used = (
         AccountingItemDiscount.objects.filter(
             disc=discount,
-            registration__run_id=registration.run_id,
+            registration__run_id=run_id,
             registration__cancellation_date__isnull=True,
         )
-        .exclude(registration_id=registration.id)
+        .exclude(registration_id=registration_id)
         .count()
     )
     return used < discount.max_redeem
+
+
+def upcoming_easyverein_discounts(member_id: int, run_id: int, association_id: int) -> list[Discount]:
+    """Return the EasyVerein member discounts a new registration of the member to the run will get.
+
+    They are applied when the registration is saved: listed before, the registration
+    summary shows the fee the member will actually pay.
+    """
+    if "easyverein" not in get_association_features(association_id):
+        return []
+    eligible = _eligible_types(member_id, association_id)
+    if not eligible:
+        return []
+    discounts = Discount.objects.filter(runs__id=run_id, typ__in=eligible)
+    return [discount for discount in discounts if _has_free_slot(discount, run_id)]
 
 
 def apply_easyverein_discounts(registration: Registration, association_id: int) -> None:
@@ -83,7 +98,7 @@ def apply_easyverein_discounts(registration: Registration, association_id: int) 
     )
     for discount in discounts:
         if discount.typ in eligible:
-            if discount.id not in applied and _has_free_slot(discount, registration):
+            if discount.id not in applied and _has_free_slot(discount, registration.run_id, registration.id):
                 AccountingItemDiscount.objects.create(
                     registration=registration,
                     disc=discount,

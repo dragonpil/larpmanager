@@ -106,7 +106,7 @@ from larpmanager.utils.registrations.shared_requests import (
 )
 from larpmanager.utils.registrations.signals import get_reduced_available_count
 from larpmanager.utils.registrations.status import _set_membership_context
-from larpmanager.utils.services.easyverein_discount import EASYVEREIN_DISCOUNT_TYPES
+from larpmanager.utils.services.easyverein_discount import EASYVEREIN_DISCOUNT_TYPES, upcoming_easyverein_discounts
 
 logger = logging.getLogger(__name__)
 
@@ -855,6 +855,18 @@ def discount_list(request: HttpRequest, event_slug: str) -> JsonResponse:
             registration__deleted__isnull=True,
         ).select_related("disc")
     ]
+
+    # EasyVerein member discounts, applied when the new registration is saved
+    if (
+        not lst
+        and not Registration.objects.filter(
+            run=run, member=member, cancellation_date__isnull=True, deleted__isnull=True
+        ).exists()
+    ):
+        lst.extend(
+            {"name": disc.name, "value": disc.value, "expires": ""}
+            for disc in upcoming_easyverein_discounts(member.id, run.id, context["association_id"])
+        )
 
     # Discounts reserved by the member, pending registration save
     reservations = get_member_reservations(run.id, list(run.discounts.values_list("id", flat=True)), member.id)
