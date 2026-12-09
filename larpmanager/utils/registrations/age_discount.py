@@ -25,6 +25,8 @@ from __future__ import annotations
 from decimal import ROUND_HALF_UP, Decimal
 from typing import TYPE_CHECKING
 
+from django.db.models import Q
+
 from larpmanager.accounting.base import get_registration_options_total
 from larpmanager.cache.config import get_event_config
 from larpmanager.models.accounting import AccountingItemDiscount, Discount, DiscountType
@@ -60,11 +62,13 @@ def matching_age_discount(member: Member, run: Run) -> Discount | None:
     age = age_on(member.birth_date, run.start)
     discounts = [
         discount
-        for discount in Discount.objects.filter(runs__id=run.id, typ=DiscountType.AGE, percent__gt=0)
+        for discount in Discount.objects.filter(runs__id=run.id, typ=DiscountType.AGE).filter(
+            Q(percent__gt=0) | Q(value__gt=0)
+        )
         if (discount.min_age is None or age >= discount.min_age)
         and (discount.max_age is None or age <= discount.max_age)
     ]
-    return max(discounts, key=lambda discount: discount.percent, default=None)
+    return max(discounts, key=lambda discount: (discount.percent or 0, discount.value), default=None)
 
 
 def age_discount_base(registration: Registration, event_id: int) -> Decimal:
@@ -97,7 +101,11 @@ def apply_age_discount(registration: Registration, association_id: int) -> None:
         Decimal(0),
     )
     base = max(Decimal(0), age_discount_base(registration, registration.run.event_id) - member_discounts)
-    value = (base * discount.percent / Decimal(100)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+    if discount.percent:
+        value = (base * discount.percent / Decimal(100)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+    else:
+        # An age discount given as amount
+        value = min(base, Decimal(str(discount.value)))
 
     current.exclude(disc=discount).delete()
     item = current.filter(disc=discount).first()
