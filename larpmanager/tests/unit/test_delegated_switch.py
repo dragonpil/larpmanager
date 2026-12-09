@@ -29,8 +29,10 @@ from django.test import override_settings
 
 from larpmanager.cache.feature import reset_association_features
 from larpmanager.models.base import Feature
+from larpmanager.models.miscellanea import EmailRecipient
 from larpmanager.tests.unit.base import BaseTestCase
 from larpmanager.utils.core.self_hosted import delegated_email_domain
+from larpmanager.utils.larpmanager.tasks import my_send_mail
 
 
 def _production_backends() -> list[str]:
@@ -81,3 +83,17 @@ class TestDelegatedSwitch(BaseTestCase):
     def test_delegated_email_domain_default(self) -> None:
         """Without the setting, the delegated accounts keep the larpmanager.com domain."""
         assert delegated_email_domain() == "larpmanager.com"
+
+    def test_mails_to_delegated_go_to_main_account(self) -> None:
+        """Mails to a delegated account, as member or by its address, go to the main account."""
+        parent = self.get_member()
+        child = User.objects.create_user(username="kid", email="kid_muster@larpmanager.com").member
+        child.parent = parent
+        child.save()
+
+        my_send_mail("Hello", "Body", child)
+        my_send_mail("Hello", "Body", "kid_muster@larpmanager.com")
+        my_send_mail("Hello", "Body", "someone@example.org")
+
+        recipients = list(EmailRecipient.objects.order_by("id").values_list("recipient", flat=True))
+        assert recipients[-3:] == [parent.email, parent.email, "someone@example.org"]
