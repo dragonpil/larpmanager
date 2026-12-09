@@ -2424,8 +2424,14 @@ msgstr "Lättviktig"
 msgid "Lock events"
 msgstr "Lås evenemang"
 
+msgid "Maximum age"
+msgstr "Högsta ålder"
+
 msgid "Media files"
 msgstr "Mediefiler"
+
+msgid "Minimum age"
+msgstr "Lägsta ålder"
 
 msgid "Nationality"
 msgstr "Nationalitet"
@@ -5584,6 +5590,9 @@ msgstr "nästa deadline %(date)s"
 msgid "submit your vote here!"
 msgstr "lämna din röst här!"
 
+msgid "Age discount on options"
+msgstr "Åldersrabatt på tillval"
+
 msgid "Association Translation"
 msgstr "Föreningens översättning"
 
@@ -7897,6 +7906,9 @@ msgstr "Aktuell finansiell balans för detta evenemang"
 msgid "Enter precisely your field of experience"
 msgstr "Ange exakt ditt erfarenhetsområde"
 
+msgid "Enter the percentage of the age discount"
+msgstr "Ange procentandelen för åldersrabatten"
+
 msgid "From participants who filled the debrief"
 msgstr "Från deltagare som har fyllt i debriefingen"
 
@@ -9430,6 +9442,9 @@ msgstr ""
 msgid "Some features require 'Character', which is not active"
 msgstr "Vissa funktioner kräver \"Karaktär\", som inte är aktiv"
 
+msgid "The maximum age must not be lower than the minimum age"
+msgstr "Högsta åldern får inte vara lägre än lägsta åldern"
+
 msgid "The question is shown, and can be filled by the player"
 msgstr "Frågan visas och kan fyllas i av spelaren"
 
@@ -10624,6 +10639,9 @@ msgid "<b>%(type)s</b>: hidden faction visible only to assigned characters"
 msgstr ""
 "<b>%(type)s</b>: dold fraktion som endast är synlig för tilldelade "
 "karaktärer"
+
+msgid "Age discounts only: percentage deducted, after the member discounts"
+msgstr "Endast åldersrabatter: procentuell avdrag, efter medlemsrabatterna"
 
 msgid "Assign all remaining available stock of this item to an event area."
 msgstr ""
@@ -12362,6 +12380,20 @@ msgid ""
 msgstr ""
 "(Valfritt) Karaktärer som kan se förmågan när den inte är synlig, "
 "kommaseparerade"
+
+msgid ""
+"Age discounts only: maximum age of the participant on the first day of the "
+"event"
+msgstr ""
+"Endast åldersrabatter: deltagarens högsta ålder den första dagen av "
+"evenemanget"
+
+msgid ""
+"Age discounts only: minimum age of the participant on the first day of the "
+"event"
+msgstr ""
+"Endast åldersrabatter: deltagarens lägsta ålder den första dagen av "
+"evenemanget"
 
 msgid ""
 "Cannot be changed after creation; delete this flag and create a new one "
@@ -16125,6 +16157,14 @@ msgstr ""
 "före den akt som den gäller!"
 
 msgid ""
+"If checked, the age discounts apply to the ticket and to the paid options of"
+" the registration form; otherwise to the ticket only"
+msgstr ""
+"Om rutan är markerad gäller åldersrabatterna både för biljetten och för de "
+"betalda tillvalen i anmälningsformuläret; i annat fall gäller de endast för "
+"biljetten"
+
+msgid ""
 "The event is in preparation: hidden from the homepage and calendar, only "
 "staff and already registered participants can access it"
 msgstr ""
@@ -17106,6 +17146,15 @@ msgstr ""
 "När du trycker på en av de speciella referenssymbolerna visas en popup-"
 "fönster som hjälper dig att få fram referensnumret för en karaktär; du kan "
 "också välja ett referensnummer för att se karaktärens namn."
+
+msgid ""
+"Age discounts deduct a percentage by the age of the participant on the first"
+" day of the event, applied automatically after the member discounts; "
+"participants without birth date get none"
+msgstr ""
+"Åldersrabatter innebär att en viss procentandel dras av beroende på "
+"deltagarens ålder den första dagen av evenemanget, och tillämpas automatiskt"
+" efter medlemsrabatterna; deltagare utan födelsedatum får ingen rabatt"
 
 msgid ""
 "If enabled, the fixed installments apply only to the ticket price; the "

@@ -230,6 +230,18 @@ msgid ""
 "to the members of the EasyVerein groups set in the organization configuration"
 msgstr ""
 
+msgid ""
+"Age discounts deduct a percentage by the age of the participant on the first "
+"day of the event, applied automatically after the member discounts; "
+"participants without birth date get none"
+msgstr ""
+
+msgid "Enter the percentage of the age discount"
+msgstr ""
+
+msgid "The maximum age must not be lower than the minimum age"
+msgstr ""
+
 msgid "Upload a PDF file or image (JPG, PNG, etc.)"
 msgstr ""
 
@@ -2187,6 +2199,17 @@ msgstr ""
 msgid "Discount amount applied to a new user signing up with a referral code."
 msgstr ""
 
+msgid "Discounts"
+msgstr ""
+
+msgid "Age discount on options"
+msgstr ""
+
+msgid ""
+"If checked, the age discounts apply to the ticket and to the paid options of "
+"the registration form; otherwise to the ticket only"
+msgstr ""
+
 msgid "Event Appearance"
 msgstr ""
 
@@ -2483,9 +2506,6 @@ msgid "Customisations"
 msgstr ""
 
 msgid "Surcharge"
-msgstr ""
-
-msgid "Discounts"
 msgstr ""
 
 msgid "Traits"
@@ -4324,6 +4344,25 @@ msgid "The discount value; it will be deducted from the total registration fee"
 msgstr ""
 
 msgid "The maximum number of uses (0 for unlimited uses)"
+msgstr ""
+
+msgid "Minimum age"
+msgstr ""
+
+msgid ""
+"Age discounts only: minimum age of the participant on the first day of the "
+"event"
+msgstr ""
+
+msgid "Maximum age"
+msgstr ""
+
+msgid ""
+"Age discounts only: maximum age of the participant on the first day of the "
+"event"
+msgstr ""
+
+msgid "Age discounts only: percentage deducted, after the member discounts"
 msgstr ""
 
 msgid "Code"

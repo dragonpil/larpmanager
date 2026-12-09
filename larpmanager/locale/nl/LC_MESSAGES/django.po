@@ -2424,8 +2424,14 @@ msgstr "Lichtgewicht"
 msgid "Lock events"
 msgstr "Evenementen vergrendelen"
 
+msgid "Maximum age"
+msgstr "Maximale leeftijd"
+
 msgid "Media files"
 msgstr "Mediabestanden"
+
+msgid "Minimum age"
+msgstr "Minimumleeftijd"
 
 msgid "Nationality"
 msgstr "Nationaliteit"
@@ -5584,6 +5590,9 @@ msgstr "volgende deadline %(date)s"
 msgid "submit your vote here!"
 msgstr "breng hier je stem uit!"
 
+msgid "Age discount on options"
+msgstr "Leeftijdskorting op opties"
+
 msgid "Association Translation"
 msgstr "Vertaling van de vereniging"
 
@@ -7897,6 +7906,9 @@ msgstr "Huidige financiële balans voor dit evenement"
 msgid "Enter precisely your field of experience"
 msgstr "Vul nauwkeurig je ervaringsgebied in"
 
+msgid "Enter the percentage of the age discount"
+msgstr "Voer het percentage van de leeftijdskorting in"
+
 msgid "From participants who filled the debrief"
 msgstr "Van deelnemers die de nabespreking hebben ingevuld"
 
@@ -9450,6 +9462,9 @@ msgstr ""
 msgid "Some features require 'Character', which is not active"
 msgstr "Sommige functies vereisen 'Personage', dat niet actief is."
 
+msgid "The maximum age must not be lower than the minimum age"
+msgstr "De maximumleeftijd mag niet lager zijn dan de minimumleeftijd"
+
 msgid "The question is shown, and can be filled by the player"
 msgstr "De vraag wordt getoond en kan door de speler worden ingevuld"
 
@@ -10766,6 +10781,11 @@ msgid "<b>%(type)s</b>: hidden faction visible only to assigned characters"
 msgstr ""
 "<b>%(type)s</b>: verborgen factie, alleen zichtbaar voor toegewezen "
 "personages"
+
+msgid "Age discounts only: percentage deducted, after the member discounts"
+msgstr ""
+"Alleen leeftijdskortingen: het percentage wordt afgetrokken, na aftrek van "
+"de ledenkortingen"
 
 msgid "Assign all remaining available stock of this item to an event area."
 msgstr ""
@@ -12630,6 +12650,20 @@ msgid ""
 msgstr ""
 "(Optioneel) Personages die de vaardigheid kunnen zien als die niet zichtbaar"
 " is, gescheiden door komma's"
+
+msgid ""
+"Age discounts only: maximum age of the participant on the first day of the "
+"event"
+msgstr ""
+"Alleen leeftijdskortingen: maximale leeftijd van de deelnemer op de eerste "
+"dag van het evenement"
+
+msgid ""
+"Age discounts only: minimum age of the participant on the first day of the "
+"event"
+msgstr ""
+"Alleen leeftijdskortingen: minimumleeftijd van de deelnemer op de eerste dag"
+" van het evenement"
 
 msgid ""
 "Cannot be changed after creation; delete this flag and create a new one "
@@ -16420,6 +16454,14 @@ msgstr ""
 "alsjeblieft NIET vóór de akte waarop ze betrekking heeft!"
 
 msgid ""
+"If checked, the age discounts apply to the ticket and to the paid options of"
+" the registration form; otherwise to the ticket only"
+msgstr ""
+"Als dit vakje is aangevinkt, gelden de leeftijdskortingen voor het ticket en"
+" voor de betaalde opties op het registratieformulier; anders gelden ze "
+"alleen voor het ticket"
+
+msgid ""
 "The event is in preparation: hidden from the homepage and calendar, only "
 "staff and already registered participants can access it"
 msgstr ""
@@ -17435,6 +17477,16 @@ msgstr ""
 "Als je op een van de speciale referentiesymbolen drukt, krijg je een pop-"
 "upvenster met het referentienummer van een personage; je kunt ook een "
 "referentienummer selecteren om de naam van het personage te zien."
+
+msgid ""
+"Age discounts deduct a percentage by the age of the participant on the first"
+" day of the event, applied automatically after the member discounts; "
+"participants without birth date get none"
+msgstr ""
+"Bij leeftijdskortingen wordt er een percentage afgetrokken op basis van de "
+"leeftijd van de deelnemer op de eerste dag van het evenement; deze korting "
+"wordt automatisch toegepast na de ledenkortingen; deelnemers zonder "
+"geboortedatum krijgen geen korting"
 
 msgid ""
 "If enabled, the fixed installments apply only to the ticket price; the "
