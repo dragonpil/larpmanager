@@ -596,6 +596,9 @@ msgstr "Aantallen"
 msgid "Create"
 msgstr "Maak"
 
+msgid "Credit"
+msgstr "Bronvermelding"
+
 msgid "Delete"
 msgstr "Verwijder"
 
@@ -838,6 +841,9 @@ msgstr "Stemmen"
 
 msgid "member"
 msgstr "lid"
+
+msgid "1 - RED"
+msgstr "1 - ROOD"
 
 msgid "API URL"
 msgstr "API-URL"
@@ -1194,6 +1200,9 @@ msgstr "In behandeling"
 msgid "Writing"
 msgstr "Schrijven"
 
+msgid "1 - OPEN"
+msgstr "1 - OPEN"
+
 msgid "Accepted"
 msgstr "Geaccepteerd"
 
@@ -1542,6 +1551,9 @@ msgstr "Waarschuwingen"
 msgid "Workshop"
 msgstr "Workshop"
 
+msgid "donation"
+msgstr "donatie"
+
 msgid "download"
 msgstr "downloaden"
 
@@ -1553,6 +1565,9 @@ msgstr "betalingen"
 
 msgid "--- Empty"
 msgstr "--- Leeg"
+
+msgid "4 - GREEN"
+msgstr "4 - GROEN"
 
 msgid "API token"
 msgstr "API-token"
@@ -1598,6 +1613,9 @@ msgstr "Voltooid"
 
 msgid "Concluded"
 msgstr "Afgesloten"
+
+msgid "Confirmed"
+msgstr "Bevestigd"
 
 msgid "Container"
 msgstr "Container"
@@ -1860,8 +1878,17 @@ msgstr "donaties"
 msgid "1st choice"
 msgstr "Eerste keuze"
 
+msgid "2 - ORANGE"
+msgstr "2 - ORANJE"
+
 msgid "2nd choice"
 msgstr "Tweede keuze"
+
+msgid "3 - CLOSED"
+msgstr "3 - GESLOTEN"
+
+msgid "3 - YELLOW"
+msgstr "3 - GEEL"
 
 msgid "3rd choice"
 msgstr "3e keuze"
@@ -2064,6 +2091,9 @@ msgstr "Geen factie"
 msgid "No results"
 msgstr "Geen resultaten"
 
+msgid "Non active"
+msgstr "Niet actief"
+
 msgid "Organizers"
 msgstr "Organisatoren"
 
@@ -2232,8 +2262,17 @@ msgstr "chronologie"
 msgid "click here"
 msgstr "klik hier"
 
+msgid "collection"
+msgstr "collectie"
+
+msgid "membership"
+msgstr "lidmaatschap"
+
 msgid "reply here"
 msgstr "antwoord hier"
+
+msgid "2 - WORKING"
+msgstr "2 - WERK"
 
 msgid "Access Link"
 msgstr "Toegangslink"
@@ -2839,6 +2878,9 @@ msgstr "We komen eraan"
 msgid "Wrong length"
 msgstr "Verkeerde lengte"
 
+msgid "registration"
+msgstr "registratie"
+
 #, python-format
 msgid " for %(user)s"
 msgstr " voor %(user)s"
@@ -2956,6 +2998,9 @@ msgstr "Factie-omslag"
 msgid "Free donation"
 msgstr "Vrijwillige donatie"
 
+msgid "Help Question"
+msgstr "Vraag over hulp"
+
 msgid "High contrast"
 msgstr "Hoog contrast"
 
@@ -2997,6 +3042,9 @@ msgstr "Bericht verzonden!"
 
 msgid "Minimum votes"
 msgstr "Minimum aantal stemmen"
+
+msgid "Money Payment"
+msgstr "Betaling"
 
 msgid "Name of quest"
 msgstr "Naam van Quest"
@@ -3118,6 +3166,9 @@ msgstr "Geselecteerd ticket"
 msgid "Tickets sold:"
 msgstr "Verkochte tickets:"
 
+msgid "Token Payment"
+msgstr "Betaling met tokens"
+
 msgid "Token balance"
 msgstr "Token saldo"
 
@@ -3204,6 +3255,9 @@ msgstr "Inzameling voor"
 
 msgid "Communications"
 msgstr "Communicatie"
+
+msgid "Credit Payment"
+msgstr "Betaling via krediet"
 
 msgid "Credit balance"
 msgstr "Kredietsaldo"
@@ -3354,6 +3408,9 @@ msgstr "Voortgangsstappen"
 
 msgid "Prologue types"
 msgstr "Proloogtypen"
+
+msgid "Refund Request"
+msgstr "Verzoek om terugbetaling"
 
 msgid "Remove consent"
 msgstr "Toestemming verwijderen"
@@ -3928,6 +3985,9 @@ msgstr "Meerdere systemen"
 msgid "Name and surname"
 msgstr "Voor- en achternaam"
 
+msgid "New Registration"
+msgstr "Nieuwe registratie"
+
 msgid "Number not found"
 msgstr "Nummer niet gevonden"
 
@@ -4272,6 +4332,9 @@ msgstr "Eenmalige inhoud"
 msgid "Organization name"
 msgstr "Naam organisatie"
 
+msgid "Password Reminder"
+msgstr "Wachtwoordherinnering"
+
 msgid "Pay what you want"
 msgstr "Betaal wat je wilt"
 
@@ -4543,6 +4606,9 @@ msgstr "Naam evenementgebied"
 
 msgid "Name of quest type"
 msgstr "Naam van questtype"
+
+msgid "New Signup Request"
+msgstr "Verzoek tot nieuwe aanmelding"
 
 msgid "New refund request"
 msgstr "Nieuw verzoek om terugbetaling"
@@ -5088,6 +5154,9 @@ msgstr "Financiële verantwoordelijken."
 msgid "Type to search users"
 msgstr "Typ om gebruikers te zoeken"
 
+msgid "Updated Registration"
+msgstr "Bijgewerkte registratie"
+
 msgid "Warehouse containers"
 msgstr "Magazijncontainers"
 
@@ -5129,6 +5198,9 @@ msgstr "Verander je personage"
 
 msgid "Character Inventories"
 msgstr "Karakterinventarissen"
+
+msgid "Character Option Full"
+msgstr "Volledige tekenoptie"
 
 msgid "Character not visible"
 msgstr "Karakter niet zichtbaar"
@@ -5338,6 +5410,9 @@ msgstr "Veilig aangekomen"
 
 msgid "Browse upcoming events"
 msgstr "Bekijk de komende evenementen"
+
+msgid "Cancelled Registration"
+msgstr "Registratie geannuleerd"
 
 msgid "Change your character!"
 msgstr "Verander je personage!"
@@ -5909,6 +5984,9 @@ msgstr "Initiële ervaringspunten"
 msgid "Invalid version selected."
 msgstr "Ongeldige versie geselecteerd."
 
+msgid "Invoice Awaiting Approval"
+msgstr "Factuur wacht op goedkeuring"
+
 msgid "Manage experience systems"
 msgstr "Beheer ervaringssystemen"
 
@@ -6356,6 +6434,9 @@ msgstr "Hoe verzamelen we je gegevens?"
 #, python-format
 msgid "Invitation sent to %(email)s"
 msgstr "Uitnodiging verstuurd naar %(email)s"
+
+msgid "Invoice Approval (Executive)"
+msgstr "Goedkeuring van facturen (leidinggevenden)"
 
 msgid "Manage modules for workshops"
 msgstr "Beheer modules voor workshops"
