@@ -596,6 +596,9 @@ msgstr "Počty"
 msgid "Create"
 msgstr "Vytvořit"
 
+msgid "Credit"
+msgstr "Zdroj"
+
 msgid "Delete"
 msgstr "Odstranit"
 
@@ -838,6 +841,9 @@ msgstr "Hlasování"
 
 msgid "member"
 msgstr "člen"
+
+msgid "1 - RED"
+msgstr "1 – ČERVENÁ"
 
 msgid "API URL"
 msgstr "URL rozhraní API"
@@ -1194,6 +1200,9 @@ msgstr "Zpracování"
 msgid "Writing"
 msgstr "Psaní"
 
+msgid "1 - OPEN"
+msgstr "1 – OTEVŘENO"
+
 msgid "Accepted"
 msgstr "Přijato"
 
@@ -1542,6 +1551,9 @@ msgstr "Varování"
 msgid "Workshop"
 msgstr "Workshop"
 
+msgid "donation"
+msgstr "dar"
+
 msgid "download"
 msgstr "stáhnout"
 
@@ -1553,6 +1565,9 @@ msgstr "platby"
 
 msgid "--- Empty"
 msgstr "--- Prázdný"
+
+msgid "4 - GREEN"
+msgstr "4 – ZELENÁ"
 
 msgid "API token"
 msgstr "Token API"
@@ -1598,6 +1613,9 @@ msgstr "Dokončeno"
 
 msgid "Concluded"
 msgstr "Uzavřeno"
+
+msgid "Confirmed"
+msgstr "Potvrzeno"
 
 msgid "Container"
 msgstr "Kontejner"
@@ -1860,8 +1878,17 @@ msgstr "dary"
 msgid "1st choice"
 msgstr "První volba"
 
+msgid "2 - ORANGE"
+msgstr "2 – ORANŽOVÁ"
+
 msgid "2nd choice"
 msgstr "Druhá volba"
+
+msgid "3 - CLOSED"
+msgstr "3 – ZAVŘENO"
+
+msgid "3 - YELLOW"
+msgstr "3 – ŽLUTÁ"
 
 msgid "3rd choice"
 msgstr "3. volba"
@@ -2067,6 +2094,9 @@ msgstr "Žádná frakce"
 msgid "No results"
 msgstr "Žádné výsledky"
 
+msgid "Non active"
+msgstr "Neaktivní"
+
 msgid "Organizers"
 msgstr "Organizátoři"
 
@@ -2235,8 +2265,17 @@ msgstr "chronologie"
 msgid "click here"
 msgstr "klikni zde"
 
+msgid "collection"
+msgstr "sbírka"
+
+msgid "membership"
+msgstr "členství"
+
 msgid "reply here"
 msgstr "odpověz zde"
+
+msgid "2 - WORKING"
+msgstr "2 – PRÁCE"
 
 msgid "Access Link"
 msgstr "Přístupový odkaz"
@@ -2845,6 +2884,9 @@ msgstr "Přicházíme"
 msgid "Wrong length"
 msgstr "Nesprávná délka"
 
+msgid "registration"
+msgstr "registrace"
+
 #, python-format
 msgid " for %(user)s"
 msgstr " pro %(user)s"
@@ -2965,6 +3007,9 @@ msgstr "Sekce formuláře"
 msgid "Free donation"
 msgstr "Dobrovolný příspěvek"
 
+msgid "Help Question"
+msgstr "Dotaz k nápovědě"
+
 msgid "High contrast"
 msgstr "Vysoký kontrast"
 
@@ -3006,6 +3051,9 @@ msgstr "Zpráva odeslána!"
 
 msgid "Minimum votes"
 msgstr "Minimální počet hlasů"
+
+msgid "Money Payment"
+msgstr "Platba v hotovosti"
 
 msgid "Name of quest"
 msgstr "Název Questu"
@@ -3127,6 +3175,9 @@ msgstr "Vybraná vstupenka"
 msgid "Tickets sold:"
 msgstr "Prodané vstupenky:"
 
+msgid "Token Payment"
+msgstr "Platba tokenem"
+
 msgid "Token balance"
 msgstr "Zůstatek žetonů"
 
@@ -3213,6 +3264,9 @@ msgstr "Sbírka pro"
 
 msgid "Communications"
 msgstr "Komunikace"
+
+msgid "Credit Payment"
+msgstr "Platba na úvěr"
 
 msgid "Credit balance"
 msgstr "Kreditní zůstatek"
@@ -3363,6 +3417,9 @@ msgstr "Kroky pokroku"
 
 msgid "Prologue types"
 msgstr "Typy prologů"
+
+msgid "Refund Request"
+msgstr "Žádost o vrácení peněz"
 
 msgid "Remove consent"
 msgstr "Odstranit souhlas"
@@ -3934,6 +3991,9 @@ msgstr "Více systémů"
 msgid "Name and surname"
 msgstr "Jméno a příjmení"
 
+msgid "New Registration"
+msgstr "Nová registrace"
+
 msgid "Number not found"
 msgstr "Číslo nebylo nalezeno"
 
@@ -4278,6 +4338,9 @@ msgstr "Jednorázové obsahy"
 msgid "Organization name"
 msgstr "Název organizace"
 
+msgid "Password Reminder"
+msgstr "Připomenutí hesla"
+
 msgid "Pay what you want"
 msgstr "Zaplať, kolik chceš"
 
@@ -4552,6 +4615,9 @@ msgstr "Název oblasti události"
 
 msgid "Name of quest type"
 msgstr "Název typu Quest"
+
+msgid "New Signup Request"
+msgstr "Žádost o novou registraci"
 
 msgid "New refund request"
 msgstr "Nová žádost o vrácení peněz"
@@ -5094,6 +5160,9 @@ msgstr "Pověřenci pokladny."
 msgid "Type to search users"
 msgstr "Piš pro vyhledání uživatelů"
 
+msgid "Updated Registration"
+msgstr "Aktualizovaná registrace"
+
 msgid "Warehouse containers"
 msgstr "Skladové kontejnery"
 
@@ -5135,6 +5204,9 @@ msgstr "Změň svou postavu"
 
 msgid "Character Inventories"
 msgstr "Inventáře postav"
+
+msgid "Character Option Full"
+msgstr "Možnosti postav – úplný přehled"
 
 msgid "Character not visible"
 msgstr "Postava není viditelná"
@@ -5341,6 +5413,9 @@ msgstr "Bezpečně dorazili"
 
 msgid "Browse upcoming events"
 msgstr "Prohlédni si nadcházející akce"
+
+msgid "Cancelled Registration"
+msgstr "Zrušená registrace"
 
 msgid "Change your character!"
 msgstr "Změň svou postavu!"
@@ -5912,6 +5987,9 @@ msgstr "Počáteční zkušenostní body"
 msgid "Invalid version selected."
 msgstr "Vybrána nesprávná verze."
 
+msgid "Invoice Awaiting Approval"
+msgstr "Faktura čeká na schválení"
+
 msgid "Manage experience systems"
 msgstr "Spravovat systémy zkušeností"
 
@@ -6359,6 +6437,9 @@ msgstr "Jak shromažďujeme vaše údaje?"
 #, python-format
 msgid "Invitation sent to %(email)s"
 msgstr "Pozvánka zaslaná na %(email)s"
+
+msgid "Invoice Approval (Executive)"
+msgstr "Schvalování faktur (vedoucí pracovníci)"
 
 msgid "Manage modules for workshops"
 msgstr "Spravovat moduly pro workshopy"

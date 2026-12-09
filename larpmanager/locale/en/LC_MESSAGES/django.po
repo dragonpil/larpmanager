@@ -4188,6 +4188,27 @@ msgid ""
 "character!"
 msgstr ""
 
+msgid "registration"
+msgstr ""
+
+msgid "membership"
+msgstr ""
+
+msgid "donation"
+msgstr ""
+
+msgid "collection"
+msgstr ""
+
+msgid "Created"
+msgstr ""
+
+msgid "Confirmed"
+msgstr ""
+
+msgid "Checked"
+msgstr ""
+
 msgid "Bank Statement"
 msgstr ""
 
@@ -4258,6 +4279,15 @@ msgid "Credit assignment"
 msgstr ""
 
 msgid "Token assignment"
+msgstr ""
+
+msgid "Money"
+msgstr ""
+
+msgid "Credit"
+msgstr ""
+
+msgid "Token"
 msgstr ""
 
 msgid "Type"
@@ -5141,6 +5171,12 @@ msgstr ""
 msgid "Analysis"
 msgstr ""
 
+msgid "Non active"
+msgstr ""
+
+msgid "Unsubscribed"
+msgstr ""
+
 msgid "Color"
 msgstr ""
 
@@ -5153,6 +5189,12 @@ msgid "Male"
 msgstr ""
 
 msgid "Female"
+msgstr ""
+
+msgid "Yes"
+msgstr ""
+
+msgid "No"
 msgstr ""
 
 msgid "Yes, keep me posted!"
@@ -5489,6 +5531,45 @@ msgstr ""
 msgid "Restore"
 msgstr ""
 
+msgid "New Registration"
+msgstr ""
+
+msgid "Updated Registration"
+msgstr ""
+
+msgid "Cancelled Registration"
+msgstr ""
+
+msgid "New Signup Request"
+msgstr ""
+
+msgid "Money Payment"
+msgstr ""
+
+msgid "Credit Payment"
+msgstr ""
+
+msgid "Token Payment"
+msgstr ""
+
+msgid "Invoice Awaiting Approval"
+msgstr ""
+
+msgid "Character Option Full"
+msgstr ""
+
+msgid "Help Question"
+msgstr ""
+
+msgid "Password Reminder"
+msgstr ""
+
+msgid "Refund Request"
+msgstr ""
+
+msgid "Invoice Approval (Executive)"
+msgstr ""
+
 msgid ""
 "If your question is about a specific event, please select it! If  is a "
 "general question instead, please leave it blank."
@@ -5574,6 +5655,27 @@ msgstr ""
 
 msgid ""
 "Information for passengers (such as car color/model, estimated arrival time)."
+msgstr ""
+
+msgid "1 - OPEN"
+msgstr ""
+
+msgid "2 - WORKING"
+msgstr ""
+
+msgid "3 - CLOSED"
+msgstr ""
+
+msgid "1 - RED"
+msgstr ""
+
+msgid "2 - ORANGE"
+msgstr ""
+
+msgid "3 - YELLOW"
+msgstr ""
+
+msgid "4 - GREEN"
 msgstr ""
 
 msgid "Severity"
@@ -5688,9 +5790,6 @@ msgid "One-Time Contents"
 msgstr ""
 
 msgid "Content"
-msgstr ""
-
-msgid "Token"
 msgstr ""
 
 msgid "Note"
@@ -7811,9 +7910,6 @@ msgstr ""
 msgid "already delivered"
 msgstr ""
 
-msgid "Created"
-msgstr ""
-
 msgid "Organizer"
 msgstr ""
 
@@ -7934,9 +8030,6 @@ msgid "Number events"
 msgstr ""
 
 msgid "No members have self-assessed this competence yet."
-msgstr ""
-
-msgid "Checked"
 msgstr ""
 
 msgid "No competences have been defined yet. Add one to get started."
@@ -8442,9 +8535,6 @@ msgid ""
 msgstr ""
 
 msgid "No address was ignored"
-msgstr ""
-
-msgid "Unsubscribed"
 msgstr ""
 
 msgid ""
@@ -10122,9 +10212,6 @@ msgid ""
 "cancelled"
 msgstr ""
 
-msgid "Money"
-msgstr ""
-
 msgid "Refunds are unavailable because neither tokens nor credits are enabled."
 msgstr ""
 
@@ -10445,12 +10532,6 @@ msgid "Outstanding"
 msgstr ""
 
 msgid "Pending sync:"
-msgstr ""
-
-msgid "Yes"
-msgstr ""
-
-msgid "No"
 msgstr ""
 
 msgid "Sign in"
