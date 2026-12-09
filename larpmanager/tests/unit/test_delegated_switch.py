@@ -30,6 +30,7 @@ from django.test import override_settings
 from larpmanager.cache.feature import reset_association_features
 from larpmanager.models.base import Feature
 from larpmanager.tests.unit.base import BaseTestCase
+from larpmanager.utils.core.self_hosted import delegated_email_domain
 
 
 def _production_backends() -> list[str]:
@@ -71,3 +72,12 @@ class TestDelegatedSwitch(BaseTestCase):
 
         response = self.client.get("/delegated/")
         assert response.wsgi_request.user == child.user
+
+    @override_settings(SELF_HOSTED=True, SELF_HOSTED_DELEGATED_EMAIL_DOMAIN="example.org")
+    def test_delegated_email_domain(self) -> None:
+        """A self-hosted installation gives the delegated accounts addresses of its own domain."""
+        assert delegated_email_domain() == "example.org"
+
+    def test_delegated_email_domain_default(self) -> None:
+        """Without the setting, the delegated accounts keep the larpmanager.com domain."""
+        assert delegated_email_domain() == "larpmanager.com"
