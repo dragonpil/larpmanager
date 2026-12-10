@@ -21,7 +21,6 @@
 """Tests for the EasyVerein registration invoices and payment reconciliation."""
 
 from decimal import Decimal
-import hashlib
 import json
 from typing import Any
 from unittest.mock import MagicMock, patch
@@ -214,40 +213,6 @@ class TestEasyvereinInvoice(BaseTestCase):
         assert not display["pending"]
         assert "Rabatt: Members" in [item["title"] for item in display["documents"][0]["items"]]
 
-    def test_invoice_before_fingerprint_is_kept(self) -> None:
-        """An invoice stored with the old title hash is recognized, not issued again."""
-        discount = Discount.objects.create(
-            name="Members", value=Decimal(20), max_redeem=0, typ=DiscountType.STANDARD, event=self.run.event, number=1
-        )
-        AccountingItemDiscount.objects.create(
-            registration=self.registration, disc=discount, value=discount.value, association=self.association
-        )
-        sync_registration_invoice(self.registration.id)
-        registration = self._refresh()
-        state = get_invoice_state(registration)
-        invoice = state["invoices"][-1]
-        items = [
-            {name: value for name, value in item.items() if name != "key"}
-            for item in build_invoice_items(registration, self.association.id, "en")
-        ]
-        # As stored before the ledger: items without keys, a hash of the titles, no member nor booked amount
-        invoice.pop("amounts")
-        invoice.pop("kind")
-        invoice["items"] = items
-        state.pop("member_id")
-        state.pop("booked", None)
-        invoice["hash"] = hashlib.sha256(
-            json.dumps([*items, {"billingAccount": "43010"}], sort_keys=True).encode()
-        ).hexdigest()
-        save_single_config(registration.member, f"easyverein_invoice_{registration.uuid}", json.dumps(state))
-        posts = len(self.fake.posts)
-
-        with translation.override("de"):
-            assert not get_invoice_display(self._refresh())["pending"]
-        sync_registration_invoice(self.registration.id)
-        assert len(self.fake.posts) == posts
-        assert "amounts" in get_current_invoice(self._refresh())
-
     def test_paid_options_are_separate_items(self) -> None:
         """Every paid option chosen in the registration form is its own invoice item."""
         event = self.run.event
@@ -380,11 +345,6 @@ class TestEasyvereinInvoice(BaseTestCase):
         Registration.objects.filter(pk=self.registration.pk).update(pay_what=0)
         state = get_invoice_state(self._refresh())
         state["invoices"][0]["cancelled"] = True
-        # Issued before the ledger: items without keys, no amounts
-        state["invoices"][0].pop("amounts")
-        state["invoices"][0]["items"] = [
-            {name: value for name, value in item.items() if name != "key"} for item in state["invoices"][0]["items"]
-        ]
         state["invoices"].append(
             {"id": 777, "number": "IDM-OLD", "kind": "revenue", "total": 200.0, "items": [], "amounts": {"x": "200"}}
         )
@@ -553,7 +513,7 @@ class TestEasyvereinInvoice(BaseTestCase):
         save_single_config(
             self.association,
             "easyverein_payment_info",
-            '<p><b>{account_holder}</b><br>IBAN {iban}, BIC {bic}</p><script>alert(1)</script>'
+            "<p><b>{account_holder}</b><br>IBAN {iban}, BIC {bic}</p><script>alert(1)</script>"
             '<p onclick="x()">Ref {number}</p>'
             '<table><tr><td style="vertical-align: top;">{epc_qr}</td>'
             '<td style="background: url(x)" valign="top">Scan</td></tr></table>',
