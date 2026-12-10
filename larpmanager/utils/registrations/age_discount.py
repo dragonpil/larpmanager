@@ -18,7 +18,11 @@
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later OR Proprietary
 
-"""Age discounts: a percentage of the fee by the age of the participant on the first day of the event."""
+"""Age discounts: by the age of the participant on the first day of the event, as amount or percentage.
+
+Percentage discounts come last: they apply to what is left after all the
+discounts given as amount, never with an amount deducted in between.
+"""
 
 from __future__ import annotations
 
@@ -76,10 +80,10 @@ def age_discount_base(registration: Registration, event_id: int) -> Decimal:
 
 
 def apply_age_discount(registration: Registration, association_id: int) -> None:
-    """Add, update or remove the age discount of a registration (after the member discounts).
+    """Add, update or remove the age discount of a registration, computed after the other discounts.
 
-    The percentage applies to the ticket (and options, if so configured) minus the
-    member discounts already applied; gifted registrations get no discount.
+    The discount applies to the ticket (and options, if so configured) minus the
+    discounts given as amount; gifted registrations get no discount.
     """
     current = AccountingItemDiscount.objects.filter(registration=registration, disc__typ=DiscountType.AGE)
     discount = None if registration.redeem_code else matching_age_discount(registration.member, registration.run)
@@ -87,20 +91,20 @@ def apply_age_discount(registration: Registration, association_id: int) -> None:
         current.delete()
         return
 
-    member_discounts = sum(
+    # Percentages come last: only the discounts given as amount are deducted before
+    amount_discounts = sum(
         (
-            Decimal(str(item.value))
-            for item in AccountingItemDiscount.objects.filter(
-                registration=registration, disc__typ__in=MEMBER_DISCOUNT_TYPES
-            )
+            Decimal(str(item.deducted))
+            for item in AccountingItemDiscount.objects.filter(registration=registration)
+            .exclude(disc__typ=DiscountType.AGE)
+            .select_related("disc")
         ),
         Decimal(0),
     )
-    base = max(Decimal(0), age_discount_base(registration, registration.run.event_id) - member_discounts)
+    base = max(Decimal(0), age_discount_base(registration, registration.run.event_id) - amount_discounts)
     if discount.percentage:
         value = (base * discount.value / Decimal(100)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
     else:
-        # An age discount given as amount
         value = min(base, Decimal(str(discount.value)))
 
     current.exclude(disc=discount).delete()
