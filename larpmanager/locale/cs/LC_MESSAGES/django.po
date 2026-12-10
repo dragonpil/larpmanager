@@ -10615,11 +10615,6 @@ msgstr "Na účast na této akci bylo uplatněno %(amount)s %(credits)s."
 msgid "<b>%(type)s</b>: hidden faction visible only to assigned characters"
 msgstr "<b>%(type)s</b>: skrytá frakce viditelná pouze pro přiřazené postavy"
 
-msgid "Age discounts only: percentage deducted, after the member discounts"
-msgstr ""
-"Pouze věkové slevy: procentuální sleva se odečítá až po uplatnění členských "
-"slev"
-
 msgid "Assign all remaining available stock of this item to an event area."
 msgstr "Přiřaď veškeré zbývající dostupné zásoby této položky k oblasti akce."
 

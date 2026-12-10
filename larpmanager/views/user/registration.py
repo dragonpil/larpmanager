@@ -834,7 +834,7 @@ def discount(request: HttpRequest, event_slug: str) -> JsonResponse:
 def _discount_kind(discount: Discount) -> str:
     """Return how the registration summary deducts a discount: member, age (percentage) or code."""
     if discount.typ == DiscountType.AGE:
-        return "age" if discount.percent else "code"
+        return "age" if discount.percentage else "code"
     if discount.typ in MEMBER_DISCOUNT_TYPES:
         return "member"
     return "code"
@@ -871,8 +871,8 @@ def discount_list(request: HttpRequest, event_slug: str) -> JsonResponse:
         registration__deleted__isnull=True,
     ).select_related("disc"):
         entry = {"name": item.disc.name, "value": item.value, "expires": "", "kind": _discount_kind(item.disc)}
-        if item.disc.typ == DiscountType.AGE and item.disc.percent:
-            entry.update({"percent": item.disc.percent, "options": age_options})
+        if item.disc.typ == DiscountType.AGE and item.disc.percentage:
+            entry.update({"percent": item.disc.value, "options": age_options})
         lst.append(entry)
 
     # EasyVerein member discounts, applied when the new registration is saved
@@ -894,8 +894,8 @@ def discount_list(request: HttpRequest, event_slug: str) -> JsonResponse:
     ).exists()
     if age_discount and not already_applied:
         entry = {"name": age_discount.name, "value": age_discount.value, "expires": "", "kind": "code"}
-        if age_discount.percent:
-            entry.update({"value": 0, "kind": "age", "percent": age_discount.percent, "options": age_options})
+        if age_discount.percentage:
+            entry.update({"value": 0, "kind": "age", "percent": age_discount.value, "options": age_options})
         lst.append(entry)
 
     # Discounts reserved by the member, pending registration save

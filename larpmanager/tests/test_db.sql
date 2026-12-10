@@ -1685,7 +1685,7 @@ CREATE TABLE public.larpmanager_discount (
     "order" integer NOT NULL,
     min_age smallint,
     max_age smallint,
-    percent numeric(5,2),
+    percentage boolean NOT NULL,
     CONSTRAINT larpmanager_discount_max_age_check CHECK ((max_age >= 0)),
     CONSTRAINT larpmanager_discount_min_age_check CHECK ((min_age >= 0))
 );
