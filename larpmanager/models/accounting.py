@@ -22,7 +22,7 @@ from decimal import Decimal
 from typing import Any, ClassVar
 
 from django.core.exceptions import ValidationError
-from django.core.validators import MaxValueValidator, MinValueValidator
+from django.core.validators import MinValueValidator
 from django.db import models, transaction
 from django.db.models import Q
 from django.db.models.constraints import UniqueConstraint
@@ -588,6 +588,12 @@ class Discount(UuidMixin, OrderMixin, BaseModel):
         help_text=_("The discount value; it will be deducted from the total registration fee"),
     )
 
+    percentage = models.BooleanField(
+        default=False,
+        verbose_name=_("As percentage"),
+        help_text=_("If checked, the value is a percentage of the fee instead of an amount (age discounts only)"),
+    )
+
     max_redeem = models.IntegerField(
         help_text=_("The maximum number of uses (0 for unlimited uses)"),
     )
@@ -604,16 +610,6 @@ class Discount(UuidMixin, OrderMixin, BaseModel):
         blank=True,
         verbose_name=_("Maximum age"),
         help_text=_("Age discounts only: maximum age of the participant on the first day of the event"),
-    )
-
-    percent = models.DecimalField(
-        max_digits=5,
-        decimal_places=2,
-        null=True,
-        blank=True,
-        validators=[MinValueValidator(Decimal("0.00")), MaxValueValidator(Decimal("100.00"))],
-        verbose_name=_("Percentage"),
-        help_text=_("Age discounts only: percentage deducted, after the member discounts"),
     )
 
     cod = models.CharField(

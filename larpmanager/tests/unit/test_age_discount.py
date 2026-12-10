@@ -55,7 +55,8 @@ class TestAgeDiscount(BaseTestCase):
                 typ=DiscountType.AGE,
                 min_age=low,
                 max_age=high,
-                percent=Decimal(percent),
+                value=Decimal(percent),
+                percentage=True,
                 max_redeem=0,
                 event=self.event,
                 number=100 + number,
@@ -128,7 +129,7 @@ class TestAgeDiscount(BaseTestCase):
 
     def test_amount_age_discount(self) -> None:
         """An age discount can also be an amount, at most the fee."""
-        Discount.objects.filter(typ=DiscountType.AGE, min_age=7).update(percent=None, value=Decimal(30))
+        Discount.objects.filter(typ=DiscountType.AGE, min_age=7).update(percentage=False, value=Decimal(30))
         apply_age_discount(self._born(date(2017, 1, 1)), self.association.id)
         assert self._age_discounts() == [("Age 7-12", Decimal("30.00"))]
 
@@ -138,7 +139,7 @@ class TestAgeDiscount(BaseTestCase):
         data = {
             "name": "Kids",
             "value": "40",
-            "as_percentage": "on",
+            "percentage": "on",
             "max_redeem": 0,
             "cod": "kids",
             "typ": DiscountType.AGE,
@@ -149,12 +150,9 @@ class TestAgeDiscount(BaseTestCase):
         form = OrgaDiscountForm(data=data, context=context)
         assert form.is_valid(), form.errors
         discount = form.save()
-        assert (discount.percent, discount.value) == (Decimal(40), Decimal(0))
-
-        form = OrgaDiscountForm(instance=discount, context=context)
-        assert (form.initial["value"], form.initial["as_percentage"]) == (Decimal(40), True)
+        assert (discount.value, discount.percentage) == (Decimal(40), True)
 
         form = OrgaDiscountForm(data={**data, "typ": DiscountType.STANDARD}, context=context)
-        assert "as_percentage" in form.errors
+        assert "percentage" in form.errors
         form = OrgaDiscountForm(data={**data, "value": "120"}, context=context)
         assert "value" in form.errors
