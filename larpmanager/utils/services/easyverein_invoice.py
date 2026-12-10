@@ -43,7 +43,6 @@ from urllib.parse import urlparse
 
 import qrcode
 import requests
-from django.conf import settings
 from django.core.cache import cache
 from django.db import transaction
 from django.utils import timezone, translation
@@ -133,6 +132,8 @@ def get_invoice_state(registration: Registration) -> dict:
     except (TypeError, ValueError):
         state = {}
     state.setdefault("invoices", [])
+    state.setdefault("member_id", registration.member_id)
+    state.setdefault("booked", 0.0)
     return state
 
 
@@ -288,53 +289,9 @@ def _items_total(items: list[dict]) -> Decimal:
     return sum((_decimal(item["unitPrice"]) * item["quantity"] for item in items), Decimal(0))
 
 
-def _items_hash(items: list[dict]) -> str:
-    """Return a stable hash of invoice items."""
-    return hashlib.sha256(json.dumps(items, sort_keys=True).encode()).hexdigest()
-
-
 def _strip_keys(items: list[dict]) -> list[dict]:
     """Return the items as sent to EasyVerein, without their source key."""
     return [{name: value for name, value in item.items() if name != "key"} for item in items]
-
-
-def _items_fingerprint(items: list[dict], member_id: int) -> str:
-    """Return the fingerprint of an invoice: who is invoiced, for which items and amounts.
-
-    Only a change of these issues a new invoice; titles (translated) and accounting
-    settings (tax rate, billing account...) do not.
-    """
-    if not items:
-        return _items_hash([])
-    data = [{name: item.get(name) for name in ("key", "quantity", "unitPrice")} for item in items]
-    return _items_hash([*data, {"member": member_id}])
-
-
-def _matches_legacy_hash(registration: Registration, association_id: int, stored_hash: str | None) -> bool:
-    """Return whether an invoice issued before the fingerprint matches the registration.
-
-    Those invoices stored a hash including the titles, built in the language active
-    when they were issued: the default one for the background task.
-    """
-    if registration.deleted or registration.cancellation_date:
-        return False
-    account_number = str(get_association_config(association_id, "easyverein_billing_account") or "").strip()
-    for language in dict.fromkeys([settings.LANGUAGE_CODE, translation.get_language(), INVOICE_LANGUAGE]):
-        if not language:
-            continue
-        items = _strip_keys(build_invoice_items(registration, association_id, language))
-        if items and _items_hash([*items, {"billingAccount": account_number}]) == stored_hash:
-            return True
-    return False
-
-
-def _is_current(current: dict | None, fingerprint: str, registration: Registration, association_id: int) -> bool:
-    """Return whether a document issued before the ledger matches the expected items."""
-    if not current:
-        return False
-    if "fingerprint" in current:
-        return current["fingerprint"] == fingerprint
-    return _matches_legacy_hash(registration, association_id, current.get("hash"))
 
 
 def _item_amount(item: dict) -> Decimal:
@@ -369,51 +326,6 @@ def _differences(expected: dict[str, Decimal], issued: dict[str, Decimal]) -> di
     keys = dict.fromkeys([*expected, *issued])
     differences = {key: expected.get(key, Decimal(0)) - issued.get(key, Decimal(0)) for key in keys}
     return {key: difference for key, difference in differences.items() if difference}
-
-
-def _upgrade_documents(state: dict, registration: Registration, association_id: int, items: list[dict]) -> bool:
-    """Give the amounts by source key to the documents issued before the ledger; return whether any changed.
-
-    A document matching the registration gets its current items; any other counts
-    as a single amount, so it is corrected (or reissued) as a whole.
-    """
-    changed = False
-    fingerprint = _items_fingerprint(items, registration.member_id)
-    for document in _active_documents(state):
-        if "amounts" in document:
-            continue
-        if items and _is_current(document, fingerprint, registration, association_id):
-            document["items"] = [dict(item) for item in items]
-            document["amounts"] = {key: str(amount) for key, amount in _amounts_by_key(items).items()}
-        else:
-            document["items"] = _keyed_legacy_items(document, items)
-            document["amounts"] = {key: str(amount) for key, amount in _amounts_by_key(document["items"]).items()}
-        document.pop("fingerprint", None)
-        document.pop("hash", None)
-        changed = True
-    if "member_id" not in state:
-        state["member_id"] = registration.member_id
-        changed = True
-    if "booked" not in state:
-        state["booked"] = float(sum((_decimal(document.get("paid")) for document in state["invoices"]), Decimal(0)))
-        changed = True
-    return changed
-
-
-def _keyed_legacy_items(document: dict, items: list[dict]) -> list[dict]:
-    """Give source keys to the items of a document issued before the ledger.
-
-    Its items are matched by title to the items of the registration (both issued in
-    the invoice language); the others, or a document without items, keep their own key.
-    """
-    keys_by_title = {item["title"]: item["key"] for item in items}
-    stored = document.get("items") or [
-        {"title": document.get("number", ""), "quantity": 1, "unitPrice": float(_decimal(document.get("total")))}
-    ]
-    return [
-        {**item, "key": item.get("key") or keys_by_title.get(item.get("title")) or f"invoice:{document['id']}:{index}"}
-        for index, item in enumerate(stored)
-    ]
 
 
 def _item_template(key: str, items: list[dict], state: dict) -> dict:
@@ -644,11 +556,10 @@ def _exclude_from_booking(
         logger.warning("Cannot exclude the EasyVerein invoices %s from booking", invoice_ids)
 
 
-def _expected_items(registration: Registration, association_id: int) -> tuple[list[dict], str]:
-    """Return the items the invoice of a registration should have, and their fingerprint."""
+def _expected_items(registration: Registration, association_id: int) -> list[dict]:
+    """Return the items the invoices of a registration should have, none if it is cancelled."""
     active = not registration.deleted and not registration.cancellation_date
-    items = build_invoice_items(registration, association_id) if active else []
-    return items, _items_fingerprint(items, registration.member_id)
+    return build_invoice_items(registration, association_id) if active else []
 
 
 @background_auto(queue="easyverein", skip_duplicates=True)
@@ -671,20 +582,19 @@ def sync_registration_invoice(registration_id: int) -> None:
         return
 
     state = get_invoice_state(registration)
-    items, _fingerprint = _expected_items(registration, association_id)
-    upgraded = _upgrade_documents(state, registration, association_id, items)
+    items = _expected_items(registration, association_id)
+    reconciled = False
     if state["invoices"]:
         # Follow first what was deleted or undone in EasyVerein
         try:
-            upgraded = _reconcile_documents(EasyvereinClient(association_id), state) or upgraded
+            reconciled = _reconcile_documents(EasyvereinClient(association_id), state)
         except EasyvereinError:
             logger.exception("EasyVerein invoice sync failed for registration %s", registration_id)
             return
-        upgraded = _upgrade_documents(state, registration, association_id, items) or upgraded
     differences = _differences(_amounts_by_key(items), _issued_amounts(state))
     member_changed = state["member_id"] != registration.member_id
     if not differences and not member_changed:
-        if upgraded:
+        if reconciled:
             _save_invoice_state(registration, state)
         return
     if not _active_documents(state) and _items_total(items) <= 0:
@@ -883,8 +793,6 @@ def _sync_registration_payments(client: EasyvereinClient, registration: Registra
     if not state["invoices"]:
         return False
     state.setdefault("association_id", association_id)
-    if "booked" not in state:
-        state["booked"] = float(sum((_decimal(document.get("paid")) for document in state["invoices"]), Decimal(0)))
     try:
         reconciled = _reconcile_documents(client, state)
         booked, _booking_ids = _group_bookings(client, state)
@@ -987,8 +895,7 @@ def get_invoice_display(registration: Registration) -> dict | None:
     if not is_easyverein_invoicing(association_id):
         return None
     state = get_invoice_state(registration)
-    items, _fingerprint = _expected_items(registration, association_id)
-    _upgrade_documents(state, registration, association_id, items)
+    items = _expected_items(registration, association_id)
     active = _active_documents(state)
     pending = (
         not active
