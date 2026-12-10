@@ -1683,8 +1683,8 @@ CREATE TABLE public.larpmanager_discount (
     event_id integer,
     uuid character varying(12) NOT NULL,
     "order" integer NOT NULL,
-    min_age smallint,
     max_age smallint,
+    min_age smallint,
     percentage boolean NOT NULL,
     CONSTRAINT larpmanager_discount_max_age_check CHECK ((max_age >= 0)),
     CONSTRAINT larpmanager_discount_min_age_check CHECK ((min_age >= 0))
@@ -5252,20 +5252,21 @@ INSERT INTO public.django_migrations VALUES (255, 'larpmanager', '0203_abilityex
 INSERT INTO public.django_migrations VALUES (256, 'larpmanager', '0204_larpmanagereventreport', '2025-01-01 00:00:00.000000+01');
 INSERT INTO public.django_migrations VALUES (257, 'larpmanager', '0205_remove_accounting_hide', '2025-01-01 00:00:00.000000+01');
 INSERT INTO public.django_migrations VALUES (258, 'larpmanager', '0206_handout_template_config', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (259, 'otp_static', '0001_initial', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (260, 'otp_static', '0002_throttling', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (261, 'otp_static', '0003_add_timestamps', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (262, 'otp_totp', '0001_initial', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (263, 'otp_totp', '0002_auto_20190420_0723', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (264, 'otp_totp', '0003_add_timestamps', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (265, 'sessions', '0001_initial', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (266, 'socialaccount', '0001_initial', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (267, 'socialaccount', '0002_token_max_lengths', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (268, 'socialaccount', '0003_extra_data_default_dict', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (269, 'socialaccount', '0004_app_provider_id_settings', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (270, 'socialaccount', '0005_socialtoken_nullable_app', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (271, 'socialaccount', '0006_alter_socialaccount_extra_data', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (272, 'larpmanager', '0207_registrationsection_applicable_and_more', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (259, 'larpmanager', '0207_registrationsection_applicable_and_more', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (260, 'larpmanager', '0208_discount_easyverein_types', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (261, 'otp_static', '0001_initial', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (262, 'otp_static', '0002_throttling', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (263, 'otp_static', '0003_add_timestamps', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (264, 'otp_totp', '0001_initial', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (265, 'otp_totp', '0002_auto_20190420_0723', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (266, 'otp_totp', '0003_add_timestamps', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (267, 'sessions', '0001_initial', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (268, 'socialaccount', '0001_initial', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (269, 'socialaccount', '0002_token_max_lengths', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (270, 'socialaccount', '0003_extra_data_default_dict', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (271, 'socialaccount', '0004_app_provider_id_settings', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (272, 'socialaccount', '0005_socialtoken_nullable_app', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (273, 'socialaccount', '0006_alter_socialaccount_extra_data', '2025-01-01 00:00:00.000000+01');
 
 INSERT INTO public.larpmanager_association VALUES (1, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Test Orga', 'def', '2025-01-01 00:00:00.000000+01', 'association/d3f86006e94d41849dfd79d1172b9074.jpg', '', '', 'test@test.it', 'e', '', '', '', '', NULL, NULL, NULL, 'f', '', false, false, '\x5049644e665a4348497a436f4934724659396a76514c744f7254724c31564232717746464351364c566e343d', '', 1, false, 'u1', NULL, 'Europe/Rome');
 
@@ -5570,6 +5571,7 @@ INSERT INTO public.larpmanager_feature VALUES (124, NULL, false, '2025-01-01 00:
 INSERT INTO public.larpmanager_feature VALUES (125, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Experience Calls', 'Pseudo-feature activated by exp_calls configuration', 'exp_calls', 0, false, '', true, 3, '', '', true);
 INSERT INTO public.larpmanager_feature VALUES (126, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Experience Exclusive groups', 'Pseudo-feature activated by exp_exclusives configuration', 'exp_exclusives', 0, false, '', true, 3, '', '', true);
 INSERT INTO public.larpmanager_feature VALUES (127, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Exe Membership', '', 'exe_membership', 9999, true, '', true, 7, NULL, NULL, false);
+INSERT INTO public.larpmanager_feature VALUES (128, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'EasyVerein', 'Integration with EasyVerein for members, discounts, invoices and calendar', 'easyverein', 91, true, '', false, 3, 'config/easyverein', 'Now you can configure the connection to EasyVerein', false);
 
 INSERT INTO public.larpmanager_feature_dependencies VALUES (1, 1, 75);
 INSERT INTO public.larpmanager_feature_dependencies VALUES (2, 9, 75);
@@ -6641,7 +6643,7 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (11, NULL, false, '202
 <h2>Sections</h2>
 <p>To organize the questions of a form in sections, first activate the <a href="/redirect/event/manage/features/reg_que_sections/on/" target="_blank" rel="noopener"><strong>Sections</strong></a> feature. Each form has its own sections: registration and, when they are active, signup request, matchmaker and debrief.</p>
 <p>In <a href="/redirect/event/manage/sections/" target="_blank" rel="noopener"><strong>Event &gt; Sections</strong></a>, you can create the sections of the registration form. For another form, select it next to "Configure form", or click <strong>Sections</strong> in the form page of that form:</p>
-<p><img src="/static/tutorials/110_registration-form_08.webp" alt="New section" width="1260" height="434"></p>
+<p><img src="/static/tutorials/110_registration-form_08b.webp" alt="New section" width="1260" height="373"></p>
 <p>Then, in the edit form of each question, choose its section in the <strong>Section</strong> field: only the sections of the question''s own form are offered.</p>
 <p>In the forms filled in by the participants, the sections are shown as collapsible parts (by clicking on the header, the section questions are shown or hidden).</p>
 <p><img src="/static/tutorials/110_registration-form_10.webp" alt="Registration form section" width="947" height="616"></p>
@@ -6667,7 +6669,8 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (11, NULL, false, '202
 <p><img src="/static/tutorials/110_registration-form_12.webp" alt="Signup request" width="992" height="399"></p>
 <p>A new page is available, <a href="/redirect/event/manage/registrations/requests/" target="_blank" rel="noopener"><strong>Event &gt; Requests</strong></a>. Here organizers can review the requests; if one is approved, then that participant is allowed to proceed with the normal registration form.</p>
 <p><img src="/static/tutorials/110_registration-form_13.webp" alt="Signup requests to review" width="992" height="250"></p>
-<p>One event can handle the requests of others. In <a href="/redirect/event/manage/config/registrations/" target="_blank" rel="noopener"><strong>Event &gt; Configuration &gt; Registrations</strong></a> of each of the others, set <strong>Signup requests handled by</strong> to that event: participants then send their request there. Every event needs the <strong>Approval process</strong> on. When approving a request, the organizers of the chosen event select one or more events, and the participant gets one email with a link to each. To add a participant to one more event later, open its <a href="/redirect/event/manage/registrations/" target="_blank" rel="noopener"><strong>Event &gt; Registrations</strong></a> and click "New".</p>
+<p>To add your own text at the bottom of the emails sent when a request is received, approved or declined, create a text of type "Registration approval request", "Registration request approved email" or "Registration request declined email" in <a href="/redirect/event/manage/texts/" target="_blank" rel="noopener"><strong>Event &gt; Texts</strong></a>.</p>
+<p>One event can handle the requests of others. In <a href="/redirect/event/manage/config/registrations/" target="_blank" rel="noopener"><strong>Event &gt; Configuration &gt; Registrations</strong></a> of each of the others, set <strong>Signup requests handled by</strong> to that event: participants then send their request there. Every event needs the <strong>Approval process</strong> on. When approving a request, the organizers of the chosen event select one or more events, and the participant gets one email with a link to each. The request emails always use the texts of the event handling the requests. To add a participant to one more event later, open its <a href="/redirect/event/manage/registrations/" target="_blank" rel="noopener"><strong>Event &gt; Registrations</strong></a> and click "New".</p>
 <hr>
 <p><em>Related tutorials: <a href="/tutorials/registrations/" target="_blank" rel="noopener"><em><strong>Registrations</strong></em></a>, <a href="/tutorials/manage-ticket/" target="_blank" rel="noopener"><em><strong>Registration Ticket</strong></em></a>, <a href="/tutorials/matchmaker/" target="_blank" rel="noopener"><em><strong>Matchmaker</strong></em></a>, <a href="/tutorials/debrief/" target="_blank" rel="noopener"><em><strong>Debrief</strong></em></a></em></p>', 110);
 INSERT INTO public.larpmanager_larpmanagertutorial VALUES (12, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Registration Accounting', 'registration-accounting', '<p>This tutorial covers the optional financial add-ons for the registration system: pay-what-you-want contributions, fixed installment plans, tokens, credits, and discount codes. Each is an independent feature you can activate selectively.</p>
@@ -8562,7 +8565,7 @@ SELECT pg_catalog.setval('public.larpmanager_faction_id_seq', 1, false);
 
 SELECT pg_catalog.setval('public.larpmanager_feature_dependencies_id_seq', 17, true);
 
-SELECT pg_catalog.setval('public.larpmanager_feature_id_seq', 127, true);
+SELECT pg_catalog.setval('public.larpmanager_feature_id_seq', 128, true);
 
 SELECT pg_catalog.setval('public.larpmanager_featuremodule_id_seq', 10, true);
 
@@ -13112,4 +13115,4 @@ ALTER TABLE ONLY public.socialaccount_socialaccount
     ADD CONSTRAINT socialaccount_socialaccount_user_id_8146e70c_fk_auth_user_id FOREIGN KEY (user_id) REFERENCES public.auth_user(id) DEFERRABLE INITIALLY DEFERRED;
 
 
--- LARPMANAGER_SCHEMA_VERSION: 0207_registrationsection_applicable_and_more
+-- LARPMANAGER_SCHEMA_VERSION: 0208_discount_easyverein_types
