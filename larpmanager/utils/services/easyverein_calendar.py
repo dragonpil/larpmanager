@@ -117,6 +117,9 @@ def sync_run_calendar(run_id: int) -> None:
             # A cancelled EasyVerein event cannot be changed anymore
             remote = client.get(f"event/{link.easyverein_id}", {"query": "{id,canceled}"}) or {}
             if not remote.get("canceled"):
+                # EasyVerein refuses "canceled": false on an existing event, even one never cancelled
+                if not payload["canceled"]:
+                    del payload["canceled"]
                 client.patch(f"event/{link.easyverein_id}", payload)
             elif not payload["canceled"]:
                 # The session is active again: publish it as a new event
