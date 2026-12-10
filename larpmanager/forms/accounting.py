@@ -544,7 +544,7 @@ class OrgaDiscountForm(BaseModelForm):
     class Meta:
         model = Discount
         fields = "__all__"
-        exclude = ("number", "percent")
+        exclude = ("number",)
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         """Initialize form with dynamically generated run selection field.
@@ -590,29 +590,12 @@ class OrgaDiscountForm(BaseModelForm):
         )
         self.fields["typ"].help_text = f"{self.fields['typ'].help_text}. {age_help}"
 
-        # The value is an amount, or for age discounts a percentage (stored apart)
-        fields = {}
-        for name, field in self.fields.items():
-            fields[name] = field
-            if name == "value":
-                fields["as_percentage"] = forms.BooleanField(
-                    required=False,
-                    label=_("As percentage"),
-                    help_text=_(
-                        "If checked, the value is a percentage of the fee instead of an amount (age discounts only)"
-                    ),
-                )
-        self.fields = fields
-        if self.instance and self.instance.pk and self.instance.percent:
-            self.initial["value"] = self.instance.percent
-            self.initial["as_percentage"] = True
-
     def clean(self) -> dict:
         """Check the percentage, allowed for age discounts only, and that the age range is consistent."""
         cleaned_data = super().clean()
-        if cleaned_data.get("as_percentage"):
+        if cleaned_data.get("percentage"):
             if cleaned_data.get("typ") != DiscountType.AGE:
-                self.add_error("as_percentage", _("A percentage is available for age discounts only"))
+                self.add_error("percentage", _("A percentage is available for age discounts only"))
             elif (cleaned_data.get("value") or 0) > 100:  # noqa: PLR2004
                 self.add_error("value", _("The percentage cannot exceed 100"))
         if cleaned_data.get("typ") == DiscountType.AGE:
@@ -620,15 +603,6 @@ class OrgaDiscountForm(BaseModelForm):
             if min_age is not None and max_age is not None and min_age > max_age:
                 self.add_error("max_age", _("The maximum age must not be lower than the minimum age"))
         return cleaned_data
-
-    def save(self, commit: bool = True) -> Discount:  # noqa: FBT001, FBT002
-        """Store the value of a percentage discount as its percentage, with no amount."""
-        if self.cleaned_data.get("as_percentage"):
-            self.instance.percent = self.cleaned_data.get("value")
-            self.instance.value = 0
-        else:
-            self.instance.percent = None
-        return super().save(commit=commit)
 
 
 class InvoiceSubmitForm(BaseForm):

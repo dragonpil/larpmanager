@@ -10686,10 +10686,6 @@ msgstr ""
 "<b>%(type)s</b>: piilotettu ryhmittymä, joka näkyy vain sille määritellyille"
 " hahmoille"
 
-msgid "Age discounts only: percentage deducted, after the member discounts"
-msgstr ""
-"Vain ikäalennukset: prosenttiosuus vähennetään jäsenalennusten jälkeen"
-
 msgid "Assign all remaining available stock of this item to an event area."
 msgstr ""
 "Osoita kaikki tämän tuotteen jäljellä oleva saatavilla oleva varasto "

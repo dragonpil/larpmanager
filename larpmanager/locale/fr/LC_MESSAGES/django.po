@@ -10859,11 +10859,6 @@ msgstr ""
 "<b>%(type)s</b> : faction cachée, visible uniquement par les personnages qui"
 " y sont affectés"
 
-msgid "Age discounts only: percentage deducted, after the member discounts"
-msgstr ""
-"Réductions liées à l'âge uniquement : pourcentage déduit après les "
-"réductions réservées aux membres"
-
 msgid "Assign all remaining available stock of this item to an event area."
 msgstr ""
 "Attribue tout le stock disponible restant de cet article à une zone de "

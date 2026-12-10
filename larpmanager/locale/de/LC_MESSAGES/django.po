@@ -10870,11 +10870,6 @@ msgstr ""
 "<b>%(type)s</b>: versteckte Fraktion, die nur für zugewiesene Charaktere "
 "sichtbar ist"
 
-msgid "Age discounts only: percentage deducted, after the member discounts"
-msgstr ""
-"Nur Altersrabatte: Der prozentuale Rabatt wird erst nach Abzug der "
-"Mitgliederrabatte gewährt"
-
 msgid "Assign all remaining available stock of this item to an event area."
 msgstr ""
 "Weise den gesamten verbleibenden verfügbaren Bestand dieses Artikels einem "

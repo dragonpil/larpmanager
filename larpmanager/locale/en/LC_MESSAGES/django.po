@@ -236,14 +236,6 @@ msgid ""
 "participants without birth date get none"
 msgstr ""
 
-msgid "As percentage"
-msgstr ""
-
-msgid ""
-"If checked, the value is a percentage of the fee instead of an amount (age "
-"discounts only)"
-msgstr ""
-
 msgid "A percentage is available for age discounts only"
 msgstr ""
 
@@ -4354,6 +4346,14 @@ msgstr ""
 msgid "The discount value; it will be deducted from the total registration fee"
 msgstr ""
 
+msgid "As percentage"
+msgstr ""
+
+msgid ""
+"If checked, the value is a percentage of the fee instead of an amount (age "
+"discounts only)"
+msgstr ""
+
 msgid "The maximum number of uses (0 for unlimited uses)"
 msgstr ""
 
@@ -4371,9 +4371,6 @@ msgstr ""
 msgid ""
 "Age discounts only: maximum age of the participant on the first day of the "
 "event"
-msgstr ""
-
-msgid "Age discounts only: percentage deducted, after the member discounts"
 msgstr ""
 
 msgid "Code"
