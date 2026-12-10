@@ -93,11 +93,7 @@ from larpmanager.utils.edit.autosave import (
 )
 from larpmanager.utils.edit.backend import user_edit
 from larpmanager.utils.larpmanager.tasks import my_send_mail
-from larpmanager.utils.registrations.age_discount import (
-    AUTOMATIC_DISCOUNT_TYPES,
-    MEMBER_DISCOUNT_TYPES,
-    matching_age_discount,
-)
+from larpmanager.utils.registrations.age_discount import AUTOMATIC_DISCOUNT_TYPES, matching_age_discount
 from larpmanager.utils.registrations.casting_status import casting_preferences_pending
 from larpmanager.utils.registrations.context import (
     _register_prepare,
@@ -831,15 +827,6 @@ def discount(request: HttpRequest, event_slug: str) -> JsonResponse:
     )
 
 
-def _discount_kind(discount: Discount) -> str:
-    """Return how the registration summary deducts a discount: member, age (percentage) or code."""
-    if discount.typ == DiscountType.AGE:
-        return "age" if discount.percentage else "code"
-    if discount.typ in MEMBER_DISCOUNT_TYPES:
-        return "member"
-    return "code"
-
-
 @login_required
 def discount_list(request: HttpRequest, event_slug: str) -> JsonResponse:
     """Get list of valid discount items for the current user and event run.
@@ -860,8 +847,8 @@ def discount_list(request: HttpRequest, event_slug: str) -> JsonResponse:
     member = context["member"]
     run = context["run"]
 
-    # Discounts confirmed on the member active registrations for this run; the age discount is
-    # given as percentage, computed by the summary on the chosen ticket (and options)
+    # Discounts confirmed on the member active registrations for this run; a percentage age discount
+    # is given as percentage, computed by the summary on the chosen ticket (and options) after the others
     age_options = bool(get_event_config(context["event"].id, "discount_age_options", context=context))
     lst = []
     for item in AccountingItemDiscount.objects.filter(
@@ -870,9 +857,9 @@ def discount_list(request: HttpRequest, event_slug: str) -> JsonResponse:
         registration__cancellation_date__isnull=True,
         registration__deleted__isnull=True,
     ).select_related("disc"):
-        entry = {"name": item.disc.name, "value": item.value, "expires": "", "kind": _discount_kind(item.disc)}
+        entry = {"name": item.disc.name, "value": item.value, "expires": ""}
         if item.disc.typ == DiscountType.AGE and item.disc.percentage:
-            entry.update({"percent": item.disc.value, "options": age_options})
+            entry.update({"kind": "percentage", "percent": item.disc.value, "options": age_options})
         lst.append(entry)
 
     # EasyVerein member discounts, applied when the new registration is saved
@@ -883,7 +870,7 @@ def discount_list(request: HttpRequest, event_slug: str) -> JsonResponse:
         ).exists()
     ):
         lst.extend(
-            {"name": disc.name, "value": disc.value, "expires": "", "kind": "member"}
+            {"name": disc.name, "value": disc.value, "expires": ""}
             for disc in upcoming_easyverein_discounts(member.id, run.id, context["association_id"])
         )
 
@@ -893,16 +880,16 @@ def discount_list(request: HttpRequest, event_slug: str) -> JsonResponse:
         registration__run=run, registration__member=member, disc__typ=DiscountType.AGE
     ).exists()
     if age_discount and not already_applied:
-        entry = {"name": age_discount.name, "value": age_discount.value, "expires": "", "kind": "code"}
+        entry = {"name": age_discount.name, "value": age_discount.value, "expires": ""}
         if age_discount.percentage:
-            entry.update({"value": 0, "kind": "age", "percent": age_discount.value, "options": age_options})
+            entry.update({"value": 0, "kind": "percentage", "percent": age_discount.value, "options": age_options})
         lst.append(entry)
 
     # Discounts reserved by the member, pending registration save
     reservations = get_member_reservations(run.id, list(run.discounts.values_list("id", flat=True)), member.id)
     for disc in Discount.objects.filter(id__in=reservations):
         expires = timezone.localtime(datetime.fromtimestamp(reservations[disc.id], tz=UTC))
-        lst.append({"name": disc.name, "value": disc.value, "expires": expires.strftime("%H:%M"), "kind": "code"})
+        lst.append({"name": disc.name, "value": disc.value, "expires": expires.strftime("%H:%M")})
 
     return JsonResponse({"lst": lst})
 

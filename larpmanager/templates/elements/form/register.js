@@ -186,29 +186,20 @@ $(document).ready(function(){
            sum += parseInt($(this).val()) || 0;
         });
 
-        // Member discounts first, then the age discount (a percentage of what is left), then the others
-        var member_discounts = 0;
-        var other_discounts = 0;
-        var age_discount = $('.discount_ac[data-kind="age"]').first();
+        // Discounts given as amount first, then the percentage discounts on what is left
+        var amount_discounts = 0;
         $('.discount_ac').each(function(index, value) {
-           var kind = $(this).data('kind');
-           if (kind === 'age') return;
-           var amount = parseFloat($(this).html()) || 0;
-           if (kind === 'member') {
-               member_discounts += amount;
-           } else {
-               other_discounts += amount;
-           }
+           if ($(this).data('kind') === 'percentage') return;
+           amount_discounts += parseFloat($(this).html()) || 0;
         });
-        sum -= member_discounts;
-        if (age_discount.length) {
-           var age_base = ticket_part + (String(age_discount.data('options')) === 'true' ? options_part : 0);
-           age_base = Math.max(0, age_base - member_discounts);
-           var age_amount = Math.round(age_base * (parseFloat(age_discount.data('percent')) || 0)) / 100;
-           age_discount.text(age_amount.toFixed(2));
-           sum -= age_amount;
-        }
-        sum -= other_discounts;
+        sum -= amount_discounts;
+        $('.discount_ac[data-kind="percentage"]').each(function(index, value) {
+           var base = ticket_part + (String($(this).data('options')) === 'true' ? options_part : 0);
+           base = Math.max(0, base - amount_discounts);
+           var amount = Math.round(base * (parseFloat($(this).data('percent')) || 0)) / 100;
+           $(this).text(amount.toFixed(2));
+           sum -= amount;
+        });
         sum = Math.round(sum * 100) / 100;
 
         var selected_ticket = $('#id_ticket').val() || $('input[name="ticket"]:checked').val();
@@ -361,7 +352,7 @@ function show_discount_list(rep=true) {
                 var el = data.lst[i];
 
                 var percent = el.percent ? ' (' + parseFloat(el.percent) + '%)' : '';
-                $('#discount_tbl tr:last').after('<tr><td>{0}{3}</td><td><span class="discount_ac" data-kind="{4}" data-percent="{5}" data-options="{6}">{1}</span>{{ currency_symbol }}</td><td>{2}</td></tr>'.format(el.name, el.value, el.expires, percent, el.kind || 'code', el.percent || 0, el.options ? 'true' : 'false'));
+                $('#discount_tbl tr:last').after('<tr><td>{0}{3}</td><td><span class="discount_ac" data-kind="{4}" data-percent="{5}" data-options="{6}">{1}</span>{{ currency_symbol }}</td><td>{2}</td></tr>'.format(el.name, el.value, el.expires, percent, el.kind || 'amount', el.percent || 0, el.options ? 'true' : 'false'));
             }
 
             if (data.lst.length == 0) { vel.hide(200); return; }
