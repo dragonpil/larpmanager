@@ -37,7 +37,7 @@ from larpmanager.utils.registrations.age_discount import age_on, apply_age_disco
 
 
 class TestAgeDiscount(BaseTestCase):
-    """The age discount deducts a percentage of the ticket (and options), after the member discounts."""
+    """The age discount deducts a percentage of the ticket (and options), after the amount discounts."""
 
     def setUp(self) -> None:
         """Create a run on 1 May 2027, a ticket of 100 and age discounts 0-6 100%, 7-12 50%, 13-16 25%."""
@@ -107,6 +107,26 @@ class TestAgeDiscount(BaseTestCase):
         )
         apply_age_discount(self._born(date(2017, 1, 1)), self.association.id)
         assert self._age_discounts() == [("Age 7-12", Decimal("45.00"))]
+
+    def test_after_code_discounts(self) -> None:
+        """A percentage applies to what is left after member and code discounts together."""
+        for number, (name, typ) in enumerate(
+            [("Members", DiscountType.EASYVEREIN_MEMBER), ("Code", DiscountType.STANDARD)]
+        ):
+            discount = Discount.objects.create(
+                name=name,
+                typ=typ,
+                value=Decimal(10),
+                max_redeem=0,
+                cod=name.lower(),
+                event=self.event,
+                number=97 + number,
+            )
+            AccountingItemDiscount.objects.create(
+                registration=self.registration, disc=discount, value=Decimal(10), association=self.association
+            )
+        apply_age_discount(self._born(date(2017, 1, 1)), self.association.id)
+        assert self._age_discounts() == [("Age 7-12", Decimal("40.00"))]
 
     def test_options_when_configured(self) -> None:
         """The paid options count only if the event is so configured."""
