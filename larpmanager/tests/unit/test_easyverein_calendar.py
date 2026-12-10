@@ -66,7 +66,7 @@ class TestEasyvereinCalendar(BaseTestCase):
         Run.objects.filter(pk=self.run.pk).update(**fields)
 
     def test_create_then_update(self) -> None:
-        """A visible session is created once, then updated."""
+        """A visible session is created once, then updated (sending canceled only to cancel)."""
         sync_run_calendar(self.run.id)
         path, payload = self.mocks["post"].call_args.args[1:]
         assert path == "event"
@@ -76,6 +76,13 @@ class TestEasyvereinCalendar(BaseTestCase):
         assert not payload["canceled"]
         assert payload["description"].endswith(f"/{self.run.get_slug()}/")
         assert EasyvereinLink.objects.get(kind=LINK_RUN, object_id=self.run.id).easyverein_id == "700"
+
+        self._set(end=date(2027, 5, 4))
+        sync_run_calendar(self.run.id)
+        path, payload = self.mocks["patch"].call_args.args[1:]
+        assert path == "event/700"
+        assert payload["end"] == "2027-05-04T23:59:59"
+        assert "canceled" not in payload
 
         self._set(development=DevelopStatus.CANC)
         sync_run_calendar(self.run.id)
