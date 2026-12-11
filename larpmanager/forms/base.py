@@ -26,7 +26,6 @@ from functools import cached_property
 from typing import TYPE_CHECKING, Any
 
 from django import forms
-from django.conf import settings as conf_settings
 from django.core.exceptions import FieldDoesNotExist, ObjectDoesNotExist, ValidationError
 from django.core.files.base import ContentFile
 from django.core.files.storage import default_storage
@@ -74,6 +73,7 @@ from larpmanager.models.utils import (
 )
 from larpmanager.models.writing import Faction, get_event_class_parent, get_event_elements
 from larpmanager.utils.core.validators import upload_file_validator
+from larpmanager.utils.io.media import organization_path
 from larpmanager.utils.registrations.questions import sanitize_ranking
 
 if TYPE_CHECKING:
@@ -1812,7 +1812,9 @@ class BaseRegistrationForm(BaseModelFormRun):
             return
 
         # New upload: store the file and keep its path in the answer text
-        path = default_storage.save(upload_storage_name("writing_answer", value.name), value)
+        path = default_storage.save(
+            organization_path(upload_storage_name("writing_answer", value.name), instance), value
+        )
 
         if question_id in self.answers:
             self.answers[question_id].text = path
@@ -1992,7 +1994,7 @@ class BaseModelCssForm(BaseModelForm):
         if instance.font:
             css += f"""@font-face {{
                 font-family: '{instance.slug}';
-                src: url('{conf_settings.MEDIA_URL}/{instance.font}');
+                src: url('{instance.font.url}');
                 font-display: swap;
            }}"""
             css += f"""h1, h2 {{
