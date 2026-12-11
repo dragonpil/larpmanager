@@ -17959,3 +17959,7 @@ msgstr "(Facoltativo) Nome di un campo del personaggio di tipo quantità: l'impo
 
 msgid "Optional - For quantity questions, price of each unit (0 = no extra cost)"
 msgstr "Facoltativo - Per le domande di quantità, prezzo di ogni unità (0 = nessun costo aggiuntivo)"
+
+#: larpmanager/views/user/accounting.py
+msgid "To receive the invoice, please fill in your personal profile."
+msgstr "Per ricevere la fattura, compila il tuo profilo personale."
