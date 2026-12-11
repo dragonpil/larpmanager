@@ -20,6 +20,7 @@
 
 """Tests for the uploaded media stored on S3 (LM_S3_BUCKET)."""
 
+import io
 import tempfile
 from io import StringIO
 from pathlib import Path
@@ -156,6 +157,34 @@ class TestMediaView(BaseTestCase):
         self.assertEqual(response["Location"], "https://bucket.s3.amazonaws.com/org/a.jpg?sig=1")
         self.assertIn("max-age=300", response["Cache-Control"])
         storage.presigned_url.assert_called_once_with("org/a.jpg")
+
+    def test_stylesheet_served_from_own_origin(self) -> None:
+        """Stylesheets on S3 are streamed by the site, the CSP allows them only from 'self'."""
+        storage = mock.Mock()
+        storage.exists.return_value = True
+        storage.open.return_value = io.BytesIO(b"body{}")
+        with (
+            tempfile.TemporaryDirectory() as root,
+            override_settings(MEDIA_ROOT=root),
+            mock.patch("larpmanager.views.media.default_storage", storage),
+        ):
+            response = media_file(self.request, "org/css/org_abc.css")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response["Content-Type"], "text/css")
+        self.assertEqual(b"".join(response.streaming_content), b"body{}")
+        storage.presigned_url.assert_not_called()
+
+    def test_missing_stylesheet_is_404(self) -> None:
+        """A stylesheet missing in the bucket is not found instead of redirected."""
+        storage = mock.Mock()
+        storage.exists.return_value = False
+        with (
+            tempfile.TemporaryDirectory() as root,
+            override_settings(MEDIA_ROOT=root),
+            mock.patch("larpmanager.views.media.default_storage", storage),
+            self.assertRaises(Http404),
+        ):
+            media_file(self.request, "org/fonts/a.woff2")
 
     def test_missing_without_s3_is_404(self) -> None:
         """Without S3 a missing file is not found."""
