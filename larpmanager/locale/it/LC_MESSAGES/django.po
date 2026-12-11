@@ -18005,3 +18005,9 @@ msgstr "lunghezza del testo"
 
 msgid "unidirectional relationships"
 msgstr "relazioni unidirezionali"
+
+msgid "Open in new tab"
+msgstr "Apri in una nuova scheda"
+
+msgid "If checked, the link opens in a new browser tab"
+msgstr "Se selezionato, il link si apre in una nuova scheda del browser"
