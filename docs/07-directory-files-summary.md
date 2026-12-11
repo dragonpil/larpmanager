@@ -157,7 +157,7 @@ Django management commands for administrative operations and automation. Key com
 
 **dump_test.py**: Export test database fixtures to SQL file. Normalizes dynamic values (dates, passwords, media tokens) so repeated dumps are identical; `--check` dumps twice and fails if the dumps differ.
 
-**media_to_s3.py**: Copies the uploaded media files from MEDIA_ROOT to the S3 bucket (`LM_S3_BUCKET`), below the slug of their organization (`_shared/` for files of no organization), updates the file fields, config file values, file answers and skin CSS references, then generates the missing thumbnails. Idempotent, `--dry-run` lists the copies; local files are kept.
+**media_to_s3.py**: Copies the uploaded media files from MEDIA_ROOT to the S3 bucket (`LM_S3_BUCKET`), below the slug of their organization (`_shared/` for files of no organization), updates the file fields, config file values and file answers, then generates the missing thumbnails. Idempotent, `--dry-run` lists the copies; local files are kept. Generated skin CSS always stays in the local media root.
 
 **export_features.py**: Export feature flags and permissions to JSON fixtures.
 

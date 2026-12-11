@@ -35,12 +35,16 @@ from typing import TYPE_CHECKING, Any
 from django.apps import apps
 from django.conf import settings as conf_settings
 from django.core.files import File
-from django.core.files.storage import default_storage
+from django.core.files.storage import FileSystemStorage, default_storage
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
 SHARED_PREFIX = "_shared"
+
+# Generated skin stylesheets always stay in the local media root (also with S3 storage):
+# they are small, rewritten on every appearance change and served from the site's own origin.
+skin_css_storage = FileSystemStorage()
 
 # Local copies of S3 files needed by code working on paths (PDF generation)
 S3_CACHE_DIR = ".s3cache"
