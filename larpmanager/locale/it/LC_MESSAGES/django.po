@@ -17946,3 +17946,7 @@ msgstr "Quantità massima"
 
 msgid "Highest number that can be entered (0 = no limit)"
 msgstr "Numero massimo che può essere inserito (0 = nessun limite)"
+
+msgctxt "payment status"
+msgid "Checked"
+msgstr "Selezionato"

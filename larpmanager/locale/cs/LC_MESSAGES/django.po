@@ -17357,3 +17357,7 @@ msgstr ""
 "fobií), spouštěcích témat ('čar a závojů', nemůžeme slíbit, že na ně během "
 "akce nenarazíš, ale zajistíme, aby nebyly součástí tvých hlavních Questů). "
 "Pokud nemáš věci k nahlášení, nech prázdné!"
+
+msgctxt "payment status"
+msgid "Checked"
+msgstr "Zaškrtnuto"

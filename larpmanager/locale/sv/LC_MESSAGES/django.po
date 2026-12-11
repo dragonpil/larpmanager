@@ -17600,3 +17600,7 @@ msgstr ""
 "inte kommer att stöta på dem under evenemanget, men vi kommer att se till "
 "att de inte är en del av dina huvudsakliga Quest). Lämna tomt om du inte har"
 " något att rapportera!"
+
+msgctxt "payment status"
+msgid "Checked"
+msgstr "Markerat"

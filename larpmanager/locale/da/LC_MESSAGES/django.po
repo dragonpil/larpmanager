@@ -17524,3 +17524,7 @@ msgstr ""
 "forskellige fobier), trigger-emner ('lines and veils', vi kan ikke love, at "
 "du ikke møder dem under eventet, men vi sørger for, at de ikke er en del af "
 "dine hovedquests). Lad feltet stå tomt, hvis du ikke har noget at oplyse!"
+
+msgctxt "payment status"
+msgid "Checked"
+msgstr "Kontrolleret"

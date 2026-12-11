@@ -17710,3 +17710,7 @@ msgstr ""
 "wyzwalających ('linie i zasłony', nie możemy obiecać, że nie natkniesz się "
 "na nie podczas wydarzenia, ale upewnimy się, że nie są one częścią twoich "
 "głównych Questów). Pozostaw puste, jeśli nie masz nic do zgłoszenia!"
+
+msgctxt "payment status"
+msgid "Checked"
+msgstr "Zaznaczone"

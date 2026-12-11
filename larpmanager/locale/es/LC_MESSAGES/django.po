@@ -17893,3 +17893,7 @@ msgstr ""
 "vayas a encontrar en el evento, pero nos aseguraremos de que no formen parte"
 " de tus Quest principales). Déjalo vacío si no tienes nada de lo que "
 "informar."
+
+msgctxt "payment status"
+msgid "Checked"
+msgstr "Marcado"

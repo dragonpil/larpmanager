@@ -26,7 +26,7 @@ from django.core.validators import MinValueValidator
 from django.db import models, transaction
 from django.db.models import Q
 from django.db.models.constraints import UniqueConstraint
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import gettext_lazy as _, pgettext_lazy
 
 from larpmanager.models.association import Association
 from larpmanager.models.base import BaseModel, OrderMixin, PaymentMethod, UuidMixin
@@ -51,7 +51,7 @@ class PaymentStatus(models.TextChoices):
     CREATED = "r", _("Created")
     SUBMITTED = "s", _("Submitted")
     CONFIRMED = "c", _("Confirmed")
-    CHECKED = "k", _("Checked")
+    CHECKED = "k", pgettext_lazy("payment status", "Checked")
 
 
 class PaymentInvoice(UuidMixin, BaseModel):

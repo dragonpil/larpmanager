@@ -18131,3 +18131,7 @@ msgstr "Höchstmenge"
 
 msgid "Highest number that can be entered (0 = no limit)"
 msgstr "Höchste Zahl, die eingetragen werden kann (0 = keine Grenze)"
+
+msgctxt "payment status"
+msgid "Checked"
+msgstr "Geprüft"

@@ -17612,3 +17612,7 @@ msgstr ""
 "verhot' – emme voi luvata, ettei törmää niihin tapahtumassa, mutta "
 "varmistamme, etteivät ne ole osa pää-Questejasi). Jätä tyhjäksi, jos sinulla"
 " ei ole raportoitavaa!"
+
+msgctxt "payment status"
+msgid "Checked"
+msgstr "Valittu"

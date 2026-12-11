@@ -15483,3 +15483,7 @@ msgstr ""
 
 msgid "Your gifted registration has been redeemed!"
 msgstr ""
+
+msgctxt "payment status"
+msgid "Checked"
+msgstr ""

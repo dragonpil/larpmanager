@@ -17620,3 +17620,7 @@ msgstr ""
 "love at du ikke vil støte på dem i løpet av arrangementet, men vi vil sørge "
 "for at de ikke er en del av hoved-Questene dine). La feltet stå tomt hvis du"
 " ikke har noe å rapportere!"
+
+msgctxt "payment status"
+msgid "Checked"
+msgstr "Avkrysset"

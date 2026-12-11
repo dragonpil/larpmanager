@@ -18075,3 +18075,7 @@ msgstr ""
 "les rencontreras pas lors de l'événement, mais nous nous assurerons qu'ils "
 "ne font pas partie de tes Quest principales). Laisse vide si tu n'as rien à "
 "signaler !"
+
+msgctxt "payment status"
+msgid "Checked"
+msgstr "Coché"
