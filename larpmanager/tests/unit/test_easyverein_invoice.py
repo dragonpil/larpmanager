@@ -35,7 +35,7 @@ from larpmanager.cache.feature import reset_association_features
 from larpmanager.models.accounting import AccountingItemDiscount, AccountingItemPayment, Discount, DiscountType
 from larpmanager.models.association import AssociationConfig
 from larpmanager.models.base import Feature
-from larpmanager.models.form import RegistrationChoice, RegistrationOption, RegistrationQuestion
+from larpmanager.models.form import RegistrationAnswer, RegistrationChoice, RegistrationOption, RegistrationQuestion
 from larpmanager.models.member import Member
 from larpmanager.models.registration import Registration, RegistrationTicket
 from larpmanager.tests.unit.base import BaseTestCase
@@ -226,6 +226,18 @@ class TestEasyvereinInvoice(BaseTestCase):
         items = build_invoice_items(self._refresh(), self.association.id)
         options = [(item["title"], item["unitPrice"]) for item in items if item["title"].startswith("Extras")]
         assert options == [("Extras: Meals", 30.0), ("Extras: Bed", 15.0)]
+
+    def test_quantities_are_items_with_quantity_and_unit_price(self) -> None:
+        """A priced quantity is one invoice item with the quantity and the unit price."""
+        event = self.run.event
+        question = RegistrationQuestion.objects.create(
+            event=event, typ="n", name="Breakfast", order=1, price=Decimal("8.50")
+        )
+        RegistrationAnswer.objects.create(registration=self.registration, question=question, text="3")
+
+        items = build_invoice_items(self._refresh(), self.association.id)
+        breakfast = [(item["quantity"], item["unitPrice"]) for item in items if item["title"] == "Breakfast"]
+        assert breakfast == [(3, 8.5)]
 
     def test_issue_invoice_once(self) -> None:
         """A guest gets a contact and one invoice; an unchanged registration is not invoiced again."""

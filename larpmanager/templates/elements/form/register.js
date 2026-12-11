@@ -182,6 +182,12 @@ $(document).ready(function(){
         });
         if (ticket_part === undefined) ticket_part = ticket_price;
 
+        // Quantity questions with a unit price
+        $('input.quantity-input[data-unit-price]').each(function () {
+           var quantity = parseInt($(this).val()) || 0;
+           if (quantity > 0) sum += Math.round(quantity * (parseFloat($(this).data('unit-price')) || 0) * 100) / 100;
+        });
+
         $('#id_pay_what').each(function(index, value) {
            sum += parseInt($(this).val()) || 0;
         });

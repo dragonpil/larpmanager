@@ -50,6 +50,7 @@ from django.utils.html import escape, format_html, linebreaks
 from django.utils.safestring import mark_safe
 from django.utils.translation import gettext as _
 
+from larpmanager.accounting.base import get_registration_quantities
 from larpmanager.cache.basic import get_run_basic_cache
 from larpmanager.cache.config import (
     get_association_config,
@@ -219,6 +220,17 @@ def _build_invoice_items(registration: Registration, association_id: int) -> lis
             "unitPrice": float(choice.option.price),
         }
         for choice in choices.order_by("question__order", "option__order")
+    )
+
+    items.extend(
+        {
+            "key": f"quantity:{question.uuid}",
+            "taxRate": options_tax,
+            "title": question.name[:300],
+            "quantity": quantity,
+            "unitPrice": float(unit_price),
+        }
+        for question, unit_price, quantity in get_registration_quantities(registration)
     )
 
     if not registration.redeem_code:

@@ -1570,7 +1570,8 @@ CREATE TABLE public.larpmanager_criterionexp (
     operation character varying(3) NOT NULL,
     amount numeric(10,2) NOT NULL,
     event_id integer NOT NULL,
-    system_id integer NOT NULL
+    system_id integer NOT NULL,
+    per_unit_id integer
 );
 
 CREATE TABLE public.larpmanager_criterionexp_factions (
@@ -4033,7 +4034,8 @@ CREATE TABLE public.larpmanager_registrationquestion (
     event_id integer NOT NULL,
     section_id integer,
     uuid character varying(12) NOT NULL,
-    applicable character varying(1) NOT NULL
+    applicable character varying(1) NOT NULL,
+    price numeric(10,2) NOT NULL
 );
 
 CREATE TABLE public.larpmanager_registrationquestion_allowed (
@@ -5254,19 +5256,20 @@ INSERT INTO public.django_migrations VALUES (257, 'larpmanager', '0205_remove_ac
 INSERT INTO public.django_migrations VALUES (258, 'larpmanager', '0206_handout_template_config', '2025-01-01 00:00:00.000000+01');
 INSERT INTO public.django_migrations VALUES (259, 'larpmanager', '0207_registrationsection_applicable_and_more', '2025-01-01 00:00:00.000000+01');
 INSERT INTO public.django_migrations VALUES (260, 'larpmanager', '0208_discount_easyverein_types', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (261, 'otp_static', '0001_initial', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (262, 'otp_static', '0002_throttling', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (263, 'otp_static', '0003_add_timestamps', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (264, 'otp_totp', '0001_initial', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (265, 'otp_totp', '0002_auto_20190420_0723', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (266, 'otp_totp', '0003_add_timestamps', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (267, 'sessions', '0001_initial', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (268, 'socialaccount', '0001_initial', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (269, 'socialaccount', '0002_token_max_lengths', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (270, 'socialaccount', '0003_extra_data_default_dict', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (271, 'socialaccount', '0004_app_provider_id_settings', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (272, 'socialaccount', '0005_socialtoken_nullable_app', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (273, 'socialaccount', '0006_alter_socialaccount_extra_data', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (261, 'larpmanager', '0209_quantity_question', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (262, 'otp_static', '0001_initial', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (263, 'otp_static', '0002_throttling', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (264, 'otp_static', '0003_add_timestamps', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (265, 'otp_totp', '0001_initial', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (266, 'otp_totp', '0002_auto_20190420_0723', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (267, 'otp_totp', '0003_add_timestamps', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (268, 'sessions', '0001_initial', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (269, 'socialaccount', '0001_initial', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (270, 'socialaccount', '0002_token_max_lengths', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (271, 'socialaccount', '0003_extra_data_default_dict', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (272, 'socialaccount', '0004_app_provider_id_settings', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (273, 'socialaccount', '0005_socialtoken_nullable_app', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (274, 'socialaccount', '0006_alter_socialaccount_extra_data', '2025-01-01 00:00:00.000000+01');
 
 INSERT INTO public.larpmanager_association VALUES (1, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Test Orga', 'def', '2025-01-01 00:00:00.000000+01', 'association/d3f86006e94d41849dfd79d1172b9074.jpg', '', '', 'test@test.it', 'e', '', '', '', '', NULL, NULL, NULL, 'f', '', false, false, '\x5049644e665a4348497a436f4934724659396a76514c744f7254724c31564232717746464351364c566e343d', '', 1, false, 'u1', NULL, 'Europe/Rome');
 
@@ -8357,7 +8360,7 @@ INSERT INTO public.larpmanager_permissionmodule VALUES (16, NULL, false, '2025-0
 INSERT INTO public.larpmanager_permissionmodule VALUES (17, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'One-Time', 'key', 120, 'onetime');
 INSERT INTO public.larpmanager_permissionmodule VALUES (18, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Inventory', 'box-open', 46, 'inventory');
 
-INSERT INTO public.larpmanager_registrationquestion VALUES (1, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'ticket', 'Test Larp - Ticket', 'Ticket', 'Your registration ticket', 1, 'm', 0, '', false, 1, NULL, 'u1', 'r');
+INSERT INTO public.larpmanager_registrationquestion VALUES (1, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'ticket', 'Test Larp - Ticket', 'Ticket', 'Your registration ticket', 1, 'm', 0, '', false, 1, NULL, 'u1', 'r', 0.00);
 
 INSERT INTO public.larpmanager_registrationticket VALUES (1, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Test Larp (Standard) Standard', 1, 'b', 'Standard', NULL, 0.00, 0, true, 1, false, 1, 1, 'u1', false);
 
@@ -8397,7 +8400,7 @@ SELECT pg_catalog.setval('public.django_admin_log_id_seq', 1, false);
 
 SELECT pg_catalog.setval('public.django_content_type_id_seq', 1, false);
 
-SELECT pg_catalog.setval('public.django_migrations_id_seq', 273, true);
+SELECT pg_catalog.setval('public.django_migrations_id_seq', 274, true);
 
 SELECT pg_catalog.setval('public.larpmanager_abilityexp_visible_characters_id_seq', 1, false);
 
@@ -10769,6 +10772,8 @@ CREATE INDEX larpmanager_criterionexp_factions_criterionexp_id_5bc113b5 ON publi
 
 CREATE INDEX larpmanager_criterionexp_factions_faction_id_9c5d94bf ON public.larpmanager_criterionexp_factions USING btree (faction_id);
 
+CREATE INDEX larpmanager_criterionexp_per_unit_id_2886da5c ON public.larpmanager_criterionexp USING btree (per_unit_id);
+
 CREATE INDEX larpmanager_criterionexp_prerequisites_abilityexp_id_d43dcaca ON public.larpmanager_criterionexp_prerequisites USING btree (abilityexp_id);
 
 CREATE INDEX larpmanager_criterionexp_prerequisites_criterionexp_id_fab110f7 ON public.larpmanager_criterionexp_prerequisites USING btree (criterionexp_id);
@@ -12392,6 +12397,9 @@ ALTER TABLE ONLY public.larpmanager_criterionexp_factions
     ADD CONSTRAINT larpmanager_criterio_faction_id_9c5d94bf_fk_larpmanag FOREIGN KEY (faction_id) REFERENCES public.larpmanager_faction(id) DEFERRABLE INITIALLY DEFERRED;
 
 ALTER TABLE ONLY public.larpmanager_criterionexp
+    ADD CONSTRAINT larpmanager_criterio_per_unit_id_2886da5c_fk_larpmanag FOREIGN KEY (per_unit_id) REFERENCES public.larpmanager_writingquestion(id) DEFERRABLE INITIALLY DEFERRED;
+
+ALTER TABLE ONLY public.larpmanager_criterionexp
     ADD CONSTRAINT larpmanager_criterio_system_id_c4dbc955_fk_larpmanag FOREIGN KEY (system_id) REFERENCES public.larpmanager_systemexp(id) DEFERRABLE INITIALLY DEFERRED;
 
 ALTER TABLE ONLY public.larpmanager_criterionexp_requirements
@@ -13115,4 +13123,4 @@ ALTER TABLE ONLY public.socialaccount_socialaccount
     ADD CONSTRAINT socialaccount_socialaccount_user_id_8146e70c_fk_auth_user_id FOREIGN KEY (user_id) REFERENCES public.auth_user(id) DEFERRABLE INITIALLY DEFERRED;
 
 
--- LARPMANAGER_SCHEMA_VERSION: 0208_discount_easyverein_types
+-- LARPMANAGER_SCHEMA_VERSION: 0209_quantity_question
