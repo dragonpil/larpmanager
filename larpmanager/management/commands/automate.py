@@ -82,6 +82,7 @@ from larpmanager.utils.larpmanager.csp import send_csp_digest
 from larpmanager.utils.larpmanager.event_report import send_all_run_reports
 from larpmanager.utils.larpmanager.tasks import my_send_mail, notify_admins
 from larpmanager.utils.publication.base import publish_event_all
+from larpmanager.utils.services.mattermost import sync_missing_mattermost
 from larpmanager.utils.services.miscellanea import _newsletter_set_non_active
 from larpmanager.views.larpmanager import get_run_lm_payment
 
@@ -190,6 +191,9 @@ class Command(BaseCommand):
         self.check_lm_payment_reminders()
 
         send_all_run_reports()
+
+        # Retry the Mattermost sync of confirmed registrations (e.g. accounts created after the invitation)
+        sync_missing_mattermost()
 
         # Process automation tasks for active runs only
         # Skip completed or cancelled runs to avoid unnecessary processing
