@@ -22,6 +22,7 @@
 from __future__ import annotations
 
 import mimetypes
+from pathlib import PurePosixPath
 from typing import TYPE_CHECKING
 
 from django.core.files.storage import default_storage
@@ -34,6 +35,11 @@ if TYPE_CHECKING:
 
 # Browsers may reuse the redirect for a while, well within the lifetime of the presigned URL
 MEDIA_REDIRECT_MAX_AGE = 300
+
+# Stylesheets and fonts are served from the site's own origin instead of redirecting to the
+# bucket: the Content-Security-Policy allows them only from 'self' (and fonts would need CORS).
+SAME_ORIGIN_EXTENSIONS = {".css", ".woff", ".woff2", ".ttf", ".otf", ".eot"}
+SAME_ORIGIN_MAX_AGE = 3600
 
 
 def media_file(request: HttpRequest, name: str) -> HttpResponse:  # noqa: ARG001
@@ -56,6 +62,17 @@ def media_file(request: HttpRequest, name: str) -> HttpResponse:  # noqa: ARG001
     if presigned_url is None:
         msg = "File not found"
         raise Http404(msg)
+
+    if PurePosixPath(name).suffix.lower() in SAME_ORIGIN_EXTENSIONS:
+        if not default_storage.exists(name):
+            msg = "File not found"
+            raise Http404(msg)
+        content_type, _encoding = mimetypes.guess_type(name)
+        response = FileResponse(
+            default_storage.open(name, "rb"), content_type=content_type or "application/octet-stream"
+        )
+        response["Cache-Control"] = f"public, max-age={SAME_ORIGIN_MAX_AGE}"
+        return response
 
     response = HttpResponseRedirect(presigned_url(name))
     response["Cache-Control"] = f"private, max-age={MEDIA_REDIRECT_MAX_AGE}"
