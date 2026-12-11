@@ -271,7 +271,10 @@ class TestExperienceUploadDownload(BaseTestCase):
             applicable=QuestionApplicable.CHARACTER,
         )
         WritingQuestion.objects.create(
-            event=self.event, name="Hit points", typ=WritingQuestionType.COMPUTED, applicable=QuestionApplicable.CHARACTER
+            event=self.event,
+            name="Hit points",
+            typ=WritingQuestionType.COMPUTED,
+            applicable=QuestionApplicable.CHARACTER,
         )
 
         result = _rule_load(
@@ -290,6 +293,16 @@ class TestExperienceUploadDownload(BaseTestCase):
         _rule_load(self.context, {"number": "1", "per_unit": float("nan")})
         rule.refresh_from_db()
         self.assertIsNone(rule.per_unit)
+
+    def test_negative_numbers_survive_the_formula_escape(self) -> None:
+        """Negative costs and amounts are imported as such, although the upload escapes cells starting with a sign"""
+        logs = self._load_csv("exp_abilitie", "name,cost\nOld age,-15\n")
+        self.assertTrue(logs[-1].startswith("OK"), logs)
+        self.assertEqual(AbilityExp.objects.get(event=self.event, name="Old age").cost, -15)
+
+        logs = self._load_csv("exp_criterion", 'number,name,operation,amount\n1,malus,ADD,"-2,5"\n')
+        self.assertTrue(logs[-1].startswith("OK"), logs)
+        self.assertEqual(str(CriterionExp.objects.get(event=self.event, number=1).amount), "-2.50")
 
     def test_delivery_round_trip(self) -> None:
         """Delivery rows are imported and exported back with the same values"""
