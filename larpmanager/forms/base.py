@@ -68,7 +68,7 @@ from larpmanager.models.utils import (
     strip_tags,
 )
 from larpmanager.models.writing import Faction, get_event_class_parent, get_event_elements
-from larpmanager.utils.io.media import organization_path
+from larpmanager.utils.io.media import organization_path, skin_css_storage
 from larpmanager.utils.registrations.questions import sanitize_ranking
 from larpmanager.utils.security.file_validation import normalize_filename
 
@@ -1860,9 +1860,10 @@ class BaseModelCssForm(BaseModelForm):
 
         # Load and parse existing CSS file
         path = self.get_css_path(self.instance)
-        if default_storage.exists(path):
+        if skin_css_storage.exists(path):
             try:
-                css = default_storage.open(path).read().decode("utf-8")
+                with skin_css_storage.open(path) as css_file:
+                    css = css_file.read().decode("utf-8")
                 # Extract CSS content before delimiter if present
                 if css_delimeter in css:
                     css = css.split(css_delimeter)[0]
@@ -1927,8 +1928,8 @@ class BaseModelCssForm(BaseModelForm):
         if instance.ter_rgb:
             css += f":root {{--ter-rgb: {hex_to_rgb(instance.ter_rgb)}; }}"
 
-        # Save generated CSS content to storage
-        default_storage.save(path, ContentFile(css))
+        # Save generated CSS content to the local media root
+        skin_css_storage.save(path, ContentFile(css.encode("utf-8")))
 
     @staticmethod
     def get_css_path(association_skin: Association | Event) -> str:  # noqa: ARG004

@@ -255,3 +255,20 @@ class TestMediaToS3Command(BaseTestCase):
         self.event.refresh_from_db()
         self.assertEqual(self.member.profile.name, f"{SHARED_PREFIX}/member/p.jpg")
         self.assertEqual(self.event.cover.name, f"{self.event.association.slug}/event/c.jpg")
+
+
+class TestSkinCssStaysLocal:
+    """Generated skin stylesheets stay in the local media root, also with S3 storage."""
+
+    def test_css_url_and_save_are_local(self) -> None:
+        """The stylesheet is written to MEDIA_ROOT/css and linked below MEDIA_URL without organization prefix."""
+        from django.core.files.base import ContentFile  # noqa: PLC0415
+
+        from larpmanager.templatetags.show_tags import skin_css_url  # noqa: PLC0415
+        from larpmanager.utils.io.media import skin_css_storage  # noqa: PLC0415
+
+        with tempfile.TemporaryDirectory() as root, override_settings(MEDIA_ROOT=root, MEDIA_URL="/media/"):
+            name = skin_css_storage.save("css/org_abc.css", ContentFile("a{}/*@#§*/b{}".encode()))
+            assert name == "css/org_abc.css"
+            assert (Path(root) / "css" / "org_abc.css").read_text(encoding="utf-8") == "a{}/*@#§*/b{}"
+            assert skin_css_url("org", "abc") == "/media/css/org_abc.css"

@@ -94,18 +94,6 @@ def iter_text_reference_moves() -> Iterator[MediaMove]:
                     yield MediaMove(model, instance.pk, field.attname, name, _target_name(name, instance))
 
 
-def iter_skin_css_moves() -> Iterator[MediaMove]:
-    """Yield the generated skin CSS files of organizations and events (named by convention, no column)."""
-    association_model = apps.get_model("larpmanager", "Association")
-    event_model = apps.get_model("larpmanager", "Event")
-    for association in association_model.objects.exclude(css_code="").only("id", "slug", "css_code"):
-        name = f"css/{association.slug}_{association.css_code}.css"
-        yield MediaMove(association_model, association.pk, "", name, _target_name(name, association))
-    for event in event_model.objects.exclude(css_code="").select_related("association"):
-        name = f"css/{event.association.slug}_{event.slug}_{event.css_code}.css"
-        yield MediaMove(event_model, event.pk, "", name, _target_name(name, association_slug=event.association.slug))
-
-
 class Command(BaseCommand):
     """Copy the local uploaded media files to S3 and point the database to the new keys."""
 
@@ -148,7 +136,6 @@ class Command(BaseCommand):
         """Return all the stored files to move."""
         yield from iter_file_field_moves()
         yield from iter_text_reference_moves()
-        yield from iter_skin_css_moves()
 
     def _process(self, move: MediaMove, stats: dict, *, dry_run: bool) -> None:
         """Copy one file to its S3 key and update its database reference."""

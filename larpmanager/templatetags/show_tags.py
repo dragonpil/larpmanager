@@ -46,7 +46,7 @@ from larpmanager.utils.auth.sso import get_auth_next_url
 from larpmanager.utils.core.common import clean_html, html_clean
 from larpmanager.utils.core.headers import get_url
 from larpmanager.utils.core.self_hosted import self_hosted_site
-from larpmanager.utils.io.media import organization_path
+from larpmanager.utils.io.media import skin_css_storage
 from larpmanager.utils.io.pdf import get_trait_character
 from larpmanager.utils.larpmanager.versions import VERSIONS
 from larpmanager.utils.services.association import get_hint_for_slug
@@ -1051,10 +1051,10 @@ def remove(value: Any, args: Any) -> Any:
 
 
 @register.simple_tag
-def skin_css_url(association_slug: str, *parts: Any) -> str:
-    """Return the URL of a generated skin CSS file, named "css/<parts joined by _>.css"."""
+def skin_css_url(*parts: Any) -> str:
+    """Return the URL of a generated skin CSS file, named "css/<parts joined by _>.css" (always local)."""
     name = "_".join(str(part) for part in parts)
-    return default_storage.url(organization_path(f"css/{name}.css", association_slug=association_slug or ""))
+    return skin_css_storage.url(f"css/{name}.css")
 
 
 @register.filter
