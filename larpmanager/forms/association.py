@@ -54,6 +54,7 @@ from larpmanager.models.association import (
     AssociationTranslation,
 )
 from larpmanager.models.member import Member
+from larpmanager.utils.io.media import organization_path
 from larpmanager.utils.larpmanager.versions import VERSIONS
 from larpmanager.utils.publication.radar import is_radar_available
 from larpmanager.utils.services.easyverein import EASYVEREIN_TOKEN_CONFIG, encrypt_easyverein_token
@@ -367,7 +368,7 @@ class ExeAppearanceForm(BaseModelCssForm):
     @staticmethod
     def get_css_path(instance: Association) -> str:
         """Return CSS file path for instance."""
-        return f"css/{instance.slug}_{instance.css_code}.css"
+        return organization_path(f"css/{instance.slug}_{instance.css_code}.css", instance)
 
     @staticmethod
     def get_input_css() -> str:

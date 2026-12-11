@@ -87,6 +87,7 @@ from larpmanager.models.form import (
 from larpmanager.models.utils import generate_id
 from larpmanager.utils.auth.permission import has_event_permission
 from larpmanager.utils.core.copy_class import copy_class
+from larpmanager.utils.io.media import organization_path
 from larpmanager.utils.publication.ildb import (
     MAX_LATITUDE,
     MAX_LONGITUDE,
@@ -1461,7 +1462,10 @@ class OrgaAppearanceForm(BaseModelCssForm):
     @staticmethod
     def get_css_path(event_instance: Event) -> str:
         """Generate CSS file path for event styling."""
-        return f"css/{event_instance.association.slug}_{event_instance.slug}_{event_instance.css_code}.css"
+        return organization_path(
+            f"css/{event_instance.association.slug}_{event_instance.slug}_{event_instance.css_code}.css",
+            association_slug=event_instance.association.slug,
+        )
 
 
 class OrgaEventTextForm(BaseModelForm):
