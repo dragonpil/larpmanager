@@ -85,6 +85,7 @@ from larpmanager.utils.publication.base import publish_event_all
 from larpmanager.utils.services.easyverein_calendar import sync_missing_calendar_events
 from larpmanager.utils.services.easyverein_invoice import sync_easyverein_payments, sync_missing_invoices
 from larpmanager.utils.services.easyverein_member import sync_easyverein_members
+from larpmanager.utils.services.mattermost import sync_missing_mattermost
 from larpmanager.utils.services.miscellanea import _newsletter_set_non_active
 from larpmanager.views.larpmanager import get_run_lm_payment
 
@@ -205,6 +206,9 @@ class Command(BaseCommand):
         self.check_lm_payment_reminders()
 
         send_all_run_reports()
+
+        # Retry the Mattermost sync of confirmed registrations (e.g. accounts created after the invitation)
+        sync_missing_mattermost()
 
         # Process automation tasks for active runs only
         # Skip completed or cancelled runs to avoid unnecessary processing
