@@ -245,6 +245,9 @@ msgstr "Steg"
 msgid "Tags"
 msgstr "Etiketter"
 
+msgid "Team"
+msgstr "Lag"
+
 msgid "Text"
 msgstr "Text"
 
@@ -779,6 +782,10 @@ msgstr "Välj"
 msgid "Seller"
 msgstr "Säljare"
 
+#| msgid "Services"
+msgid "Server"
+msgstr "Server"
+
 msgid "Simple"
 msgstr "Enkelt"
 
@@ -893,6 +900,10 @@ msgstr "Casting"
 msgid "Checked"
 msgstr "Markerat"
 
+msgctxt "payment status"
+msgid "Checked"
+msgstr "Markerat"
+
 msgid "Closing"
 msgstr "Stänger"
 
@@ -940,6 +951,9 @@ msgstr "Standard"
 
 msgid "Details"
 msgstr "Detaljer"
+
+msgid "Dismiss"
+msgstr "Stäng"
 
 msgid "Display"
 msgstr "Visning"
@@ -2046,6 +2060,9 @@ msgstr "Laddar..."
 msgid "Matchmaker"
 msgstr "Matchmaker"
 
+msgid "Mattermost"
+msgstr "Mattermost"
+
 msgid "Media file"
 msgstr "Mediefil"
 
@@ -2228,6 +2245,10 @@ msgstr "Tokenens namn"
 
 msgid "Total paid"
 msgstr "Totalt betalt"
+
+#| msgid "Ticket price"
+msgid "Unit price"
+msgstr "Enhetspris"
 
 msgid "Usage date"
 msgstr "Användningsdatum"
@@ -2466,6 +2487,9 @@ msgstr "Deltagare"
 msgid "Past events"
 msgstr "Tidigare evenemang"
 
+msgid "Per unit of"
+msgstr "Per enhet av"
+
 msgid "Pickup date"
 msgstr "Upphämtningsdatum"
 
@@ -2592,6 +2616,10 @@ msgstr "Dina evenemang"
 msgid "collections"
 msgstr "penninginsamlingar"
 
+#| msgid "Maximum length"
+msgid "text length"
+msgstr "textlängd"
+
 msgid "unsubscribe"
 msgstr "avregistrera sig"
 
@@ -2603,6 +2631,10 @@ msgstr "A5 liggande"
 
 msgid "Ability type"
 msgstr "Typ av färdighet"
+
+#| msgid "Access denied"
+msgid "Access token"
+msgstr "Åtkomsttoken"
 
 msgid "Activity Log"
 msgstr "Aktivitetslogg"
@@ -3205,6 +3237,10 @@ msgstr "Väljare för vy"
 msgid "Will open at:"
 msgstr "Öppnar kl:"
 
+#| msgid "Transfer"
+msgid "Wire transfer"
+msgstr "Banköverföring"
+
 msgid "Your messages"
 msgstr "Dina meddelanden"
 
@@ -3693,14 +3729,14 @@ msgstr "Text på flera rader"
 msgid "Multiple choice"
 msgstr "Flera valmöjligheter"
 
-msgid "No users found."
-msgstr "Inga användare hittades."
-
 msgid "Non-profit area"
 msgstr "Ideell sektor"
 
 msgid "Non-residential"
 msgstr "Icke-residentiell"
+
+msgid "Open in new tab"
+msgstr "Öppna i en ny flik"
 
 msgid "Options to rank"
 msgstr "Alternativ att rangordna"
@@ -3985,6 +4021,10 @@ msgstr "Letter liggande"
 msgid "Lite Mode active"
 msgstr "Lite-läge aktivt"
 
+#| msgid "Maximum tickets"
+msgid "Maximum quantity"
+msgstr "Maximal mängd"
+
 msgid "Maximum reserves"
 msgstr "Maximala reserver"
 
@@ -4146,6 +4186,10 @@ msgstr "ladda ner den här"
 
 msgid "follow this link"
 msgstr "följ denna länk"
+
+#| msgid "Payment reference"
+msgid "simple reference"
+msgstr "enkel hänvisning"
 
 #, python-format
 msgid "%(name)s in debit"
@@ -4679,6 +4723,10 @@ msgstr "Utväxlad ur guilden"
 msgid "Request submitted:"
 msgstr "Begäran inlämnad:"
 
+#| msgid "Pickup location"
+msgid "Search location..."
+msgstr "Sök plats..."
+
 msgid "Set up quest types"
 msgstr "Ställ in Quest-typer"
 
@@ -4837,6 +4885,10 @@ msgstr "Så är det organiserat"
 
 msgid "I am not interested"
 msgstr "Inte intresserad"
+
+#| msgid "Last change"
+msgid "Mattermost channels"
+msgstr "Mattermost-kanaler"
 
 msgid "Maximum preferences"
 msgstr "Maximala preferenser"
@@ -5317,6 +5369,10 @@ msgstr "Alternativ (max %(max)s)"
 msgid "Participant questions"
 msgstr "Frågor från deltagarna"
 
+#| msgid "Please select this file again"
+msgid "Please select a value"
+msgstr "Välj ett värde"
+
 msgid "Pre-registration link"
 msgstr "Länk för förhandsregistrering"
 
@@ -5683,6 +5739,9 @@ msgstr "Hantera evenemangets Quests"
 msgid "Minimum age: %(number)d"
 msgstr "Lägsta ålder: %(number)d"
 
+msgid "Network or server error"
+msgstr "Nätverks- eller serverfel"
+
 msgid "No registrations found."
 msgstr "Inga registreringar hittades."
 
@@ -6036,6 +6095,10 @@ msgstr "Betalning redan bekräftad"
 msgid "Payments pending approval"
 msgstr "Betalningar som väntar på godkännande"
 
+#| msgid "Please select this file again"
+msgid "Please fill in this field"
+msgstr "Vänligen fyll i detta fält"
+
 msgid "Read the writing elements"
 msgstr "Läs skrivelementen"
 
@@ -6379,6 +6442,10 @@ msgstr "Du kan nu skapa utbetalningar"
 msgid "Your organization's country"
 msgstr "Din organisations land"
 
+#| msgid "Character relationships"
+msgid "bidirectional relationships"
+msgstr "ömsesidiga relationer"
+
 #, python-format
 msgid "%(credits_name)s to be used:"
 msgstr "Följande %(credits_name)s ska användas:"
@@ -6521,6 +6588,10 @@ msgstr "Skulle du vilja ändra det?"
 msgid "You have used a friend code."
 msgstr "Du har använt en vänkod."
 
+#| msgid "Character relationships"
+msgid "unidirectional relationships"
+msgstr "enriktade relationer"
+
 #, python-format
 msgid "Approval %(user)s as %(role)s"
 msgstr "Godkännande av %(user)s som %(role)s"
@@ -6611,6 +6682,10 @@ msgstr "Registreringsöppning ej fastställd"
 msgid "Result of the bulk email send"
 msgstr "Resultat av massutskicket"
 
+#| msgid "Select at least one event"
+msgid "Select at least one row first"
+msgstr "Välj först minst en rad"
+
 msgid "The date when this event ends"
 msgstr "Datum då händelsen avslutas"
 
@@ -6629,6 +6704,11 @@ msgstr "Du kan nu skapa karaktärer"
 
 msgid "Your last name or family name"
 msgstr "Ditt efternamn eller släktnamn"
+
+#, python-format
+#| msgid " %(amount)s%(currency)s immediately"
+msgid "%(price)s%(currency)s per unit"
+msgstr "%(pris)s%(valuta)s per enhet"
 
 msgid "(Optional) Cost of the ability"
 msgstr "(Valfritt) Kostnad för förmågan"
@@ -8078,6 +8158,9 @@ msgstr "Hantera mallar för erfarenhetsförmågor"
 msgid "Manage the pre-registration of all events"
 msgstr "Hantera föranmälningar för alla evenemang"
 
+msgid "Missing reply in the following questions:"
+msgstr "Svar saknas på följande frågor:"
+
 msgid "Name of the ticket into which to convert."
 msgstr "Namnet på biljetten att konvertera till."
 
@@ -8641,6 +8724,10 @@ msgstr "Beloppet för nästa betalningsrat som krävs"
 msgid "An ability cannot be a prerequisite of itself."
 msgstr "En förmåga kan inte vara en förutsättning för sig själv."
 
+#| msgid "Send this email to all the selected recipients?"
+msgid "Apply this operation to the selected elements?"
+msgstr "Ska denna åtgärd tillämpas på de markerade elementen?"
+
 msgid "Are you sure you want to approve this element?"
 msgstr "Är du säker på att du vill godkänna detta element?"
 
@@ -8784,6 +8871,10 @@ msgstr "Fyll i evenemangets förberedelseworkshoppar"
 
 msgid "Get to know all the characters before the event"
 msgstr "Lär känna alla karaktärer innan evenemanget"
+
+#| msgid "If selected, the link to past events is not shown."
+msgid "If checked, the link opens in a new browser tab"
+msgstr "Om rutan är markerad öppnas länken i en ny flik i webbläsaren"
 
 msgctxt "event"
 msgid "If selected, the genre is shown for each event."
@@ -9013,6 +9104,10 @@ msgstr "Utvald bild som visas på portalens hemsida"
 
 msgid "Full event description with all important details"
 msgstr "Fullständig beskrivning av evenemanget med alla viktiga detaljer"
+
+#| msgid "Maximum number of options that can be selected (0 = no limit)"
+msgid "Highest number that can be entered (0 = no limit)"
+msgstr "Högsta tal som kan anges (0 = ingen gräns)"
 
 msgid "If selected, the tagline is shown for each event."
 msgstr "Om valt visas taglinen för varje evenemang."
@@ -10123,11 +10218,13 @@ msgstr ""
 msgid "No pending questions have been answered in the last 3 months."
 msgstr "Inga öppna frågor har besvarats under de senaste tre månaderna."
 
-msgid "Note that if the cost is 0, it will be automatically assigned"
-msgstr "Observera att om kostnaden är 0, kommer den automatiskt att tilldelas"
-
 msgid "Payment status on the event's tickets and additional services"
 msgstr "Betalningsstatus för evenemangets biljetter och tilläggstjänster"
+
+#| msgid ""
+#| "To confirm your registration, please fill in your personal profile."
+msgid "To receive the invoice, please fill in your personal profile."
+msgstr "För att få fakturan, vänligen fyll i dina personuppgifter."
 
 msgid "Toggle between administrative backend and public-facing pages"
 msgstr "Växla mellan administrativa backend- och publika sidor"
@@ -10936,6 +11033,10 @@ msgstr ""
 "Din användare har inte de behörigheter som krävs för att komma åt den här "
 "sidan."
 
+msgid "Address of the Mattermost server, for example https://chat.example.org"
+msgstr ""
+"Adressen till Mattermost-servern, till exempel https://chat.example.org"
+
 msgid "Assign the selected characters to participants? This cannot be undone."
 msgstr ""
 "Tilldela de valda karaktärerna till deltagarna? Det här går inte att ångra."
@@ -11417,6 +11518,14 @@ msgid ""
 msgstr ""
 "På den här sidan kan du markera dina specialiteter för att samarbeta i våra "
 "evenemang."
+
+#| msgid ""
+#| "Optional - Amount added to the registration fee if selected (0 = no extra "
+#| "cost)"
+msgid ""
+"Optional - For quantity questions, price of each unit (0 = no extra cost)"
+msgstr ""
+"Valfritt – Vid frågor om antal: pris per enhet (0 = ingen extra kostnad)"
 
 msgid ""
 "Personal interface version preference, overrides the organization setting"
@@ -14093,6 +14202,13 @@ msgstr ""
 "referenssymbol skrivs:"
 
 msgid ""
+"For quantity questions, price of each unit: the participant pays the "
+"quantity times this price"
+msgstr ""
+"Vid frågor om antal gäller följande pris per enhet: deltagaren betalar "
+"antalet gånger detta pris"
+
+msgid ""
 "Fully customize the appearance, texts and navigation of your organization "
 "and event interfaces"
 msgstr ""
@@ -14589,6 +14705,13 @@ msgstr ""
 " över med den uppladdade datan."
 
 msgid ""
+"Optional - Character field of quantity type: the amount is applied once for "
+"each unit entered in it"
+msgstr ""
+"Valfritt – Teckenfält av typen ”kvantitet”: mängden tillämpas en gång för "
+"varje enhet som anges där"
+
+msgid ""
 "The member must have already confirmed their consent to share personal data "
 "with your organization."
 msgstr ""
@@ -15031,6 +15154,13 @@ msgid ""
 msgstr ""
 "För att säkerställa fullständig kontroll över dina intäkter hanterar denna "
 "plattform aldrig eller samlar in pengar för din räkning."
+
+msgid ""
+"(Optional) Name of a character field of quantity type: the amount counts "
+"once for each unit entered in it"
+msgstr ""
+"(Valfritt) Namn på ett teckenfält av typen ”kvantitet”: mängden räknas en "
+"gång för varje enhet som anges i fältet"
 
 msgid ""
 "Adds 'Patron' and 'Reduced' ticket types. Each Patron ticket purchased makes"
@@ -15646,6 +15776,13 @@ msgstr ""
 "syftar till att hjälpa en annan deltagare med evenemangsavgifter"
 
 msgid ""
+"An unsaved draft was restored. You can submit the form to confirm the "
+"changes, or reload the page to discard them."
+msgstr ""
+"Ett osparat utkast har återställts. Du kan skicka in formuläret för att "
+"bekräfta ändringarna eller ladda om sidan för att avbryta dem."
+
+msgid ""
 "Enable or disable payment methods available at checkout, and configure "
 "credentials for each active payment gateway"
 msgstr ""
@@ -15986,6 +16123,13 @@ msgstr ""
 "Hantera grupperna av förmågor där en karaktär bara kan få ett maximalt "
 "antal; personalen kan alltid tilldela vilken förmåga som helst"
 
+msgid ""
+"Now you can configure the Mattermost server and access token, then the team "
+"in each event and the channels in each ticket"
+msgstr ""
+"Nu kan du konfigurera Mattermost-servern och åtkomsttokenet, samt teamet för"
+" varje evenemang och kanalerna för varje ärende"
+
 #, python-format
 msgid ""
 "Thank you for your donation of %(amount)d%(currency)s! We really appreciate "
@@ -16009,6 +16153,13 @@ msgstr ""
 "Låter dig ange en uppsättning användare som får e-postmeddelanden om "
 "betalningsbekräftelse för alla evenemang, i stället för varje evenemangs "
 "arrangörer"
+
+msgid ""
+"Names of the channels (as in their address) of the event team that "
+"participants with this ticket join, separated by commas"
+msgstr ""
+"Namnen på kanalerna (såsom de anges i adressen) för evenemangsteamet som "
+"deltagare med denna biljett ansluter sig till, åtskilda med kommatecken"
 
 msgid ""
 "The management home, showing what needs your attention. Use the top bar to "
@@ -16524,6 +16675,13 @@ msgstr ""
 " en biljett."
 
 msgid ""
+"Name of the Mattermost team (as in its address) that participants with a "
+"confirmed registration join. The channels are set in each ticket."
+msgstr ""
+"Namnet på det Mattermost-team (dvs. dess adress) som deltagare med bekräftad"
+" anmälan ansluter sig till. Kanalerna anges i varje ärende."
+
+msgid ""
 "We confirm that your votes are correctly registered in the system! Thank you"
 " for participating in the democratic life of the Organization!"
 msgstr ""
@@ -16588,6 +16746,13 @@ msgid ""
 msgstr ""
 "Normalt visas alla karaktärsfält (offentliga eller privata); med den här "
 "inställningen kan du välja vilka som ska visas vid varje tillfälle."
+
+msgid ""
+"Optional - Character field of quantity type: the amount is multiplied by the"
+" number entered in it (e.g. experience points per convention day)"
+msgstr ""
+"Valfritt – Teckenfält av typen ”antal”: beloppet multipliceras med det tal "
+"som anges där (t.ex. erfarenhetspoäng per konferensdag)"
 
 msgid ""
 "Enables a button in the topbar to redirect authenticated users to an "
@@ -17141,6 +17306,16 @@ msgstr ""
 "betalningssätt i LarpManager"
 
 msgid ""
+"Personal access token of a Mattermost account allowed to add users to teams "
+"and channels and to invite by email. It is stored encrypted; leave empty to "
+"keep the current one."
+msgstr ""
+"Personlig åtkomsttoken för ett Mattermost-konto som ger behörighet att lägga"
+" till användare i team och kanaler samt att skicka inbjudningar via e-post. "
+"Den lagras i krypterad form; lämna fältet tomt om du vill behålla den "
+"nuvarande."
+
+msgid ""
 "By accepting this invitation, your profile data (name, email, and other "
 "information you have provided) will be shared with this organization through"
 " the LarpManager platform."
@@ -17194,6 +17369,15 @@ msgstr ""
 "Välj en fil med filändelsen csv. Den första kolumnen innehåller beloppen, "
 "den andra kvittona. Hämta dessa uppgifter från banken eller motsvarande "
 "instans för att kontrollera de markerade posterna."
+
+msgid ""
+"Participants with a confirmed registration automatically join the Mattermost"
+" team of the event and the channels of their ticket, or are invited by email"
+" if they have no account yet"
+msgstr ""
+"Deltagare med en bekräftad anmälan ansluts automatiskt till evenemangets "
+"Mattermost-team och kanalerna för sin biljett, eller bjuds in via e-post om "
+"de ännu inte har något konto"
 
 msgid ""
 "Fill in this field if you follow a personal diet for reasons of choice(e.g. "
@@ -17601,6 +17785,8 @@ msgstr ""
 "att de inte är en del av dina huvudsakliga Quest). Lämna tomt om du inte har"
 " något att rapportera!"
 
-msgctxt "payment status"
-msgid "Checked"
-msgstr "Markerat"
+#~ msgid "No users found."
+#~ msgstr "Inga användare hittades."
+
+#~ msgid "Note that if the cost is 0, it will be automatically assigned"
+#~ msgstr "Observera att om kostnaden är 0, kommer den automatiskt att tilldelas"

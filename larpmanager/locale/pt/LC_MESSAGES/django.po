@@ -245,6 +245,9 @@ msgstr "Passo"
 msgid "Tags"
 msgstr "Etiquetas"
 
+msgid "Team"
+msgstr "Equipa"
+
 msgid "Text"
 msgstr "Texto"
 
@@ -779,6 +782,10 @@ msgstr "Selecionar"
 msgid "Seller"
 msgstr "Vendedor"
 
+#| msgid "Services"
+msgid "Server"
+msgstr "Servidor"
+
 msgid "Simple"
 msgstr "Simples"
 
@@ -893,6 +900,10 @@ msgstr "Casting"
 msgid "Checked"
 msgstr "Selecionado"
 
+msgctxt "payment status"
+msgid "Checked"
+msgstr "Selecionado"
+
 msgid "Closing"
 msgstr "Fecho"
 
@@ -940,6 +951,9 @@ msgstr "Predefinição"
 
 msgid "Details"
 msgstr "Detalhes"
+
+msgid "Dismiss"
+msgstr "Ignorar"
 
 msgid "Display"
 msgstr "Apresentação"
@@ -2046,6 +2060,9 @@ msgstr "A carregar..."
 msgid "Matchmaker"
 msgstr "Matchmaker"
 
+msgid "Mattermost"
+msgstr "Mattermost"
+
 msgid "Media file"
 msgstr "Ficheiro multimédia"
 
@@ -2228,6 +2245,10 @@ msgstr "Nome do token"
 
 msgid "Total paid"
 msgstr "Total pago"
+
+#| msgid "Ticket price"
+msgid "Unit price"
+msgstr "Preço unitário"
 
 msgid "Usage date"
 msgstr "Data de utilização"
@@ -2466,6 +2487,9 @@ msgstr "Participante"
 msgid "Past events"
 msgstr "Eventos passados"
 
+msgid "Per unit of"
+msgstr "Por unidade de"
+
 msgid "Pickup date"
 msgstr "Data de recolha"
 
@@ -2592,6 +2616,10 @@ msgstr "Os teus eventos"
 msgid "collections"
 msgstr "coletas"
 
+#| msgid "Maximum length"
+msgid "text length"
+msgstr "comprimento do texto"
+
 msgid "unsubscribe"
 msgstr "cancelar subscrição"
 
@@ -2603,6 +2631,10 @@ msgstr "A5 horizontal"
 
 msgid "Ability type"
 msgstr "Tipo de habilidade"
+
+#| msgid "Access denied"
+msgid "Access token"
+msgstr "Token de acesso"
 
 msgid "Activity Log"
 msgstr "Registo de atividade"
@@ -3205,6 +3237,10 @@ msgstr "Seletor de vista"
 msgid "Will open at:"
 msgstr "Abrirão às:"
 
+#| msgid "Transfer"
+msgid "Wire transfer"
+msgstr "Transferência bancária"
+
 msgid "Your messages"
 msgstr "As tuas mensagens"
 
@@ -3693,14 +3729,14 @@ msgstr "Texto em várias linhas"
 msgid "Multiple choice"
 msgstr "Escolha múltipla"
 
-msgid "No users found."
-msgstr "Nenhum utilizador encontrado."
-
 msgid "Non-profit area"
 msgstr "Área sem fins lucrativos"
 
 msgid "Non-residential"
 msgstr "Não residencial"
+
+msgid "Open in new tab"
+msgstr "Abrir numa nova aba"
 
 msgid "Options to rank"
 msgstr "Opções a classificar"
@@ -3985,6 +4021,10 @@ msgstr "Letter horizontal"
 msgid "Lite Mode active"
 msgstr "Modo Lite ativo"
 
+#| msgid "Maximum tickets"
+msgid "Maximum quantity"
+msgstr "Quantidade máxima"
+
 msgid "Maximum reserves"
 msgstr "Máximo de reservas"
 
@@ -4146,6 +4186,10 @@ msgstr "descarrega-o aqui"
 
 msgid "follow this link"
 msgstr "segue este link"
+
+#| msgid "Payment reference"
+msgid "simple reference"
+msgstr "referência simples"
 
 #, python-format
 msgid "%(name)s in debit"
@@ -4679,6 +4723,10 @@ msgstr "Fui expulso da guilda"
 msgid "Request submitted:"
 msgstr "Pedido enviado:"
 
+#| msgid "Pickup location"
+msgid "Search location..."
+msgstr "Pesquisar localização..."
+
 msgid "Set up quest types"
 msgstr "Configura os tipos de quest"
 
@@ -4837,6 +4885,10 @@ msgstr "Como está organizado"
 
 msgid "I am not interested"
 msgstr "Não tenho interesse"
+
+#| msgid "Last change"
+msgid "Mattermost channels"
+msgstr "Canais do Mattermost"
 
 msgid "Maximum preferences"
 msgstr "Preferências máximas"
@@ -5317,6 +5369,10 @@ msgstr "Opções (máx. %(max)s)"
 msgid "Participant questions"
 msgstr "Perguntas dos participantes"
 
+#| msgid "Please select this file again"
+msgid "Please select a value"
+msgstr "Por favor, escolhe um valor"
+
 msgid "Pre-registration link"
 msgstr "Ligação de pré-inscrição"
 
@@ -5683,6 +5739,9 @@ msgstr "Gerir as Quests do evento"
 msgid "Minimum age: %(number)d"
 msgstr "Idade mínima: %(number)d"
 
+msgid "Network or server error"
+msgstr "Erro de rede ou do servidor"
+
 msgid "No registrations found."
 msgstr "Nenhuma inscrição encontrada."
 
@@ -6036,6 +6095,10 @@ msgstr "Pagamento já confirmado"
 msgid "Payments pending approval"
 msgstr "Pagamentos pendentes de aprovação"
 
+#| msgid "Please select this file again"
+msgid "Please fill in this field"
+msgstr "Preenche este campo, por favor"
+
 msgid "Read the writing elements"
 msgstr "Ler os elementos de escrita"
 
@@ -6379,6 +6442,10 @@ msgstr "Agora podes criar saídas"
 msgid "Your organization's country"
 msgstr "O país da tua organização"
 
+#| msgid "Character relationships"
+msgid "bidirectional relationships"
+msgstr "relações bidirecionais"
+
 #, python-format
 msgid "%(credits_name)s to be used:"
 msgstr "%(credits_name)s a utilizar:"
@@ -6521,6 +6588,10 @@ msgstr "Gostarias de o alterar?"
 msgid "You have used a friend code."
 msgstr "Usaste um código de amigo."
 
+#| msgid "Character relationships"
+msgid "unidirectional relationships"
+msgstr "relações unidirecionais"
+
 #, python-format
 msgid "Approval %(user)s as %(role)s"
 msgstr "Aprovação de %(user)s como %(role)s"
@@ -6611,6 +6682,10 @@ msgstr "Abertura das inscrições não definida"
 msgid "Result of the bulk email send"
 msgstr "Resultado do envio de e-mail em massa"
 
+#| msgid "Select at least one event"
+msgid "Select at least one row first"
+msgstr "Primeiro, seleciona pelo menos uma linha"
+
 msgid "The date when this event ends"
 msgstr "A data em que este evento termina"
 
@@ -6629,6 +6704,11 @@ msgstr "Agora podes criar personagens"
 
 msgid "Your last name or family name"
 msgstr "O teu último nome ou nome de família"
+
+#, python-format
+#| msgid " %(amount)s%(currency)s immediately"
+msgid "%(price)s%(currency)s per unit"
+msgstr "%(preço)s%(moeda)s por unidade"
 
 msgid "(Optional) Cost of the ability"
 msgstr "(Opcional) Custo da habilidade"
@@ -8078,6 +8158,9 @@ msgstr "Gerir modelos para habilidades de experiência"
 msgid "Manage the pre-registration of all events"
 msgstr "Gerir as pré-inscrições de todos os eventos"
 
+msgid "Missing reply in the following questions:"
+msgstr "Faltam as respostas às seguintes perguntas:"
+
 msgid "Name of the ticket into which to convert."
 msgstr "Nome do bilhete para o qual converter."
 
@@ -8641,6 +8724,10 @@ msgstr "Montante da próxima prestação de pagamento exigida"
 msgid "An ability cannot be a prerequisite of itself."
 msgstr "Uma habilidade não pode ser um pré-requisito de si própria."
 
+#| msgid "Send this email to all the selected recipients?"
+msgid "Apply this operation to the selected elements?"
+msgstr "Queres aplicar esta operação aos elementos selecionados?"
+
 msgid "Are you sure you want to approve this element?"
 msgstr "Tens a certeza de que queres aprovar este elemento?"
 
@@ -8784,6 +8871,10 @@ msgstr "Preenche os workshops de preparação do evento"
 
 msgid "Get to know all the characters before the event"
 msgstr "Conhece todas as personagens antes do evento"
+
+#| msgid "If selected, the link to past events is not shown."
+msgid "If checked, the link opens in a new browser tab"
+msgstr "Se estiver marcada, a ligação abre-se numa nova aba do navegador"
 
 msgctxt "event"
 msgid "If selected, the genre is shown for each event."
@@ -9011,6 +9102,10 @@ msgstr "Imagem em destaque apresentada na página inicial do portal"
 
 msgid "Full event description with all important details"
 msgstr "Descrição completa do evento com todos os detalhes importantes"
+
+#| msgid "Maximum number of options that can be selected (0 = no limit)"
+msgid "Highest number that can be entered (0 = no limit)"
+msgstr "O número mais alto que se pode introduzir (0 = sem limite)"
 
 msgid "If selected, the tagline is shown for each event."
 msgstr "Se selecionado, o slogan é apresentado para cada evento."
@@ -10139,11 +10234,13 @@ msgstr "Ainda não foram definidas competências. Adiciona uma para começar."
 msgid "No pending questions have been answered in the last 3 months."
 msgstr "Nenhuma pergunta pendente foi respondida nos últimos 3 meses."
 
-msgid "Note that if the cost is 0, it will be automatically assigned"
-msgstr "Nota que, se o custo for 0, será atribuída automaticamente"
-
 msgid "Payment status on the event's tickets and additional services"
 msgstr "Estado do pagamento dos bilhetes do evento e dos serviços adicionais"
+
+#| msgid ""
+#| "To confirm your registration, please fill in your personal profile."
+msgid "To receive the invoice, please fill in your personal profile."
+msgstr "Para receberes a fatura, preenche o teu perfil pessoal."
 
 msgid "Toggle between administrative backend and public-facing pages"
 msgstr "Alterna entre o backoffice administrativo e as páginas públicas"
@@ -10992,6 +11089,10 @@ msgstr ""
 "O teu utilizador não tem as permissões necessárias para aceder a esta "
 "página."
 
+msgid "Address of the Mattermost server, for example https://chat.example.org"
+msgstr ""
+"Endereço do servidor Mattermost, por exemplo, https://chat.example.org"
+
 msgid "Assign the selected characters to participants? This cannot be undone."
 msgstr ""
 "Atribuir as personagens selecionadas aos participantes? Isto não pode ser "
@@ -11502,6 +11603,15 @@ msgid ""
 msgstr ""
 "Nesta página podes indicar as tuas especialidades para colaborar nos nossos "
 "eventos."
+
+#| msgid ""
+#| "Optional - Amount added to the registration fee if selected (0 = no extra "
+#| "cost)"
+msgid ""
+"Optional - For quantity questions, price of each unit (0 = no extra cost)"
+msgstr ""
+"Opcional - Para questões relacionadas com a quantidade, o preço de cada "
+"unidade (0 = sem custo adicional)"
 
 msgid ""
 "Personal interface version preference, overrides the organization setting"
@@ -14223,6 +14333,13 @@ msgstr ""
 "símbolo especial de referência:"
 
 msgid ""
+"For quantity questions, price of each unit: the participant pays the "
+"quantity times this price"
+msgstr ""
+"No que diz respeito à quantidade, o preço de cada unidade é o seguinte: o "
+"participante paga a quantidade multiplicada por esse preço"
+
+msgid ""
 "Fully customize the appearance, texts and navigation of your organization "
 "and event interfaces"
 msgstr ""
@@ -14720,6 +14837,13 @@ msgstr ""
 "substituídos pelos dados enviados."
 
 msgid ""
+"Optional - Character field of quantity type: the amount is applied once for "
+"each unit entered in it"
+msgstr ""
+"Opcional - Campo de caracteres do tipo «quantidade»: a quantidade é aplicada"
+" uma vez por cada unidade introduzida nesse campo"
+
+msgid ""
 "The member must have already confirmed their consent to share personal data "
 "with your organization."
 msgstr ""
@@ -15162,6 +15286,13 @@ msgid ""
 msgstr ""
 "Para garantires controlo total sobre as tuas receitas, esta plataforma nunca"
 " processa nem recolhe fundos em teu nome."
+
+msgid ""
+"(Optional) Name of a character field of quantity type: the amount counts "
+"once for each unit entered in it"
+msgstr ""
+"(Opcional) Nome de um campo de caracteres do tipo «quantidade»: a quantidade"
+" conta uma vez por cada unidade introduzida nesse campo"
 
 msgid ""
 "Adds 'Patron' and 'Reduced' ticket types. Each Patron ticket purchased makes"
@@ -15776,6 +15907,13 @@ msgstr ""
 "ajudar outro participante com as taxas do evento"
 
 msgid ""
+"An unsaved draft was restored. You can submit the form to confirm the "
+"changes, or reload the page to discard them."
+msgstr ""
+"Foi recuperado um rascunho não guardado. Podes enviar o formulário para "
+"confirmar as alterações ou atualizar a página para as descartar."
+
+msgid ""
 "Enable or disable payment methods available at checkout, and configure "
 "credentials for each active payment gateway"
 msgstr ""
@@ -16120,6 +16258,13 @@ msgstr ""
 "Gerencie os grupos de habilidades dos quais um personagem pode obter apenas "
 "um número máximo; a staff sempre pode atribuir qualquer habilidade"
 
+msgid ""
+"Now you can configure the Mattermost server and access token, then the team "
+"in each event and the channels in each ticket"
+msgstr ""
+"Agora podes configurar o servidor Mattermost e o token de acesso, e depois a"
+" equipa de cada evento e os canais de cada ticket"
+
 #, python-format
 msgid ""
 "Thank you for your donation of %(amount)d%(currency)s! We really appreciate "
@@ -16142,6 +16287,13 @@ msgstr ""
 "Permite especificar um conjunto de utilizadores que recebe e-mails de "
 "confirmação de pagamento para todos os eventos, em vez dos organizadores de "
 "cada evento"
+
+msgid ""
+"Names of the channels (as in their address) of the event team that "
+"participants with this ticket join, separated by commas"
+msgstr ""
+"Nomes dos canais (tal como constam no endereço) da equipa do evento a que os"
+" participantes com este bilhete se juntam, separados por vírgulas"
 
 msgid ""
 "The management home, showing what needs your attention. Use the top bar to "
@@ -16658,6 +16810,14 @@ msgstr ""
 "sessões. Os participantes se inscrevem em uma sessão escolhendo um ingresso."
 
 msgid ""
+"Name of the Mattermost team (as in its address) that participants with a "
+"confirmed registration join. The channels are set in each ticket."
+msgstr ""
+"Nome da equipa do Mattermost (tal como consta no endereço) à qual os "
+"participantes com inscrição confirmada se juntam. Os canais são definidos em"
+" cada bilhete."
+
+msgid ""
 "We confirm that your votes are correctly registered in the system! Thank you"
 " for participating in the democratic life of the Organization!"
 msgstr ""
@@ -16726,6 +16886,14 @@ msgstr ""
 "Normalmente são mostrados todos os campos da personagem (públicos ou "
 "privados); com esta configuração podes selecionar quais apresentar em cada "
 "momento."
+
+msgid ""
+"Optional - Character field of quantity type: the amount is multiplied by the"
+" number entered in it (e.g. experience points per convention day)"
+msgstr ""
+"Opcional - Campo de caracteres do tipo «quantidade»: o valor é multiplicado "
+"pelo número introduzido nesse campo (por exemplo, pontos de experiência por "
+"dia de convenção)"
 
 msgid ""
 "Enables a button in the topbar to redirect authenticated users to an "
@@ -17284,6 +17452,15 @@ msgstr ""
 "inscrição. Não atives métodos de pagamento no LarpManager"
 
 msgid ""
+"Personal access token of a Mattermost account allowed to add users to teams "
+"and channels and to invite by email. It is stored encrypted; leave empty to "
+"keep the current one."
+msgstr ""
+"Token de acesso pessoal de uma conta Mattermost que permite adicionar "
+"utilizadores a equipas e canais e convidar por e-mail. É guardado "
+"encriptado; deixa em branco para manter o atual."
+
+msgid ""
 "By accepting this invitation, your profile data (name, email, and other "
 "information you have provided) will be shared with this organization through"
 " the LarpManager platform."
@@ -17336,6 +17513,15 @@ msgstr ""
 "Seleciona um ficheiro com extensão csv. A primeira coluna contém os "
 "montantes e a segunda os recibos. Obtém estes dados junto do banco ou de uma"
 " entidade equivalente para verificar as entradas assinaladas."
+
+msgid ""
+"Participants with a confirmed registration automatically join the Mattermost"
+" team of the event and the channels of their ticket, or are invited by email"
+" if they have no account yet"
+msgstr ""
+"Os participantes com inscrição confirmada passam automaticamente a fazer "
+"parte da equipa do Mattermost do evento e dos canais do seu bilhete, ou são "
+"convidados por e-mail se ainda não tiverem conta"
 
 msgid ""
 "Fill in this field if you follow a personal diet for reasons of choice(e.g. "
@@ -17740,6 +17926,8 @@ msgstr ""
 "não os encontres no evento, mas garantiremos que não fazem parte das tuas "
 "quests principais). Deixa em branco se não tiveres nada a comunicar!"
 
-msgctxt "payment status"
-msgid "Checked"
-msgstr "Selecionado"
+#~ msgid "No users found."
+#~ msgstr "Nenhum utilizador encontrado."
+
+#~ msgid "Note that if the cost is 0, it will be automatically assigned"
+#~ msgstr "Nota que, se o custo for 0, será atribuída automaticamente"

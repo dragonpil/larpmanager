@@ -245,6 +245,9 @@ msgstr "Krok"
 msgid "Tags"
 msgstr "Štítky"
 
+msgid "Team"
+msgstr "Tým"
+
 msgid "Text"
 msgstr "Text"
 
@@ -779,6 +782,10 @@ msgstr "Vyber"
 msgid "Seller"
 msgstr "Prodejce"
 
+#| msgid "Services"
+msgid "Server"
+msgstr "Server"
+
 msgid "Simple"
 msgstr "Jednoduché"
 
@@ -893,6 +900,10 @@ msgstr "Casting"
 msgid "Checked"
 msgstr "Zaškrtnuto"
 
+msgctxt "payment status"
+msgid "Checked"
+msgstr "Zaškrtnuto"
+
 msgid "Closing"
 msgstr "Uzavírání"
 
@@ -940,6 +951,9 @@ msgstr "Výchozí"
 
 msgid "Details"
 msgstr "Podrobnosti"
+
+msgid "Dismiss"
+msgstr "Zavřít"
 
 msgid "Display"
 msgstr "Zobrazit"
@@ -2046,6 +2060,9 @@ msgstr "Načítání..."
 msgid "Matchmaker"
 msgstr "Matchmaker"
 
+msgid "Mattermost"
+msgstr "Mattermost"
+
 msgid "Media file"
 msgstr "Mediální soubor"
 
@@ -2228,6 +2245,10 @@ msgstr "Název tokenu"
 
 msgid "Total paid"
 msgstr "Celková zaplacená částka"
+
+#| msgid "Ticket price"
+msgid "Unit price"
+msgstr "Jednotková cena"
 
 msgid "Usage date"
 msgstr "Datum použití"
@@ -2466,6 +2487,9 @@ msgstr "Účastník"
 msgid "Past events"
 msgstr "Minulé události"
 
+msgid "Per unit of"
+msgstr "Na jednotku"
+
 msgid "Pickup date"
 msgstr "Datum vyzvednutí"
 
@@ -2592,6 +2616,10 @@ msgstr "Tvé události"
 msgid "collections"
 msgstr "sbírky"
 
+#| msgid "Maximum length"
+msgid "text length"
+msgstr "délka textu"
+
 msgid "unsubscribe"
 msgstr "odhlásit se"
 
@@ -2603,6 +2631,10 @@ msgstr "A5 na šířku"
 
 msgid "Ability type"
 msgstr "Typ dovednosti"
+
+#| msgid "Access denied"
+msgid "Access token"
+msgstr "Přístupový token"
 
 msgid "Activity Log"
 msgstr "Záznam o činnosti"
@@ -3205,6 +3237,10 @@ msgstr "Výběr zobrazení"
 msgid "Will open at:"
 msgstr "Otevírá se v:"
 
+#| msgid "Transfer"
+msgid "Wire transfer"
+msgstr "Bankovní převod"
+
 msgid "Your messages"
 msgstr "Tvé zprávy"
 
@@ -3693,14 +3729,14 @@ msgstr "Víceřádkový text"
 msgid "Multiple choice"
 msgstr "Vícenásobná volba"
 
-msgid "No users found."
-msgstr "Nenalezeni žádní uživatelé."
-
 msgid "Non-profit area"
 msgstr "Nezisková sféra"
 
 msgid "Non-residential"
 msgstr "Bez ubytování"
+
+msgid "Open in new tab"
+msgstr "Otevřít v nové záložce"
 
 msgid "Options to rank"
 msgstr "Možnosti k seřazení"
@@ -3985,6 +4021,10 @@ msgstr "Letter na šířku"
 msgid "Lite Mode active"
 msgstr "Režim Lite je aktivní"
 
+#| msgid "Maximum tickets"
+msgid "Maximum quantity"
+msgstr "Maximální množství"
+
 msgid "Maximum reserves"
 msgstr "Maximální rezervy"
 
@@ -4146,6 +4186,10 @@ msgstr "stáhni si ji zde"
 
 msgid "follow this link"
 msgstr "následuj tento odkaz"
+
+#| msgid "Payment reference"
+msgid "simple reference"
+msgstr "jednoduchý odkaz"
 
 #, python-format
 msgid "%(name)s in debit"
@@ -4679,6 +4723,10 @@ msgstr "Vyloučen z cechu"
 msgid "Request submitted:"
 msgstr "Odeslana žádost:"
 
+#| msgid "Pickup location"
+msgid "Search location..."
+msgstr "Vyhledat místo..."
+
 msgid "Set up quest types"
 msgstr "Nastavit typy Quest"
 
@@ -4837,6 +4885,10 @@ msgstr "Jak je to uspořádané"
 
 msgid "I am not interested"
 msgstr "Nemám zájem"
+
+#| msgid "Last change"
+msgid "Mattermost channels"
+msgstr "Kanály Mattermostu"
 
 msgid "Maximum preferences"
 msgstr "Maximální preference"
@@ -5317,6 +5369,10 @@ msgstr "Možnosti (max %(max)s)"
 msgid "Participant questions"
 msgstr "Otázky účastníků"
 
+#| msgid "Please select this file again"
+msgid "Please select a value"
+msgstr "Vyberte prosím hodnotu"
+
 msgid "Pre-registration link"
 msgstr "Odkaz na předběžnou registraci"
 
@@ -5683,6 +5739,9 @@ msgstr "Spravovat Questy události"
 msgid "Minimum age: %(number)d"
 msgstr "Minimální věk: %(number)d"
 
+msgid "Network or server error"
+msgstr "Chyba sítě nebo serveru"
+
 msgid "No registrations found."
 msgstr "Nebyly nalezeny žádné registrace."
 
@@ -6036,6 +6095,10 @@ msgstr "Platba již potvrzena"
 msgid "Payments pending approval"
 msgstr "Platby čekající na schválení"
 
+#| msgid "Please select this file again"
+msgid "Please fill in this field"
+msgstr "Vyplňte prosím toto pole"
+
 msgid "Read the writing elements"
 msgstr "Číst prvky psaní"
 
@@ -6379,6 +6442,10 @@ msgstr "Nyní můžeš vytvářet výdaje"
 msgid "Your organization's country"
 msgstr "Země tvé organizace"
 
+#| msgid "Character relationships"
+msgid "bidirectional relationships"
+msgstr "obousměrné vztahy"
+
 #, python-format
 msgid "%(credits_name)s to be used:"
 msgstr "K použití %(credits_name)s:"
@@ -6521,6 +6588,10 @@ msgstr "Chceš to změnit?"
 msgid "You have used a friend code."
 msgstr "Použil(a) jsi kód přítele."
 
+#| msgid "Character relationships"
+msgid "unidirectional relationships"
+msgstr "jednosměrné vztahy"
+
 #, python-format
 msgid "Approval %(user)s as %(role)s"
 msgstr "Schválení %(user)s jako %(role)s"
@@ -6611,6 +6682,10 @@ msgstr "Otevření registrací není nastaveno"
 msgid "Result of the bulk email send"
 msgstr "Výsledek hromadného rozesílání e-mailů"
 
+#| msgid "Select at least one event"
+msgid "Select at least one row first"
+msgstr "Nejprve vyberte alespoň jeden řádek"
+
 msgid "The date when this event ends"
 msgstr "Datum ukončení této události"
 
@@ -6629,6 +6704,11 @@ msgstr "Nyní můžeš vytvářet postavy"
 
 msgid "Your last name or family name"
 msgstr "Tvé příjmení nebo rodové jméno"
+
+#, python-format
+#| msgid " %(amount)s%(currency)s immediately"
+msgid "%(price)s%(currency)s per unit"
+msgstr "%(price)s%(currency)s za kus"
 
 msgid "(Optional) Cost of the ability"
 msgstr "(Nepovinné) Náklady na schopnost"
@@ -8079,6 +8159,9 @@ msgstr "Spravovat šablony schopností za zkušenosti"
 msgid "Manage the pre-registration of all events"
 msgstr "Spravovat předregistrace všech událostí"
 
+msgid "Missing reply in the following questions:"
+msgstr "V následujících otázkách chybí odpověď:"
+
 msgid "Name of the ticket into which to convert."
 msgstr "Název vstupenky, na kterou převést."
 
@@ -8642,6 +8725,10 @@ msgstr "Výše další požadované splátky"
 msgid "An ability cannot be a prerequisite of itself."
 msgstr "Schopnost nemůže být předpokladem sama sebe."
 
+#| msgid "Send this email to all the selected recipients?"
+msgid "Apply this operation to the selected elements?"
+msgstr "Provést tuto operaci na vybraných prvcích?"
+
 msgid "Are you sure you want to approve this element?"
 msgstr "Opravdu chceš tento prvek schválit?"
 
@@ -8784,6 +8871,11 @@ msgstr "Vyplň přípravné workshopy této akce"
 
 msgid "Get to know all the characters before the event"
 msgstr "Seznam se se všemi postavami ještě před začátkem akce"
+
+#| msgid "If selected, the link to past events is not shown."
+msgid "If checked, the link opens in a new browser tab"
+msgstr ""
+"Je-li tato možnost zaškrtnuta, odkaz se otevře v nové záložce prohlížeče"
 
 msgctxt "event"
 msgid "If selected, the genre is shown for each event."
@@ -9011,6 +9103,10 @@ msgstr "Vybraný obrázek zobrazený na domovské stránce portálu"
 
 msgid "Full event description with all important details"
 msgstr "Úplný popis události se všemi důležitými informacemi"
+
+#| msgid "Maximum number of options that can be selected (0 = no limit)"
+msgid "Highest number that can be entered (0 = no limit)"
+msgstr "Nejvyšší číslo, které lze zadat (0 = bez omezení)"
 
 msgid "If selected, the tagline is shown for each event."
 msgstr "Je-li vybráno, pro každou akci se zobrazí slogan."
@@ -10108,11 +10204,13 @@ msgstr ""
 msgid "No pending questions have been answered in the last 3 months."
 msgstr "Za poslední 3 měsíce nebyla zodpovězena žádná z otevřených otázek."
 
-msgid "Note that if the cost is 0, it will be automatically assigned"
-msgstr "Všimni si, že pokud je cena 0, položka bude automaticky přiřazena."
-
 msgid "Payment status on the event's tickets and additional services"
 msgstr "Stav platby za vstupenky na akci a doplňkové služby"
+
+#| msgid ""
+#| "To confirm your registration, please fill in your personal profile."
+msgid "To receive the invoice, please fill in your personal profile."
+msgstr "Chcete-li obdržet fakturu, vyplňte prosím svůj osobní profil."
 
 msgid "Toggle between administrative backend and public-facing pages"
 msgstr "Přepínání mezi správou backendu a veřejnými stránkami"
@@ -10867,6 +10965,9 @@ msgstr "Dosáhl/a jsi maximálního počtu postav, které lze vytvořit"
 msgid "Your user does not have the required permissions to access this page."
 msgstr "Tvůj uživatel nemá potřebná oprávnění pro přístup na tuto stránku."
 
+msgid "Address of the Mattermost server, for example https://chat.example.org"
+msgstr "Adresa serveru Mattermost, například https://chat.example.org"
+
 msgid "Assign the selected characters to participants? This cannot be undone."
 msgstr "Přiřadit vybrané postavy účastníkům? Tuto akci nelze vrátit zpět."
 
@@ -11311,6 +11412,14 @@ msgid ""
 msgstr ""
 "Na této stránce můžeš označit své speciality pro spolupráci na našich "
 "akcích."
+
+#| msgid ""
+#| "Optional - Amount added to the registration fee if selected (0 = no extra "
+#| "cost)"
+msgid ""
+"Optional - For quantity questions, price of each unit (0 = no extra cost)"
+msgstr ""
+"Volitelné – u dotazů na množství uveďte cenu za kus (0 = bez příplatku)"
 
 msgid ""
 "Personal interface version preference, overrides the organization setting"
@@ -13898,6 +14007,13 @@ msgstr ""
 "referenčního symbolu:"
 
 msgid ""
+"For quantity questions, price of each unit: the participant pays the "
+"quantity times this price"
+msgstr ""
+"V případě dotazů ohledně množství a ceny za jednotku: účastník zaplatí "
+"částku rovnající se násobku množství a této ceny"
+
+msgid ""
 "Fully customize the appearance, texts and navigation of your organization "
 "and event interfaces"
 msgstr ""
@@ -14391,6 +14507,13 @@ msgstr ""
 "nahranými daty."
 
 msgid ""
+"Optional - Character field of quantity type: the amount is applied once for "
+"each unit entered in it"
+msgstr ""
+"Volitelné – pole „Znak“ typu „Množství“: zadané množství se použije jednou "
+"pro každou jednotku, která do něj byla zadána"
+
+msgid ""
 "The member must have already confirmed their consent to share personal data "
 "with your organization."
 msgstr ""
@@ -14831,6 +14954,13 @@ msgid ""
 msgstr ""
 "Aby byla zajištěna úplná kontrola nad tvými příjmy, tato platforma nikdy "
 "nezpracovává ani nevybírá finanční prostředky tvým jménem."
+
+msgid ""
+"(Optional) Name of a character field of quantity type: the amount counts "
+"once for each unit entered in it"
+msgstr ""
+"(Volitelné) Název znakového pole typu „množství“: zadané množství se "
+"započítá jednou za každou jednotku, která do něj byla zadána"
 
 msgid ""
 "Adds 'Patron' and 'Reduced' ticket types. Each Patron ticket purchased makes"
@@ -15444,6 +15574,13 @@ msgstr ""
 "jinému účastníkovi s poplatky za událost"
 
 msgid ""
+"An unsaved draft was restored. You can submit the form to confirm the "
+"changes, or reload the page to discard them."
+msgstr ""
+"Byl obnoven neuložený koncept. Můžete odeslat formulář a změny tak potvrdit,"
+" nebo stránku znovu načíst a změny tím zrušit."
+
+msgid ""
 "Enable or disable payment methods available at checkout, and configure "
 "credentials for each active payment gateway"
 msgstr ""
@@ -15783,6 +15920,13 @@ msgstr ""
 "Spravuj skupiny schopností, ze kterých může postava získat jen maximální "
 "počet; staff může vždy přidělit jakoukoli schopnost"
 
+msgid ""
+"Now you can configure the Mattermost server and access token, then the team "
+"in each event and the channels in each ticket"
+msgstr ""
+"Nyní můžete nakonfigurovat server Mattermost a přístupový token, poté tým "
+"pro každou událost a kanály pro každý ticket"
+
 #, python-format
 msgid ""
 "Thank you for your donation of %(amount)d%(currency)s! We really appreciate "
@@ -15804,6 +15948,13 @@ msgid ""
 msgstr ""
 "Umožňuje zadat sadu uživatelů, kterým budou zasílány e-maily s potvrzením o "
 "platbě pro všechny události namísto organizátorů jednotlivých událostí"
+
+msgid ""
+"Names of the channels (as in their address) of the event team that "
+"participants with this ticket join, separated by commas"
+msgstr ""
+"Názvy kanálů (v jejich adrese) týmu pořádajícího akci, ke kterým se "
+"účastníci s touto vstupenkou připojí, oddělené čárkami"
 
 msgid ""
 "The management home, showing what needs your attention. Use the top bar to "
@@ -16313,6 +16464,13 @@ msgstr ""
 "Účastníci se registrují na běh výběrem vstupenky."
 
 msgid ""
+"Name of the Mattermost team (as in its address) that participants with a "
+"confirmed registration join. The channels are set in each ticket."
+msgstr ""
+"Název týmu v Mattermostu (tj. jeho adresa), ke kterému se připojí účastníci "
+"s potvrzenou registrací. Kanály jsou nastaveny v každém lístku."
+
+msgid ""
 "We confirm that your votes are correctly registered in the system! Thank you"
 " for participating in the democratic life of the Organization!"
 msgstr ""
@@ -16376,6 +16534,13 @@ msgid ""
 msgstr ""
 "Normálně se zobrazují všechna pole postavy (veřejná i soukromá); s touto "
 "konfigurací můžeš vybrat, která se mají kdy zobrazit."
+
+msgid ""
+"Optional - Character field of quantity type: the amount is multiplied by the"
+" number entered in it (e.g. experience points per convention day)"
+msgstr ""
+"Volitelné – pole typu „množství“: zadaná hodnota se vynásobí číslem zadaným "
+"v tomto poli (např. zkušenostní body za každý den konference)"
 
 msgid ""
 "Enables a button in the topbar to redirect authenticated users to an "
@@ -16913,6 +17078,15 @@ msgstr ""
 "registraci. Neaktivujte platební metody v LarpManageru"
 
 msgid ""
+"Personal access token of a Mattermost account allowed to add users to teams "
+"and channels and to invite by email. It is stored encrypted; leave empty to "
+"keep the current one."
+msgstr ""
+"Osobní přístupový token účtu Mattermost, který umožňuje přidávat uživatele "
+"do týmů a kanálů a zasílat pozvánky e-mailem. Je uložen v zašifrované "
+"podobě; pokud pole ponecháte prázdné, zachová se stávající token."
+
+msgid ""
 "By accepting this invitation, your profile data (name, email, and other "
 "information you have provided) will be shared with this organization through"
 " the LarpManager platform."
@@ -16966,6 +17140,15 @@ msgstr ""
 "Vyber soubor s příponou csv. První sloupec obsahuje částky, druhý doklady. "
 "Tato data si vyžádej od banky nebo obdobného subjektu, aby bylo možné ověřit"
 " označené položky."
+
+msgid ""
+"Participants with a confirmed registration automatically join the Mattermost"
+" team of the event and the channels of their ticket, or are invited by email"
+" if they have no account yet"
+msgstr ""
+"Účastníci s potvrzenou registrací se automaticky připojí k týmu akce na "
+"Mattermostu a ke kanálům své vstupenky, případně jsou pozváni e-mailem, "
+"pokud ještě nemají účet"
 
 msgid ""
 "Fill in this field if you follow a personal diet for reasons of choice(e.g. "
@@ -17358,6 +17541,8 @@ msgstr ""
 "akce nenarazíš, ale zajistíme, aby nebyly součástí tvých hlavních Questů). "
 "Pokud nemáš věci k nahlášení, nech prázdné!"
 
-msgctxt "payment status"
-msgid "Checked"
-msgstr "Zaškrtnuto"
+#~ msgid "No users found."
+#~ msgstr "Nenalezeni žádní uživatelé."
+
+#~ msgid "Note that if the cost is 0, it will be automatically assigned"
+#~ msgstr "Všimni si, že pokud je cena 0, položka bude automaticky přiřazena."

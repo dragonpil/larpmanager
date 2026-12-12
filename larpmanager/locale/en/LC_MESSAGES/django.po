@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-12 01:27+0100\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
 msgid "Tokens"
@@ -986,6 +987,21 @@ msgid ""
 "If checked, the calendar events are visible to people outside the association"
 msgstr ""
 
+msgid "Server"
+msgstr ""
+
+msgid "Address of the Mattermost server, for example https://chat.example.org"
+msgstr ""
+
+msgid "Access token"
+msgstr ""
+
+msgid ""
+"Personal access token of a Mattermost account allowed to add users to teams "
+"and channels and to invite by email. It is stored encrypted; leave empty to "
+"keep the current one."
+msgstr ""
+
 msgid "Receipts"
 msgstr ""
 
@@ -1133,6 +1149,10 @@ msgid "Invalid ticket selection"
 msgstr ""
 
 msgid "Read only"
+msgstr ""
+
+#, python-format
+msgid "%(price)s%(currency)s per unit"
 msgstr ""
 
 msgid "Not selected"
@@ -1421,6 +1441,14 @@ msgstr ""
 msgid ""
 "If enabled, does not send a notification to the participant when a character "
 "is assigned."
+msgstr ""
+
+msgid "Team"
+msgstr ""
+
+msgid ""
+"Name of the Mattermost team (as in its address) that participants with a "
+"confirmed registration join. The channels are set in each ticket."
 msgstr ""
 
 msgid "Ensemble"
@@ -3036,6 +3064,14 @@ msgstr ""
 msgid "Configure ticket types, pricing, and tiers for participants."
 msgstr ""
 
+msgid "Mattermost channels"
+msgstr ""
+
+msgid ""
+"Names of the channels (as in their address) of the event team that "
+"participants with this ticket join, separated by commas"
+msgstr ""
+
 msgid "Regular participant ticket"
 msgstr ""
 
@@ -4229,6 +4265,7 @@ msgstr ""
 msgid "Confirmed"
 msgstr ""
 
+msgctxt "payment status"
 msgid "Checked"
 msgstr ""
 
@@ -4763,6 +4800,12 @@ msgstr ""
 msgid "Color used for text backgrounds and content boxes"
 msgstr ""
 
+msgid "Open in new tab"
+msgstr ""
+
+msgid "If checked, the link opens in a new browser tab"
+msgstr ""
+
 msgid "Character sheet intro"
 msgstr ""
 
@@ -4944,6 +4987,14 @@ msgstr ""
 msgid "The character field of computed type that will be updated"
 msgstr ""
 
+msgid "Per unit of"
+msgstr ""
+
+msgid ""
+"Optional - Character field of quantity type: the amount is applied once for "
+"each unit entered in it"
+msgstr ""
+
 msgid ""
 "If you select one (or more) character abilities, this modifier applies only "
 "to characters with all of them"
@@ -4960,6 +5011,11 @@ msgstr ""
 msgid ""
 "If you select one (or more) factions, this modifier applies only to "
 "characters belonging to all of them"
+msgstr ""
+
+msgid ""
+"Optional - Character field of quantity type: the amount is multiplied by the "
+"number entered in it (e.g. experience points per convention day)"
 msgstr ""
 
 msgid ""
@@ -5117,6 +5173,14 @@ msgid ""
 "options, maximum number of options; For Likert scale questions, maximum "
 "value of the scale; For ranking questions, number of options to rank (0 = no "
 "limit)"
+msgstr ""
+
+msgid "Unit price"
+msgstr ""
+
+msgid ""
+"For quantity questions, price of each unit: the participant pays the "
+"quantity times this price"
 msgstr ""
 
 msgid ""
@@ -6501,6 +6565,15 @@ msgstr ""
 msgid "Enter an element name to insert its reference code"
 msgstr ""
 
+msgid "bidirectional relationships"
+msgstr ""
+
+msgid "unidirectional relationships"
+msgstr ""
+
+msgid "simple reference"
+msgstr ""
+
 msgid "Select a character to add a new relationship"
 msgstr ""
 
@@ -6565,6 +6638,15 @@ msgstr ""
 msgid "The form is saved every 30 seconds."
 msgstr ""
 
+msgid "Please select a value"
+msgstr ""
+
+msgid "Please fill in this field"
+msgstr ""
+
+msgid "Missing reply in the following questions:"
+msgstr ""
+
 msgid "Your updated registration total is"
 msgstr ""
 
@@ -6599,10 +6681,30 @@ msgstr ""
 msgid "Configure form:"
 msgstr ""
 
+msgid "Network or server error"
+msgstr ""
+
+msgid ""
+"An unsaved draft was restored. You can submit the form to confirm the "
+"changes, or reload the page to discard them."
+msgstr ""
+
+msgid "Dismiss"
+msgstr ""
+
 msgid "Select year"
 msgstr ""
 
 msgid "Select"
+msgstr ""
+
+msgid "text length"
+msgstr ""
+
+msgid "Search location..."
+msgstr ""
+
+msgid "Wire transfer"
 msgstr ""
 
 msgid "Instructions"
@@ -6851,6 +6953,12 @@ msgid "Scale"
 msgstr ""
 
 msgid "Maximum value of the scale, starting from 1 (0 = default 5)"
+msgstr ""
+
+msgid "Maximum quantity"
+msgstr ""
+
+msgid "Highest number that can be entered (0 = no limit)"
 msgstr ""
 
 msgid "Options to rank"
@@ -7133,7 +7241,19 @@ msgstr ""
 msgid "Manage"
 msgstr ""
 
+msgid "Select at least one row first"
+msgstr ""
+
+msgid "Apply this operation to the selected elements?"
+msgstr ""
+
 msgid "Select the table rows and choose the operation to apply"
+msgstr ""
+
+msgid "Select all"
+msgstr ""
+
+msgid "Deselect all"
 msgstr ""
 
 msgid "Execute"
@@ -8077,6 +8197,9 @@ msgid "Number events"
 msgstr ""
 
 msgid "No members have self-assessed this competence yet."
+msgstr ""
+
+msgid "Checked"
 msgstr ""
 
 msgid "No competences have been defined yet. Add one to get started."
@@ -10690,12 +10813,6 @@ msgid ""
 "overwritten, all the others are kept."
 msgstr ""
 
-msgid "Select all"
-msgstr ""
-
-msgid "Deselect all"
-msgstr ""
-
 msgid "View all deadlines that must be met for this event"
 msgstr ""
 
@@ -12698,6 +12815,20 @@ msgid ""
 "settings"
 msgstr ""
 
+msgid "Mattermost"
+msgstr ""
+
+msgid ""
+"Participants with a confirmed registration automatically join the Mattermost "
+"team of the event and the channels of their ticket, or are invited by email "
+"if they have no account yet"
+msgstr ""
+
+msgid ""
+"Now you can configure the Mattermost server and access token, then the team "
+"in each event and the channels in each ticket"
+msgstr ""
+
 msgid "Track event milestones"
 msgstr ""
 
@@ -13696,6 +13827,11 @@ msgstr ""
 msgid "(Optional) Faction names, comma-separated"
 msgstr ""
 
+msgid ""
+"(Optional) Name of a character field of quantity type: the amount counts "
+"once for each unit entered in it"
+msgstr ""
+
 msgid "(Optional) Display order"
 msgstr ""
 
@@ -13777,6 +13913,10 @@ msgstr ""
 msgid ""
 "Optional - For text questions, maximum number of characters; For multiple "
 "options, maximum number of options (0 = no limit)"
+msgstr ""
+
+msgid ""
+"Optional - For quantity questions, price of each unit (0 = no extra cost)"
 msgstr ""
 
 msgid "The name of the question this option belongs to"
@@ -14949,6 +15089,9 @@ msgstr ""
 msgid "The invoice is not available yet, please try again later"
 msgstr ""
 
+msgid "To receive the invoice, please fill in your personal profile."
+msgstr ""
+
 msgid "Your tax code has a problem that we ask you to correct:"
 msgstr ""
 
@@ -15482,41 +15625,4 @@ msgid "You cannot redeem a membership, you are already a member!"
 msgstr ""
 
 msgid "Your gifted registration has been redeemed!"
-msgstr ""
-
-msgctxt "payment status"
-msgid "Checked"
-msgstr ""
-
-msgid "Server"
-msgstr ""
-
-msgid "Address of the Mattermost server, for example https://chat.example.org"
-msgstr ""
-
-msgid "Access token"
-msgstr ""
-
-msgid "Personal access token of a Mattermost account allowed to add users to teams and channels and to invite by email. It is stored encrypted; leave empty to keep the current one."
-msgstr ""
-
-msgid "Team"
-msgstr ""
-
-msgid "Name of the Mattermost team (as in its address) that participants with a confirmed registration join. The channels are set in each ticket."
-msgstr ""
-
-msgid "Mattermost channels"
-msgstr ""
-
-msgid "Names of the channels (as in their address) of the event team that participants with this ticket join, separated by commas"
-msgstr ""
-
-msgid "Mattermost"
-msgstr ""
-
-msgid "Participants with a confirmed registration automatically join the Mattermost team of the event and the channels of their ticket, or are invited by email if they have no account yet"
-msgstr ""
-
-msgid "Now you can configure the Mattermost server and access token, then the team in each event and the channels in each ticket"
 msgstr ""
