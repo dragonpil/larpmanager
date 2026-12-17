@@ -338,6 +338,20 @@ class UploadToPathAndRename:
             replaced = instance.__dict__.setdefault(REPLACED_MEDIA_FILES_ATTR, [])
             replaced.append(current_fn)
 
+    @staticmethod
+    def _backup_stored_files(instance: Any, previous_names: Any) -> None:
+        """Move the previous files of the instance to "<organization>/bkp/" on S3."""
+        for previous_name in previous_names:
+            if not previous_name:
+                continue
+            relative_parent = Path(strip_organization_prefix(previous_name, instance)).parent
+            suffix = Path(previous_name).suffix.lower()
+            bkp_name = organization_path(
+                str(Path("bkp") / relative_parent / f"{instance.pk}_{timezone.now():%Y%m%d%H%M%S%f}{suffix}"),
+                instance,
+            )
+            move_stored_file(previous_name, bkp_name)
+
 
 def get_media_bkp_root() -> Path:
     """Return the backup directory of replaced uploads, a sibling of MEDIA_ROOT by default."""
@@ -384,20 +398,6 @@ def delete_replaced_media_files(instance: Any) -> None:
             file_path.unlink(missing_ok=True)
 
     transaction.on_commit(_delete)
-
-    @staticmethod
-    def _backup_stored_files(instance: Any, previous_names: Any) -> None:
-        """Move the previous files of the instance to "<organization>/bkp/" on S3."""
-        for previous_name in previous_names:
-            if not previous_name:
-                continue
-            relative_parent = Path(strip_organization_prefix(previous_name, instance)).parent
-            suffix = Path(previous_name).suffix.lower()
-            bkp_name = organization_path(
-                str(Path("bkp") / relative_parent / f"{instance.pk}_{timezone.now():%Y%m%d%H%M%S%f}{suffix}"),
-                instance,
-            )
-            move_stored_file(previous_name, bkp_name)
 
 
 def _key_id(fernet_key: bytes) -> str:
