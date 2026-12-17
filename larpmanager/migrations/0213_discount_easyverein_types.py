@@ -10,7 +10,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('larpmanager', '0207_registrationsection_applicable_and_more'),
+        ('larpmanager', '0212_remove_unused_models'),
     ]
 
     operations = [

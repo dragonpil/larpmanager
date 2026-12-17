@@ -255,6 +255,9 @@ msgstr "Krok"
 msgid "Tags"
 msgstr "Tagi"
 
+msgid "Team"
+msgstr "Zespół"
+
 msgid "Text"
 msgstr "Tekst"
 
@@ -365,6 +368,9 @@ msgstr "Wydarzenie"
 
 msgid "Field"
 msgstr "Pole"
+
+msgid "Flags"
+msgstr "Flagi"
 
 msgctxt "event"
 msgid "Genre"
@@ -796,11 +802,17 @@ msgstr "Wybierz"
 msgid "Seller"
 msgstr "Sprzedawca"
 
+msgid "Server"
+msgstr "Serwer"
+
 msgid "Simple"
 msgstr "Prosta"
 
 msgid "Source"
 msgstr "Źródło"
+
+msgid "Sphere"
+msgstr "Kula"
 
 msgid "Status"
 msgstr "Status"
@@ -858,6 +870,9 @@ msgstr "członek"
 
 msgid "1 - RED"
 msgstr "1 – CZERWONY"
+
+msgid "API URL"
+msgstr "Adres URL interfejsu API"
 
 msgid "Ability"
 msgstr "Zdolność"
@@ -1009,6 +1024,9 @@ msgstr "Odwrotny"
 
 msgid "Invited"
 msgstr "Zaproszony"
+
+msgid "Invoice"
+msgstr "Faktura"
 
 msgid "Lottery"
 msgstr "Loteria"
@@ -1229,8 +1247,7 @@ msgstr "opcje"
 
 msgid "1 - OPEN"
 msgstr "1 – OTWÓRZ"
-msgid "removed"
-msgstr "usunięto"
+
 msgid "Accepted"
 msgstr "Przyjęte"
 
@@ -1362,6 +1379,9 @@ msgstr "Nieaktywny"
 
 msgid "Included"
 msgstr "W zestawie"
+
+msgid "Invoices"
+msgstr "Faktury"
 
 msgid "Language"
 msgstr "Język"
@@ -1602,6 +1622,9 @@ msgstr "--- Pusty"
 
 msgid "4 - GREEN"
 msgstr "4 – ZIELONY"
+
+msgid "API token"
+msgstr "Token API"
 
 msgid "Abilities"
 msgstr "Umiejętności"
@@ -2017,6 +2040,9 @@ msgstr "Dostawy"
 msgid "Easter egg"
 msgstr "Jajko wielkanocne"
 
+msgid "EasyVerein"
+msgstr "EasyVerein"
+
 msgid "Edit dates"
 msgstr "Edytuj daty"
 
@@ -2082,6 +2108,9 @@ msgstr "Zarządzanie"
 
 msgid "Matchmaker"
 msgstr "Matchmaker"
+
+msgid "Mattermost"
+msgstr "Mattermost"
 
 msgid "Media file"
 msgstr "Plik multimedialny"
@@ -2473,8 +2502,14 @@ msgstr "Lekki"
 msgid "Lock events"
 msgstr "Zablokuj wydarzenia"
 
+msgid "Maximum age"
+msgstr "Maksymalny wiek"
+
 msgid "Media files"
 msgstr "Pliki multimedialne"
+
+msgid "Minimum age"
+msgstr "Minimalny wiek"
 
 msgid "Nationality"
 msgstr "Narodowość"
@@ -2641,6 +2676,9 @@ msgstr "zbiórki"
 msgid "text length"
 msgstr "długość tekstu"
 
+msgid "unsubscribe"
+msgstr "wypisz się"
+
 msgid "A4 landscape"
 msgstr "A4 poziomo"
 
@@ -2652,6 +2690,9 @@ msgstr "Drzewo umiejętności"
 
 msgid "Ability type"
 msgstr "Typ umiejętności"
+
+msgid "Access token"
+msgstr "Token dostępu"
 
 msgid "Activity Log"
 msgstr "Dziennik aktywności"
@@ -2667,6 +2708,9 @@ msgstr "Dostępność"
 
 msgid "Average rank"
 msgstr "Średnia pozycja"
+
+msgid "Bank account"
+msgstr "Konto bankowe"
 
 msgid "Bank address"
 msgstr "Adres banku"
@@ -2733,6 +2777,9 @@ msgstr "Sekcja formularza"
 
 msgid "Full payment"
 msgstr "Pełna płatność"
+
+msgid "Guild invite"
+msgstr "Zaproszenie do gildii"
 
 #, python-format
 msgid "Hi %(name)s,"
@@ -2968,6 +3015,9 @@ msgstr "Tryb zaawansowany"
 
 msgid "Age selection"
 msgstr "Wybór wieku"
+
+msgid "Amount to pay"
+msgstr "Kwota do zapłaty"
 
 msgid "Apply Upgrade"
 msgstr "Zastosuj aktualizację"
@@ -3607,6 +3657,9 @@ msgstr "Ścieżka załącznika"
 msgid "Backup ZIP file"
 msgstr "Plik ZIP z kopią zapasową"
 
+msgid "Billing account"
+msgstr "Konto rozliczeniowe"
+
 msgid "Bring a friend!"
 msgstr "Przyprowadź przyjaciela!"
 
@@ -3630,6 +3683,9 @@ msgstr "Kliknij, żeby przypisać"
 
 msgid "Collected votes"
 msgstr "Zebrane głosy"
+
+msgid "Collective item"
+msgstr "Pozycja zbiorcza"
 
 msgid "Configure form:"
 msgstr "Skonfiguruj formularz:"
@@ -3750,6 +3806,9 @@ msgstr "Wielokrotny wybór"
 
 msgid "No gender entry"
 msgstr "Bez oznaczenia płci"
+
+msgid "Non-profit area"
+msgstr "Sektor non-profit"
 
 msgid "Non-residential"
 msgstr "Niemieszkalne"
@@ -3934,6 +3993,9 @@ msgstr "Podział kwot"
 
 msgid "Approval process"
 msgstr "Proces zatwierdzania"
+
+msgid "Asset management"
+msgstr "Zarządzanie aktywami"
 
 msgid "Back to manifest"
 msgstr "Powrót do manifestu"
@@ -4466,6 +4528,9 @@ msgstr "Profil ukończony"
 msgid "Promotional image"
 msgstr "Obraz promocyjny"
 
+msgid "Purpose operation"
+msgstr "Cele operacyjne"
+
 msgid "Quests and Traits"
 msgstr "Quests and Traits"
 
@@ -4544,6 +4609,9 @@ msgstr "Nazwa biletu"
 
 msgid "Total collection:"
 msgstr "Łączna kwota zbiórki:"
+
+msgid "Unknown character"
+msgstr "Nieznany znak"
 
 msgid "Your character is"
 msgstr "Twoja postać to"
@@ -4738,6 +4806,9 @@ msgstr "E-mail rejestracyjny"
 msgid "Registrations open"
 msgstr "Rejestracja otwarta"
 
+msgid "Removed from guild"
+msgstr "Wyrzucony z gildii"
+
 msgid "Request submitted:"
 msgstr "Wniosek przesłany:"
 
@@ -4900,6 +4971,9 @@ msgstr "Historia preferencji"
 
 msgid "How it is organized"
 msgstr "Jak to jest zorganizowane"
+
+msgid "Mattermost channels"
+msgstr "Kanały Mattermost"
 
 msgid "Maximum preferences"
 msgstr "Maksymalne preferencje"
@@ -5141,6 +5215,9 @@ msgstr "Potwierdzenie płatności"
 msgid "Payment installments"
 msgstr "Raty płatności"
 
+msgid "Payment instructions"
+msgstr "Instrukcje dotyczące płatności"
+
 msgid "Payments in approval"
 msgstr "Płatności w zatwierdzeniu"
 
@@ -5345,6 +5422,9 @@ msgstr "Handouty i szablony"
 
 msgid "Invalid choice format"
 msgstr "Nieprawidłowy format wyboru"
+
+msgid "Invoice number prefix"
+msgstr "Prefiks numeru faktury"
 
 msgid "Item area assignments"
 msgstr "Przypisania pozycji do obszarów"
@@ -5662,6 +5742,9 @@ msgstr "następny termin %(date)s"
 msgid "submit your vote here!"
 msgstr "oddaj swój głos tutaj!"
 
+msgid "Age discount on options"
+msgstr "Zniżka wiekowa na opcje"
+
 msgid "Association Translation"
 msgstr "Tłumaczenie stowarzyszenia"
 
@@ -5797,10 +5880,11 @@ msgstr "Wybierz swoje preferencje"
 msgid "Show available factions"
 msgstr "Pokaż dostępne frakcje"
 
-msgid "Sign up to a LARP event"
-msgstr "Zapisz się na imprezę LARP"
 msgid "Sign in with easyVerein"
 msgstr "Zaloguj się przez easyVerein"
+
+msgid "Sign up to a LARP event"
+msgstr "Zapisz się na imprezę LARP"
 
 msgid "The ability type's name"
 msgstr "Nazwa typu zdolności"
@@ -6109,6 +6193,10 @@ msgstr "Czytaj elementy pisarskie"
 
 msgid "Registration form options"
 msgstr "Opcje formularza rejestracyjnego"
+
+#, python-format
+msgid "Registration to %(event)s"
+msgstr "Rejestracja na %(event)s"
 
 msgid "Request sent for approval"
 msgstr "Wniosek wysłany do zatwierdzenia"
@@ -6525,8 +6613,6 @@ msgstr "Zaproszenie wysłane do %(email)s"
 
 msgid "Invoice Approval (Executive)"
 msgstr "Zatwierdzanie faktur (kadra kierownicza)"
-msgid "Loans returned in EasyVerein"
-msgstr "Spłacone pożyczki w EasyVerein"
 
 msgid "Manage modules for workshops"
 msgstr "Zarządzaj modułami warsztatów"
@@ -6602,6 +6688,9 @@ msgstr "relacje jednokierunkowe"
 #, python-format
 msgid "Approval %(user)s as %(role)s"
 msgstr "Zatwierdzenie %(user)s jako %(role)s"
+
+msgid "Commercial business operation"
+msgstr "Działalność gospodarcza"
 
 msgid "Commit all remaining quantity"
 msgstr "Zarejestruj całą pozostałą ilość"
@@ -6726,6 +6815,9 @@ msgstr "Taka relacja już istnieje!"
 
 msgid "And here's where you manage it"
 msgstr "A tutaj nim zarządzasz"
+
+msgid "Base URL of the EasyVerein API"
+msgstr "Podstawowy adres URL interfejsu API EasyVerein"
 
 msgid "Character Inventory Pool Types"
 msgstr "Typy Pool ekwipunku postaci"
@@ -7721,6 +7813,9 @@ msgstr "O jeden symbol więcej lub mniej niż oczekiwano"
 
 msgid "Reserved word, please choose another!"
 msgstr "Słowo zastrzeżone, wybierz inne!"
+
+msgid "SKR42 tax sphere of the invoice items"
+msgstr "SKR42 – obszar podatkowy pozycji faktury"
 
 msgid "Searching the guides and tutorials..."
 msgstr "Przeszukuję przewodniki i samouczki..."
@@ -8814,6 +8909,10 @@ msgid "Registration request for %(event)s by %(user)s"
 msgstr "Prośba o rejestrację na %(event)s złożona przez %(user)s"
 
 #, python-format
+msgid "Registration to %(event)s changed or cancelled"
+msgstr "Rejestracja na %(event)s została zmieniona lub anulowana"
+
+#, python-format
 msgid "Registration updated for %(event)s by %(user)s"
 msgstr "Rejestracja na %(event)s została zaktualizowana przez %(user)s"
 
@@ -8994,6 +9093,7 @@ msgstr "Twoje preferencje zostały zapisane w systemie:"
 
 msgid "participants who did not send their preferences"
 msgstr "uczestnicy, którzy nie wysłali swoich preferencji"
+
 msgid "A percentage is available for age discounts only"
 msgstr "Procentowa zniżka dotyczy wyłącznie zniżek wiekowych"
 
@@ -9250,6 +9350,9 @@ msgstr "Zarządzaj swoim hasłem i uwierzytelnianiem dwuskładnikowym"
 
 msgid "Minimum age of members (leave empty for no limit)."
 msgstr "Minimalny wiek członków (pozostaw puste, aby nie ustawiać limitu)."
+
+msgid "Now you can configure the connection to EasyVerein"
+msgstr "Teraz możesz skonfigurować połączenie z EasyVerein"
 
 #, python-format
 msgid "Pay %(amount)s%(currency)s within %(counter)s days"
@@ -9584,6 +9687,9 @@ msgstr "Skanuj na miejscu kody QR uczestników, aby oznaczyć ich jako obecnych"
 
 msgid "Some features require 'Character', which is not active"
 msgstr "Niektóre funkcje wymagają modułu „Postać”, który nie jest aktywny"
+
+msgid "The maximum age must not be lower than the minimum age"
+msgstr "Maksymalny wiek nie może być niższy od minimalnego wieku"
 
 msgid "The question is shown, and can be filled by the player"
 msgstr "Pytanie jest widoczne i gracz może na nie odpowiedzieć"
@@ -10035,6 +10141,9 @@ msgstr "Maksymalna wartość skali, zaczynając od 1 (0 = domyślnie 5)"
 msgid "Name: %(name)s, slug: %(slug)s, creator: %(user)s %(email)s"
 msgstr "Nazwa: %(name)s, slug: %(slug)s, twórca: %(user)s %(email)s"
 
+msgid "Prefix of the invoice numbers, unique for each organization"
+msgstr "Prefiks numerów faktur, unikalny dla każdej organizacji"
+
 msgid "Probability of showing the special page (out of thousands)."
 msgstr "Prawdopodobieństwo wyświetlenia strony specjalnej (na tysiąc)."
 
@@ -10267,6 +10376,9 @@ msgstr ""
 
 msgid "Payment status on the event's tickets and additional services"
 msgstr "Stan płatności za bilety na wydarzenie i usługi dodatkowe"
+
+msgid "To receive the invoice, please fill in your personal profile."
+msgstr "Aby otrzymać fakturę, wypełnij swój profil osobisty."
 
 msgid "Toggle between administrative backend and public-facing pages"
 msgstr "Przełączanie między zapleczem administracyjnym a stronami publicznymi"
@@ -11107,6 +11219,9 @@ msgstr "Osiągnięto maksymalną liczbę postaci, które można utworzyć"
 msgid "Your user does not have the required permissions to access this page."
 msgstr "Użytkownik nie ma wymaganych uprawnień dostępu do tej strony."
 
+msgid "Address of the Mattermost server, for example https://chat.example.org"
+msgstr "Adres serwera Mattermost, na przykład https://chat.example.org"
+
 msgid "Assign the selected characters to participants? This cannot be undone."
 msgstr "Przypisać wybrane postacie uczestnikom? Tego nie da się cofnąć."
 
@@ -11290,6 +11405,12 @@ msgstr ""
 msgid ""
 "Only lowercase characters and numbers are allowed, no spaces or symbols"
 msgstr "Dozwolone są tylko małe litery i cyfry, bez spacji i symboli"
+
+msgid ""
+"Payments are reconciled by the association and shown here within a day."
+msgstr ""
+"Stowarzyszenie dokonuje uzgodnienia płatności, a wyniki pojawiają się tutaj "
+"w ciągu jednego dnia."
 
 msgid ""
 "Refunds are unavailable because neither tokens nor credits are enabled."
@@ -11702,6 +11823,12 @@ msgid ""
 "Not yet on LARP Radar, check description and coordinates: <b>%(list)s</b>."
 msgstr ""
 "Jeszcze nie ma na LARP Radar, sprawdź opis i współrzędne: <b>%(list)s</b>."
+
+msgid ""
+"Number of the EasyVerein billing account of the invoice items (e.g. 43010)"
+msgstr ""
+"Numer konta rozliczeniowego EasyVerein dla poszczególnych pozycji faktury "
+"(np. 43010)"
 
 #, python-format
 msgid ""
@@ -12577,6 +12704,18 @@ msgid ""
 msgstr ""
 "(Opcjonalnie) Postacie, które mogą zobaczyć umiejętność, gdy nie jest "
 "widoczna, oddzielone przecinkami"
+
+msgid ""
+"Age discounts only: maximum age of the participant on the first day of the "
+"event"
+msgstr ""
+"Tylko zniżki wiekowe: maksymalny wiek uczestnika w pierwszym dniu imprezy"
+
+msgid ""
+"Age discounts only: minimum age of the participant on the first day of the "
+"event"
+msgstr ""
+"Tylko zniżki wiekowe: minimalny wiek uczestnika w pierwszym dniu imprezy"
 
 msgid ""
 "Cannot be changed after creation; delete this flag and create a new one "
@@ -16192,6 +16331,13 @@ msgstr ""
 "Zarządzaj grupami umiejętności, z których postać może zdobyć tylko określoną"
 " maksymalną liczbę; zespół zawsze może przypisać dowolną umiejętność"
 
+msgid ""
+"Now you can configure the Mattermost server and access token, then the team "
+"in each event and the channels in each ticket"
+msgstr ""
+"Teraz możesz skonfigurować serwer Mattermost i token dostępu, a potem zespół"
+" dla każdego wydarzenia oraz kanały dla każdego zgłoszenia"
+
 #, python-format
 msgid ""
 "Thank you for your donation of %(amount)d%(currency)s! We really appreciate "
@@ -16214,6 +16360,13 @@ msgstr ""
 "Pozwala określić zestaw użytkowników, którzy otrzymają wiadomości e-mail z "
 "potwierdzeniem płatności za wszystkie wydarzenia, zamiast organizatorów "
 "każdego wydarzenia"
+
+msgid ""
+"Names of the channels (as in their address) of the event team that "
+"participants with this ticket join, separated by commas"
+msgstr ""
+"Nazwy kanałów (tak jak w ich adresach) zespołu organizującego wydarzenie, do"
+" których dołączają uczestnicy z tym biletem, oddzielone przecinkami"
 
 msgid ""
 "The management home, showing what needs your attention. Use the top bar to "
@@ -16423,6 +16576,14 @@ msgid ""
 msgstr ""
 "To informacje, z którymi twoja postać rozpocznie każdy akt. Prosimy, NIE "
 "czytaj ich przed aktem, którego dotyczą!"
+
+msgid ""
+"If checked, the age discounts apply to the ticket and to the paid options of"
+" the registration form; otherwise to the ticket only"
+msgstr ""
+"Jeśli to pole jest zaznaczone, zniżki wiekowe dotyczą zarówno biletu, jak i "
+"płatnych opcji w formularzu rejestracyjnym; w przeciwnym razie dotyczą tylko"
+" biletu"
 
 msgid ""
 "The event is in preparation: hidden from the homepage and calendar, only "
@@ -16723,6 +16884,13 @@ msgstr ""
 "lub więcej sesji. Uczestnicy zapisują się na sesję, wybierając bilet."
 
 msgid ""
+"Name of the Mattermost team (as in its address) that participants with a "
+"confirmed registration join. The channels are set in each ticket."
+msgstr ""
+"Nazwa zespołu Mattermost (czyli jego adres), do którego dołączają uczestnicy"
+" z potwierdzoną rejestracją. Kanały są ustawione w każdym zgłoszeniu."
+
+msgid ""
 "We confirm that your votes are correctly registered in the system! Thank you"
 " for participating in the democratic life of the Organization!"
 msgstr ""
@@ -16886,14 +17054,6 @@ msgstr ""
 "Ustaw swój własny motyw, tryb podsumowania powiadomień i wersję interfejsu; "
 "te ustawienia zastępują domyślne ustawienia organizacji wyłącznie dla "
 "twojego konta"
-
-msgid ""
-"Identifier of the EasyVerein calendar of the department. If set, the visible"
-" sessions are published there, and updated or removed when they change"
-msgstr ""
-"Identyfikator kalendarza EasyVerein danego działu. Jeśli jest ustawiony, "
-"widoczne sesje są tam publikowane, a w razie zmian – aktualizowane lub "
-"usuwane"
 
 msgid ""
 "If enabled, participants can sign up for the reserve list at any time. If "
@@ -17100,15 +17260,6 @@ msgstr ""
 "organizacji"
 
 msgid ""
-"Below you will find all the features available; you can write a search "
-"keyword to filter them. Then click on 'Video', and you will see the video "
-"directly."
-msgstr ""
-"Poniżej znajdziesz wszystkie dostępne funkcje; możesz wpisać słowo kluczowe "
-"wyszukiwania, aby je przefiltrować. Następnie kliknij 'Wideo', a zobaczysz "
-"bezpośrednio wideo."
-
-msgid ""
 "If selected, visible upcoming events with description and coordinates are "
 "published on LARP Radar, sharing the event data and the organization main "
 "email."
@@ -17254,6 +17405,15 @@ msgstr ""
 "śledzi, kto uzyskał dostęp do treści, kiedy i skąd"
 
 msgid ""
+"Name, short name or identifier of the EasyVerein calendar of the department."
+" If set, the visible sessions are published there, and updated or removed "
+"when they change"
+msgstr ""
+"Nazwa, skrót lub identyfikator kalendarza EasyVerein danego działu. Jeśli ta"
+" opcja jest włączona, widoczne sesje są tam publikowane, a w razie zmian – "
+"aktualizowane lub usuwane"
+
+msgid ""
 "Optional - For text questions, minimum number of characters; For multiple "
 "options, minimum number of options; For quantity questions, minimum quantity"
 " (0 = no minimum)"
@@ -17342,6 +17502,25 @@ msgstr ""
 "doliczane do pierwszej raty albo do kolejnej, jeśli dodasz je później."
 
 msgid ""
+"If checked, each registration gets an invoice in EasyVerein, and the "
+"payments reconciled there are booked on the registration. Do not activate "
+"payment methods in LarpManager"
+msgstr ""
+"Jeśli to pole jest zaznaczone, każda rejestracja otrzymuje fakturę w "
+"EasyVerein, a rozliczone tam płatności są księgowane przy tej rejestracji. "
+"Nie aktywuj metod płatności w LarpManagerze"
+
+msgid ""
+"Personal access token of a Mattermost account allowed to add users to teams "
+"and channels and to invite by email. It is stored encrypted; leave empty to "
+"keep the current one."
+msgstr ""
+"Osobisty token dostępu do konta Mattermost, który pozwala dodawać "
+"użytkowników do zespołów i kanałów oraz wysyłać zaproszenia e-mailem. Jest "
+"przechowywany w postaci zaszyfrowanej; zostaw to pole puste, żeby zachować "
+"obecny token."
+
+msgid ""
 "By accepting this invitation, your profile data (name, email, and other "
 "information you have provided) will be shared with this organization through"
 " the LarpManager platform."
@@ -17367,6 +17546,16 @@ msgstr ""
 "Wybierz z listy rozwijanej postacie, które chcesz dodać do gildii. Gracze "
 "mogą też sami zakładać gildie, zapraszać do nich postacie i zarządzać "
 "członkostwem na stronie wydarzenia."
+
+msgid ""
+"Token generated in the EasyVerein API settings. It is stored encrypted, "
+"leave empty to keep the current one. Without a token, the one of the "
+"installation is used, if configured"
+msgstr ""
+"Token wygenerowany w ustawieniach API EasyVerein. Jest przechowywany w "
+"postaci zaszyfrowanej – zostaw to pole puste, żeby zachować obecny token. "
+"Jeśli nie podasz tokenu, zostanie użyty token instalacji, o ile został "
+"skonfigurowany"
 
 msgid ""
 "This platform contains links to other websites. This privacy policy applies "
@@ -17396,6 +17585,15 @@ msgstr ""
 "zweryfikować zaznaczone wpisy."
 
 msgid ""
+"Participants with a confirmed registration automatically join the Mattermost"
+" team of the event and the channels of their ticket, or are invited by email"
+" if they have no account yet"
+msgstr ""
+"Uczestnicy z potwierdzoną rejestracją automatycznie dołączają do zespołu "
+"Mattermost wydarzenia i kanałów związanych z ich zgłoszeniem, a jeśli "
+"jeszcze nie mają konta, otrzymują zaproszenie e-mailem"
+
+msgid ""
 "Fill in this field if you follow a personal diet for reasons of choice(e.g. "
 "vegetarian, vegan) or health (celiac disease, allergies). Leave empty if you"
 " do not have things to report!"
@@ -17421,6 +17619,16 @@ msgstr ""
 "W pytaniach tekstowych minimalna liczba znaków; w pytaniach wielokrotnego "
 "wyboru minimalna liczba opcji; w pytaniach o ilość minimalna ilość (0 = brak"
 " minimum, sprawdzane tylko po udzieleniu odpowiedzi)"
+
+msgid ""
+"Age discounts deduct a percentage by the age of the participant on the first"
+" day of the event, applied automatically after the member discounts; "
+"participants without birth date get none"
+msgstr ""
+"Zniżki wiekowe polegają na odliczeniu określonego procentu w zależności od "
+"wieku uczestnika w pierwszym dniu imprezy; są one naliczane automatycznie po"
+" uwzględnieniu zniżek członkowskich; uczestnicy bez podanej daty urodzenia "
+"nie otrzymują żadnej zniżki"
 
 msgid ""
 "If enabled, the fixed installments apply only to the ticket price; the "
@@ -17807,7 +18015,3 @@ msgstr ""
 "wyzwalających ('linie i zasłony', nie możemy obiecać, że nie natkniesz się "
 "na nie podczas wydarzenia, ale upewnimy się, że nie są one częścią twoich "
 "głównych Questów). Pozostaw puste, jeśli nie masz nic do zgłoszenia!"
-
-msgctxt "payment status"
-msgid "Checked"
-msgstr "Zaznaczone"
