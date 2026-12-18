@@ -17849,3 +17849,18 @@ msgstr ""
 "Hvis markeret, reducerer procentrabatter, der gælder for valgmulighederne "
 "(såsom aldersrabatter), også priserne for dette spørgsmål; fjern markeringen "
 "for det, der koster det samme for alle"
+
+msgid "Booking project"
+msgstr "Bogføringsprojekt"
+
+msgid ""
+"Short name of the EasyVerein project: the payments of the registrations, also"
+" the bookings without amount of cancellations, are assigned to it in "
+"EasyVerein, unless they already have one"
+msgstr ""
+"Forkortelse for EasyVerein-projektet: betalingerne for tilmeldingerne, også "
+"posteringerne uden beløb ved annulleringer, tildeles det i EasyVerein, "
+"medmindre de allerede har et"
+
+msgid "No EasyVerein project has this short name"
+msgstr "Intet EasyVerein-projekt har denne forkortelse"

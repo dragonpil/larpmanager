@@ -17678,3 +17678,17 @@ msgstr ""
 "Je-li zaškrtnuto, procentuální slevy, které se vztahují na možnosti "
 "(například věkové slevy), snižují i ceny této otázky; zrušte zaškrtnutí u "
 "toho, co stojí pro všechny stejně"
+
+msgid "Booking project"
+msgstr "Účetní projekt"
+
+msgid ""
+"Short name of the EasyVerein project: the payments of the registrations, also"
+" the bookings without amount of cancellations, are assigned to it in "
+"EasyVerein, unless they already have one"
+msgstr ""
+"Zkratka projektu EasyVerein: platby registrací, i zaúčtování bez částky u "
+"stornování, jsou k němu v EasyVerein přiřazeny, pokud ještě žádný nemají"
+
+msgid "No EasyVerein project has this short name"
+msgstr "Žádný projekt EasyVerein nemá tuto zkratku"

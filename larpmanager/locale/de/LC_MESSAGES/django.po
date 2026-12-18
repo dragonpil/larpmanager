@@ -18436,3 +18436,18 @@ msgstr ""
 "Wenn dieses Kästchen angekreuzt ist, reduzieren prozentuale Rabatte, die auf "
 "die Optionen wirken (wie Altersrabatte), auch die Preise dieser Frage; "
 "entferne das Häkchen bei allem, was für alle gleich viel kostet"
+
+msgid "Booking project"
+msgstr "Buchungsprojekt"
+
+msgid ""
+"Short name of the EasyVerein project: the payments of the registrations, also"
+" the bookings without amount of cancellations, are assigned to it in "
+"EasyVerein, unless they already have one"
+msgstr ""
+"Kürzel des EasyVerein-Projekts: Die Zahlungen der Anmeldungen, auch die "
+"Buchungen ohne Betrag von Stornierungen, werden ihm in EasyVerein zugeordnet,"
+" sofern sie noch keines haben"
+
+msgid "No EasyVerein project has this short name"
+msgstr "Kein EasyVerein-Projekt hat dieses Kürzel"
