@@ -68,4 +68,9 @@ class Migration(migrations.Migration):
             name='percentage',
             field=models.BooleanField(default=False, help_text='If checked, the value is a percentage of the fee instead of an amount (age discounts only)', verbose_name='As percentage'),
         ),
+        migrations.AddField(
+            model_name='registrationquestion',
+            name='percentage_discounts',
+            field=models.BooleanField(default=True, help_text='If checked, percentage discounts that apply to the options (such as age discounts) also reduce the prices of this question; uncheck it for what costs the same for everyone', verbose_name='Percentage discounts'),
+        ),
     ]

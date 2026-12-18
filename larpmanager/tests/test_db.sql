@@ -3893,7 +3893,8 @@ CREATE TABLE public.larpmanager_registrationquestion (
     uuid character varying(12) NOT NULL,
     applicable character varying(1) NOT NULL,
     price numeric(10,2) NOT NULL,
-    min_length integer NOT NULL
+    min_length integer NOT NULL,
+    percentage_discounts boolean NOT NULL
 );
 
 CREATE TABLE public.larpmanager_registrationquestion_allowed (
@@ -8306,7 +8307,7 @@ INSERT INTO public.larpmanager_permissionmodule VALUES (16, NULL, false, '2025-0
 INSERT INTO public.larpmanager_permissionmodule VALUES (17, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'One-Time', 'key', 120, 'onetime');
 INSERT INTO public.larpmanager_permissionmodule VALUES (18, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Inventory', 'box-open', 46, 'inventory');
 
-INSERT INTO public.larpmanager_registrationquestion VALUES (1, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'ticket', 'Test Larp - Ticket', 'Ticket', 'Your registration ticket', 1, 'm', 0, '', false, 1, NULL, 'u1', 'r', 0.00, 0);
+INSERT INTO public.larpmanager_registrationquestion VALUES (1, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'ticket', 'Test Larp - Ticket', 'Ticket', 'Your registration ticket', 1, 'm', 0, '', false, 1, NULL, 'u1', 'r', 0.00, 0, true);
 
 INSERT INTO public.larpmanager_registrationticket VALUES (1, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Test Larp (Standard) Standard', 1, 'b', 'Standard', NULL, 0.00, 0, true, 1, false, 1, 1, 'u1', false);
 

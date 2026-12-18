@@ -1,10 +1,18 @@
 {% load tz show_tags static  i18n %}
 
 {{ form.unavail|json_script:"unavail" }}
+{{ form.no_percentage_discount_fields|json_script:"no_percentage_discount_fields" }}
 
 <script nonce="{{ csp_nonce }}">
 
 var unavail = JSON.parse(document.getElementById('unavail').textContent);
+
+// Questions whose prices the percentage discounts (e.g. age discounts) may not reduce
+var no_percentage_discount_fields = JSON.parse(document.getElementById('no_percentage_discount_fields').textContent || '[]');
+
+function percentage_discountable(field_name) {
+    return no_percentage_discount_fields.indexOf(field_name) === -1;
+}
 
 var hide_unavailable = {{ hide_unavailable | yesno:"true,false" }};
 
@@ -157,11 +165,12 @@ $(document).ready(function(){
             }
         }
 
-        // Ticket price and paid options, kept apart as base of the age discount
+        // Ticket price and the paid options that percentage discounts may reduce, kept apart as base of the age discount
         var ticket_part = price_map["id_ticket"];
         var options_part = 0;
         $('select').each(function() {
-            if (this.id !== "id_ticket" && price_map[this.id]) options_part += price_map[this.id];
+            if (this.id === "id_ticket" || !price_map[this.id]) return;
+            if (percentage_discountable(this.id.replace("id_", ""))) options_part += price_map[this.id];
         });
 
         $('input:checked').each(function () {
@@ -169,7 +178,7 @@ $(document).ready(function(){
            sum += price;
            if ($(this).attr('name') === 'ticket') {
                ticket_part = price;
-           } else {
+           } else if (percentage_discountable($(this).attr('name'))) {
                options_part += price;
            }
         });
@@ -178,7 +187,7 @@ $(document).ready(function(){
         $('.plot[data-price]').each(function () {
            var price = parseFloat($(this).data('price')) || 0;
            sum += price;
-           options_part += price;
+           if (percentage_discountable($(this).data('name'))) options_part += price;
         });
         if (ticket_part === undefined) ticket_part = ticket_price;
 
@@ -188,7 +197,11 @@ $(document).ready(function(){
            // Charged at most up to the maximum quantity, as on the server
            var max_quantity = parseInt($(this).attr('max')) || 0;
            if (max_quantity > 0) quantity = Math.min(quantity, max_quantity);
-           if (quantity > 0) sum += Math.round(quantity * (parseFloat($(this).data('unit-price')) || 0) * 100) / 100;
+           if (quantity <= 0) return;
+           var amount = Math.round(quantity * (parseFloat($(this).data('unit-price')) || 0) * 100) / 100;
+           sum += amount;
+           // Priced quantities are options too for the age discount, as on the server
+           if (percentage_discountable($(this).attr('name'))) options_part += amount;
         });
 
         $('#id_pay_what').each(function(index, value) {

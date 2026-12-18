@@ -72,10 +72,14 @@ def matching_age_discount(member: Member, run: Run) -> Discount | None:
 
 
 def age_discount_base(registration: Registration, event_id: int) -> Decimal:
-    """Return the amount the age discount applies to: the ticket, and the options if so configured."""
+    """Return the amount the age discount applies to: the ticket, and the options if so configured.
+
+    Options count only if the event applies the age discounts to the options, and only those of the
+    questions that allow percentage discounts (e.g. not a bed that costs the same for everyone).
+    """
     base = Decimal(str(registration.ticket.price)) if registration.ticket and registration.ticket.price else Decimal(0)
     if get_event_config(event_id, "discount_age_options"):
-        base += Decimal(str(get_registration_options_total(registration)))
+        base += Decimal(str(get_registration_options_total(registration, percentage_discounts=True)))
     return base
 
 
