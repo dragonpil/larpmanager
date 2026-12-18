@@ -73,4 +73,9 @@ class Migration(migrations.Migration):
             name='percentage_discounts',
             field=models.BooleanField(default=True, help_text='If checked, percentage discounts that apply to the options (such as age discounts) also reduce the prices of this question; uncheck it for what costs the same for everyone', verbose_name='Percentage discounts'),
         ),
+        migrations.AddField(
+            model_name='emailcontent',
+            name='extra_attachments',
+            field=models.JSONField(blank=True, default=list, verbose_name='Further attachments'),
+        ),
     ]
