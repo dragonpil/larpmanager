@@ -29,7 +29,12 @@ from larpmanager.cache.config import save_single_config
 from larpmanager.forms.accounting import OrgaDiscountForm
 from larpmanager.models.accounting import AccountingItemDiscount, Discount, DiscountType
 from larpmanager.models.event import Run
-from larpmanager.models.form import RegistrationChoice, RegistrationOption, RegistrationQuestion
+from larpmanager.models.form import (
+    RegistrationAnswer,
+    RegistrationChoice,
+    RegistrationOption,
+    RegistrationQuestion,
+)
 from larpmanager.models.member import Member
 from larpmanager.models.registration import Registration, RegistrationTicket
 from larpmanager.tests.unit.base import BaseTestCase
@@ -138,6 +143,34 @@ class TestAgeDiscount(BaseTestCase):
         assert self._age_discounts() == [("Age 13-16", Decimal("25.00"))]
 
         save_single_config(self.event, "discount_age_options", "True")
+        apply_age_discount(self._born(date(2012, 1, 1)), self.association.id)
+        assert self._age_discounts() == [("Age 13-16", Decimal("30.00"))]
+
+    def test_options_of_questions_without_percentage_discounts(self) -> None:
+        """The options of a question excluded from percentage discounts never count, even if configured."""
+        save_single_config(self.event, "discount_age_options", "True")
+        tables = RegistrationQuestion.objects.create(event=self.event, typ="s", name="Tables", order=1)
+        table = RegistrationOption.objects.create(event=self.event, question=tables, name="Table", price=20, order=1)
+        RegistrationChoice.objects.create(registration=self.registration, question=tables, option=table)
+        beds = RegistrationQuestion.objects.create(
+            event=self.event, typ="s", name="Beds", order=2, percentage_discounts=False
+        )
+        bed = RegistrationOption.objects.create(event=self.event, question=beds, name="Bed", price=40, order=1)
+        RegistrationChoice.objects.create(registration=self.registration, question=beds, option=bed)
+
+        apply_age_discount(self._born(date(2012, 1, 1)), self.association.id)
+        assert self._age_discounts() == [("Age 13-16", Decimal("30.00"))]
+
+    def test_quantity_questions_and_percentage_discounts(self) -> None:
+        """A quantity question counts only if it allows percentage discounts."""
+        save_single_config(self.event, "discount_age_options", "True")
+        meals = RegistrationQuestion.objects.create(event=self.event, typ="n", name="Meals", order=1, price=10)
+        RegistrationAnswer.objects.create(registration=self.registration, question=meals, text="2")
+        nights = RegistrationQuestion.objects.create(
+            event=self.event, typ="n", name="Nights", order=2, price=30, percentage_discounts=False
+        )
+        RegistrationAnswer.objects.create(registration=self.registration, question=nights, text="2")
+
         apply_age_discount(self._born(date(2012, 1, 1)), self.association.id)
         assert self._age_discounts() == [("Age 13-16", Decimal("30.00"))]
 
