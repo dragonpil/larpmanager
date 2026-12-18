@@ -18137,3 +18137,18 @@ msgstr ""
 "Se selezionato, gli sconti percentuali che si applicano alle opzioni (come "
 "gli sconti per età) riducono anche i prezzi di questa domanda; deselezionalo "
 "per ciò che costa uguale per tutti"
+
+msgid "Booking project"
+msgstr "Progetto contabile"
+
+msgid ""
+"Short name of the EasyVerein project: the payments of the registrations, also"
+" the bookings without amount of cancellations, are assigned to it in "
+"EasyVerein, unless they already have one"
+msgstr ""
+"Sigla del progetto EasyVerein: i pagamenti delle iscrizioni, anche le "
+"registrazioni senza importo degli annullamenti, vi vengono assegnati in "
+"EasyVerein, se non ne hanno già uno"
+
+msgid "No EasyVerein project has this short name"
+msgstr "Nessun progetto EasyVerein ha questa sigla"

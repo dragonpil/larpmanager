@@ -15821,3 +15821,15 @@ msgstr ""
 msgctxt "payment status"
 msgid "Checked"
 msgstr ""
+
+msgid "Booking project"
+msgstr ""
+
+msgid ""
+"Short name of the EasyVerein project: the payments of the registrations, also"
+" the bookings without amount of cancellations, are assigned to it in "
+"EasyVerein, unless they already have one"
+msgstr ""
+
+msgid "No EasyVerein project has this short name"
+msgstr ""
