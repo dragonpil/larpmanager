@@ -590,15 +590,17 @@
       <li><strong>Type:</strong> can be <em>Single choice</em>, <em>Multiple choice</em>, <em>Single-line text</em><em>, Multi-line text</em>, <em>Advanced text editor</em> (rendered as a WYSIWYG editor), <em>Quantity</em> (a whole number), <em>Likert scale, Ranking</em>;</li>
       <li><strong>Name:</strong> the label that is shown for the question;</li>
       <li><strong>Description:</strong> the text that is shown as help text under the question;</li>
-      <li><strong>Status:</strong> can be <em>Optional</em> (active but not required), <em>Mandatory</em> (active and required), <em>Disabled</em> (shown but not editable), <em>Hidden</em> (not shown)<em>.</em></li>
+      <li><strong>Status:</strong> can be <em>Optional</em> (active but not required), <em>Mandatory</em> (active and required), <em>Disabled</em> (shown but not editable), <em>Hidden</em> (not shown), or <em>Read only once saved</em> (editable when the participant first saves the registration, read-only on later edits).</li>
       <li><strong>Maximum length:</strong> the maximum length of the text, the maximum amount of choices, or the maximum quantity.</li>
       <li><strong>Minimum length:</strong> the minimum length of the text, the minimum amount of choices, or the minimum quantity; it is checked only when the question is answered.</li>
       <li><strong>Unit price:</strong> only for <em>Quantity</em> questions, see below.</li>
       </ul>
+      <p><em>Read only once saved</em> does not make an optional question mandatory. Set it before participants register: if the question is added after a registration already exists, its answer is read-only immediately. A ticket question remains required and cannot be hidden. Organizers can still edit saved answers.</p>
       <hr>
       <h2>Quantity questions</h2>
       <p>A <em>Quantity</em> question asks for a number, for example the number of meals or of days of attendance.</p>
-      <p>If you set a <strong>Unit price</strong>, the participant pays the quantity times this price, added to the registration fee. A negative unit price is a discount for each unit (for example for each day spent helping the staff): it is allowed only with a <strong>Maximum length</strong>, that limits the units discounted, and the registration fee never goes below zero.</p>
+      <p>The answer is a whole number from 0 to the <strong>Maximum length</strong>; set it to 0 for no upper limit. <strong>Minimum length</strong> sets the minimum quantity (0 means no minimum) and is checked only when the question is answered.</p>
+      <p>If you set a <strong>Unit price</strong>, the participant pays the quantity times this price, added to the registration fee. A negative unit price is a discount for each unit (for example for each day spent helping the staff): it is allowed only with a <strong>Maximum length</strong>, which caps the discounted units. The registration fee never goes below zero.</p>
       <p>When the unit price or the maximum quantity changes, the fees of the registrations already made are recalculated.</p>
       <hr>
       <p>Here's an example of a<em> Single-line text:</em></p>
@@ -744,6 +746,13 @@
       <p>A field will appear in the registration form where participants can enter a discount code, which will then be reserved for 15 minutes.</p>
       <p><img src="/static/tutorials/130_registration-accounting_07.webp" alt="Discount code field" width="947" height="230"></p>
       <hr>
+      <h2>Age discounts</h2>
+      <p>To apply a discount automatically by a participant's age, activate the <a href="/redirect/event/manage/features/discount/on/" target="_blank" rel="noopener"><strong>Discount</strong></a> feature and go to <a href="/redirect/event/manage/discounts/" target="_blank" rel="noopener"><strong>Event &gt; Discounts</strong></a>.</p>
+      <p>Create a discount with <strong>Type</strong> set to <em>Age</em>. Set its <strong>Sessions</strong>, <strong>Value</strong>, and age range. The <strong>Minimum age</strong> and <strong>Maximum age</strong> bounds are inclusive; leave either empty for no bound. Check <strong>As percentage</strong> to make the value a percentage, up to 100. Otherwise, the value is a fixed amount.</p>
+      <p>LarpManager calculates age on the first day of the selected session and applies the matching discount automatically when the registration is saved; participants do not enter a code. Participants with no birth date, sessions without a start date, and gifted registrations get no age discount. Use non-overlapping age ranges so each participant has a clear discount.</p>
+      <p>By default, the discount applies to the ticket only. To include paid registration options, enable <strong>Age discount on options</strong> in <a href="/redirect/event/manage/config/registrations/" target="_blank" rel="noopener"><strong>Event &gt; Configuration &gt; Registrations</strong></a>. Each question also needs <strong>Percentage discounts</strong> enabled; leave it off for items that should not be reduced. See <a href="/tutorials/registration-form/#quantity-questions" target="_blank" rel="noopener"><em><strong>Quantity questions</strong></em></a> in the Registration Form tutorial.</p>
+      <p>Fixed-amount discounts are deducted first. An age percentage is then calculated on the remaining eligible ticket and option amounts. Participants see the automatic discount in the registration summary before they register.</p>
+      <hr>
       <h2>Gift</h2>
       <p>With this feature, participants can reserve registrations, complete payment, and later assign them as gifts to other participants. First, activate the <a href="/redirect/event/manage/features/gift/on/" target="_blank" rel="noopener"><strong>Gift</strong></a> feature.</p>
       <p>A new checkbox, <strong>Giftable</strong>, is added to both tickets and registration questions.</p>
@@ -765,7 +774,7 @@
       </ul>
       <p>After registering, each participant receives by email a personal code to share. A friend enters it in the <strong>Code 'Bring a friend'</strong> field of the registration form, and both get their discount.</p>
       <hr>
-      <p><em>Related tutorials: <a href="/tutorials/payments/" target="_blank" rel="noopener"><em><strong>Payments</strong></em></a>, <a href="/tutorials/accounting/" target="_blank" rel="noopener"><em><strong>Accounting</strong></em></a>, <a href="/tutorials/manage-ticket/" target="_blank" rel="noopener"><em><strong>Registration Ticket</strong></em></a></em></p>
+      <p><em>Related tutorials: <a href="/tutorials/payments/" target="_blank" rel="noopener"><em><strong>Payments</strong></em></a>, <a href="/tutorials/accounting/" target="_blank" rel="noopener"><em><strong>Accounting</strong></em></a>, <a href="/tutorials/manage-ticket/" target="_blank" rel="noopener"><em><strong>Registration Ticket</strong></em></a>, <a href="/tutorials/easyverein/" target="_blank" rel="noopener"><em><strong>EasyVerein</strong></em></a></em></p>
 - model: larpmanager.larpmanagertutorial
   fields:
     slug: payments
@@ -1074,10 +1083,11 @@
       <p>If the <a href="/redirect/event/manage/features/user_character/on/" target="_blank" rel="noopener"><strong>Character creation</strong></a> feature is active (see the <a href="/tutorials/character-creation/" target="_blank" rel="noopener"><em><strong>Character Creation</strong></em></a> tutorial), an additional field will appear, specifying how the field should be handled when the participant edits or creates their character:</p>
       <p><img src="/static/tutorials/190_character-form_02.webp" alt="Field status for character creation" width="1260" height="160"></p>
       <ul>
-      <li><strong>Status:</strong> can be Optional (active but not required), Mandatory (active and required), Disabled (shown but not editable), Hidden (not shown in the form).</li>
+      <li><strong>Status:</strong> can be Optional (active but not required), Mandatory (active and required), Disabled (shown but not editable), Hidden (not shown in the form), or Read only once saved.</li>
       <li><strong>Name</strong>: Text shown for this option.</li>
       <li><strong>Description</strong>: Optional help text displayed under the question.</li>
       </ul>
+      <p><em>Read only once saved</em> lets the participant fill the field when first creating the character, then shows the saved value read-only on later edits. Set it before participants create characters; fields added after a character is already saved are read-only immediately. This status does not make the field mandatory, and organizers can still edit it.</p>
       <hr>
       <p><em>If you want to reorder either questions or options, click and drag on the leftmost icon.</em></p>
       <hr>
@@ -1326,6 +1336,7 @@
       <li><strong>Field</strong>: The character field whose value is updated.</li>
       <li><strong>Operation</strong>: Either addition, subtraction, multiplication, division.</li>
       <li><strong>Amount</strong>: The value of the operation.</li>
+      <li><strong>Per unit of</strong>: Optional character field of type <em>Quantity</em>. The rule applies its operation once for each unit in that field; if the character has no units entered, the rule is skipped.</li>
       </ul>
       <hr>
       <h2>Modifiers</h2>
@@ -1351,6 +1362,7 @@
       <h2>Criterions</h2>
       <p>You can define conditions that alters the amount of experience points for a character, given any combination of character options, or even pre-requisite abilities. For example, a specific race that starts with less experience points, or a specific combination of abilities that conveys an experience bonus.</p>
       <p>To configure them, enable them in <a href="/redirect/event/manage/config/experience/" target="_blank" rel="noopener"><strong>Event &gt; Configuration &gt; Experience points</strong></a>, then go to <a href="/redirect/event/manage/experience/criterions/" target="_blank" rel="noopener"><strong>Event &gt; Criteria</strong></a>.</p>
+      <p>Set <strong>Per unit of</strong> to a character field of type <em>Quantity</em> to apply the criterion's operation once for each unit entered. For example, an addition of 2 XP per convention day adds 2 XP for each day. If no units are entered, the criterion is skipped rather than applying the operation to zero. Create this quantity field in <a href="/redirect/event/manage/writing/form/" target="_blank" rel="noopener"><strong>Event &gt; Sheet</strong></a>; it must be a character field, not a registration question.</p>
       <hr>
       <h2>Exclusive groups</h2>
       <p>You can limit how many abilities of a set a character can obtain. For example, only one fighting style among three, or at most two magic schools.</p>
@@ -2370,13 +2382,57 @@
       <p>Then, in <a href="/redirect/event/manage/config/mattermost/" target="_blank" rel="noopener"><strong>Event &gt; Configuration &gt; Mattermost</strong></a>, set the <strong>Team</strong> of the event, and in <a href="/redirect/event/manage/tickets/" target="_blank" rel="noopener"><strong>Event &gt; Tickets</strong></a> set for each ticket the <strong>Mattermost channels</strong> its participants join, separated by commas.</p>
       <p>When a registration is confirmed (paid, if payments are active), the participant is added to the team and to the channels of the ticket, looked up by their email. Who has no Mattermost account yet receives one invitation to the team by email, and is added to the team and the channels by the daily check once the account exists. Only sessions not yet ended are considered; cancelled registrations and the waiting list are skipped. Participants are added to the team and to each channel only once: who leaves is not added again. A channel that does not exist yet, or that could not be joined, is tried again by the daily check.</p>
       <p>When you copy an event, the channels are copied together with its tickets, but the team is not: set it in the new event.</p>
+      <p>LarpManager does not remove participants from teams or channels when a registration is cancelled or its ticket changes. Organizers must remove them in Mattermost if needed.</p>
       <hr>
       <h2>Activity log</h2>
       <p><em>See who created, changed or deleted what.</em> To use it, activate the <a href="/redirect/manage/features/logs/on/" target="_blank" rel="noopener"><strong>Activity Log</strong></a> feature.</p>
       <p>The log of the whole organization is in <a href="/redirect/manage/logs/" target="_blank" rel="noopener"><strong>Organization &gt; Activity Log</strong></a>, and the log of each event in <a href="/redirect/event/manage/logs/" target="_blank" rel="noopener"><strong>Event &gt; Activity Log</strong></a>:</p>
       <p><img src="/static/tutorials/420_organization-tools_06.webp" alt="Activity log" width="992" height="452"></p>
       <hr>
-      <p><em>Related tutorials: <a href="/tutorials/event-tools/" target="_blank" rel="noopener"><em><strong>Event Tools</strong></em></a>, <a href="/tutorials/users/" target="_blank" rel="noopener"><em><strong>Users</strong></em></a></em></p>
+      <p><em>Related tutorials: <a href="/tutorials/event-tools/" target="_blank" rel="noopener"><em><strong>Event Tools</strong></em></a>, <a href="/tutorials/users/" target="_blank" rel="noopener"><em><strong>Users</strong></em></a>, <a href="/tutorials/easyverein/" target="_blank" rel="noopener"><em><strong>EasyVerein</strong></em></a></em></p>
+- model: larpmanager.larpmanagertutorial
+  fields:
+    slug: easyverein
+    order: 425
+    name: EasyVerein
+    descr: |-
+      <p>Connect an EasyVerein account to synchronize member profiles, apply member discounts, invoice registrations and publish sessions to a calendar.</p>
+      <h2>Connecting the service</h2>
+      <p>To connect the service, activate the <a href="/redirect/manage/features/easyverein/on/" target="_blank" rel="noopener"><strong>EasyVerein</strong></a> feature. Then open <a href="/redirect/manage/config/easyverein/" target="_blank" rel="noopener"><strong>Organization &gt; Configuration &gt; EasyVerein</strong></a> and configure the connection:</p>
+      <ul>
+      <li><strong>API URL</strong>: The base URL of the EasyVerein API. Leave it empty to use the standard EasyVerein v2 API.</li>
+      <li><strong>API token</strong>: A token generated in EasyVerein's API settings. LarpManager stores it encrypted; leave the field empty to keep the current token. If no organization token is set, LarpManager uses the installation token when available.</li>
+      <li><strong>Association member groups</strong>: Comma-separated EasyVerein group names for association members. Leave empty to count every linked, active, non-resigned member as an association member.</li>
+      <li><strong>Department groups</strong>: Comma-separated EasyVerein group names for department members.</li>
+      </ul>
+      <hr>
+      <h2>Synchronize member profiles</h2>
+      <p>If the site administrator has configured EasyVerein sign-in, participants can choose it on the login screen. When their account is linked, LarpManager synchronizes their name, surname, nickname, birth date, address, phone number and nationality at sign-in and during the daily sync. These fields are read-only in the LarpManager profile. A member no longer found in EasyVerein is marked as resigned.</p>
+      <p>Membership discounts use active group assignments: their start date must have arrived, and their end date or resignation date must not have passed. A participant without a linked EasyVerein member account is not eligible.</p>
+      <hr>
+      <h2>Apply member discounts</h2>
+      <p>In <a href="/redirect/event/manage/discounts/" target="_blank" rel="noopener"><strong>Event &gt; Discounts</strong></a>, create an entry for each relevant session and choose <em>Association member</em> or <em>Department member</em> as its <strong>Type</strong>. Set its <strong>Value</strong> and <strong>Sessions</strong>.</p>
+      <p>LarpManager applies these discounts automatically from the participant's active EasyVerein groups; participants do not enter a discount code. The association-member discount uses the groups in <strong>Association member groups</strong> (or every active linked member if the list is empty). The department-member discount uses <strong>Department groups</strong>. A participant who qualifies for both can receive both discounts. Gift registrations get neither discount. Their registration summary shows the discounts before they register.</p>
+      <hr>
+      <h2>Invoice registrations</h2>
+      <p>In <a href="/redirect/manage/config/easyverein/" target="_blank" rel="noopener"><strong>Organization &gt; Configuration &gt; EasyVerein</strong></a>, enable <strong>Invoices</strong> to create an EasyVerein invoice for each registration. Do not activate payment methods in LarpManager: payments reconciled in EasyVerein, including refunds, are synchronized to the registration.</p>
+      <p>Set the invoice details in the same configuration:</p>
+      <ul>
+      <li><strong>Invoice number prefix</strong>: A prefix unique to this organization.</li>
+      <li><strong>Billing account</strong>: The EasyVerein billing account number used for invoice items.</li>
+      <li><strong>Sphere</strong>: The SKR42 tax sphere for invoice items.</li>
+      <li><strong>Bank account</strong>: The EasyVerein bank account shown on invoices; enter its IBAN, name or ID.</li>
+      <li><strong>Payment instructions</strong>: Instructions shown to participants. You can use {number}, {amount}, {iban}, {bic}, {account_holder} and {epc_qr}; LarpManager replaces them with the invoice details and payment QR code.</li>
+      </ul>
+      <p>In <a href="/redirect/event/manage/config/easyverein/" target="_blank" rel="noopener"><strong>Event &gt; Configuration &gt; EasyVerein</strong></a>, set <strong>Booking project</strong> to the short name of an EasyVerein project. Registration bookings are assigned to it unless they already have a project.</p>
+      <p>Invoice items use the organization's VAT rates when VAT is active. Association and department members get direct-debit payment information on their invoices; guests get bank-transfer information.</p>
+      <p>Participants see their invoice documents, downloadable PDFs, amount due and payment instructions on the registration payment page. If a registration changes before any payment, EasyVerein cancels the invoice and issues a new one. After a payment, it issues a correction document for the difference. Registration emails wait for invoice documents to be available; cancellation invoices are not attached automatically.</p>
+      <hr>
+      <h2>Publish sessions to a calendar</h2>
+      <p>In <a href="/redirect/manage/config/easyverein/" target="_blank" rel="noopener"><strong>Organization &gt; Configuration &gt; EasyVerein</strong></a>, set <strong>Calendar</strong> to the name, short name or ID of the department calendar. LarpManager publishes sessions that are visible and have a start date, updates their entries, marks cancelled sessions as cancelled and removes sessions that are hidden or deleted.</p>
+      <p>Enable <strong>Public calendar events</strong> if people outside the organization should see these entries.</p>
+      <hr>
+      <p><em>Related tutorials: <a href="/tutorials/membership/" target="_blank" rel="noopener"><em><strong>Membership</strong></em></a>, <a href="/tutorials/registration-accounting/" target="_blank" rel="noopener"><em><strong>Registration Accounting</strong></em></a>, <a href="/tutorials/payments/" target="_blank" rel="noopener"><em><strong>Payments</strong></em></a>, <a href="/tutorials/organization-tools/" target="_blank" rel="noopener"><em><strong>Organization Tools</strong></em></a></em></p>
 - model: larpmanager.larpmanagertutorial
   fields:
     slug: italian-associations

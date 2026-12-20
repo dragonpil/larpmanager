@@ -1,0 +1,40 @@
+name: EasyVerein
+descr: |-
+  <p>Verbinde ein EasyVerein-Konto, um Mitgliedsprofile zu synchronisieren, Mitgliederrabatte anzuwenden, Anmeldungen in Rechnung zu stellen und Termine in einem Kalender zu veröffentlichen.</p>
+  <h2>Dienst verbinden</h2>
+  <p>Aktiviere zum Verbinden des Dienstes die Funktion <a href="/redirect/manage/features/easyverein/on/" target="_blank" rel="noopener"><strong>EasyVerein</strong></a>. Öffne anschließend <a href="/redirect/manage/config/easyverein/" target="_blank" rel="noopener"><strong>Abteilung &gt; Konfiguration &gt; EasyVerein</strong></a> und richte die Verbindung ein:</p>
+  <ul>
+  <li><strong>API-URL</strong>: Die Basis-URL der EasyVerein-API. Wenn du das Feld leer lässt, wird die standardmäßige EasyVerein-v2-API verwendet.</li>
+  <li><strong>API-Token</strong>: Ein Token, das in den API-Einstellungen von EasyVerein erstellt wurde. LarpManager speichert es verschlüsselt. Lass das Feld leer, um das aktuelle Token beizubehalten. Wenn kein Token für die Abteilung hinterlegt ist, verwendet LarpManager, sofern vorhanden, das Token der Installation.</li>
+  <li><strong>Mitgliedsgruppen des Vereins</strong>: Durch Kommas getrennte EasyVerein-Gruppennamen für Vereinsmitglieder. Wenn du das Feld leer lässt, gelten alle verknüpften, aktiven und nicht ausgetretenen Mitglieder als Vereinsmitglieder.</li>
+  <li><strong>Abteilungsgruppen</strong>: Durch Kommas getrennte EasyVerein-Gruppennamen für Mitglieder der Abteilung.</li>
+  </ul>
+  <hr>
+  <h2>Mitgliedsprofile synchronisieren</h2>
+  <p>Wenn die Website-Administration die Anmeldung über EasyVerein eingerichtet hat, können Teilnehmende dies auf der Anmeldeseite auswählen. Ist ihr Konto verknüpft, synchronisiert LarpManager bei der Anmeldung und beim täglichen Abgleich ihren Vor- und Nachnamen, Spitznamen, Geburtstag, ihre Adresse, Telefonnummer und Staatsangehörigkeit. Diese Angaben können im LarpManager-Profil nicht bearbeitet werden. Ein Mitglied, das in EasyVerein nicht mehr gefunden wird, wird als ausgetreten markiert.</p>
+  <p>Mitgliederrabatte richten sich nach den aktiven Gruppenzugehörigkeiten: Das Startdatum muss erreicht sein, das End- oder Austrittsdatum darf noch nicht überschritten sein. Teilnehmende ohne verknüpftes EasyVerein-Mitgliedskonto haben keinen Anspruch auf den Rabatt.</p>
+  <hr>
+  <h2>Mitgliederrabatte anwenden</h2>
+  <p>Erstelle unter <a href="/redirect/event/manage/discounts/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Rabatte</strong></a> für jeden relevanten Termin einen Eintrag und wähle als <strong>Typ</strong> „Vereinsmitglied“ oder „Abteilungsmitglied“. Lege den <strong>Wert</strong> und die <strong>Sitzungen</strong> fest.</p>
+  <p>LarpManager wendet diese Rabatte anhand der aktiven EasyVerein-Gruppen der teilnehmenden Person automatisch an; ein Rabattcode ist nicht nötig. Für den Vereinsmitgliedsrabatt werden die Gruppen unter <strong>Mitgliedsgruppen des Vereins</strong> verwendet (oder, wenn die Liste leer ist, alle verknüpften aktiven Mitglieder). Für den Abteilungsmitgliedsrabatt werden die <strong>Abteilungsgruppen</strong> verwendet. Wer für beide Rabatte infrage kommt, kann beide erhalten. Für Geschenk-Anmeldungen gilt keiner der Rabatte. Die Zusammenfassung der Anmeldung zeigt die Rabatte bereits vor der Anmeldung an.</p>
+  <hr>
+  <h2>Anmeldungen in Rechnung stellen</h2>
+  <p>Aktiviere unter <a href="/redirect/manage/config/easyverein/" target="_blank" rel="noopener"><strong>Abteilung &gt; Konfiguration &gt; EasyVerein</strong></a> die Option <strong>Rechnungen</strong>, damit für jede Anmeldung eine EasyVerein-Rechnung erstellt wird. Aktiviere in LarpManager keine Zahlungsmethoden: In EasyVerein verbuchte Zahlungen, einschließlich Rückerstattungen, werden mit der Anmeldung synchronisiert.</p>
+  <p>Lege die Rechnungsdetails in derselben Konfiguration fest:</p>
+  <ul>
+  <li><strong>Rechnungsnummernpräfix</strong>: Ein Präfix, das innerhalb dieser Abteilung eindeutig ist.</li>
+  <li><strong>Sachkonto</strong>: Die EasyVerein-Kontonummer, die für Rechnungspositionen verwendet wird.</li>
+  <li><strong>Sphäre</strong>: Der Steuerbereich nach SKR42 für Rechnungspositionen.</li>
+  <li><strong>Bankkonto</strong>: Das auf Rechnungen angezeigte EasyVerein-Bankkonto. Gib die IBAN, den Namen oder die ID ein.</li>
+  <li><strong>Zahlungshinweise</strong>: Hinweise für Teilnehmende. Du kannst {number}, {amount}, {iban}, {bic}, {account_holder} und {epc_qr} verwenden. LarpManager ersetzt sie durch die Rechnungsdetails und den Zahlungs-QR-Code.</li>
+  </ul>
+  <p>Lege unter <a href="/redirect/event/manage/config/easyverein/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Konfiguration &gt; EasyVerein</strong></a> als <strong>Buchungsprojekt</strong> den Kurznamen eines EasyVerein-Projekts fest. Buchungen für Anmeldungen werden diesem Projekt zugeordnet, sofern sie nicht bereits einem Projekt zugewiesen sind.</p>
+  <p>Rechnungspositionen verwenden die Mehrwertsteuersätze der Abteilung, sofern die Mehrwertsteuer aktiviert ist. Vereins- und Abteilungsmitglieder erhalten auf ihren Rechnungen Zahlungsinformationen für den Bankeinzug; Gäste erhalten Informationen für die Banküberweisung.</p>
+  <p>Teilnehmende sehen ihre Rechnungsdokumente, herunterladbaren PDFs, den offenen Betrag und die Zahlungshinweise auf der Zahlungsseite der Anmeldung. Wird eine Anmeldung vor einer Zahlung geändert, storniert EasyVerein die Rechnung und stellt eine neue aus. Nach einer Zahlung wird ein Korrekturbeleg über die Differenz ausgestellt. Anmeldungs-E-Mails werden erst verschickt, wenn die Rechnungsdokumente verfügbar sind; Stornorechnungen werden nicht automatisch angehängt.</p>
+  <hr>
+  <h2>Termine in einem Kalender veröffentlichen</h2>
+  <p>Lege unter <a href="/redirect/manage/config/easyverein/" target="_blank" rel="noopener"><strong>Abteilung &gt; Konfiguration &gt; EasyVerein</strong></a> als <strong>Kalender</strong> den Namen, Kurznamen oder die ID des Abteilungskalenders fest. LarpManager veröffentlicht sichtbare Termine mit Startdatum, aktualisiert ihre Einträge, markiert abgesagte Termine als storniert und entfernt ausgeblendete oder gelöschte Termine.</p>
+  <p>Aktiviere <strong>Öffentliche Kalendertermine</strong>, wenn auch Personen außerhalb der Abteilung diese Einträge sehen sollen.</p>
+  <hr>
+  <p><em>Verwandte Tutorials: <a href="/tutorials/membership/" target="_blank" rel="noopener"><em><strong>Mitgliedschaft</strong></em></a>, <a href="/tutorials/registration-accounting/" target="_blank" rel="noopener"><em><strong>Abrechnungen der Anmeldung</strong></em></a>, <a href="/tutorials/payments/" target="_blank" rel="noopener"><em><strong>Zahlungen</strong></em></a>, <a href="/tutorials/organization-tools/" target="_blank" rel="noopener"><em><strong>Werkzeuge der Abteilung</strong></em></a></em></p>
+source_sha256: 03aa24ad2960447c706405dce3e4408e720bdf0d815c1ef1c434ff0b1cee40f5
