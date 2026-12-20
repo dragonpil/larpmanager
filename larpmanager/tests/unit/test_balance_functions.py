@@ -516,6 +516,29 @@ class TestRunAccountingFunctions(BaseTestCase):
             self.assertEqual(details["dis"]["tot"], Decimal("2.00") * (index + 1))
 
         self.assertEqual(len(set(query_counts)), 1, query_counts)
+    @patch("larpmanager.accounting.balance.get_event_features")
+    def test_accounting_uses_computed_age_and_membership_discounts(self, mock_features: Any) -> None:
+        """Report computed age discounts alongside association and department discounts."""
+        mock_features.return_value = {"discount": True}
+        run = self.get_run()
+        association = self.get_association()
+        ticket = self.ticket(event=run.event, price=Decimal("10.00"))
+        registration = self.create_registration(run=run, ticket=ticket)
+        for number, typ, configured, deducted in (
+            (1, DiscountType.AGE, "50.00", "2.00"),
+            (2, DiscountType.EASYVEREIN_MEMBER, "3.00", "3.00"),
+            (3, DiscountType.EASYVEREIN_DEPARTMENT, "4.00", "4.00"),
+        ):
+            discount = Discount.objects.create(
+                name=f"Discount {number}", value=Decimal(configured), max_redeem=0, typ=typ, event=run.event, number=number
+            )
+            AccountingItemDiscount.objects.create(
+                registration=registration, disc=discount, value=Decimal(deducted), association=association
+            )
+
+        _summary, details = get_run_accounting(run, {})
+        self.assertEqual(details["dis"]["num"], 3)
+        self.assertEqual(details["dis"]["tot"], Decimal("9.00"))
 
     @patch("larpmanager.accounting.balance.get_event_features")
     def test_get_run_accounting_calculates_balance(self, mock_features: Any) -> None:
