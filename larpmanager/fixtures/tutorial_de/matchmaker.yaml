@@ -1,6 +1,6 @@
 name: Matchmaker
 descr: |-
-  <p>Mit dem Matchmaker sammelst du vor der Figurenvergabe, was die Teilnehmenden gern spielen möchten: welche Art von Rolle, welche Fraktionen sie bevorzugen und wie viel Intrige oder Kampf sie sich wünschen. Dieses Tutorial erklärt, wie du die Matchmaker-Fragen einrichtest und die Antworten prüfst.</p>
+  <p>Mit dem Matchmaker sammelst du vor der Charactervergabe, was die Teilnehmenden gern spielen möchten: welche Art von Rolle, welche Fraktionen sie bevorzugen und wie viel Intrige oder Kampf sie sich wünschen. Dieses Tutorial erklärt, wie du die Matchmaker-Fragen einrichtest und die Antworten prüfst.</p>
   <hr>
   <h2>Matchmaker aktivieren</h2>
   <p>Aktiviere dazu das Feature <a href="/redirect/event/manage/features/matchmaker/on/" target="_blank" rel="noopener"><strong>Matchmaker</strong></a>.</p>
@@ -23,7 +23,7 @@ descr: |-
   <p><img src="/static/tutorials/225_matchmaker_04.webp" alt="Matchmaker-Antworten" width="992" height="432"></p>
   <p>Unter der Tabelle wird für jede Likert-Skala ein Diagramm mit der Anzahl der Teilnehmenden pro Wert angezeigt:</p>
   <p><img src="/static/tutorials/225_matchmaker_05.webp" alt="Verteilung der Antworten auf eine Bewertungsfrage" width="983" height="260"></p>
-  <p>Nutze diese Antworten, um Figuren zu schreiben oder zuzuweisen. Informationen zur Zuweisung anhand von Figurenpräferenzen findest du im Tutorial <a href="/tutorials/casting/" target="_blank" rel="noopener"><em><strong>Casting</strong></em></a>.</p>
+  <p>Nutze diese Antworten, um Characters zu schreiben oder zuzuweisen. Informationen zur Zuweisung anhand von Characterpräferenzen findest du im Tutorial <a href="/tutorials/casting/" target="_blank" rel="noopener"><em><strong>Casting</strong></em></a>.</p>
   <hr>
   <p><em>Verwandte Tutorials: <a href="/tutorials/casting/" target="_blank" rel="noopener"><em><strong>Casting</strong></em></a>, <a href="/tutorials/registration-form/" target="_blank" rel="noopener"><em><strong>Anmeldeformular</strong></em></a>, <a href="/tutorials/factions/" target="_blank" rel="noopener"><em><strong>Fraktionen</strong></em></a></em></p>
 source_sha256: 60d74ae8f9fd37260ed7ee926da75d2c805d559f1fc6536644330839f052fcc8

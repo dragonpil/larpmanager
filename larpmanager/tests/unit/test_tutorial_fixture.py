@@ -112,6 +112,11 @@ class TestTutorialFixture(BaseTestCase):
             ]
             source = BeautifulSoup(tutorial["descr"], "html.parser")
             target = BeautifulSoup(translated["descr"], "html.parser")
+            assert not re.search(r"\b(?:Figur|Charakter)\w*", translated["name"] + " " + target.get_text(" ")), (
+                tutorial["slug"]
+            )
+            if tutorial["slug"] == "characters":
+                assert translated["name"] == "Characters"
             assert [heading.name for heading in source.find_all(["h2", "h3"])] == [
                 heading.name for heading in target.find_all(["h2", "h3"])
             ], tutorial["slug"]

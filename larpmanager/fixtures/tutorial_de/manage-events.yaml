@@ -37,8 +37,8 @@ descr: |-
   <hr>
   <p><em>Bei abgesagten und abgeschlossenen Veranstaltungen können Teilnehmende sich weder anmelden noch eine Anmeldung ändern. Bestehende Anmeldungen bleiben weiterhin lesbar. Diese Veranstaltungen erscheinen nicht mehr in der Schnellzugriffsleiste der Veranstaltenden.</em></p>
   <hr>
-  <p>Wenn du die Funktion <em>Charaktere</em> und die Konfiguration <strong>Sichtbarkeit der Felder</strong> aktiviert hast, kannst du im Formular auch festlegen, welche bestimmten Textelemente den Teilnehmenden angezeigt werden. Diese Einstellungen gelten nur für den jeweiligen Termin. Du kannst die Felder also für einen Termin anzeigen und für einen anderen ausblenden.</p>
-  <p><img src="/static/tutorials/170_characters_03.webp" alt="Für Spielende sichtbare Charakterfelder" width="1260" height="164"></p>
+  <p>Wenn du die Funktion <em>Characters</em> und die Konfiguration <strong>Sichtbarkeit der Felder</strong> aktiviert hast, kannst du im Formular auch festlegen, welche bestimmten Textelemente den Teilnehmenden angezeigt werden. Diese Einstellungen gelten nur für den jeweiligen Termin. Du kannst die Felder also für einen Termin anzeigen und für einen anderen ausblenden.</p>
+  <p><img src="/static/tutorials/170_characters_03.webp" alt="Für Spielende sichtbare Characterfelder" width="1260" height="164"></p>
   <p>Wenn du „Name“ auswählst, wird den Teilnehmenden die Liste der Textelemente angezeigt. Für jedes Feld kannst du außerdem festlegen, ob es für alle Teilnehmenden sichtbar ist (wenn das Feld auf „Öffentlich“ gesetzt ist) oder nur für die Person, der das Textelement zugewiesen wurde (wenn das Feld auf „Privat“ gesetzt ist).</p>
   <hr>
   <p><em>Wenn du eine neue Veranstaltung erstellst, wird deinem Benutzerkonto automatisch die Rolle „Organizer“ für diese Veranstaltung zugewiesen.</em></p>
@@ -88,9 +88,9 @@ descr: |-
   <p><em>Diese Einstellungen werden in alle damit erstellten Veranstaltungen übernommen.</em></p>
   <hr>
   <h2>Kampagne</h2>
-  <p>Standardmäßig gehören Charaktere zu einer einzelnen Veranstaltung, das heißt, jede Veranstaltung hat ihren eigenen, unabhängigen Charakterbestand. Um Charaktere über mehrere Veranstaltungen hinweg gemeinsam zu nutzen, aktiviere die Funktion <a href="/redirect/manage/features/campaign/on/" target="_blank" rel="noopener"><strong>Campaign</strong></a>. Unter <a href="/redirect/event/manage/event/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Veranstaltung</strong></a> erscheint dann ein neues Feld:</p>
+  <p>Standardmäßig gehören Characters zu einer einzelnen Veranstaltung, das heißt, jede Veranstaltung hat ihren eigenen, unabhängigen Characterbestand. Um Characters über mehrere Veranstaltungen hinweg gemeinsam zu nutzen, aktiviere die Funktion <a href="/redirect/manage/features/campaign/on/" target="_blank" rel="noopener"><strong>Campaign</strong></a>. Unter <a href="/redirect/event/manage/event/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Veranstaltung</strong></a> erscheint dann ein neues Feld:</p>
   <p><img src="/static/tutorials/050_manage-events_07.webp" alt="Feld für die übergeordnete Kampagne" width="1260" height="137"></p>
-  <p>Hier kannst du eine <strong>Kampagne</strong> auswählen, also eine vorherige Veranstaltung, mit der die neue Veranstaltung verknüpft wird. Veranstaltungen derselben Kampagne verwenden denselben Charakterbestand. Änderungen an Charakteren werden in allen verknüpften Veranstaltungen übernommen. Wenn du eine erste Veranstaltung festlegst und sie als übergeordnete Veranstaltung für nachfolgende Veranstaltungen bestimmst, erstellst du eine Kampagnenstruktur mit gemeinsam genutzten Charakteren.</p>
+  <p>Hier kannst du eine <strong>Kampagne</strong> auswählen, also eine vorherige Veranstaltung, mit der die neue Veranstaltung verknüpft wird. Veranstaltungen derselben Kampagne verwenden denselben Characterbestand. Änderungen an Characters werden in allen verknüpften Veranstaltungen übernommen. Wenn du eine erste Veranstaltung festlegst und sie als übergeordnete Veranstaltung für nachfolgende Veranstaltungen bestimmst, erstellst du eine Kampagnenstruktur mit gemeinsam genutzten Characters.</p>
   <p><em>Hinweis: Wenn keine weiteren Veranstaltungen vorhanden sind, wird das Feld „Campaign“ nicht angezeigt.</em></p>
   <p><em>Hinweis: Die Veranstaltungen einer Kampagne verwenden auch dieselben Funktionen und Konfigurationen. Termine, Orte, Tickets und Optionen im Anmeldeformular können unterschiedlich sein.</em></p>
   <hr>

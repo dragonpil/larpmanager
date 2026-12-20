@@ -1,6 +1,6 @@
 name: E-Mail-Einstellungen
 descr: |-
-  <p>Die Plattform sendet zu wichtigen Zeitpunkten automatisch E-Mails an Teilnehmende: zur Anmeldebestätigung, zum Zahlungseingang, zur Zuweisung einer Figur und mehr. In diesem Tutorial erfährst du, wie du diese Vorlagen anpasst, einen eigenen Mailserver konfigurierst und weitere E-Mail-Einstellungen verwaltest.</p>
+  <p>Die Plattform sendet zu wichtigen Zeitpunkten automatisch E-Mails an Teilnehmende: zur Anmeldebestätigung, zum Zahlungseingang, zur Zuweisung eines Characters und mehr. In diesem Tutorial erfährst du, wie du diese Vorlagen anpasst, einen eigenen Mailserver konfigurierst und weitere E-Mail-Einstellungen verwaltest.</p>
   <h2>E-Mail-Benachrichtigungen</h2>
   <p>Du kannst die E-Mails konfigurieren, die LarpManager bei bestimmten Aktionen der Teilnehmenden versendet. Öffne dazu <a href="/redirect/manage/config/email/" target="_blank" rel="noopener"><strong>Abteilung &gt; Konfiguration &gt; E-Mail-Benachrichtigungen</strong></a>:</p>
   <p><img src="/static/tutorials/999_manage-mails_01.webp" alt="E-Mail-Benachrichtigungen" width="983" height="890"></p>

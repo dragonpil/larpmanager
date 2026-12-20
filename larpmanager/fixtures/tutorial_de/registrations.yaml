@@ -10,8 +10,8 @@ descr: |-
   <p>Mit einem Klick auf „Buchhaltung“ kannst du die finanzielle Situation jeder Anmeldung im Detail einsehen, einschließlich des offenen Betrags, des bereits bezahlten Betrags, der gesamten Anmeldegebühr sowie der Anteile für Ticket und ausgewählte Optionen.</p>
   <hr>
   <p>Mit einem Klick auf das Bearbeitungssymbol kannst du die Daten einer Anmeldung ändern. Um eine neue Anmeldung hinzuzufügen, klicke auf „Neu“.</p>
-  <p>Wenn die Funktion <a href="/redirect/event/manage/features/character/on/" target="_blank" rel="noopener"><strong>Figuren</strong></a> aktiviert ist (siehe das Tutorial <a href="/tutorials/characters/" target="_blank" rel="noopener"><em><strong>Figuren</strong></em></a>), kannst du eine Figur zuweisen, indem du ihren Namen in das Feld „Figur“ eingibst.</p>
-  <p><img src="/static/tutorials/090_registrations_02.webp" alt="Anmeldung mit zugewiesener Figur" width="1260" height="284"></p>
+  <p>Wenn die Funktion <a href="/redirect/event/manage/features/character/on/" target="_blank" rel="noopener"><strong>Characters</strong></a> aktiviert ist (siehe das Tutorial <a href="/tutorials/characters/" target="_blank" rel="noopener"><em><strong>Characters</strong></em></a>), kannst du einen Character zuweisen, indem du seinen Namen in das Feld „Character“ eingibst.</p>
+  <p><img src="/static/tutorials/090_registrations_02.webp" alt="Anmeldung mit zugewiesenem Character" width="1260" height="284"></p>
   <hr>
   <h2>Import und Export</h2>
   <p><em>Füge mehrere Anmeldungen auf einmal aus einer CSV-Datei hinzu oder aktualisiere sie und lade sie für deine Unterlagen herunter.</em></p>

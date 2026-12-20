@@ -35,7 +35,7 @@ descr: |-
   <p><img src="/static/tutorials/000_first-steps_06.webp" alt="Hilfemenü" width="214" height="457"></p>
   <hr>
   <h2>Lite-Modus</h2>
-  <p>Eine neue Abteilung startet im Lite-Modus, einer vereinfachten Umgebung mit den wichtigsten Funktionen: Veranstaltungen, Tickets, Anmeldeformular, Anmeldungen, Zahlungsmethoden und Charaktere. Die übrigen Verwaltungsseiten sind zunächst nicht verfügbar. Wenn du eine davon öffnest, erscheint eine Meldung mit der Aufforderung, die Aktivierungs-Checkliste abzuschließen.</p>
+  <p>Eine neue Abteilung startet im Lite-Modus, einer vereinfachten Umgebung mit den wichtigsten Funktionen: Veranstaltungen, Tickets, Anmeldeformular, Anmeldungen, Zahlungsmethoden und Characters. Die übrigen Verwaltungsseiten sind zunächst nicht verfügbar. Wenn du eine davon öffnest, erscheint eine Meldung mit der Aufforderung, die Aktivierungs-Checkliste abzuschließen.</p>
   <p>Das Dashboard zeigt, wie viel von der Aktivierungs-Checkliste du bereits erledigt hast:</p>
   <p><img src="/static/tutorials/000_first-steps_07.webp" alt="Fortschritt im Lite-Modus auf dem Dashboard" width="983" height="82"></p>
   <p>Klicke hier oder auf der Aktivierungsseite auf „Sieh dir die Videoanleitung an“, um die Anleitung <a href="/guide/first/" target="_blank" rel="noopener"><em><strong>Deine erste Veranstaltung</strong></em></a> anzusehen. Sie führt dich durch alle Schritte der Checkliste.</p>
@@ -51,8 +51,8 @@ descr: |-
   <li><strong>Anmeldungstickets</strong>: Lege den Preis des Standardtickets fest oder füge weitere Tickets hinzu (siehe <a href="/tutorials/manage-ticket/" target="_blank" rel="noopener"><em><strong>Tickets</strong></em></a>).</li>
   <li><strong>Anmeldeformular</strong>: Füge mindestens eine Frage für Teilnehmende hinzu (siehe <a href="/tutorials/registration-form/" target="_blank" rel="noopener"><em><strong>Anmeldeformular</strong></em></a>).</li>
   <li><strong>Erste Anmeldung</strong>: Melde dich für deine Veranstaltung an, zum Beispiel selbst, um den gesamten Ablauf auszuprobieren.</li>
-  <li><strong>Erster Charakter</strong>: Erstelle einen Charakter für deine Veranstaltung (siehe <a href="/tutorials/characters/" target="_blank" rel="noopener"><em><strong>Charaktere</strong></em></a>).</li>
-  <li><strong>Erste Charakterzuweisung</strong>: Weise den Charakter einer Anmeldung zu (siehe <a href="/tutorials/registrations/" target="_blank" rel="noopener"><em><strong>Anmeldungen</strong></em></a>).</li>
+  <li><strong>Erster Character</strong>: Erstelle einen Character für deine Veranstaltung (siehe <a href="/tutorials/characters/" target="_blank" rel="noopener"><em><strong>Characters</strong></em></a>).</li>
+  <li><strong>Erste Characterzuweisung</strong>: Weise den Character einer Anmeldung zu (siehe <a href="/tutorials/registrations/" target="_blank" rel="noopener"><em><strong>Anmeldungen</strong></em></a>).</li>
   </ul>
   <p>Klicke auf „Los“, um die Seite eines noch offenen Schritts zu öffnen, oder auf „Tutorial“, um zu erfahren, wie du ihn abschließt. Ein Schritt wird als erledigt markiert, sobald du ihn abgeschlossen hast.</p>
   <hr>

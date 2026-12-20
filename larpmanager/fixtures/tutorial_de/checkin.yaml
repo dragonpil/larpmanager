@@ -22,12 +22,12 @@ descr: |-
   <p>Die Seite listet alle aktiven Anmeldungen der Veranstaltung auf (stornierte Anmeldungen und ausstehende Anmeldeanfragen sind ausgeschlossen). Folgende Spalten werden angezeigt:</p>
   <ul>
   <li><strong>Teilnehmende</strong>: Name der teilnehmenden Person.</li>
-  <li><strong>Figur</strong>: zugewiesene Figuren (mit ihrer Nummer, sofern Figurennummern aktiviert sind).</li>
+  <li><strong>Character</strong>: zugewiesene Characters (mit ihrer Nummer, sofern Characternummern aktiviert sind).</li>
   <li><strong>Zahlung</strong>: „Bezahlt“, wenn die Teilnahmegebühr vollständig bezahlt wurde, sonst „Ausstehend“.</li>
   <li><strong>Anwesend</strong>: Gibt an, ob die Person bereits eingecheckt wurde.</li>
   </ul>
-  <p>Mit dem Suchfeld kannst du die Liste nach Namen von Teilnehmenden oder Figuren filtern.</p>
-  <p>Klicke auf das Info-Symbol am Anfang einer Zeile, um die Details der teilnehmenden Person zu öffnen: Ticket, Fraktion, Antworten im Anmeldeformular und Felder des Figurenbogens.</p>
+  <p>Mit dem Suchfeld kannst du die Liste nach Namen von Teilnehmenden oder Characters filtern.</p>
+  <p>Klicke auf das Info-Symbol am Anfang einer Zeile, um die Details der teilnehmenden Person zu öffnen: Ticket, Fraktion, Antworten im Anmeldeformular und Felder des Characterbogens.</p>
   <p>Am unteren Seitenrand zeigt eine Zusammenfassung die Anzahl der Teilnehmenden mit Status <strong>Anwesend</strong>, <strong>Nicht gescannt</strong> sowie die <strong>Gesamtzahl</strong>.</p>
   <p><em>Hinweis: Der Zahlungsstatus dient nur zur Information und verhindert den Check-in nicht.</em></p>
   <hr>
@@ -53,9 +53,9 @@ descr: |-
   <hr>
   <h2>Erfahrungspunkte für die Anwesenheit</h2>
   <p><em>Dafür muss auch das Feature <a href="/redirect/event/manage/features/experience/on/" target="_blank" rel="noopener"><strong>Erfahrungspunkte</strong></a> aktiviert sein (siehe Tutorial <a href="/tutorials/xp/" target="_blank" rel="noopener"><em><strong>Erfahrungspunkte</strong></em></a>).</em></p>
-  <p>Damit nur die Figuren tatsächlich anwesender Teilnehmender Erfahrungspunkte erhalten, öffne <a href="/redirect/event/manage/experience/awards/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Zuweisungen</strong></a>, öffne das Menü <strong>Figuren laden</strong> und wähle <strong>Von eingecheckten Teilnehmenden</strong>.</p>
-  <p><img src="/static/tutorials/400_checkin_07.webp" alt="Figuren eingecheckter Teilnehmender laden" width="992" height="367"></p>
-  <p>Das neue Auszeichnungsformular wird mit den Figuren aller eingecheckten Teilnehmenden vorausgefüllt. Lege die Anzahl der Punkte fest und speichere.</p>
+  <p>Damit nur die Characters tatsächlich anwesender Teilnehmender Erfahrungspunkte erhalten, öffne <a href="/redirect/event/manage/experience/awards/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Zuweisungen</strong></a>, öffne das Menü <strong>Characters laden</strong> und wähle <strong>Von eingecheckten Teilnehmenden</strong>.</p>
+  <p><img src="/static/tutorials/400_checkin_07.webp" alt="Characters eingecheckter Teilnehmender laden" width="992" height="367"></p>
+  <p>Das neue Auszeichnungsformular wird mit den Characters aller eingecheckten Teilnehmenden vorausgefüllt. Lege die Anzahl der Punkte fest und speichere.</p>
   <hr>
   <p><em>Verwandte Tutorials: <a href="/tutorials/registrations/" target="_blank" rel="noopener"><em><strong>Anmeldungen</strong></em></a>, <a href="/tutorials/xp/" target="_blank" rel="noopener"><em><strong>Erfahrungspunkte</strong></em></a>, <a href="/tutorials/event-tools/" target="_blank" rel="noopener"><em><strong>Veranstaltungswerkzeuge</strong></em></a></em></p>
 source_sha256: f5e9c4ad8b0225d2b8c8047b42d724c9478d869a6a4bb2ec85bd2bca02be9583

@@ -12,7 +12,7 @@ descr: |-
   <p><img src="/static/tutorials/085_promotion_01.webp" alt="Konfiguration der Bewerbung" width="983" height="509"></p>
   <ul>
   <li><strong>Team veröffentlichen:</strong> Wenn diese Option aktiviert ist, wird auch die Liste der Teammitglieder in den jeweiligen Veranstaltungsrollen geteilt;</li>
-  <li><strong>Teilnehmende veröffentlichen</strong>: Wenn diese Option aktiviert ist, wird auch die Liste der Teilnehmenden mit ihren Figuren geteilt. Zum Schutz ihrer Identität wird, sofern vorhanden, der Nickname verwendet;</li>
+  <li><strong>Teilnehmende veröffentlichen</strong>: Wenn diese Option aktiviert ist, wird auch die Liste der Teilnehmenden mit ihren Characters geteilt. Zum Schutz ihrer Identität wird, sofern vorhanden, der Nickname verwendet;</li>
   <li><strong>ILDB – API-Schlüssel</strong>: Füge das bei ILDB erstellte Token ein: Gehe zu „Change profile“ / „Create API Token“. Achte darauf, alle Berechtigungen auszuwählen.</li>
   <li><strong>ILDB – Team-ID</strong>: Füge die ID deines Teams bzw. deiner Abteilung bei ILDB ein. Du findest sie in der URL, wenn du „Your organization“ aufrufst: Es ist die Zahl nach „https://www.larpdatabase.com/teams/“.</li>
   </ul>

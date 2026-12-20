@@ -1,22 +1,22 @@
 name: PDF-Erstellung
 descr: |-
-  <p>Mit der PDF-Erstellung kannst du Charakterbögen, die Charaktergalerie und Teilnehmendenprofile in druckbare PDF-Dateien umwandeln und das Layout selbst gestalten: Seitengröße, Ränder, Kopf- und Fußzeile, Hintergrund, Schriftarten und Farben. In dieser Anleitung lernst du die Optionen kennen und erfährst, wie du gängige Effekte erzielst.</p>
+  <p>Mit der PDF-Erstellung kannst du Characterbögen, die Charactergalerie und Teilnehmendenprofile in druckbare PDF-Dateien umwandeln und das Layout selbst gestalten: Seitengröße, Ränder, Kopf- und Fußzeile, Hintergrund, Schriftarten und Farben. In dieser Anleitung lernst du die Optionen kennen und erfährst, wie du gängige Effekte erzielst.</p>
   <hr>
   <h2>PDF-Erstellung aktivieren</h2>
-  <p>Aktiviere dazu die Funktion <a href="/redirect/event/manage/features/print_pdf/on/" target="_blank" rel="noopener"><strong>PDF-Erstellung</strong></a>. Das PDF jedes Charakterbogens wird automatisch neu erstellt, sobald der Charakter aktualisiert wird.</p>
-  <p>Damit Teilnehmende ihren Charakterbogen auf ihrer Charakterseite herunterladen können, wähle unter den Elementen, die Teilnehmenden angezeigt werden, <strong>PDF</strong> in <a href="/redirect/event/manage/event/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Veranstaltung</strong></a> aus.</p>
+  <p>Aktiviere dazu die Funktion <a href="/redirect/event/manage/features/print_pdf/on/" target="_blank" rel="noopener"><strong>PDF-Erstellung</strong></a>. Das PDF jedes Characterbogens wird automatisch neu erstellt, sobald der Character aktualisiert wird.</p>
+  <p>Damit Teilnehmende ihren Characterbogen auf ihrer Characterseite herunterladen können, wähle unter den Elementen, die Teilnehmenden angezeigt werden, <strong>PDF</strong> in <a href="/redirect/event/manage/event/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Veranstaltung</strong></a> aus.</p>
   <hr>
   <h2>Downloads und Testgenerierung</h2>
   <p>Öffne <a href="/redirect/event/manage/pdf/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; PDF</strong></a>:</p>
   <p><img src="/static/tutorials/180_pdf-generation_01.webp" alt="PDF-Downloads und Testgenerierung" width="992" height="401"></p>
   <p>Oben kannst du Folgendes herunterladen:</p>
   <ul>
-  <li><strong>PDF-Galerie</strong>: die Porträts aller Charaktere (oder <strong>Galerie testen</strong>, um sie als Webseite in der Vorschau anzusehen);</li>
+  <li><strong>PDF-Galerie</strong>: die Porträts aller Characters (oder <strong>Galerie testen</strong>, um sie als Webseite in der Vorschau anzusehen);</li>
   <li><strong>PDF-Profile</strong>: die Profile aller Teilnehmenden;</li>
-  <li><strong>Sammeldownload</strong>: eine ZIP-Datei mit den von dir ausgewählten Dateien (Galerie, Profile, Charakterbögen, Fraktionsbögen, Handouts);</li>
-  <li><strong>Alle druckbaren Bögen</strong>: eine ZIP-Datei mit den druckfertigen Bögen aller Charaktere.</li>
+  <li><strong>Sammeldownload</strong>: eine ZIP-Datei mit den von dir ausgewählten Dateien (Galerie, Profile, Characterbögen, Fraktionsbögen, Handouts);</li>
+  <li><strong>Alle druckbaren Bögen</strong>: eine ZIP-Datei mit den druckfertigen Bögen aller Characters.</li>
   </ul>
-  <p>Wähle unter „Bogenerstellung testen“ einen Charakter aus, um seinen Bogen zu erstellen:</p>
+  <p>Wähle unter „Bogenerstellung testen“ einen Character aus, um seinen Bogen zu erstellen:</p>
   <ul>
   <li><strong>Vollständiger Bogen</strong>: der vollständige Bogen in deinem Layout;</li>
   <li><strong>Schlanker Bogen</strong>: eine einfachere Version, die automatisch gut lesbar und druckbar formatiert wird.</li>
@@ -29,10 +29,10 @@ descr: |-
   <ul>
   <li><strong>Seitengröße</strong>: A4, A5 oder Letter, jeweils auch im Querformat.</li>
   <li><strong>Seitenrand</strong>: der Abstand zum Seitenrand in Zentimetern (zum Beispiel 2 oder 1,5).</li>
-  <li><strong>Kopfzeile</strong>: zeigt oben auf jeder Seite den Namen der Abteilung, des Charakters und der Veranstaltung.</li>
+  <li><strong>Kopfzeile</strong>: zeigt oben auf jeder Seite den Namen der Abteilung, des Characters und der Veranstaltung.</li>
   <li><strong>Fußzeile</strong>: zeigt unten auf jeder Seite den Namen der Veranstaltung und die Seitenzahl.</li>
   <li><strong>Hintergrundbild</strong>: ein Bild, das über die ganze Seite gezogen wird (JPEG, PNG, GIF oder WebP).</li>
-  <li><strong>Titelschrift</strong> und <strong>Textschrift</strong>: Schriftdateien (TTF oder OTF) für den Namen des Charakters und die Überschriften sowie für alle anderen Texte.</li>
+  <li><strong>Titelschrift</strong> und <strong>Textschrift</strong>: Schriftdateien (TTF oder OTF) für den Namen des Characters und die Überschriften sowie für alle anderen Texte.</li>
   <li><strong>Titelgröße</strong> und <strong>Textgröße</strong>: als Prozentsatz der Standardgröße (100 = Standard).</li>
   <li><strong>Titelfarbe</strong>, <strong>Textfarbe</strong>, <strong>Linkfarbe</strong>, <strong>Hervorhebungsfarbe</strong> (fetter Text) und <strong>Trennlinienfarbe</strong> (Linien unter der Kopfzeile, über der Fußzeile und zwischen Abschnitten).</li>
   <li><strong>CSS</strong>: eigene Stilregeln, die nach allen obigen Optionen angewendet werden (siehe unten).</li>
@@ -54,7 +54,7 @@ descr: |-
   <h2>Eigenes CSS</h2>
   <p>Für alles Weitere kannst du eigene Regeln in der Option <strong>CSS</strong> schreiben. Die wichtigsten Elemente des Bogens sind:</p>
   <ul>
-  <li><code>#char_name</code>: der Name des Charakters oben auf der Seite;</li>
+  <li><code>#char_name</code>: der Name des Characters oben auf der Seite;</li>
   <li><code>#char_present</code>: die Vorstellung und die Felder unter dem Namen;</li>
   <li><code>h1</code>: die Abschnittsüberschriften (Plots, Fraktionen, Beziehungen usw.);</li>
   <li><code>h2</code>: die Überschriften innerhalb der Texte;</li>
@@ -75,5 +75,5 @@ descr: |-
   <p><code>@page { size: A4; @frame content_frame { margin: 2cm; } }</code></p>
   <p><em>Hinweis: Das PDF wird mit xhtml2pdf erstellt, das nur einen Teil von CSS unterstützt (zum Beispiel weder Flexbox noch Grid). Eine Übersicht aller unterstützten Eigenschaften findest du in der <a href="https://xhtml2pdf.readthedocs.io/en/latest/format_html.html" target="_blank" rel="noopener">xhtml2pdf-Dokumentation</a>.</em></p>
   <hr>
-  <p><em>Verwandte Anleitungen: <a href="/tutorials/characters/" target="_blank" rel="noopener"><em><strong>Charaktere</strong></em></a>, <a href="/tutorials/writing-extras/" target="_blank" rel="noopener"><em><strong>Zusätze zum Schreiben</strong></em></a>, <a href="/tutorials/event-tools/" target="_blank" rel="noopener"><em><strong>Veranstaltungswerkzeuge</strong></em></a></em></p>
+  <p><em>Verwandte Anleitungen: <a href="/tutorials/characters/" target="_blank" rel="noopener"><em><strong>Characters</strong></em></a>, <a href="/tutorials/writing-extras/" target="_blank" rel="noopener"><em><strong>Zusätze zum Schreiben</strong></em></a>, <a href="/tutorials/event-tools/" target="_blank" rel="noopener"><em><strong>Veranstaltungswerkzeuge</strong></em></a></em></p>
 source_sha256: ef4d54e11e980b094f64df44bdf23ff55496aad4871ee3cff64fd4ec1c32b387

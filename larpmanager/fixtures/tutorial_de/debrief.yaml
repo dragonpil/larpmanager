@@ -32,9 +32,9 @@ descr: |-
   <hr>
   <h2>Erfahrungspunkte für Feedback</h2>
   <p><em>Dafür muss auch das Feature <a href="/redirect/event/manage/features/experience/on/" target="_blank" rel="noopener"><strong>Erfahrungspunkte</strong></a> aktiviert sein (siehe Tutorial <a href="/tutorials/xp/" target="_blank" rel="noopener"><em><strong>Erfahrungspunkte</strong></em></a>).</em></p>
-  <p>Um Teilnehmende zu belohnen, die Feedback ausgefüllt haben, öffne <a href="/redirect/event/manage/experience/awards/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Zuweisungen</strong></a>, öffne das Menü <strong>Figuren laden</strong> und wähle <strong>Von Teilnehmenden, die Feedback ausgefüllt haben</strong>.</p>
-  <p><img src="/static/tutorials/410_debrief_07.webp" alt="Figuren von Teilnehmenden laden, die Feedback ausgefüllt haben" width="992" height="367"></p>
-  <p>Das neue Auszeichnungsformular wird mit den Figuren dieser Teilnehmenden vorausgefüllt. Lege die Anzahl der Punkte fest und speichere.</p>
+  <p>Um Teilnehmende zu belohnen, die Feedback ausgefüllt haben, öffne <a href="/redirect/event/manage/experience/awards/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Zuweisungen</strong></a>, öffne das Menü <strong>Characters laden</strong> und wähle <strong>Von Teilnehmenden, die Feedback ausgefüllt haben</strong>.</p>
+  <p><img src="/static/tutorials/410_debrief_07.webp" alt="Characters von Teilnehmenden laden, die Feedback ausgefüllt haben" width="992" height="367"></p>
+  <p>Das neue Auszeichnungsformular wird mit den Characters dieser Teilnehmenden vorausgefüllt. Lege die Anzahl der Punkte fest und speichere.</p>
   <hr>
   <p><em>Verwandte Tutorials: <a href="/tutorials/registration-form/" target="_blank" rel="noopener"><em><strong>Anmeldeformular</strong></em></a>, <a href="/tutorials/xp/" target="_blank" rel="noopener"><em><strong>Erfahrungspunkte</strong></em></a>, <a href="/tutorials/deadlines/" target="_blank" rel="noopener"><em><strong>Fristen</strong></em></a></em></p>
 source_sha256: 7781e8f8da4008143a02a5a307b039dad0d503c8e8107e1c3d7980a786f6d5aa

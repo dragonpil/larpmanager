@@ -31,7 +31,7 @@ descr: |-
   <p>LarpManager berechnet jederzeit die Gesamtzahl der verfügbaren ermäßigten Tickets, indem die Anzahl der gekauften Fördertickets mit dem festgelegten Verhältnis multipliziert, das Ergebnis durch 10 geteilt und abgerundet wird.</p>
   <hr>
   <h2>Reserve</h2>
-  <p>Mit dieser Funktion kannst du „leichte“ Tickets für eine weniger umfangreiche Spielerfahrung anbieten. Sie dienen außerdem als Reserve für die Hauptfiguren, falls jemand abspringt.</p>
+  <p>Mit dieser Funktion kannst du „leichte“ Tickets für eine weniger umfangreiche Spielerfahrung anbieten. Sie dienen außerdem als Reserve für die Hauptcharacters, falls jemand abspringt.</p>
   <p>Aktiviere dazu zunächst die Funktion <a href="/redirect/event/manage/features/filler/on/" target="_blank" rel="noopener"><strong>Reserve</strong></a>. Danach steht unter <strong>Kategorie</strong> der neue Typ <strong>Reserve</strong> zur Verfügung.</p>
   <p>Unter <a href="/redirect/event/manage/event/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Veranstaltung</strong></a> kannst du außerdem im Feld <strong>Maximale Anzahl Reserveplätze</strong> die Gesamtzahl der Reserveplätze festlegen.</p>
   <p>Solange die Anzahl der Anmeldungen unter der <strong>Maximalen Teilnehmendenzahl</strong> liegt, wird das <em>Reserve</em>-Ticket nicht angezeigt. Sobald die Höchstzahl erreicht ist, werden alle Ticketarten außer den <em>Reserve</em>-Tickets deaktiviert. Wenn auch die Anmeldungen mit <em>Reserve</em>-Tickets die festgelegte <strong>Maximale Anzahl Reserveplätze</strong> erreichen, werden die Anmeldungen geschlossen.</p>

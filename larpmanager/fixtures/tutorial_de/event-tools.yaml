@@ -32,7 +32,7 @@ descr: |-
   <p><em>Lade Dateien zu LarpManager hoch und teile sie über einen Link.</em> Aktiviere dazu das Feature <a href="/redirect/event/manage/features/utils/on/" target="_blank" rel="noopener"><strong>Hilfswerkzeuge</strong></a>.</p>
   <p>Öffne <a href="/redirect/event/manage/utils/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Dienstprogramm</strong></a> und klicke auf „Neu“:</p>
   <p><img src="/static/tutorials/415_event-tools_03.webp" alt="Neue bereitgestellte Datei" width="1260" height="256"></p>
-  <p>Jede Datei erhält einen Link, der auf ihrem <strong>Code</strong> basiert. Diesen kannst du mit dem Team oder den Teilnehmenden teilen. Auch Hintergrundbilder für PDF-Figurenbögen und Handouts lassen sich so bereitstellen.</p>
+  <p>Jede Datei erhält einen Link, der auf ihrem <strong>Code</strong> basiert. Diesen kannst du mit dem Team oder den Teilnehmenden teilen. Auch Hintergrundbilder für PDF-Characterbögen und Handouts lassen sich so bereitstellen.</p>
   <hr>
   <h2>Einmalinhalte</h2>
   <p><em>Stelle Video- oder Audiodateien über Links bereit, die nur einmal funktionieren.</em> Aktiviere dazu das Feature <a href="/redirect/event/manage/features/onetime_content/on/" target="_blank" rel="noopener"><strong>Einmalinhalte</strong></a>.</p>
@@ -48,7 +48,7 @@ descr: |-
   <hr>
   <h2>Aus einer anderen Veranstaltung kopieren</h2>
   <p><em>Verwende die Einstellungen einer früheren Veranstaltung erneut.</em> Aktiviere dazu das Feature <a href="/redirect/event/manage/features/copy/on/" target="_blank" rel="noopener"><strong>Kopieren</strong></a>.</p>
-  <p>Öffne <a href="/redirect/event/manage/copy/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Kopieren</strong></a>, wähle unter <strong>Vorlage</strong> die Veranstaltung aus, aus der du kopieren möchtest, und wähle unter <strong>Ziel</strong> die zu kopierenden Elemente (Konfiguration, Tickets, Anmeldeformular, Figuren, Fraktionen und mehr):</p>
+  <p>Öffne <a href="/redirect/event/manage/copy/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Kopieren</strong></a>, wähle unter <strong>Vorlage</strong> die Veranstaltung aus, aus der du kopieren möchtest, und wähle unter <strong>Ziel</strong> die zu kopierenden Elemente (Konfiguration, Tickets, Anmeldeformular, Characters, Fraktionen und mehr):</p>
   <p><img src="/static/tutorials/415_event-tools_05.webp" alt="Elemente aus einer anderen Veranstaltung kopieren" width="992" height="656"></p>
   <p><em>Hinweis: Elemente dieser Veranstaltung mit demselben Namen werden überschrieben.</em></p>
   <hr>
