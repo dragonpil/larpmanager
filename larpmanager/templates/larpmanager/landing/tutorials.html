@@ -1,10 +1,10 @@
 {% extends landing_base|default:"larpmanager/landing/base.html" %}
-{% load i18n static show_tags %}
+{% load i18n static %}
 {% block landing_title %}
     {% if intro %}
         Tutorials
     {% else %}
-        {{ opened.name | template_trans }}
+        {{ opened.name }}
     {% endif %}
 {% endblock landing_title %}
 {% block landing_content %}
@@ -13,7 +13,7 @@
             <div class="column">
                 {% for el in list %}
                     <a href="{% url 'tutorials' el.2 %}"
-                       {% if el.1 == seq %}class="select"{% endif %}>{{ el.0 | template_trans }}</a>
+                       {% if el.1 == seq %}class="select"{% endif %}>{{ el.0 }}</a>
                 {% endfor %}
             </div>
         {% endif %}
@@ -36,13 +36,13 @@
                 <tr>
                     <td>
                         {% if prev %}
-                            {% trans "Prev:" %} <a href="{% url 'tutorials' prev.2 %}{% if iframe %}?in_iframe=1{% endif %}">{{ prev.0 | template_trans }}</a>
+                            {% trans "Prev:" %} <a href="{% url 'tutorials' prev.2 %}{% if iframe %}?in_iframe=1{% endif %}">{{ prev.0 }}</a>
                         {% endif %}
                     </td>
                     <td></td>
                     <td>
                         {% if next %}
-                            {% trans "Next:" %} <a href="{% url 'tutorials' next.2 %}{% if iframe %}?in_iframe=1{% endif %}">{{ next.0 | template_trans }}</a>
+                            {% trans "Next:" %} <a href="{% url 'tutorials' next.2 %}{% if iframe %}?in_iframe=1{% endif %}">{{ next.0 }}</a>
                         {% endif %}
                     </td>
                 </tr>

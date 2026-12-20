@@ -172,14 +172,14 @@ class TestTutorialTranslation(BaseTestCase):
         source = "<h2>Original heading</h2><p>English text</p>"
         LarpManagerTutorial.objects.create(name="English title", slug="example", descr=source, order=1)
         translated = TutorialTranslation(
-            "Deutscher Titel",
+            "Plots",
             "<h2>\u00dcberschrift</h2><p>Deutscher Text</p>",
             tutorial_source_hash("English title", source),
         )
         with patch("larpmanager.utils.larpmanager.tutorial_translation._load_translation", return_value=translated):
             response = self.client.get("/tutorials/example/?in_iframe=1", HTTP_ACCEPT_LANGUAGE="de")
             assert response.status_code == HTTPStatus.OK
-            assert "Deutscher Titel" in response.content.decode()
+            assert BeautifulSoup(response.content, "html.parser").select_one("h1").get_text(strip=True) == "Plots"
             assert "Deutscher Text" in response.content.decode()
             assert "original-heading" in response.content.decode()
             assert response.headers.get("X-Frame-Options") == "SAMEORIGIN"
