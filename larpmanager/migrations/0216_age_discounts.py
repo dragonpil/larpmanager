@@ -6,7 +6,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('larpmanager', '0213_publisher_api_key_hash'),
+        ('larpmanager', '0215_easyverein_registration'),
     ]
 
     operations = [
@@ -23,7 +23,7 @@ class Migration(migrations.Migration):
         migrations.AlterField(
             model_name='discount',
             name='typ',
-            field=models.CharField(choices=[('a', 'Standard'), ('p', 'Play Again'), ('f', 'Friend'), ('I', 'Influencer'), ('g', 'Gift'), ('y', 'Age')], help_text='The type of discount: standard, play again (only available to those who have already played this event)', max_length=1, verbose_name='Type'),
+            field=models.CharField(choices=[('a', 'Standard'), ('p', 'Play Again'), ('f', 'Friend'), ('I', 'Influencer'), ('g', 'Gift'), ('m', 'Association member'), ('d', 'Department member'), ('y', 'Age')], help_text='The type of discount: standard, play again (only available to those who have already played this event)', max_length=1, verbose_name='Type'),
         ),
         migrations.AddField(
             model_name='registrationquestion',

@@ -7,7 +7,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('larpmanager', '0213_publisher_api_key_hash'),
+        ('larpmanager', '0216_age_discounts'),
     ]
 
     operations = [
