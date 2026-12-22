@@ -16,6 +16,7 @@
                     {% if main_site.logo %}<img src="{{ main_site.logo }}" alt="" height="48">{% endif %}
                     {{ main_site.title }}
                 </a>
+                <a class="nav-link" href="{% url 'tutorials' %}">{% trans "Tutorials" %}</a>
                 <a class="nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}"
                    href="{% url 'contact' %}">{% trans "Contact" %}</a>
                 {% if not request.user.is_authenticated %}
