@@ -2521,8 +2521,14 @@ msgstr "Ελαφρύ"
 msgid "Lock events"
 msgstr "Κλείδωμα εκδηλώσεων"
 
+msgid "Maximum age"
+msgstr "Μέγιστη ηλικία"
+
 msgid "Media files"
 msgstr "Αρχεία πολυμέσων"
+
+msgid "Minimum age"
+msgstr "Ελάχιστη ηλικία"
 
 msgid "Nationality"
 msgstr "Υπηκοότητα"
@@ -3046,6 +3052,9 @@ msgstr "Ποσό προς πληρωμή"
 
 msgid "Apply Upgrade"
 msgstr "Εφαρμογή αναβάθμισης"
+
+msgid "As percentage"
+msgstr "Ως ποσοστό"
 
 msgid "Assign Badges"
 msgstr "Ανάθεση Badges"
@@ -5273,6 +5282,9 @@ msgstr "Οδηγίες πληρωμής"
 msgid "Payments in approval"
 msgstr "Πληρωμές υπό έγκριση"
 
+msgid "Percentage discounts"
+msgstr "Ποσοστιαίες εκπτώσεις"
+
 msgid "Personal preferences"
 msgstr "Προσωπικές προτιμήσεις"
 
@@ -7062,6 +7074,9 @@ msgstr "Η εγγραφή μέλους έχει καθυστερήσει"
 msgid "Need any help with LarpManager?"
 msgstr "Χρειάζεσαι βοήθεια με το LarpManager;"
 
+msgid "Percentage discounts on options"
+msgstr "Ποσοστιαίες εκπτώσεις στις επιλογές"
+
 msgid "Please correct the error below."
 msgstr "Διόρθωσε το παρακάτω σφάλμα."
 
@@ -7230,6 +7245,9 @@ msgstr "Σύνολο πληρωμών που ελήφθησαν μέσω"
 
 msgid "Thank you for your contribution!"
 msgstr "Σε ευχαριστούμε για τη συνεισφορά σου!"
+
+msgid "The percentage cannot exceed 100"
+msgstr "Το ποσοστό δεν μπορεί να υπερβαίνει το 100"
 
 msgid "Total of recorded money outflows"
 msgstr "Συνολικό ποσό καταγεγραμμένων χρηματικών εκροών"
@@ -9779,6 +9797,10 @@ msgstr ""
 msgid "Some features require 'Character', which is not active"
 msgstr ""
 "Ορισμένες λειτουργίες απαιτούν το «Χαρακτήρας», το οποίο δεν είναι ενεργό"
+
+msgid "The maximum age must not be lower than the minimum age"
+msgstr ""
+"Η ανώτατη ηλικία δεν πρέπει να είναι μικρότερη από την ελάχιστη ηλικία"
 
 msgid "The question is shown, and can be filled by the player"
 msgstr "Η ερώτηση εμφανίζεται και ο παίκτης μπορεί να τη συμπληρώσει"
@@ -13052,6 +13074,20 @@ msgid ""
 msgstr ""
 "(Προαιρετικό) Χαρακτήρες που μπορούν να δουν την ικανότητα όταν δεν είναι "
 "ορατή, χωρισμένοι με κόμμα"
+
+msgid ""
+"Age discounts only: maximum age of the participant on the first day of the "
+"event"
+msgstr ""
+"Μόνο εκπτώσεις βάσει ηλικίας: μέγιστη ηλικία του συμμετέχοντα την πρώτη "
+"ημέρα της εκδήλωσης"
+
+msgid ""
+"Age discounts only: minimum age of the participant on the first day of the "
+"event"
+msgstr ""
+"Μόνο εκπτώσεις βάσει ηλικίας: ελάχιστη ηλικία του συμμετέχοντα την πρώτη "
+"ημέρα της εκδήλωσης"
 
 msgid ""
 "Cannot be changed after creation; delete this flag and create a new one "
@@ -17176,6 +17212,20 @@ msgstr ""
 "ειδοποιείται ο συμμετέχων να προχωρήσει στην πληρωμή. Προεπιλογή 30."
 
 msgid ""
+"If checked, the percentage discounts apply to the ticket and to the paid "
+"options of the registration form; otherwise to the ticket only"
+msgstr ""
+"Αν επιλεγεί, οι ποσοστιαίες εκπτώσεις εφαρμόζονται στο εισιτήριο και στις "
+"επί πληρωμή επιλογές της φόρμας εγγραφής· διαφορετικά μόνο στο εισιτήριο"
+
+msgid ""
+"If checked, the value is a percentage (at most 100) of the ticket price, and"
+" of the paid options if so configured, instead of an amount"
+msgstr ""
+"Αν επιλεγεί, η τιμή είναι ποσοστό (έως 100) της τιμής του εισιτηρίου, και "
+"των επί πληρωμή επιλογών αν έχει ρυθμιστεί έτσι, αντί για ποσό"
+
+msgid ""
 "If enabled, receive a single daily summary email instead of immediate "
 "notifications for registrations, payments, and invoice approvals."
 msgstr ""
@@ -17357,6 +17407,14 @@ msgstr ""
 "τη διαμόρφωση μπορείς να επιλέξεις ποια θα εμφανίζονται κάθε στιγμή."
 
 msgid ""
+"Age discounts are applied automatically by the age of the participant on the"
+" first day of the event; participants without birth date get none"
+msgstr ""
+"Οι εκπτώσεις ηλικίας εφαρμόζονται αυτόματα με βάση την ηλικία του "
+"συμμετέχοντα την πρώτη ημέρα της εκδήλωσης· όσοι συμμετέχοντες δεν έχουν "
+"ημερομηνία γέννησης δεν λαμβάνουν καμία"
+
+msgid ""
 "Enables a button in the topbar to redirect authenticated users to an "
 "external application, using a configurable URL and optional JWT-based SSO"
 msgstr ""
@@ -17492,6 +17550,14 @@ msgstr ""
 "Ενεργοποιεί χαρακτήρες «Reserve»: απλούστερα φύλλα χαρακτήρων, που "
 "ανατίθενται σε συμμετέχοντες έτοιμους να αντικαταστήσουν όσους αποχωρούν την"
 " τελευταία στιγμή από τους κύριους χαρακτήρες."
+
+msgid ""
+"If checked, percentage discounts that apply to the options also reduce the "
+"prices of this question; uncheck it for what costs the same for everyone"
+msgstr ""
+"Αν επιλεγεί, οι ποσοστιαίες εκπτώσεις που εφαρμόζονται στις επιλογές "
+"μειώνουν και τις τιμές αυτής της ερώτησης· αποεπίλεξέ το για ό,τι κοστίζει "
+"το ίδιο για όλους"
 
 msgid ""
 "If enabled, show two separate tables on the characters page, one for "
