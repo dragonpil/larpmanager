@@ -369,6 +369,9 @@ msgstr "Událost"
 msgid "Field"
 msgstr "Pole"
 
+msgid "Flags"
+msgstr "Vlajky"
+
 msgctxt "event"
 msgid "Genre"
 msgstr "Žánr"
@@ -817,6 +820,9 @@ msgstr "Jednoduché"
 msgid "Source"
 msgstr "Zdroj"
 
+msgid "Sphere"
+msgstr "Koule"
+
 msgid "Status"
 msgstr "Stav"
 
@@ -873,6 +879,9 @@ msgstr "člen"
 
 msgid "1 - RED"
 msgstr "1 – ČERVENÁ"
+
+msgid "API URL"
+msgstr "URL rozhraní API"
 
 msgid "Ability"
 msgstr "Dovednost"
@@ -1024,6 +1033,9 @@ msgstr "Inverzní"
 
 msgid "Invited"
 msgstr "Pozvaný"
+
+msgid "Invoice"
+msgstr "Faktura"
 
 msgid "Log out"
 msgstr "Odhlásit se"
@@ -1247,8 +1259,7 @@ msgstr "možnosti"
 
 msgid "1 - OPEN"
 msgstr "1 – OTEVŘENO"
-msgid "removed"
-msgstr "odstraněno"
+
 msgid "Accepted"
 msgstr "Přijato"
 
@@ -1380,6 +1391,9 @@ msgstr "Neaktivní"
 
 msgid "Included"
 msgstr "Zahrnuto"
+
+msgid "Invoices"
+msgstr "Faktury"
 
 msgid "Language"
 msgstr "Jazyk"
@@ -1624,6 +1638,9 @@ msgstr "--- Prázdný"
 
 msgid "4 - GREEN"
 msgstr "4 – ZELENÁ"
+
+msgid "API token"
+msgstr "Token API"
 
 msgid "Abilities"
 msgstr "Schopnosti"
@@ -2038,6 +2055,9 @@ msgstr "Dodávky"
 
 msgid "Easter egg"
 msgstr "Easter egg"
+
+msgid "EasyVerein"
+msgstr "EasyVerein"
 
 msgid "Edit dates"
 msgstr "Upravit data"
@@ -2501,8 +2521,14 @@ msgstr "Lehké"
 msgid "Lock events"
 msgstr "Uzamknout události"
 
+msgid "Maximum age"
+msgstr "Maximální věk"
+
 msgid "Media files"
 msgstr "Mediální soubory"
+
+msgid "Minimum age"
+msgstr "Minimální věk"
 
 msgid "Nationality"
 msgstr "Státní příslušnost"
@@ -2675,6 +2701,9 @@ msgstr "sbírky"
 msgid "text length"
 msgstr "délka textu"
 
+msgid "unsubscribe"
+msgstr "odhlásit se"
+
 msgid "A4 landscape"
 msgstr "A4 na šířku"
 
@@ -2707,6 +2736,9 @@ msgstr "Průměrné pořadí"
 
 msgid "Back to list"
 msgstr "Zpět na seznam"
+
+msgid "Bank account"
+msgstr "Bankovní účet"
 
 msgid "Bank address"
 msgstr "Adresa banky"
@@ -2776,6 +2808,9 @@ msgstr "Sekce formuláře"
 
 msgid "Full payment"
 msgstr "Úplná platba"
+
+msgid "Guild invite"
+msgstr "Pozvánka do cechu"
 
 #, python-format
 msgid "Hi %(name)s,"
@@ -3011,6 +3046,9 @@ msgstr "Pokročilý režim"
 
 msgid "Age selection"
 msgstr "Výběr věku"
+
+msgid "Amount to pay"
+msgstr "Částka k zaplacení"
 
 msgid "Apply Upgrade"
 msgstr "Použít upgrade"
@@ -3653,6 +3691,12 @@ msgstr "Cesta k příloze"
 msgid "Backup ZIP file"
 msgstr "Záložní soubor ZIP"
 
+msgid "Billing account"
+msgstr "Účet pro fakturaci"
+
+msgid "Booking project"
+msgstr "Účetní projekt"
+
 msgid "Bring a friend!"
 msgstr "Přiveď kamaráda!"
 
@@ -3676,6 +3720,9 @@ msgstr "Klikni pro přiřazení"
 
 msgid "Collected votes"
 msgstr "Obdržené hlasy"
+
+msgid "Collective item"
+msgstr "Souhrnná položka"
 
 msgid "Configure form:"
 msgstr "Nakonfiguruj formulář:"
@@ -3796,6 +3843,9 @@ msgstr "Vícenásobná volba"
 
 msgid "No gender entry"
 msgstr "Bez uvedení pohlaví"
+
+msgid "Non-profit area"
+msgstr "Nezisková sféra"
 
 msgid "Non-residential"
 msgstr "Bez ubytování"
@@ -3980,6 +4030,9 @@ msgstr "Rozpis částek"
 
 msgid "Approval process"
 msgstr "Schvalovací proces"
+
+msgid "Asset management"
+msgstr "Správa aktiv"
 
 msgid "Back to manifest"
 msgstr "Zpět na manifest"
@@ -4515,6 +4568,9 @@ msgstr "Profil dokončen"
 msgid "Promotional image"
 msgstr "Propagační obrázek"
 
+msgid "Purpose operation"
+msgstr "Účel provozu"
+
 msgid "Quests and Traits"
 msgstr "Quests and Traits"
 
@@ -4596,6 +4652,9 @@ msgstr "Přepnout režim celé obrazovky"
 
 msgid "Total collection:"
 msgstr "Celková sbírka:"
+
+msgid "Unknown character"
+msgstr "Neznámý znak"
 
 msgid "Your character is"
 msgstr "Tvoje postava je"
@@ -4796,6 +4855,9 @@ msgstr "Registrační e-mail"
 msgid "Registrations open"
 msgstr "Registrace jsou otevřeny"
 
+msgid "Removed from guild"
+msgstr "Vyloučen z cechu"
+
 msgid "Request submitted:"
 msgstr "Odeslana žádost:"
 
@@ -4946,6 +5008,9 @@ msgstr "Konfigurace události"
 
 msgid "Event configuration"
 msgstr "Konfigurace události"
+
+msgid "Further attachments"
+msgstr "Další přílohy"
 
 msgid "General information"
 msgstr "Obecné informace"
@@ -5202,8 +5267,14 @@ msgstr "Potvrzení platby"
 msgid "Payment installments"
 msgstr "Splátky"
 
+msgid "Payment instructions"
+msgstr "Platební pokyny"
+
 msgid "Payments in approval"
 msgstr "Platby v rámci schvalování"
+
+msgid "Percentage discounts"
+msgstr "Procentuální slevy"
 
 msgid "Personal preferences"
 msgstr "Osobní preference"
@@ -5406,6 +5477,9 @@ msgstr "Handouty a šablony"
 
 msgid "Invalid choice format"
 msgstr "Nesprávný formát výběru"
+
+msgid "Invoice number prefix"
+msgstr "Předpona čísla faktury"
 
 msgid "Item area assignments"
 msgstr "Přiřazení položek k oblastem"
@@ -5653,6 +5727,9 @@ msgstr "E-mail s upomínkou k platbě"
 msgid "Personal data updated!"
 msgstr "Osobní údaje aktualizovány!"
 
+msgid "Public calendar events"
+msgstr "Události ve veřejném kalendáři"
+
 msgid "Register of volunteers"
 msgstr "Rejstřík dobrovolníků"
 
@@ -5722,6 +5799,9 @@ msgstr "další termín %(date)s"
 
 msgid "submit your vote here!"
 msgstr "hlasuj zde!"
+
+msgid "Age discount on options"
+msgstr "Věková sleva na opce"
 
 msgid "Association Translation"
 msgstr "Překlad asociace"
@@ -5858,10 +5938,11 @@ msgstr "Vyber si své preference"
 msgid "Show available factions"
 msgstr "Zobrazit dostupné frakce"
 
-msgid "Sign up to a LARP event"
-msgstr "Přihlaste se na akci LARP"
 msgid "Sign in with easyVerein"
 msgstr "Přihlaste se přes easyVerein"
+
+msgid "Sign up to a LARP event"
+msgstr "Přihlaste se na akci LARP"
 
 msgid "The ability type's name"
 msgstr "Název typu schopnosti"
@@ -6170,6 +6251,10 @@ msgstr "Číst prvky psaní"
 
 msgid "Registration form options"
 msgstr "Možnosti registračního formuláře"
+
+#, python-format
+msgid "Registration to %(event)s"
+msgstr "Registrace na %(event)s"
 
 msgid "Request sent for approval"
 msgstr "Žádost zaslaná ke schválení"
@@ -6586,8 +6671,6 @@ msgstr "Pozvánka zaslaná na %(email)s"
 
 msgid "Invoice Approval (Executive)"
 msgstr "Schvalování faktur (vedoucí pracovníci)"
-msgid "Loans returned in EasyVerein"
-msgstr "Vrácené půjčky v EasyVerein"
 
 msgid "Manage modules for workshops"
 msgstr "Spravovat moduly pro workshopy"
@@ -6663,6 +6746,9 @@ msgstr "jednosměrné vztahy"
 #, python-format
 msgid "Approval %(user)s as %(role)s"
 msgstr "Schválení %(user)s jako %(role)s"
+
+msgid "Commercial business operation"
+msgstr "Obchodní činnost"
 
 msgid "Commit all remaining quantity"
 msgstr "Zapsat celé zbývající množství"
@@ -6787,6 +6873,9 @@ msgstr "Již existující vztah!"
 
 msgid "And here's where you manage it"
 msgstr "A tady ji spravuješ"
+
+msgid "Base URL of the EasyVerein API"
+msgstr "Základní URL rozhraní API EasyVerein"
 
 msgid "Character Inventory Pool Types"
 msgstr "Typy Poolů inventáře postav"
@@ -7786,6 +7875,9 @@ msgstr "O jeden symbol více nebo méně, než se očekávalo"
 msgid "Reserved word, please choose another!"
 msgstr "Rezervované slovo, vyber prosím jiné!"
 
+msgid "SKR42 tax sphere of the invoice items"
+msgstr "Daňová sféra položek faktury SKR42"
+
 msgid "Searching the guides and tutorials..."
 msgstr "Prohledávám návody a tutoriály..."
 
@@ -8241,6 +8333,9 @@ msgstr "Chybí odpověď u následujících otázek:"
 
 msgid "Name of the ticket into which to convert."
 msgstr "Název vstupenky, na kterou převést."
+
+msgid "No EasyVerein project has this short name"
+msgstr "Žádný projekt EasyVerein nemá tuto zkratku"
 
 msgid "No item has conflicting area assignments."
 msgstr "Žádná položka nemá protichůdná přiřazení oblastí."
@@ -8876,6 +8971,10 @@ msgid "Registration request for %(event)s by %(user)s"
 msgstr "Žádost o registraci na %(event)s podaná %(user)s"
 
 #, python-format
+msgid "Registration to %(event)s changed or cancelled"
+msgstr "Změna nebo zrušení registrace na %(event)s"
+
+#, python-format
 msgid "Registration updated for %(event)s by %(user)s"
 msgstr "%(user)s aktualizoval/a registraci pro %(event)s"
 
@@ -9056,6 +9155,7 @@ msgstr "Tvé předvolby byly uloženy do systému:"
 
 msgid "participants who did not send their preferences"
 msgstr "účastníci, kteří neposlali své preference"
+
 msgid "A percentage is available for age discounts only"
 msgstr "Procentní sleva se vztahuje pouze na věkové slevy"
 
@@ -9309,6 +9409,9 @@ msgstr "Správa hesla a dvoufaktorového ověřování"
 
 msgid "Minimum age of members (leave empty for no limit)."
 msgstr "Minimální věk členů (pro žádný limit nech prázdné)."
+
+msgid "Now you can configure the connection to EasyVerein"
+msgstr "Nyní můžete nastavit připojení k EasyVerein"
 
 #, python-format
 msgid "Pay %(amount)s%(currency)s within %(counter)s days"
@@ -9637,6 +9740,9 @@ msgstr "Naskenuj na místě QR kódy účastníků a označ je jako přítomné"
 
 msgid "Some features require 'Character', which is not active"
 msgstr "Některé funkce vyžadují \"Postava\", která není aktivní"
+
+msgid "The maximum age must not be lower than the minimum age"
+msgstr "Maximální věk nesmí být nižší než minimální věk"
 
 msgid "The question is shown, and can be filled by the player"
 msgstr "Otázka se zobrazí a hráč ji může vyplnit"
@@ -10059,6 +10165,9 @@ msgstr "Maximální hodnota škály, počínaje 1 (0 = výchozí 5)"
 msgid "Name: %(name)s, slug: %(slug)s, creator: %(user)s %(email)s"
 msgstr "Jméno: %(name)s, slug: %(slug)s, tvůrce: %(user)s %(email)s"
 
+msgid "Prefix of the invoice numbers, unique for each organization"
+msgstr "Předpona čísel faktur, jedinečná pro každou organizaci"
+
 msgid "Probability of showing the special page (out of thousands)."
 msgstr "Pravděpodobnost zobrazení speciální stránky (z tisíce)."
 
@@ -10268,6 +10377,9 @@ msgstr "Za poslední 3 měsíce nebyla zodpovězena žádná z otevřených otá
 
 msgid "Payment status on the event's tickets and additional services"
 msgstr "Stav platby za vstupenky na akci a doplňkové služby"
+
+msgid "To receive the invoice, please fill in your personal profile."
+msgstr "Chcete-li obdržet fakturu, vyplňte prosím svůj osobní profil."
 
 msgid "Toggle between administrative backend and public-facing pages"
 msgstr "Přepínání mezi správou backendu a veřejnými stránkami"
@@ -11195,6 +11307,10 @@ msgid ""
 msgstr "Povolena jsou pouze malá písmena a čísla, žádné mezery ani symboly"
 
 msgid ""
+"Payments are reconciled by the association and shown here within a day."
+msgstr "Platby jsou sdružením zúčtovány a zde se zobrazí do jednoho dne."
+
+msgid ""
 "Refunds are unavailable because neither tokens nor credits are enabled."
 msgstr ""
 "Vrácení peněz není možné, protože nejsou povoleny ani tokeny, ani kredity."
@@ -11578,6 +11694,12 @@ msgstr ""
 "Zatím nezveřejněno na LARP Radar, zkontroluj popis a souřadnice: "
 "<b>%(list)s</b>."
 
+msgid ""
+"Number of the EasyVerein billing account of the invoice items (e.g. 43010)"
+msgstr ""
+"Číslo fakturačního účtu EasyVerein u jednotlivých položek faktury (např. "
+"43010)"
+
 #, python-format
 msgid ""
 "Staff member %(user)s submitted a new reimbursement request for %(event)s."
@@ -11949,6 +12071,13 @@ msgid ""
 "data."
 msgstr ""
 "Zde je kompletní seznam všech organizací, které mají přístup k tvým datům."
+
+msgid ""
+"If checked, the calendar events are visible to people outside the "
+"association"
+msgstr ""
+"Je-li tato možnost zaškrtnuta, jsou události v kalendáři viditelné i pro "
+"osoby mimo sdružení"
 
 msgid ""
 "If enabled, auto-relationships from character references will not be "
@@ -12395,6 +12524,16 @@ msgstr ""
 "čárkami"
 
 msgid ""
+"Age discounts only: maximum age of the participant on the first day of the "
+"event"
+msgstr "Pouze věkové slevy: maximální věk účastníka v první den akce"
+
+msgid ""
+"Age discounts only: minimum age of the participant on the first day of the "
+"event"
+msgstr "Pouze věkové slevy: minimální věk účastníka v první den akce"
+
+msgid ""
 "Cannot be changed after creation; delete this flag and create a new one "
 "instead."
 msgstr ""
@@ -12576,6 +12715,11 @@ msgid ""
 msgstr ""
 "Zatím nejsou definovány žádné modifikátory nákladů. Pomocí tlačítka výše "
 "vytvoř první modifikátor."
+
+msgid ""
+"No up-to-date translation is available for this tutorial. It is shown in "
+"English."
+msgstr ""
 
 msgid ""
 "Open this menu to search, ask a question, read the tutorials, or replay this"
@@ -16201,6 +16345,14 @@ msgstr ""
 "NEČTI je před dějstvím, ke kterému se vztahují!"
 
 msgid ""
+"If checked, the age discounts apply to the ticket and to the paid options of"
+" the registration form; otherwise to the ticket only"
+msgstr ""
+"Je-li toto políčko zaškrtnuto, věkové slevy se vztahují na vstupenku i na "
+"placené položky v registračním formuláři; v opačném případě se vztahují "
+"pouze na vstupenku"
+
+msgid ""
 "The event is in preparation: hidden from the homepage and calendar, only "
 "staff and already registered participants can access it"
 msgstr ""
@@ -16847,14 +16999,6 @@ msgstr ""
 "skupin EasyVerein nastavených v konfiguraci organizace"
 
 msgid ""
-"Below you will find all the features available; you can write a search "
-"keyword to filter them. Then click on 'Video', and you will see the video "
-"directly."
-msgstr ""
-"Níže najdeš všechny dostupné funkce; pro jejich filtrování můžeš zadat "
-"klíčové slovo. Poté klikni na 'Video' a zobrazí se ti přímo video."
-
-msgid ""
 "If selected, visible upcoming events with description and coordinates are "
 "published on LARP Radar, sharing the event data and the organization main "
 "email."
@@ -16996,6 +17140,15 @@ msgstr ""
 "sleduje, kdo, kdy a odkud k obsahu přistupoval"
 
 msgid ""
+"Name, short name or identifier of the EasyVerein calendar of the department."
+" If set, the visible sessions are published there, and updated or removed "
+"when they change"
+msgstr ""
+"Název, zkrácený název nebo identifikátor kalendáře EasyVerein daného "
+"oddělení. Je-li tento údaj nastaven, jsou zde zveřejňovány viditelné akce a "
+"při jejich změnách se aktualizují nebo odstraňují."
+
+msgid ""
 "Optional - For text questions, minimum number of characters; For multiple "
 "options, minimum number of options; For quantity questions, minimum quantity"
 " (0 = no minimum)"
@@ -17074,6 +17227,15 @@ msgstr ""
 "zvolíš. Bude zveřejněn ostatním účastníkům."
 
 msgid ""
+"If checked, percentage discounts that apply to the options (such as age "
+"discounts) also reduce the prices of this question; uncheck it for what "
+"costs the same for everyone"
+msgstr ""
+"Je-li zaškrtnuto, procentuální slevy, které se vztahují na možnosti "
+"(například věkové slevy), snižují i ceny této otázky; zrušte zaškrtnutí u "
+"toho, co stojí pro všechny stejně"
+
+msgid ""
 "Installments apply to the ticket price only: the donation and the price of "
 "the chosen options are added to the first installment, or to the next one if"
 " you add them later."
@@ -17081,6 +17243,15 @@ msgstr ""
 "Splátky se vztahují pouze na cenu vstupenky: dar a cena zvolených možností "
 "se přičítají k první splátce, případně k té následující, pokud je přidáte "
 "později."
+
+msgid ""
+"If checked, each registration gets an invoice in EasyVerein, and the "
+"payments reconciled there are booked on the registration. Do not activate "
+"payment methods in LarpManager"
+msgstr ""
+"Je-li tato možnost zaškrtnuta, každá registrace obdrží fakturu v systému "
+"EasyVerein a platby, které jsou tam zaúčtovány, se přiřadí k dané "
+"registraci. Neaktivujte platební metody v LarpManageru"
 
 msgid ""
 "Personal access token of a Mattermost account allowed to add users to teams "
@@ -17117,6 +17288,15 @@ msgstr ""
 "Z rozevíracího seznamu vyber postavy, které chceš přidat do cechu. Hráči si "
 "také mohou sami zakládat cechy, zvát do nich postavy a spravovat členství na"
 " stránce události."
+
+msgid ""
+"Token generated in the EasyVerein API settings. It is stored encrypted, "
+"leave empty to keep the current one. Without a token, the one of the "
+"installation is used, if configured"
+msgstr ""
+"Token vygenerovaný v nastavení API EasyVerein. Je uložen v zašifrované "
+"podobě; pokud chcete zachovat aktuální token, ponechte pole prázdné. Bez "
+"zadání tokenu se použije token instalace, pokud je nakonfigurován."
 
 msgid ""
 "This platform contains links to other websites. This privacy policy applies "
@@ -17183,6 +17363,15 @@ msgstr ""
 "kontroluje se jen při vyplnění)"
 
 msgid ""
+"Age discounts deduct a percentage by the age of the participant on the first"
+" day of the event, applied automatically after the member discounts; "
+"participants without birth date get none"
+msgstr ""
+"Věkové slevy představují procentuální slevu odvozenou od věku účastníka v "
+"první den akce, která se uplatňuje automaticky po uplatnění členských slev; "
+"účastníci bez uvedení data narození nemají nárok na žádnou slevu"
+
+msgid ""
 "If enabled, the fixed installments apply only to the ticket price; the "
 "voluntary donation and the price of the options chosen in the registration "
 "form are added to the first installment."
@@ -17190,6 +17379,14 @@ msgstr ""
 "Je-li tato možnost zapnutá, pevně stanovené splátky se vztahují pouze na "
 "cenu vstupenky; dobrovolný příspěvek a cena možností vybraných v "
 "registračním formuláři se připočítávají k první splátce."
+
+msgid ""
+"Short name of the EasyVerein project: the payments of the registrations, "
+"also the bookings without amount of cancellations, are assigned to it in "
+"EasyVerein, unless they already have one"
+msgstr ""
+"Zkratka projektu EasyVerein: platby registrací, i zaúčtování bez částky u "
+"stornování, jsou k němu v EasyVerein přiřazeny, pokud ještě žádný nemají"
 
 msgid ""
 "The following items will have their quantities reduced based on the "
@@ -17555,7 +17752,3 @@ msgstr ""
 "fobií), spouštěcích témat ('čar a závojů', nemůžeme slíbit, že na ně během "
 "akce nenarazíš, ale zajistíme, aby nebyly součástí tvých hlavních Questů). "
 "Pokud nemáš věci k nahlášení, nech prázdné!"
-
-msgctxt "payment status"
-msgid "Checked"
-msgstr "Zaškrtnuto"

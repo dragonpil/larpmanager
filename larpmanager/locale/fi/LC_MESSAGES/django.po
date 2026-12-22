@@ -369,6 +369,9 @@ msgstr "Tapahtuma"
 msgid "Field"
 msgstr "Kenttä"
 
+msgid "Flags"
+msgstr "Liput"
+
 msgctxt "event"
 msgid "Genre"
 msgstr "Genre"
@@ -817,6 +820,9 @@ msgstr "Yksinkertainen"
 msgid "Source"
 msgstr "Lähde"
 
+msgid "Sphere"
+msgstr "Pallo"
+
 msgid "Status"
 msgstr "Tila"
 
@@ -873,6 +879,9 @@ msgstr "jäsen"
 
 msgid "1 - RED"
 msgstr "1 – PUNAINEN"
+
+msgid "API URL"
+msgstr "API-URL"
 
 msgid "Ability"
 msgstr "Taito"
@@ -1024,6 +1033,9 @@ msgstr "Käänteinen"
 
 msgid "Invited"
 msgstr "Kutsuttu"
+
+msgid "Invoice"
+msgstr "Lasku"
 
 msgid "Log out"
 msgstr "Kirjaudu ulos"
@@ -1247,8 +1259,7 @@ msgstr "vaihtoehtoa"
 
 msgid "1 - OPEN"
 msgstr "1 – AUKI"
-msgid "removed"
-msgstr "poistettu"
+
 msgid "Accepted"
 msgstr "Hyväksytty"
 
@@ -1380,6 +1391,9 @@ msgstr "Inaktiivinen"
 
 msgid "Included"
 msgstr "Mukana"
+
+msgid "Invoices"
+msgstr "Laskut"
 
 msgid "Language"
 msgstr "Kieli"
@@ -1624,6 +1638,9 @@ msgstr "--- Tyhjä"
 
 msgid "4 - GREEN"
 msgstr "4 – VIHREÄ"
+
+msgid "API token"
+msgstr "API-tunnus"
 
 msgid "Abilities"
 msgstr "Taidot"
@@ -2038,6 +2055,9 @@ msgstr "Toimitukset"
 
 msgid "Easter egg"
 msgstr "Pääsiäismuna"
+
+msgid "EasyVerein"
+msgstr "EasyVerein"
 
 msgid "Edit dates"
 msgstr "Muokkaa päivämääriä"
@@ -2501,8 +2521,14 @@ msgstr "Kevyt"
 msgid "Lock events"
 msgstr "Lukitse tapahtumat"
 
+msgid "Maximum age"
+msgstr "Enimmäisikä"
+
 msgid "Media files"
 msgstr "Mediatiedostot"
+
+msgid "Minimum age"
+msgstr "Alaikäraja"
 
 msgid "Nationality"
 msgstr "Kansalaisuus"
@@ -2675,6 +2701,9 @@ msgstr "keräykset"
 msgid "text length"
 msgstr "tekstin pituus"
 
+msgid "unsubscribe"
+msgstr "peruuta tilaus"
+
 msgid "A4 landscape"
 msgstr "A4 vaaka"
 
@@ -2707,6 +2736,9 @@ msgstr "Keskimääräinen sijoitus"
 
 msgid "Back to list"
 msgstr "Takaisin luetteloon"
+
+msgid "Bank account"
+msgstr "Pankkitili"
 
 msgid "Bank address"
 msgstr "Pankin osoite"
@@ -2776,6 +2808,9 @@ msgstr "Lomake-osio"
 
 msgid "Full payment"
 msgstr "Koko maksu"
+
+msgid "Guild invite"
+msgstr "Killan kutsu"
 
 #, python-format
 msgid "Hi %(name)s,"
@@ -3011,6 +3046,9 @@ msgstr "Edistynyt tila"
 
 msgid "Age selection"
 msgstr "Iän valinta"
+
+msgid "Amount to pay"
+msgstr "Maksettava summa"
 
 msgid "Apply Upgrade"
 msgstr "Käytä päivitystä"
@@ -3653,6 +3691,12 @@ msgstr "Liitteen polku"
 msgid "Backup ZIP file"
 msgstr "Varmuuskopio ZIP-tiedosto"
 
+msgid "Billing account"
+msgstr "Laskutusosoite"
+
+msgid "Booking project"
+msgstr "Kirjanpitoprojekti"
+
 msgid "Bring a friend!"
 msgstr "Ota ystävä mukaan!"
 
@@ -3676,6 +3720,9 @@ msgstr "Napsauta määrittääksesi"
 
 msgid "Collected votes"
 msgstr "Kerätyt äänet"
+
+msgid "Collective item"
+msgstr "Yhteenlaskettu erä"
 
 msgid "Configure form:"
 msgstr "Määritä lomake:"
@@ -3796,6 +3843,9 @@ msgstr "Monivalinta"
 
 msgid "No gender entry"
 msgstr "Ei sukupuolimerkintää"
+
+msgid "Non-profit area"
+msgstr "Voittoa tavoittelematon ala"
 
 msgid "Non-residential"
 msgstr "Ei-majoituksellinen"
@@ -3980,6 +4030,9 @@ msgstr "Summien erittely"
 
 msgid "Approval process"
 msgstr "Hyväksymisprosessi"
+
+msgid "Asset management"
+msgstr "Varainhoito"
 
 msgid "Back to manifest"
 msgstr "Takaisin manifestiin"
@@ -4515,6 +4568,9 @@ msgstr "Profiili valmis"
 msgid "Promotional image"
 msgstr "Myynninedistämiskuva"
 
+msgid "Purpose operation"
+msgstr "Käyttötarkoitus"
+
 msgid "Quests and Traits"
 msgstr "Quests ja Traits"
 
@@ -4596,6 +4652,9 @@ msgstr "Koko näyttö päälle/pois"
 
 msgid "Total collection:"
 msgstr "Kokonaiskeräys:"
+
+msgid "Unknown character"
+msgstr "Tuntematon merkki"
 
 msgid "Your character is"
 msgstr "Hahmosi on"
@@ -4796,6 +4855,9 @@ msgstr "Ilmoittautumissähköposti"
 msgid "Registrations open"
 msgstr "Ilmoittautuminen avoinna"
 
+msgid "Removed from guild"
+msgstr "Poistettu kilta"
+
 msgid "Request submitted:"
 msgstr "Jätetty pyyntö:"
 
@@ -4946,6 +5008,9 @@ msgstr "Tapahtuman konfigurointi"
 
 msgid "Event configuration"
 msgstr "Tapahtuman konfigurointi"
+
+msgid "Further attachments"
+msgstr "Muut liitteet"
 
 msgid "General information"
 msgstr "Yleiset tiedot"
@@ -5202,8 +5267,14 @@ msgstr "Maksun vahvistus"
 msgid "Payment installments"
 msgstr "Maksuerät"
 
+msgid "Payment instructions"
+msgstr "Maksuohjeet"
+
 msgid "Payments in approval"
 msgstr "Hyväksyttävät maksut"
+
+msgid "Percentage discounts"
+msgstr "Prosenttialennukset"
 
 msgid "Personal preferences"
 msgstr "Henkilökohtaiset mieltymykset"
@@ -5406,6 +5477,9 @@ msgstr "Handoutit ja mallit"
 
 msgid "Invalid choice format"
 msgstr "Virheellinen valintaformaatti"
+
+msgid "Invoice number prefix"
+msgstr "Laskun numeron etuliite"
 
 msgid "Item area assignments"
 msgstr "Tuotteiden alueille osoittamiset"
@@ -5653,6 +5727,9 @@ msgstr "Maksumuistutusviesti"
 msgid "Personal data updated!"
 msgstr "Henkilötiedot päivitetty!"
 
+msgid "Public calendar events"
+msgstr "Julkisen kalenterin tapahtumat"
+
 msgid "Register of volunteers"
 msgstr "Vapaaehtoisten rekisteri"
 
@@ -5722,6 +5799,9 @@ msgstr "seuraava määräaika %(date)s"
 
 msgid "submit your vote here!"
 msgstr "lähetä äänesi täällä!"
+
+msgid "Age discount on options"
+msgstr "Ikäalennus lisäpalveluista"
 
 msgid "Association Translation"
 msgstr "Yhdistyksen käännös"
@@ -5858,10 +5938,11 @@ msgstr "Valitse mieltymyksesi"
 msgid "Show available factions"
 msgstr "Näytä käytettävissä olevat ryhmittymät"
 
-msgid "Sign up to a LARP event"
-msgstr "Ilmoittaudu LARP-tapahtumaan"
 msgid "Sign in with easyVerein"
 msgstr "Kirjaudu sisään easyVerein-palvelun kautta"
+
+msgid "Sign up to a LARP event"
+msgstr "Ilmoittaudu LARP-tapahtumaan"
 
 msgid "The ability type's name"
 msgstr "Kykytyypin nimi"
@@ -6170,6 +6251,10 @@ msgstr "Lue kirjoituselementit"
 
 msgid "Registration form options"
 msgstr "Rekisteröintilomakkeen vaihtoehdot"
+
+#, python-format
+msgid "Registration to %(event)s"
+msgstr "Ilmoittautuminen %(event)san"
 
 msgid "Request sent for approval"
 msgstr "Pyyntö lähetetty hyväksyttäväksi"
@@ -6586,8 +6671,6 @@ msgstr "Kutsu lähetetty osoitteeseen %(email)s"
 
 msgid "Invoice Approval (Executive)"
 msgstr "Laskujen hyväksyntä (johto)"
-msgid "Loans returned in EasyVerein"
-msgstr "EasyVerein-palvelussa palautetut lainat"
 
 msgid "Manage modules for workshops"
 msgstr "Hallitse työpajojen moduuleja"
@@ -6663,6 +6746,9 @@ msgstr "yksisuuntaiset suhteet"
 #, python-format
 msgid "Approval %(user)s as %(role)s"
 msgstr "Hyväksyntä %(user)s rooliin %(role)s"
+
+msgid "Commercial business operation"
+msgstr "Kaupallinen liiketoiminta"
 
 msgid "Commit all remaining quantity"
 msgstr "Kirjaa kaikki jäljellä oleva määrä"
@@ -6787,6 +6873,9 @@ msgstr "Jo olemassa oleva suhde!"
 
 msgid "And here's where you manage it"
 msgstr "Ja täällä hallinnoit sitä"
+
+msgid "Base URL of the EasyVerein API"
+msgstr "EasyVerein-sovellusliittymän perus-URL"
 
 msgid "Character Inventory Pool Types"
 msgstr "Hahmojen inventaariopoolien tyypit"
@@ -7786,6 +7875,9 @@ msgstr "Yksi symboli enemmän tai vähemmän kuin odotettiin"
 msgid "Reserved word, please choose another!"
 msgstr "Varattu sana, valitse toinen!"
 
+msgid "SKR42 tax sphere of the invoice items"
+msgstr "Laskuerien verotusalue SKR42"
+
 msgid "Searching the guides and tutorials..."
 msgstr "Haetaan oppaista ja ohjeista..."
 
@@ -8241,6 +8333,9 @@ msgstr "Vastaus puuttuu seuraavista kysymyksistä:"
 
 msgid "Name of the ticket into which to convert."
 msgstr "Sen lipun nimi, johon muunnetaan."
+
+msgid "No EasyVerein project has this short name"
+msgstr "Millään EasyVerein-projektilla ei ole tätä lyhennettä"
 
 msgid "No item has conflicting area assignments."
 msgstr "Yhdelläkään kohteella ei ole ristiriitaisia aluejakoja."
@@ -8876,6 +8971,11 @@ msgid "Registration request for %(event)s by %(user)s"
 msgstr "%(user)s rekisteröintipyyntö %(event)s -tapahtumaan"
 
 #, python-format
+msgid "Registration to %(event)s changed or cancelled"
+msgstr ""
+"%(event)sn ilmoittautumistiedot ovat muuttuneet tai tapahtuma on peruutettu"
+
+#, python-format
 msgid "Registration updated for %(event)s by %(user)s"
 msgstr "%(user)s on päivittänyt %(event)s -tapahtuman ilmoittautumistiedot"
 
@@ -9057,6 +9157,7 @@ msgstr "Mieltymyksesi on tallennettu järjestelmään:"
 
 msgid "participants who did not send their preferences"
 msgstr "osallistujat, jotka eivät lähettäneet preferenssejään"
+
 msgid "A percentage is available for age discounts only"
 msgstr "Prosenttiosuus koskee ainoastaan ikäalennuksia"
 
@@ -9309,6 +9410,9 @@ msgstr "Hallitse salasanaasi ja kaksivaiheista todennusta"
 
 msgid "Minimum age of members (leave empty for no limit)."
 msgstr "Jäsenten vähimmäisikä (jätä tyhjäksi, jos rajaa ei ole)."
+
+msgid "Now you can configure the connection to EasyVerein"
+msgstr "Nyt voit määrittää yhteyden EasyVerein-palveluun"
 
 #, python-format
 msgid "Pay %(amount)s%(currency)s within %(counter)s days"
@@ -9645,6 +9749,9 @@ msgstr ""
 
 msgid "Some features require 'Character', which is not active"
 msgstr "Jotkin ominaisuudet vaativat 'Hahmoa', joka ei ole aktiivinen"
+
+msgid "The maximum age must not be lower than the minimum age"
+msgstr "Enimmäisikä ei saa olla alle vähimmäisikää"
 
 msgid "The question is shown, and can be filled by the player"
 msgstr "Kysymys näytetään, ja pelaaja voi täyttää sen"
@@ -10080,6 +10187,10 @@ msgstr "Asteikon enimmäisarvo 1:stä alkaen (0 = oletus 5)"
 msgid "Name: %(name)s, slug: %(slug)s, creator: %(user)s %(email)s"
 msgstr "Nimi: %(name)s, slug: %(slug)s, luoja: %(user)s %(email)s"
 
+msgid "Prefix of the invoice numbers, unique for each organization"
+msgstr ""
+"Laskunumeroiden etuliite, joka on yksilöllinen jokaiselle organisaatiolle"
+
 msgid "Probability of showing the special page (out of thousands)."
 msgstr "Erikoissivun näyttämisen todennäköisyys (tuhannesta)."
 
@@ -10304,6 +10415,9 @@ msgstr ""
 
 msgid "Payment status on the event's tickets and additional services"
 msgstr "Tapahtuman lippujen ja lisäpalveluiden maksutilanne"
+
+msgid "To receive the invoice, please fill in your personal profile."
+msgstr "Jotta saat laskun, täytäthän henkilökohtaiset tietosi."
 
 msgid "Toggle between administrative backend and public-facing pages"
 msgstr ""
@@ -11324,6 +11438,10 @@ msgstr ""
 "symboleja"
 
 msgid ""
+"Payments are reconciled by the association and shown here within a day."
+msgstr "Yhdistys tarkistaa maksut, ja ne näkyvät tässä päivän kuluessa."
+
+msgid ""
 "Refunds are unavailable because neither tokens nor credits are enabled."
 msgstr ""
 "Palautuksia ei ole saatavilla, koska tokenit ja krediitit eivät ole "
@@ -11735,6 +11853,11 @@ msgid ""
 msgstr ""
 "Ei vielä LARP Radarissa, tarkista kuvaus ja koordinaatit: <b>%(list)s</b>."
 
+msgid ""
+"Number of the EasyVerein billing account of the invoice items (e.g. 43010)"
+msgstr ""
+"Laskutusriveissä mainittu EasyVerein-laskutustilin numero (esim. 43010)"
+
 #, python-format
 msgid ""
 "Staff member %(user)s submitted a new reimbursement request for %(event)s."
@@ -12125,6 +12248,13 @@ msgid ""
 msgstr ""
 "Tässä on täydellinen luettelo kaikista organisaatioista, joilla on pääsy "
 "tietoihisi."
+
+msgid ""
+"If checked, the calendar events are visible to people outside the "
+"association"
+msgstr ""
+"Jos tämä ruutu on valittuna, kalenteritapahtumat näkyvät yhdistyksen "
+"ulkopuolisille henkilöille"
 
 msgid ""
 "If enabled, auto-relationships from character references will not be "
@@ -12577,6 +12707,19 @@ msgstr ""
 "näkyvissä, pilkulla erotettuina"
 
 msgid ""
+"Age discounts only: maximum age of the participant on the first day of the "
+"event"
+msgstr ""
+"Vain ikäalennukset: osallistujan enimmäisikä tapahtuman ensimmäisenä päivänä"
+
+msgid ""
+"Age discounts only: minimum age of the participant on the first day of the "
+"event"
+msgstr ""
+"Vain ikäalennukset: osallistujan vähimmäisikä tapahtuman ensimmäisenä "
+"päivänä"
+
+msgid ""
 "Cannot be changed after creation; delete this flag and create a new one "
 "instead."
 msgstr ""
@@ -12762,6 +12905,11 @@ msgid ""
 msgstr ""
 "Kustannusmuokkaimia ei ole vielä määritelty. Luo ensimmäinen muokkaaja yllä "
 "olevan painikkeen avulla."
+
+msgid ""
+"No up-to-date translation is available for this tutorial. It is shown in "
+"English."
+msgstr ""
 
 msgid ""
 "Open this menu to search, ask a question, read the tutorials, or replay this"
@@ -16411,6 +16559,14 @@ msgstr ""
 "ennen näytöstä, johon ne viittaavat!"
 
 msgid ""
+"If checked, the age discounts apply to the ticket and to the paid options of"
+" the registration form; otherwise to the ticket only"
+msgstr ""
+"Jos tämä ruutu on valittu, ikäalennukset koskevat sekä lippua että "
+"ilmoittautumislomakkeen maksullisia lisäpalveluita; muussa tapauksessa ne "
+"koskevat vain lippua"
+
+msgid ""
 "The event is in preparation: hidden from the homepage and calendar, only "
 "staff and already registered participants can access it"
 msgstr ""
@@ -17077,15 +17233,6 @@ msgstr ""
 "organisaation asetuksissa"
 
 msgid ""
-"Below you will find all the features available; you can write a search "
-"keyword to filter them. Then click on 'Video', and you will see the video "
-"directly."
-msgstr ""
-"Alla näet kaikki käytettävissä olevat ominaisuudet; voit kirjoittaa "
-"hakusanan suodattaaksesi niitä. Klikkaa sitten 'Video', niin näet videon "
-"suoraan."
-
-msgid ""
 "If selected, visible upcoming events with description and coordinates are "
 "published on LARP Radar, sharing the event data and the organization main "
 "email."
@@ -17230,6 +17377,15 @@ msgstr ""
 " sen avulla seurataan, kuka on käyttänyt sisältöä, milloin ja mistä"
 
 msgid ""
+"Name, short name or identifier of the EasyVerein calendar of the department."
+" If set, the visible sessions are published there, and updated or removed "
+"when they change"
+msgstr ""
+"Osaston EasyVerein-kalenterin nimi, lyhenne tai tunniste. Jos tämä on "
+"määritetty, näkyvät tapahtumat julkaistaan siellä, ja niitä päivitetään tai "
+"poistetaan, kun niissä tapahtuu muutoksia."
+
+msgid ""
 "Optional - For text questions, minimum number of characters; For multiple "
 "options, minimum number of options; For quantity questions, minimum quantity"
 " (0 = no minimum)"
@@ -17312,6 +17468,15 @@ msgstr ""
 "valitsemasi tapa. Se julkaistaan muille osallistujille."
 
 msgid ""
+"If checked, percentage discounts that apply to the options (such as age "
+"discounts) also reduce the prices of this question; uncheck it for what "
+"costs the same for everyone"
+msgstr ""
+"Jos valittu, vaihtoehtoihin kohdistuvat prosenttialennukset (kuten "
+"ikäalennukset) alentavat myös tämän kysymyksen hintoja; poista valinta "
+"siltä, mikä maksaa kaikille saman verran"
+
+msgid ""
 "Installments apply to the ticket price only: the donation and the price of "
 "the chosen options are added to the first installment, or to the next one if"
 " you add them later."
@@ -17319,6 +17484,15 @@ msgstr ""
 "Maksuerät koskevat ainoastaan lipun hintaa: lahjoitus ja valittujen "
 "vaihtoehtojen hinta lisätään ensimmäiseen maksuerään tai seuraavaan, jos "
 "lisäät ne myöhemmin."
+
+msgid ""
+"If checked, each registration gets an invoice in EasyVerein, and the "
+"payments reconciled there are booked on the registration. Do not activate "
+"payment methods in LarpManager"
+msgstr ""
+"Jos tämä ruutu on valittuna, jokaisesta ilmoittautumisesta luodaan lasku "
+"EasyVerein-järjestelmässä, ja siellä täsmäytetyt maksut kirjataan kyseiseen "
+"ilmoittautumiseen. Älä ota maksutapoja käyttöön LarpManagerissa"
 
 msgid ""
 "Personal access token of a Mattermost account allowed to add users to teams "
@@ -17355,6 +17529,16 @@ msgstr ""
 "Valitse avattavasta luettelosta hahmot, jotka haluat lisätä kiltaan. "
 "Pelaajat voivat myös perustaa itse kiltoja, kutsua hahmoja ja hallinnoida "
 "jäsenyyttä tapahtumasivulta."
+
+msgid ""
+"Token generated in the EasyVerein API settings. It is stored encrypted, "
+"leave empty to keep the current one. Without a token, the one of the "
+"installation is used, if configured"
+msgstr ""
+"EasyVerein-sovellusliittymän asetuksissa luotu tunnus. Se tallennetaan "
+"salattuna; jätä kenttä tyhjäksi, jos haluat säilyttää nykyisen tunnuksen. "
+"Jos tunnusta ei ole määritetty, käytetään asennuksen tunnusta, mikäli se on "
+"määritetty."
 
 msgid ""
 "This platform contains links to other websites. This privacy policy applies "
@@ -17421,6 +17605,16 @@ msgstr ""
 "tarkistetaan vain, jos kysymykseen vastataan)"
 
 msgid ""
+"Age discounts deduct a percentage by the age of the participant on the first"
+" day of the event, applied automatically after the member discounts; "
+"participants without birth date get none"
+msgstr ""
+"Ikäalennuksissa vähennetään prosenttiosuus, joka määräytyy osallistujan iän "
+"mukaan tapahtuman ensimmäisenä päivänä, ja alennus myönnetään "
+"automaattisesti jäsenalennusten jälkeen; osallistujat, joiden syntymäaikaa "
+"ei ole ilmoitettu, eivät saa alennusta"
+
+msgid ""
 "If enabled, the fixed installments apply only to the ticket price; the "
 "voluntary donation and the price of the options chosen in the registration "
 "form are added to the first installment."
@@ -17428,6 +17622,15 @@ msgstr ""
 "Jos tämä toiminto on käytössä, kiinteät erät koskevat vain lipun hintaa; "
 "vapaaehtoinen lahjoitus ja ilmoittautumislomakkeessa valittujen "
 "vaihtoehtojen hinta lisätään ensimmäiseen erään."
+
+msgid ""
+"Short name of the EasyVerein project: the payments of the registrations, "
+"also the bookings without amount of cancellations, are assigned to it in "
+"EasyVerein, unless they already have one"
+msgstr ""
+"EasyVerein-projektin lyhenne: ilmoittautumisten maksut, myös peruutusten "
+"kirjaukset ilman summaa, kohdistetaan siihen EasyVereinissä, ellei niillä jo"
+" ole projektia"
 
 msgid ""
 "The following items will have their quantities reduced based on the "
@@ -17806,7 +18009,3 @@ msgstr ""
 "verhot' – emme voi luvata, ettei törmää niihin tapahtumassa, mutta "
 "varmistamme, etteivät ne ole osa pää-Questejasi). Jätä tyhjäksi, jos sinulla"
 " ei ole raportoitavaa!"
-
-msgctxt "payment status"
-msgid "Checked"
-msgstr "Valittu"

@@ -1411,6 +1411,9 @@ msgid ""
 "event"
 msgstr ""
 
+msgid "No EasyVerein project has this short name"
+msgstr ""
+
 msgid "Display"
 msgstr ""
 
@@ -2187,6 +2190,15 @@ msgstr ""
 msgid ""
 "A measure of how much to favor participants who completed full payment "
 "earlier (0=default disabled, 1=normal, 10=strong)."
+msgstr ""
+
+msgid "Booking project"
+msgstr ""
+
+msgid ""
+"Short name of the EasyVerein project: the payments of the registrations, "
+"also the bookings without amount of cancellations, are assigned to it in "
+"EasyVerein, unless they already have one"
 msgstr ""
 
 msgid "Payment reminder"
@@ -3844,6 +3856,15 @@ msgid "If you no longer wish to attend, you can"
 msgstr ""
 
 #, python-format
+msgid "Registration cancelled for %(event)s"
+msgstr ""
+
+msgid ""
+"Your registration for this event has been successfully cancelled. We are "
+"sorry to see you go!"
+msgstr ""
+
+#, python-format
 msgid "Character not assigned for %(event)s"
 msgstr ""
 
@@ -3863,15 +3884,6 @@ msgstr ""
 
 #, python-format
 msgid "Access your character profile <a href='%(url)s'>here</a>."
-msgstr ""
-
-#, python-format
-msgid "Registration cancelled for %(event)s"
-msgstr ""
-
-msgid ""
-"Your registration for this event has been successfully cancelled. We are "
-"sorry to see you go!"
 msgstr ""
 
 msgid "Your registration for this event has been successfully cancelled."
@@ -5222,6 +5234,15 @@ msgid ""
 "allowed only with a maximum quantity)"
 msgstr ""
 
+msgid "Percentage discounts"
+msgstr ""
+
+msgid ""
+"If checked, percentage discounts that apply to the options (such as age "
+"discounts) also reduce the prices of this question; uncheck it for what "
+"costs the same for everyone"
+msgstr ""
+
 msgid ""
 "Optional - If you select one (or more) factions, the question will only be "
 "shown to participants with characters in all chosen factions"
@@ -5872,6 +5893,9 @@ msgid "Attachment Path"
 msgstr ""
 
 msgid "Attachment Name"
+msgstr ""
+
+msgid "Further attachments"
 msgstr ""
 
 msgid "Bulk"
@@ -9520,6 +9544,11 @@ msgid ""
 "read them in order, or scroll directly to the one that interests you most."
 msgstr ""
 
+msgid ""
+"No up-to-date translation is available for this tutorial. It is shown in "
+"English."
+msgstr ""
+
 msgid "Prev:"
 msgstr ""
 
@@ -12230,6 +12259,9 @@ msgid "Forgotten your password or username?"
 msgstr ""
 
 msgid "Get OTP Challenge"
+msgstr ""
+
+msgid "Sign in with easyVerein"
 msgstr ""
 
 msgid "You are about to log in as"
@@ -15283,6 +15315,9 @@ msgstr ""
 msgid "The invoice is not available yet, please try again later"
 msgstr ""
 
+msgid "To receive the invoice, please fill in your personal profile."
+msgstr ""
+
 msgid "Your tax code has a problem that we ask you to correct:"
 msgstr ""
 
@@ -15816,23 +15851,4 @@ msgid "You cannot redeem a membership, you are already a member!"
 msgstr ""
 
 msgid "Your gifted registration has been redeemed!"
-msgstr ""
-
-msgctxt "payment status"
-msgid "Checked"
-msgstr ""
-
-msgid "Booking project"
-msgstr ""
-
-msgid ""
-"Short name of the EasyVerein project: the payments of the registrations, also"
-" the bookings without amount of cancellations, are assigned to it in "
-"EasyVerein, unless they already have one"
-msgstr ""
-
-msgid "No EasyVerein project has this short name"
-msgstr ""
-
-msgid "Further attachments"
 msgstr ""

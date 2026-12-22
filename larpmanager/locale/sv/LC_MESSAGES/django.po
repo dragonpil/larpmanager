@@ -369,6 +369,9 @@ msgstr "Evenemang"
 msgid "Field"
 msgstr "Fält"
 
+msgid "Flags"
+msgstr "Flaggor"
+
 msgctxt "event"
 msgid "Genre"
 msgstr "Genre"
@@ -817,6 +820,9 @@ msgstr "Enkelt"
 msgid "Source"
 msgstr "Källa"
 
+msgid "Sphere"
+msgstr "Sfär"
+
 msgid "Status"
 msgstr "Status"
 
@@ -873,6 +879,9 @@ msgstr "medlem"
 
 msgid "1 - RED"
 msgstr "1 – RÖD"
+
+msgid "API URL"
+msgstr "API-URL"
 
 msgid "Ability"
 msgstr "Förmåga"
@@ -1024,6 +1033,9 @@ msgstr "Invers"
 
 msgid "Invited"
 msgstr "Inbjuden"
+
+msgid "Invoice"
+msgstr "Faktura"
 
 msgid "Log out"
 msgstr "Logga ut"
@@ -1247,8 +1259,7 @@ msgstr "alternativ"
 
 msgid "1 - OPEN"
 msgstr "1 – ÖPPET"
-msgid "removed"
-msgstr "borttagen"
+
 msgid "Accepted"
 msgstr "Godkänd"
 
@@ -1380,6 +1391,9 @@ msgstr "Inaktiv"
 
 msgid "Included"
 msgstr "Inkluderad"
+
+msgid "Invoices"
+msgstr "Fakturor"
 
 msgid "Language"
 msgstr "Språk"
@@ -1624,6 +1638,9 @@ msgstr "--- Tom"
 
 msgid "4 - GREEN"
 msgstr "4 – GRÖNT"
+
+msgid "API token"
+msgstr "API-token"
 
 msgid "Abilities"
 msgstr "Förmågor"
@@ -2038,6 +2055,9 @@ msgstr "Leveranser"
 
 msgid "Easter egg"
 msgstr "Påskägg"
+
+msgid "EasyVerein"
+msgstr "EasyVerein"
 
 msgid "Edit dates"
 msgstr "Ändra datum"
@@ -2501,8 +2521,14 @@ msgstr "Lättviktig"
 msgid "Lock events"
 msgstr "Lås evenemang"
 
+msgid "Maximum age"
+msgstr "Högsta ålder"
+
 msgid "Media files"
 msgstr "Mediefiler"
+
+msgid "Minimum age"
+msgstr "Lägsta ålder"
 
 msgid "Nationality"
 msgstr "Nationalitet"
@@ -2675,6 +2701,9 @@ msgstr "penninginsamlingar"
 msgid "text length"
 msgstr "textlängd"
 
+msgid "unsubscribe"
+msgstr "avregistrera sig"
+
 msgid "A4 landscape"
 msgstr "A4 liggande"
 
@@ -2707,6 +2736,9 @@ msgstr "Genomsnittlig rang"
 
 msgid "Back to list"
 msgstr "Tillbaka till listan"
+
+msgid "Bank account"
+msgstr "Bankkonto"
 
 msgid "Bank address"
 msgstr "Bankens adress"
@@ -2776,6 +2808,9 @@ msgstr "Formuläravsnitt"
 
 msgid "Full payment"
 msgstr "Full betalning"
+
+msgid "Guild invite"
+msgstr "Inbjudan till gillet"
 
 #, python-format
 msgid "Hi %(name)s,"
@@ -3011,6 +3046,9 @@ msgstr "Avancerat läge"
 
 msgid "Age selection"
 msgstr "Val av ålder"
+
+msgid "Amount to pay"
+msgstr "Belopp att betala"
 
 msgid "Apply Upgrade"
 msgstr "Genomför uppgradering"
@@ -3653,6 +3691,12 @@ msgstr "Filsökväg"
 msgid "Backup ZIP file"
 msgstr "Säkerhetskopia ZIP-fil"
 
+msgid "Billing account"
+msgstr "Faktureringskonto"
+
+msgid "Booking project"
+msgstr "Bokföringsprojekt"
+
 msgid "Bring a friend!"
 msgstr "Ta med en vän!"
 
@@ -3676,6 +3720,9 @@ msgstr "Klicka för att tilldela"
 
 msgid "Collected votes"
 msgstr "Erhållna röster"
+
+msgid "Collective item"
+msgstr "Sammanlagd post"
 
 msgid "Configure form:"
 msgstr "Konfigurera formulär:"
@@ -3796,6 +3843,9 @@ msgstr "Flera valmöjligheter"
 
 msgid "No gender entry"
 msgstr "Ingen könsuppgift"
+
+msgid "Non-profit area"
+msgstr "Ideell sektor"
 
 msgid "Non-residential"
 msgstr "Icke-residentiell"
@@ -3980,6 +4030,9 @@ msgstr "Fördelning av belopp"
 
 msgid "Approval process"
 msgstr "Godkännandeprocess"
+
+msgid "Asset management"
+msgstr "Kapitalförvaltning"
 
 msgid "Back to manifest"
 msgstr "Tillbaka till manifest"
@@ -4515,6 +4568,9 @@ msgstr "Profilen är klar"
 msgid "Promotional image"
 msgstr "Kampanjbild"
 
+msgid "Purpose operation"
+msgstr "Syfte och funktion"
+
 msgid "Quests and Traits"
 msgstr "Quest och Trait"
 
@@ -4596,6 +4652,9 @@ msgstr "Växla helskärm"
 
 msgid "Total collection:"
 msgstr "Total insamling:"
+
+msgid "Unknown character"
+msgstr "Okänt tecken"
 
 msgid "Your character is"
 msgstr "Din karaktär är"
@@ -4796,6 +4855,9 @@ msgstr "Registreringsmejl"
 msgid "Registrations open"
 msgstr "Registreringar öppna"
 
+msgid "Removed from guild"
+msgstr "Utväxlad ur guilden"
+
 msgid "Request submitted:"
 msgstr "Begäran inlämnad:"
 
@@ -4946,6 +5008,9 @@ msgstr "Evenemangskonfiguration"
 
 msgid "Event configuration"
 msgstr "Konfiguration av evenemanget"
+
+msgid "Further attachments"
+msgstr "Ytterligare bilagor"
 
 msgid "General information"
 msgstr "Allmän information"
@@ -5202,8 +5267,14 @@ msgstr "Bekräftelse av betalning"
 msgid "Payment installments"
 msgstr "Delbetalningar"
 
+msgid "Payment instructions"
+msgstr "Betalningsanvisningar"
+
 msgid "Payments in approval"
 msgstr "Betalningar under godkännande"
+
+msgid "Percentage discounts"
+msgstr "Procentrabatter"
 
 msgid "Personal preferences"
 msgstr "Personliga preferenser"
@@ -5406,6 +5477,9 @@ msgstr "Handout och mallar"
 
 msgid "Invalid choice format"
 msgstr "Ogiltigt valformat"
+
+msgid "Invoice number prefix"
+msgstr "Prefix för fakturanummer"
 
 msgid "Item area assignments"
 msgstr "Tilldelningar av artiklar till områden"
@@ -5653,6 +5727,9 @@ msgstr "E-postmeddelande med betalningspåminnelse"
 msgid "Personal data updated!"
 msgstr "Personuppgifter uppdaterade!"
 
+msgid "Public calendar events"
+msgstr "Evenemang i den offentliga kalendern"
+
 msgid "Register of volunteers"
 msgstr "Register över volontärer"
 
@@ -5722,6 +5799,9 @@ msgstr "nästa deadline %(date)s"
 
 msgid "submit your vote here!"
 msgstr "lämna din röst här!"
+
+msgid "Age discount on options"
+msgstr "Åldersrabatt på tillval"
 
 msgid "Association Translation"
 msgstr "Föreningens översättning"
@@ -5858,10 +5938,11 @@ msgstr "Välj dina preferenser"
 msgid "Show available factions"
 msgstr "Visa tillgängliga fraktioner"
 
-msgid "Sign up to a LARP event"
-msgstr "Anmäl dig till ett LARP-evenemang"
 msgid "Sign in with easyVerein"
 msgstr "Logga in med easyVerein"
+
+msgid "Sign up to a LARP event"
+msgstr "Anmäl dig till ett LARP-evenemang"
 
 msgid "The ability type's name"
 msgstr "Förmågetypens namn"
@@ -6170,6 +6251,10 @@ msgstr "Läs skrivelementen"
 
 msgid "Registration form options"
 msgstr "Alternativ för registreringsformulär"
+
+#, python-format
+msgid "Registration to %(event)s"
+msgstr "Anmälan till %(event)s"
 
 msgid "Request sent for approval"
 msgstr "Begäran skickad för godkännande"
@@ -6586,8 +6671,6 @@ msgstr "Inbjudan skickad till %(email)s"
 
 msgid "Invoice Approval (Executive)"
 msgstr "Fakturagodkännande (ledningsnivå)"
-msgid "Loans returned in EasyVerein"
-msgstr "Återbetalda lån i EasyVerein"
 
 msgid "Manage modules for workshops"
 msgstr "Hantera moduler för workshops"
@@ -6663,6 +6746,9 @@ msgstr "enkelriktade relationer"
 #, python-format
 msgid "Approval %(user)s as %(role)s"
 msgstr "Godkännande av %(user)s som %(role)s"
+
+msgid "Commercial business operation"
+msgstr "Kommersiell affärsverksamhet"
 
 msgid "Commit all remaining quantity"
 msgstr "Boka hela återstående kvantiteten"
@@ -6787,6 +6873,9 @@ msgstr "Redan befintlig relation!"
 
 msgid "And here's where you manage it"
 msgstr "Och här hanterar du det"
+
+msgid "Base URL of the EasyVerein API"
+msgstr "Basis-URL för EasyVerein-API:et"
 
 msgid "Character Inventory Pool Types"
 msgstr "Pool-typer för karaktärsinventering"
@@ -7786,6 +7875,9 @@ msgstr "En symbol mer eller mindre än förväntat"
 msgid "Reserved word, please choose another!"
 msgstr "Reserverat ord, välj ett annat!"
 
+msgid "SKR42 tax sphere of the invoice items"
+msgstr "SKR42 – skatteområde för fakturaposterna"
+
 msgid "Searching the guides and tutorials..."
 msgstr "Söker i guiderna och handledningarna..."
 
@@ -8241,6 +8333,9 @@ msgstr "Svar saknas på följande frågor:"
 
 msgid "Name of the ticket into which to convert."
 msgstr "Namnet på biljetten att konvertera till."
+
+msgid "No EasyVerein project has this short name"
+msgstr "Inget EasyVerein-projekt har denna förkortning"
 
 msgid "No item has conflicting area assignments."
 msgstr "Ingen post har motstridiga områdestilldelningar."
@@ -8876,6 +8971,10 @@ msgid "Registration request for %(event)s by %(user)s"
 msgstr "Registreringsförfrågan till %(event)s av %(user)s"
 
 #, python-format
+msgid "Registration to %(event)s changed or cancelled"
+msgstr "Anmälan till %(event)s har ändrats eller avbokats"
+
+#, python-format
 msgid "Registration updated for %(event)s by %(user)s"
 msgstr "Anmälan till %(event)s har uppdaterats av %(user)s"
 
@@ -9057,6 +9156,7 @@ msgstr "Dina preferenser har sparats i systemet:"
 
 msgid "participants who did not send their preferences"
 msgstr "deltagare som inte har skickat sina preferenser"
+
 msgid "A percentage is available for age discounts only"
 msgstr "Procentrabatten gäller endast åldersrabatter"
 
@@ -9311,6 +9411,9 @@ msgstr "Hantera ditt lösenord och tvåfaktorsautentisering"
 
 msgid "Minimum age of members (leave empty for no limit)."
 msgstr "Medlemmarnas minimiålder (lämna tomt för ingen gräns)."
+
+msgid "Now you can configure the connection to EasyVerein"
+msgstr "Nu kan du konfigurera anslutningen till EasyVerein"
 
 #, python-format
 msgid "Pay %(amount)s%(currency)s within %(counter)s days"
@@ -9637,6 +9740,9 @@ msgstr ""
 
 msgid "Some features require 'Character', which is not active"
 msgstr "Vissa funktioner kräver \"Karaktär\", som inte är aktiv"
+
+msgid "The maximum age must not be lower than the minimum age"
+msgstr "Högsta åldern får inte vara lägre än lägsta åldern"
 
 msgid "The question is shown, and can be filled by the player"
 msgstr "Frågan visas och kan fyllas i av spelaren"
@@ -10065,6 +10171,9 @@ msgstr "Skalans maxvärde, med start från 1 (0 = standard 5)"
 msgid "Name: %(name)s, slug: %(slug)s, creator: %(user)s %(email)s"
 msgstr "Namn: %(name)s, slug: %(slug)s, skapare: %(user)s %(email)s"
 
+msgid "Prefix of the invoice numbers, unique for each organization"
+msgstr "Prefix för fakturanummer, unikt för varje organisation"
+
 msgid "Probability of showing the special page (out of thousands)."
 msgstr "Sannolikhet att visa specialsidan (av tusen)."
 
@@ -10286,6 +10395,9 @@ msgstr "Inga öppna frågor har besvarats under de senaste tre månaderna."
 
 msgid "Payment status on the event's tickets and additional services"
 msgstr "Betalningsstatus för evenemangets biljetter och tilläggstjänster"
+
+msgid "To receive the invoice, please fill in your personal profile."
+msgstr "För att få fakturan, vänligen fyll i dina personuppgifter."
 
 msgid "Toggle between administrative backend and public-facing pages"
 msgstr "Växla mellan administrativa backend- och publika sidor"
@@ -11283,6 +11395,10 @@ msgstr ""
 "Endast gemener och siffror är tillåtna, inga mellanslag eller symboler"
 
 msgid ""
+"Payments are reconciled by the association and shown here within a day."
+msgstr "Betalningarna avstämmas av föreningen och visas här inom en dag."
+
+msgid ""
 "Refunds are unavailable because neither tokens nor credits are enabled."
 msgstr ""
 "Återbetalningar är inte möjliga eftersom varken tokens eller krediter är "
@@ -11687,6 +11803,11 @@ msgstr ""
 "Inte på LARP Radar än, kontrollera beskrivning och koordinater: "
 "<b>%(list)s</b>."
 
+msgid ""
+"Number of the EasyVerein billing account of the invoice items (e.g. 43010)"
+msgstr ""
+"Nummer på EasyVerein-faktureringskontot för fakturaposterna (t.ex. 43010)"
+
 #, python-format
 msgid ""
 "Staff member %(user)s submitted a new reimbursement request for %(event)s."
@@ -12087,6 +12208,13 @@ msgid ""
 msgstr ""
 "Här är den fullständiga listan över alla organisationer som har tillgång "
 "till dina uppgifter."
+
+msgid ""
+"If checked, the calendar events are visible to people outside the "
+"association"
+msgstr ""
+"Om denna ruta är markerad kan personer utanför föreningen se "
+"kalenderhändelserna"
 
 msgid ""
 "If enabled, auto-relationships from character references will not be "
@@ -12549,6 +12677,20 @@ msgstr ""
 "kommaseparerade"
 
 msgid ""
+"Age discounts only: maximum age of the participant on the first day of the "
+"event"
+msgstr ""
+"Endast åldersrabatter: deltagarens högsta ålder den första dagen av "
+"evenemanget"
+
+msgid ""
+"Age discounts only: minimum age of the participant on the first day of the "
+"event"
+msgstr ""
+"Endast åldersrabatter: deltagarens lägsta ålder den första dagen av "
+"evenemanget"
+
+msgid ""
 "Cannot be changed after creation; delete this flag and create a new one "
 "instead."
 msgstr ""
@@ -12734,6 +12876,11 @@ msgid ""
 msgstr ""
 "Inga kostnadsmodifierare har definierats ännu. Använd knappen ovan för att "
 "skapa den första modifieraren."
+
+msgid ""
+"No up-to-date translation is available for this tutorial. It is shown in "
+"English."
+msgstr ""
 
 msgid ""
 "Open this menu to search, ask a question, read the tutorials, or replay this"
@@ -16407,6 +16554,14 @@ msgstr ""
 "före den akt som den gäller!"
 
 msgid ""
+"If checked, the age discounts apply to the ticket and to the paid options of"
+" the registration form; otherwise to the ticket only"
+msgstr ""
+"Om rutan är markerad gäller åldersrabatterna både för biljetten och för de "
+"betalda tillvalen i anmälningsformuläret; i annat fall gäller de endast för "
+"biljetten"
+
+msgid ""
 "The event is in preparation: hidden from the homepage and calendar, only "
 "staff and already registered participants can access it"
 msgstr ""
@@ -17067,14 +17222,6 @@ msgstr ""
 "organisationens inställningar"
 
 msgid ""
-"Below you will find all the features available; you can write a search "
-"keyword to filter them. Then click on 'Video', and you will see the video "
-"directly."
-msgstr ""
-"Nedan hittar du alla tillgängliga funktioner; du kan skriva ett sökord för "
-"att filtrera dem. Klicka sedan på 'Video', så ser du videon direkt."
-
-msgid ""
 "If selected, visible upcoming events with description and coordinates are "
 "published on LARP Radar, sharing the event data and the organization main "
 "email."
@@ -17218,6 +17365,15 @@ msgstr ""
 "innehållet, när och varifrån"
 
 msgid ""
+"Name, short name or identifier of the EasyVerein calendar of the department."
+" If set, the visible sessions are published there, and updated or removed "
+"when they change"
+msgstr ""
+"Namn, kortnamn eller identifierare för avdelningens EasyVerein-kalender. Om "
+"detta anges publiceras de synliga tillfällena där och uppdateras eller tas "
+"bort när de ändras"
+
+msgid ""
 "Optional - For text questions, minimum number of characters; For multiple "
 "options, minimum number of options; For quantity questions, minimum quantity"
 " (0 = no minimum)"
@@ -17299,6 +17455,15 @@ msgstr ""
 "göras synligt för andra deltagare."
 
 msgid ""
+"If checked, percentage discounts that apply to the options (such as age "
+"discounts) also reduce the prices of this question; uncheck it for what "
+"costs the same for everyone"
+msgstr ""
+"Om markerad sänker procentrabatter som gäller alternativen (som "
+"åldersrabatter) även priserna för den här frågan; avmarkera för det som "
+"kostar lika mycket för alla"
+
+msgid ""
 "Installments apply to the ticket price only: the donation and the price of "
 "the chosen options are added to the first installment, or to the next one if"
 " you add them later."
@@ -17306,6 +17471,15 @@ msgstr ""
 "Delbetalningarna gäller endast biljettpriset: donationen och priset för de "
 "valda alternativen läggs till i den första delbetalningen, eller i nästa om "
 "du lägger till dem senare."
+
+msgid ""
+"If checked, each registration gets an invoice in EasyVerein, and the "
+"payments reconciled there are booked on the registration. Do not activate "
+"payment methods in LarpManager"
+msgstr ""
+"Om denna ruta är markerad får varje anmälan en faktura i EasyVerein, och de "
+"betalningar som stäms av där bokförs på anmälan. Aktivera inte "
+"betalningssätt i LarpManager"
 
 msgid ""
 "Personal access token of a Mattermost account allowed to add users to teams "
@@ -17343,6 +17517,15 @@ msgstr ""
 "Välj de karaktärer som ska läggas till i guilden från rullgardinsmenyn. "
 "Spelare kan också själva skapa guilder, bjuda in karaktärer och hantera "
 "medlemskapet från evenemangssidan."
+
+msgid ""
+"Token generated in the EasyVerein API settings. It is stored encrypted, "
+"leave empty to keep the current one. Without a token, the one of the "
+"installation is used, if configured"
+msgstr ""
+"Token som genererats i inställningarna för EasyVerein API. Det lagras i "
+"krypterad form. Lämna fältet tomt för att behålla det nuvarande tokenet. "
+"Utan ett token används installationens token, om detta har konfigurerats"
 
 msgid ""
 "This platform contains links to other websites. This privacy policy applies "
@@ -17408,6 +17591,15 @@ msgstr ""
 "bara när frågan besvaras)"
 
 msgid ""
+"Age discounts deduct a percentage by the age of the participant on the first"
+" day of the event, applied automatically after the member discounts; "
+"participants without birth date get none"
+msgstr ""
+"Åldersrabatter innebär att en viss procentandel dras av beroende på "
+"deltagarens ålder den första dagen av evenemanget, och tillämpas automatiskt"
+" efter medlemsrabatterna; deltagare utan födelsedatum får ingen rabatt"
+
+msgid ""
 "If enabled, the fixed installments apply only to the ticket price; the "
 "voluntary donation and the price of the options chosen in the registration "
 "form are added to the first installment."
@@ -17415,6 +17607,15 @@ msgstr ""
 "Om denna funktion är aktiverad gäller de fasta delbetalningarna endast "
 "biljettpriset; den frivilliga donationen och priset för de alternativ som "
 "valts i anmälningsformuläret läggs till den första delbetalningen."
+
+msgid ""
+"Short name of the EasyVerein project: the payments of the registrations, "
+"also the bookings without amount of cancellations, are assigned to it in "
+"EasyVerein, unless they already have one"
+msgstr ""
+"Förkortning för EasyVerein-projektet: betalningarna för anmälningarna, även "
+"bokningarna utan belopp vid avbokningar, tilldelas det i EasyVerein, om de "
+"inte redan har ett"
 
 msgid ""
 "The following items will have their quantities reduced based on the "
@@ -17795,7 +17996,3 @@ msgstr ""
 "inte kommer att stöta på dem under evenemanget, men vi kommer att se till "
 "att de inte är en del av dina huvudsakliga Quest). Lämna tomt om du inte har"
 " något att rapportera!"
-
-msgctxt "payment status"
-msgid "Checked"
-msgstr "Markerat"
