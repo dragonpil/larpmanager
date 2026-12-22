@@ -5204,6 +5204,9 @@ msgstr "Senaste datum för medlemskap"
 msgid "List of other users:"
 msgstr "Lista över andra användare:"
 
+msgid "Locked once answered"
+msgstr "Låses när svaret har lämnats"
+
 msgid "Mail added to queue!"
 msgstr "E-post tillagd i kön!"
 
@@ -8819,6 +8822,9 @@ msgstr "Ange hur utgifterna fördelas i budgeten"
 
 msgid "Extra price applied when this quota is active"
 msgstr "Extra pris tillämpas när denna kvot är aktiv"
+
+msgid "Final choice, it cannot be changed once saved"
+msgstr "Slutgiltigt val – kan inte ändras efter att det har sparats"
 
 msgid "How can I exercise my data protection rights?"
 msgstr "Hur kan jag utöva mina rättigheter när det gäller dataskydd?"
@@ -13129,6 +13135,13 @@ msgstr ""
 "oss om din betalning."
 
 msgid ""
+"The question can be filled while it has no answer, then the player cannot "
+"change it"
+msgstr ""
+"Frågan kan fyllas i även om den ännu inte har något svar, men spelaren kan "
+"då inte ändra den"
+
+msgid ""
 "The ticket cost will be divided equally among the indicated number of "
 "installments."
 msgstr ""
@@ -13755,6 +13768,13 @@ msgid ""
 msgstr ""
 "Observera att befintliga anrop med samma namn kommer att skrivas över med "
 "den uppladdade datan."
+
+msgid ""
+"Some choices of this registration are final: once saved, they cannot be "
+"changed anymore."
+msgstr ""
+"Vissa val i denna registrering är definitiva: när de väl har sparats går det"
+" inte längre att ändra dem."
 
 msgid ""
 "Total amount of money expected if all registered participants fully pay "
@@ -17934,13 +17954,3 @@ msgstr ""
 "inte kommer att stöta på dem under evenemanget, men vi kommer att se till "
 "att de inte är en del av dina huvudsakliga Quest). Lämna tomt om du inte har"
 " något att rapportera!"
-
-msgid "Read only once saved"
-msgstr "Läs endast efter att den har sparats"
-
-msgid ""
-"The question can be filled when first saved, then the player cannot change "
-"it"
-msgstr ""
-"Frågan kan fyllas i när den sparas för första gången, därefter kan spelaren "
-"inte ändra den"

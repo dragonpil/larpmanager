@@ -5204,6 +5204,9 @@ msgstr "Seneste medlemsdato"
 msgid "List of other users:"
 msgstr "Liste over andre brugere:"
 
+msgid "Locked once answered"
+msgstr "Låses, når der er svaret"
+
 msgid "Mail added to queue!"
 msgstr "Mail sat i kø!"
 
@@ -8819,6 +8822,9 @@ msgstr "Angiv hvordan udgifterne fordeles i budgettet"
 
 msgid "Extra price applied when this quota is active"
 msgstr "Ekstra pris, der anvendes, når denne kvote er aktiv"
+
+msgid "Final choice, it cannot be changed once saved"
+msgstr "Det endelige valg kan ikke ændres, når det først er gemt"
 
 msgid "How can I exercise my data protection rights?"
 msgstr ""
@@ -13077,6 +13083,13 @@ msgstr ""
 "underrette os om din betaling."
 
 msgid ""
+"The question can be filled while it has no answer, then the player cannot "
+"change it"
+msgstr ""
+"Spørgsmålet kan udfyldes, selvom der ikke er noget svar, men spilleren kan "
+"ikke ændre det"
+
+msgid ""
 "The ticket cost will be divided equally among the indicated number of "
 "installments."
 msgstr "Billetprisen bliver delt ligeligt mellem det angivne antal rater."
@@ -13699,6 +13712,13 @@ msgid ""
 msgstr ""
 "Bemærk, at eksisterende kald med samme navn bliver overskrevet med de "
 "uploadede data."
+
+msgid ""
+"Some choices of this registration are final: once saved, they cannot be "
+"changed anymore."
+msgstr ""
+"Nogle af indstillingerne i denne registrering er endelige: Når de er gemt, "
+"kan de ikke længere ændres."
 
 msgid ""
 "Total amount of money expected if all registered participants fully pay "
@@ -17861,13 +17881,3 @@ msgstr ""
 "forskellige fobier), trigger-emner ('lines and veils', vi kan ikke love, at "
 "du ikke møder dem under eventet, men vi sørger for, at de ikke er en del af "
 "dine hovedquests). Lad feltet stå tomt, hvis du ikke har noget at oplyse!"
-
-msgid "Read only once saved"
-msgstr "Kan kun læses, når den er gemt"
-
-msgid ""
-"The question can be filled when first saved, then the player cannot change "
-"it"
-msgstr ""
-"Spørgsmålet kan udfyldes, når det gemmes første gang, hvorefter spilleren "
-"ikke kan ændre det"

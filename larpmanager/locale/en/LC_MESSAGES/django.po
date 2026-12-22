@@ -1141,6 +1141,9 @@ msgstr ""
 msgid "Invalid ticket selection"
 msgstr ""
 
+msgid "Final choice, it cannot be changed once saved"
+msgstr ""
+
 msgid "Read only"
 msgstr ""
 
@@ -1218,6 +1221,11 @@ msgid "The question needs to be filled by the player"
 msgstr ""
 
 msgid "The question is shown read only, the player cannot change it"
+msgstr ""
+
+msgid ""
+"The question can be filled while it has no answer, then the player cannot "
+"change it"
 msgstr ""
 
 msgid "The question is not shown to the player"
@@ -5075,6 +5083,9 @@ msgstr ""
 msgid "Mandatory"
 msgstr ""
 
+msgid "Locked once answered"
+msgstr ""
+
 msgid "Searchable"
 msgstr ""
 
@@ -7965,6 +7976,11 @@ msgid "Event website"
 msgstr ""
 
 msgid "If you have a discount code, enter it here and press enter."
+msgstr ""
+
+msgid ""
+"Some choices of this registration are final: once saved, they cannot be "
+"changed anymore."
 msgstr ""
 
 #, python-format
@@ -15802,11 +15818,4 @@ msgid "You cannot redeem a membership, you are already a member!"
 msgstr ""
 
 msgid "Your gifted registration has been redeemed!"
-msgstr ""
-
-msgid "Read only once saved"
-msgstr ""
-
-msgid ""
-"The question can be filled when first saved, then the player cannot change it"
 msgstr ""

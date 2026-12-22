@@ -5204,6 +5204,9 @@ msgstr "Datum der letzten Mitgliedschaft"
 msgid "List of other users:"
 msgstr "Liste der anderen Benutzer:"
 
+msgid "Locked once answered"
+msgstr "Wird nach der Beantwortung gesperrt"
+
 msgid "Mail added to queue!"
 msgstr "Mail zur Warteschlange hinzugefügt!"
 
@@ -8823,6 +8826,10 @@ msgstr "Gib ein, wie die Ausgaben im Budget zugeordnet werden"
 
 msgid "Extra price applied when this quota is active"
 msgstr "Aufpreis, wenn diese Quote aktiv ist"
+
+msgid "Final choice, it cannot be changed once saved"
+msgstr ""
+"Endgültige Auswahl – kann nach dem Speichern nicht mehr geändert werden"
 
 msgid "How can I exercise my data protection rights?"
 msgstr "Wie kann ich meine Datenschutzrechte geltend machen?"
@@ -13543,6 +13550,13 @@ msgstr ""
 " um uns über deine Zahlung zu informieren."
 
 msgid ""
+"The question can be filled while it has no answer, then the player cannot "
+"change it"
+msgstr ""
+"Die Frage kann ausgefüllt werden, solange sie noch keine Antwort hat; danach"
+" kann der Spieler sie nicht mehr ändern."
+
+msgid ""
 "The ticket cost will be divided equally among the indicated number of "
 "installments."
 msgstr ""
@@ -14175,6 +14189,13 @@ msgid ""
 msgstr ""
 "Beachte, dass bestehende Calls mit demselben Namen mit den hochgeladenen "
 "Daten überschrieben werden."
+
+msgid ""
+"Some choices of this registration are final: once saved, they cannot be "
+"changed anymore."
+msgstr ""
+"Einige Einstellungen bei dieser Registrierung sind endgültig: Sobald sie "
+"gespeichert sind, können sie nicht mehr geändert werden."
 
 msgid ""
 "Total amount of money expected if all registered participants fully pay "
@@ -18447,13 +18468,3 @@ msgstr ""
 " während der Veranstaltung nicht darauf stoßen wirst, aber wir werden "
 "sicherstellen, dass sie nicht Teil deiner Hauptquests sind). Lass das Feld "
 "leer, wenn du nichts zu berichten hast!"
-
-msgid "Read only once saved"
-msgstr "Nach dem Speichern schreibgeschützt"
-
-msgid ""
-"The question can be filled when first saved, then the player cannot change "
-"it"
-msgstr ""
-"Das Feld kann beim ersten Speichern ausgefüllt werden, danach kann der "
-"Spieler es nicht mehr ändern"

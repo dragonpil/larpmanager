@@ -5204,6 +5204,9 @@ msgstr "Viimeinen jäsenyyspäivä"
 msgid "List of other users:"
 msgstr "Luettelo muista käyttäjistä:"
 
+msgid "Locked once answered"
+msgstr "Lukitaan, kun siihen on vastattu kerran"
+
 msgid "Mail added to queue!"
 msgstr "Posti lisätty jonoon!"
 
@@ -8819,6 +8822,9 @@ msgstr "Syötä, miten menot kohdennetaan budjetissa"
 
 msgid "Extra price applied when this quota is active"
 msgstr "Lisähintaa sovelletaan, kun tämä kiintiö on aktiivinen"
+
+msgid "Final choice, it cannot be changed once saved"
+msgstr "Lopullinen valinta; sitä ei voi muuttaa tallennuksen jälkeen"
 
 msgid "How can I exercise my data protection rights?"
 msgstr "Miten voin käyttää tietosuojaoikeuksiani?"
@@ -13155,6 +13161,13 @@ msgstr ""
 "meille maksustasi."
 
 msgid ""
+"The question can be filled while it has no answer, then the player cannot "
+"change it"
+msgstr ""
+"Kysymys voidaan täyttää, vaikka siihen ei ole vielä vastausta; tällöin "
+"pelaaja ei voi muuttaa sitä"
+
+msgid ""
 "The ticket cost will be divided equally among the indicated number of "
 "installments."
 msgstr "Lipun hinta jaetaan tasan ilmoitettuun määrään eriä."
@@ -13770,6 +13783,13 @@ msgid ""
 msgstr ""
 "Huomaa, että olemassa olevat samannimiset huudot korvataan ladatuilla "
 "tiedoilla."
+
+msgid ""
+"Some choices of this registration are final: once saved, they cannot be "
+"changed anymore."
+msgstr ""
+"Jotkin tämän rekisteröinnin valinnat ovat lopullisia: kun ne on tallennettu,"
+" niitä ei voi enää muuttaa."
 
 msgid ""
 "Total amount of money expected if all registered participants fully pay "
@@ -17946,13 +17966,3 @@ msgstr ""
 "verhot' – emme voi luvata, ettei törmää niihin tapahtumassa, mutta "
 "varmistamme, etteivät ne ole osa pää-Questejasi). Jätä tyhjäksi, jos sinulla"
 " ei ole raportoitavaa!"
-
-msgid "Read only once saved"
-msgstr "Lue vasta, kun se on tallennettu"
-
-msgid ""
-"The question can be filled when first saved, then the player cannot change "
-"it"
-msgstr ""
-"Kysymys voidaan täyttää ensimmäisen tallennuksen yhteydessä, minkä jälkeen "
-"pelaaja ei voi enää muuttaa sitä"
