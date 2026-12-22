@@ -71,6 +71,7 @@ class TestMultiOrganization(BaseTestCase):
         assert association.name in content
         assert "https://example.org/imprint/" in content
         assert "/get-started-real/" in content
+        assert 'href="/tutorials/">Tutorials</a>' in content.split("</nav>")[0]
         assert "/usage/" not in content
 
     @override_settings(MULTI_ORGANIZATION=True, MAIN_SITE_TITLE="Events")
