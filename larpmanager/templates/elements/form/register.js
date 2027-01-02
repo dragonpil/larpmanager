@@ -43,6 +43,15 @@ function parseLocalNum(num) {
 
 var submitted = {{ submitted | script_json }};
 
+var ticket_question_defaults = {};
+{% if not registration and not form.is_bound and not auto_save_draft %}
+Object.keys(tickets_map).forEach(function(key) {
+    if (Object.prototype.hasOwnProperty.call(submitted, key)) {
+        ticket_question_defaults[key] = [].concat(submitted[key]).map(String);
+    }
+});
+{% endif %}
+
  // currency symbol escaped, so symbols like "$" are not read as regex anchors
  var currency_regex = '{{ currency_symbol|escapejs }}'.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
  var price_regex = new RegExp('(-?\\d+(?:\\.\\d+)?)' + currency_regex, 'g');
@@ -368,7 +377,20 @@ function check_tickets_map() {
     var sel = get_selected_ticket() || 0;
 
     $.each(tickets_map, function(index, value) {
-        toggle_question($('#id_' + index), $.inArray(sel, value) !== -1);
+        var field = $('#id_' + index);
+        var visible = $.inArray(sel, value) !== -1;
+        toggle_question(field, visible);
+        if (visible && Object.prototype.hasOwnProperty.call(ticket_question_defaults, index)) {
+            var defaults = ticket_question_defaults[index];
+            delete ticket_question_defaults[index];
+            if (field.is('select')) {
+                field.val(defaults[0]).trigger('change');
+            } else {
+                field.find('input:checkbox, input:radio').filter(function() {
+                    return !this.disabled && defaults.includes(this.value);
+                }).prop('checked', true).trigger('change');
+            }
+        }
     });
 
     $('table.section').each(function(index, value) {
