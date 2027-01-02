@@ -130,3 +130,12 @@ def test_default_when_ticket_restricted_question_becomes_visible(pw_page: Any, v
         assert not sleeping.get_by_label("Bed").is_checked()
     assert not meals.get_by_label("Breakfast").is_checked()
     assert not meals.get_by_label("Dinner").is_checked()
+
+    if version >= 20:
+        sleeping.get_by_text("Home", exact=True).click()
+        with page.expect_response(lambda response: response.request.method == "POST") as response_info:
+            page.keyboard.press("Control+s")
+        assert response_info.value.ok
+        go_to(page, live_server, "/test/register")
+        assert page.locator(".auto-save-draft-banner").is_visible()
+        assert sleeping.get_by_label("Home").is_checked()
