@@ -369,6 +369,9 @@ msgstr "Wydarzenie"
 msgid "Field"
 msgstr "Pole"
 
+msgid "Flags"
+msgstr "Flagi"
+
 msgctxt "event"
 msgid "Genre"
 msgstr "Gatunek"
@@ -6437,9 +6440,6 @@ msgstr "Przykro nam, że odchodzisz!"
 msgid "What would you like to do?"
 msgstr "Co chciałbyś robić?"
 
-msgid "You are about to log in as"
-msgstr "Zaraz zalogujesz się jako"
-
 msgid "You can now create inflows"
 msgstr "Możesz teraz tworzyć wpływy"
 
@@ -7708,9 +7708,6 @@ msgstr "Wiadomość wysłana, dziękujemy za napisanie do nas!"
 
 msgid "No questions have been answered yet."
 msgstr "Na razie nie udzielono odpowiedzi na żadne pytanie."
-
-msgid "Not you? Log in with another account"
-msgstr "To nie ty? Zaloguj się na inne konto"
 
 msgid "Only really important communications"
 msgstr "Tylko naprawdę ważna komunikacja"
@@ -13801,13 +13798,6 @@ msgstr ""
 "uczestników na główny adres e-mail."
 
 msgid ""
-"If this is not your account, do not continue: log in with your own "
-"credentials instead."
-msgstr ""
-"Jeśli to nie jest twoje konto, nie kontynuuj: zaloguj się na swoje własne "
-"dane logowania."
-
-msgid ""
 "Lets participants cast votes for the election of the organisation's "
 "Executive Committee"
 msgstr ""
@@ -14231,6 +14221,13 @@ msgid ""
 msgstr ""
 "Sprawdź niespójności w danych w rekordach członków, w tym błędy związane z "
 "weryfikacją kodów podatkowych"
+
+msgid ""
+"This EasyVerein login conflicts with an existing account. Please contact an "
+"administrator."
+msgstr ""
+"To logowanie przez EasyVerein koliduje z istniejącym kontem. Skontaktuj się "
+"z administratorem."
 
 msgid ""
 "Track which registered participants have completed all required workshops in"

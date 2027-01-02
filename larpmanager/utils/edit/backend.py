@@ -30,6 +30,7 @@ from django.db import transaction
 from django.db.models import Max, Prefetch
 from django.http import Http404, HttpRequest, HttpResponse, JsonResponse
 from django.shortcuts import render
+from django.utils.html import escape
 from django.utils.translation import gettext_lazy as _
 from django.views.decorators.http import require_POST
 
@@ -470,6 +471,22 @@ def _resolve_element_uuid(
     return None
 
 
+def _is_delete_refused(request: HttpRequest, context: dict) -> bool:
+    """Return whether the request asks to delete an element that cannot be deleted from its form.
+
+    Settings forms edit the event, the organization or the member themselves, and other
+    forms mark with prevent_canc the elements that must always exist.
+    """
+    if request.POST.get("delete") != "1":
+        return False
+
+    is_settings = any(context.get(key) for key in ("event_form", "assoc_form", "member_form"))
+    if context["el"] is None or is_settings or getattr(context["form"], "prevent_canc", False):
+        messages.error(request, _("Operation not allowed"))
+        return True
+    return False
+
+
 def _backend_save(
     request: HttpRequest,
     context: dict,
@@ -481,7 +498,7 @@ def _backend_save(
     """Handle form submission and return True if saved successfully, or HttpResponse for AJAX."""
     context["form"] = form_type(request.POST, request.FILES, instance=context["el"], context=context)
 
-    if not context["form"].is_valid():
+    if not context["form"].is_valid() or _is_delete_refused(request, context):
         return False
 
     # Handle AJAX auto-save for writing elements
@@ -856,7 +873,9 @@ def _process_working_ticket(request: HttpRequest, element_type: str, edit_uuid: 
     if len(other_editors) > 0:
         warning_message = _("Warning! Other users are editing this item.")
         warning_message += " " + _("You cannot work on it at the same time: the work of one of you would be lost.")
-        warning_message += " " + _("List of other users:") + " " + ", ".join(other_editors)
+        warning_message += (
+            " " + _("List of other users:") + " " + ", ".join(escape(editor_name) for editor_name in other_editors)
+        )
 
     # Update ticket with current user's information and timestamp
     active_tickets[user_token] = (str(request.user.member), current_timestamp)

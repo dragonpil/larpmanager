@@ -12317,17 +12317,6 @@ msgstr ""
 msgid "Sign in with easyVerein"
 msgstr ""
 
-msgid "You are about to log in as"
-msgstr ""
-
-msgid ""
-"If this is not your account, do not continue: log in with your own "
-"credentials instead."
-msgstr ""
-
-msgid "Not you? Log in with another account"
-msgstr ""
-
 msgid "Two-Factor Authentication"
 msgstr ""
 
@@ -13632,6 +13621,11 @@ msgid "No elements are currently available"
 msgstr ""
 
 msgid "Hidden character"
+msgstr ""
+
+msgid ""
+"This EasyVerein login conflicts with an existing account. Please contact an "
+"administrator."
 msgstr ""
 
 msgid "This EasyVerein account does not belong to this organization."
@@ -15008,6 +15002,9 @@ msgid "Symbols for date of birth do not match (check exact date)"
 msgstr ""
 
 msgid "Place of birth not included in the ISTAT list"
+msgstr ""
+
+msgid "Flags"
 msgstr ""
 
 msgid "Registration completed successfully!"

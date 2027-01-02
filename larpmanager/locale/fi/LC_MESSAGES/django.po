@@ -369,6 +369,9 @@ msgstr "Tapahtuma"
 msgid "Field"
 msgstr "Kenttä"
 
+msgid "Flags"
+msgstr "Merkinnät"
+
 msgctxt "event"
 msgid "Genre"
 msgstr "Genre"
@@ -6437,9 +6440,6 @@ msgstr "Olemme pahoillamme, että lähdet!"
 msgid "What would you like to do?"
 msgstr "Mitä haluaisit tehdä?"
 
-msgid "You are about to log in as"
-msgstr "Olet kirjautumassa sisään käyttäjänä"
-
 msgid "You can now create inflows"
 msgstr "Voit nyt luoda rahavirrat sisäänpäin"
 
@@ -7708,9 +7708,6 @@ msgstr "Viesti lähetetty, kiitos kun kirjoitit meille!"
 
 msgid "No questions have been answered yet."
 msgstr "Kysymyksiin ei ole vielä vastattu."
-
-msgid "Not you? Log in with another account"
-msgstr "Etkö ole sinä? Kirjaudu toisella tilillä"
 
 msgid "Only really important communications"
 msgstr "Vain todella tärkeä viestintä"
@@ -13725,13 +13722,6 @@ msgstr ""
 " kopio pääsähköpostiosoitteeseen."
 
 msgid ""
-"If this is not your account, do not continue: log in with your own "
-"credentials instead."
-msgstr ""
-"Jos tämä ei ole sinun tilisi, älä jatka: kirjaudu sen sijaan omilla "
-"tunnuksillasi."
-
-msgid ""
 "Lets participants cast votes for the election of the organisation's "
 "Executive Committee"
 msgstr ""
@@ -14147,6 +14137,13 @@ msgid ""
 msgstr ""
 "Tarkista jäsenrekisterien tietojen epäjohdonmukaisuudet, mukaan lukien "
 "verotunnisteen vahvistusvirheet"
+
+msgid ""
+"This EasyVerein login conflicts with an existing account. Please contact an "
+"administrator."
+msgstr ""
+"Tämä EasyVerein-kirjautuminen on ristiriidassa olemassa olevan tilin kanssa."
+" Ota yhteyttä ylläpitäjään."
 
 msgid ""
 "Track which registered participants have completed all required workshops in"

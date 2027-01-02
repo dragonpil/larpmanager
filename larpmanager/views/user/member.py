@@ -40,10 +40,11 @@ from django.contrib.auth.models import User, update_last_login
 from django.contrib.auth.signals import user_login_failed
 from django.contrib.auth.views import redirect_to_login
 from django.core import signing
-from django.core.exceptions import ImproperlyConfigured, ObjectDoesNotExist, ValidationError
+from django.core.exceptions import ImproperlyConfigured, ValidationError
 from django.core.files.base import ContentFile
 from django.core.files.storage import default_storage
 from django.core.validators import URLValidator
+from django.db import IntegrityError, transaction
 from django.db.models import Prefetch
 from django.http import (
     Http404,
@@ -53,7 +54,7 @@ from django.http import (
     HttpResponseRedirect,
     JsonResponse,
 )
-from django.shortcuts import redirect, render
+from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.module_loading import import_string
@@ -111,14 +112,8 @@ from larpmanager.utils.auth.second_factor import (
     end_otp_challenge,
     get_otp_pending_user,
     login_switched_account,
-    restore_login_state,
 )
-from larpmanager.utils.auth.sso import (
-    PENDING_LOGIN_TOKEN_SESSION_KEY,
-    consume_session_token,
-    read_session_token,
-    safe_local_url,
-)
+from larpmanager.utils.auth.sso import safe_local_url
 from larpmanager.utils.core.base import get_context, get_optional_context
 from larpmanager.utils.core.client_ip import get_client_ip
 from larpmanager.utils.core.common import get_assoc_member, get_badge, get_channel, get_contact, welcome_user
@@ -137,6 +132,7 @@ from larpmanager.utils.io.media import organization_path
 from larpmanager.utils.io.pdf import get_membership_request
 from larpmanager.utils.io.upload import normalize_profile_image, rotate_stored_image
 from larpmanager.utils.larpmanager.versions import LATEST_AVAILABLE_VERSION, VERSIONS
+from larpmanager.utils.security.confirm import confirm_post
 from larpmanager.utils.services.easyverein.invoice import queue_profile_invoices
 from larpmanager.utils.users.fiscal_code import calculate_fiscal_code
 from larpmanager.utils.users.member import get_leaderboard, get_member_uuid
@@ -507,47 +503,35 @@ def profile_privacy(request: HttpRequest) -> HttpResponse:
 
 
 @login_required
+@confirm_post(el_name=lambda _request, slug: slug)
 def profile_privacy_rewoke(request: HttpRequest, slug: str) -> HttpResponse:
-    """Revoke data sharing permission for a user's membership in an association.
+    """Withdraw the consent to share the profile with an association.
 
-    Sets the membership status to EMPTY, effectively removing data sharing consent
-    for the user's membership in the specified association.
+    The membership is no longer active, and consent is asked again before the next
+    signup. A membership removed by the association is left as is.
 
     Args:
         request: The HTTP request object containing user information
         slug: The URL slug identifier for the association
 
     Returns:
-        HttpResponse: Redirect to the profile_privacy page
+        HttpResponse: Redirect to the privacy page of the profile
 
     Raises:
-        Http404: When association or membership is not found, or other errors occur
+        Http404: When the user has no active membership in the association
 
     """
-    # Initialize context with default user data
-    context = get_context(request)
-    context.update({"member": request.user.member})
+    membership = get_object_or_404(
+        Membership.objects.exclude(status=MembershipStatus.REWOKED),
+        association__slug=slug,
+        member=request.user.member,
+    )
+    membership.status = MembershipStatus.EMPTY
+    membership.compiled = False
+    membership.save()
 
-    try:
-        # Retrieve the association by slug
-        association = Association.objects.get(slug=slug)
-
-        # Get the user's membership for this association
-        membership = Membership.objects.get(association=association, member=request.user.member)
-
-        # Revoke data sharing by setting status to EMPTY
-        membership.status = MembershipStatus.EMPTY
-        membership.save()
-
-        # Notify user of successful operation
-        messages.success(request, _("Data share removed successfully!"))
-    except Exception as err:
-        # Handle any errors by raising 404
-        msg = "error in performing request"
-        raise Http404(msg) from err
-
-    # Redirect back to privacy settings page
-    return redirect("privacy")
+    messages.success(request, _("Data share removed successfully!"))
+    return redirect("profile_privacy")
 
 
 @login_required
@@ -1036,6 +1020,36 @@ def unsubscribe(request: HttpRequest, token: str = "") -> HttpResponse:
     return render(request, "larpmanager/general/unsubscribe.html", {**get_optional_context(request), **ctx})
 
 
+def _get_vote_candidates(context: dict) -> list[Member]:
+    """Return the candidates configured by the association, ignoring the ids that are not valid."""
+    config = get_association_config(context["association_id"], "vote_candidates", context=context)
+    candidate_ids = [int(el) for el in config.split(",") if el.strip().isdecimal()]
+    return list(Member.objects.filter(pk__in=candidate_ids))
+
+
+def _save_votes(request: HttpRequest, context: dict) -> None:
+    """Register the votes submitted by the member, if their number is within the configured limits."""
+    chosen = [candidate for candidate in context["candidates"] if request.POST.get(f"vote_{candidate.uuid}")]
+    if not context["vote_min"] <= len(chosen) <= context["vote_max"]:
+        limits = ((_("Minimum number of votes:"), "vote_min"), (_("Maximum number of votes:"), "vote_max"))
+        messages.error(request, " ".join(f"{label} {context[key]}." for label, key in limits))
+        return
+
+    try:
+        with transaction.atomic():
+            for number, candidate in enumerate(chosen, start=1):
+                Vote.objects.create(
+                    member=context["member"],
+                    association_id=context["association_id"],
+                    year=context["year"],
+                    number=number,
+                    candidate=candidate,
+                )
+    except IntegrityError:
+        # The votes of a concurrent submission are already registered
+        logger.warning("Votes already registered for member %s", context["member"].id)
+
+
 @login_required
 def vote(request: HttpRequest) -> HttpResponse:
     """Handle voting functionality for association members.
@@ -1081,38 +1095,14 @@ def vote(request: HttpRequest) -> HttpResponse:
     association_id = context["association_id"]
 
     context["vote_open"] = get_association_config(association_id, "vote_open", context=context)
-    context["vote_cands"] = get_association_config(association_id, "vote_candidates", context=context).split(",")
-    context["vote_min"] = get_association_config(association_id, "vote_min", context=context)
-    context["vote_max"] = get_association_config(association_id, "vote_max", context=context)
+    context["vote_min"] = int(get_association_config(association_id, "vote_min", context=context) or 1)
+    context["vote_max"] = int(get_association_config(association_id, "vote_max", context=context) or 1)
+    context["candidates"] = _get_vote_candidates(context)
 
     # Process vote submission if POST request
-    if request.method == "POST":
-        cnt = 0
-        # Iterate through candidate IDs and record votes
-        for m_id in context["vote_cands"]:
-            v = request.POST.get(f"vote_{m_id}")
-            if not v:
-                continue
-            cnt += 1
-            # Create vote record for each selected candidate
-            Vote.objects.create(
-                member=context["member"],
-                association_id=context["association_id"],
-                year=context["year"],
-                number=cnt,
-                candidate_id=m_id,
-            )
+    if request.method == "POST" and context["vote_open"]:
+        _save_votes(request, context)
         return redirect(request.path_info)
-
-    # Build list of candidate objects for display
-    context["candidates"] = []
-    for mb in context["vote_cands"]:
-        try:
-            idx = int(mb)
-            context["candidates"].append(Member.objects.get(pk=idx))
-        except (ValueError, ObjectDoesNotExist) as e:
-            # Skip invalid candidate IDs
-            logger.debug("Invalid candidate ID or member not found: %s: %s", mb, e)
 
     # Randomize candidate order to prevent position bias
     random.shuffle(context["candidates"])
@@ -1493,44 +1483,3 @@ def otp_verify(request: HttpRequest) -> HttpResponse:
     context["next_url"] = next_url if next_url != "/" else None
     context["data_lost"] = request.session.get(OTP_DATA_LOST_SESSION_KEY)
     return render(request, "registration/otp_verify.html", context)
-
-
-def login_token_confirm(request: HttpRequest) -> HttpResponse:
-    """Ask an anonymous visitor to confirm the account of a cross-subdomain login token.
-
-    TokenAuthMiddleware stashes in the session a token not bound to this browser;
-    it is consumed only on an explicit (CSRF protected) confirmation, so a link
-    carrying someone else's token cannot log the visitor into that account unnoticed.
-    """
-    pending = request.session.get(PENDING_LOGIN_TOKEN_SESSION_KEY)
-    try:
-        token, next_url = pending
-    except (TypeError, ValueError):
-        request.session.pop(PENDING_LOGIN_TOKEN_SESSION_KEY, None)
-        return redirect("/")
-    next_url = safe_local_url(next_url) or "/"
-
-    # Already logged in, or token expired / used / pointing to a missing user: drop it
-    stored = read_session_token(token)
-    user = User.objects.filter(pk=stored[0]).first() if stored else None
-    if request.user.is_authenticated or user is None:
-        request.session.pop(PENDING_LOGIN_TOKEN_SESSION_KEY, None)
-        return redirect(next_url)
-
-    if request.method == "POST":
-        request.session.pop(PENDING_LOGIN_TOKEN_SESSION_KEY, None)
-        consumed = consume_session_token(token)
-        if "cancel" in request.POST:
-            return redirect_to_login(next_url, reverse("login"))
-        # Another request already used the token: only the one that consumed it logs in
-        if not consumed:
-            return redirect(next_url)
-        welcome_user(request, user)
-        login(request, user, backend=get_user_backend())
-        restore_login_state(request, user, second_factor=stored[2], main_account=stored[3])
-        return redirect(next_url)
-
-    context = get_optional_context(request)
-    context["token_user"] = user
-    context["token_member"] = getattr(user, "member", None)
-    return render(request, "registration/login_token_confirm.html", context)

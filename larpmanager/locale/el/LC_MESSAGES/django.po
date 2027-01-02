@@ -369,6 +369,9 @@ msgstr "Εκδήλωση"
 msgid "Field"
 msgstr "Πεδίο"
 
+msgid "Flags"
+msgstr "Επισημάνσεις"
+
 msgctxt "event"
 msgid "Genre"
 msgstr "Είδος"
@@ -6437,9 +6440,6 @@ msgstr "Λυπούμαστε που σε βλέπουμε να φεύγεις!"
 msgid "What would you like to do?"
 msgstr "Τι θα ήθελες να κάνεις;"
 
-msgid "You are about to log in as"
-msgstr "Πρόκειται να συνδεθείς ως"
-
 msgid "You can now create inflows"
 msgstr "Τώρα μπορείς να δημιουργήσεις εισροές"
 
@@ -7708,9 +7708,6 @@ msgstr "Το μήνυμα στάλθηκε, ευχαριστούμε που μα
 
 msgid "No questions have been answered yet."
 msgstr "Δεν έχουν απαντηθεί ακόμη ερωτήσεις."
-
-msgid "Not you? Log in with another account"
-msgstr "Δεν είσαι εσύ; Συνδέσου με άλλον λογαριασμό"
 
 msgid "Only really important communications"
 msgstr "Μόνο πραγματικά σημαντικές επικοινωνίες"
@@ -14125,13 +14122,6 @@ msgstr ""
 "συμμετέχοντες στην κύρια διεύθυνση email."
 
 msgid ""
-"If this is not your account, do not continue: log in with your own "
-"credentials instead."
-msgstr ""
-"Αν αυτός δεν είναι ο λογαριασμός σου, μη συνεχίσεις: συνδέσου με τα δικά σου"
-" στοιχεία."
-
-msgid ""
 "Lets participants cast votes for the election of the organisation's "
 "Executive Committee"
 msgstr ""
@@ -14560,6 +14550,13 @@ msgid ""
 msgstr ""
 "Έλεγξε ασυνέπειες δεδομένων στις εγγραφές μελών, συμπεριλαμβανομένων "
 "σφαλμάτων επικύρωσης φορολογικού κωδικού"
+
+msgid ""
+"This EasyVerein login conflicts with an existing account. Please contact an "
+"administrator."
+msgstr ""
+"Αυτή η σύνδεση μέσω EasyVerein έρχεται σε διένεξη με υπάρχοντα λογαριασμό. "
+"Επικοινώνησε με έναν διαχειριστή."
 
 msgid ""
 "Track which registered participants have completed all required workshops in"
